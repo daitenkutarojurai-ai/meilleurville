@@ -1854,3 +1854,13 @@ Captures `next dev` + playwright `/villes/lyon/bruit` 1440 et 390 px, `scrollWid
 **Contrôles** : `npx tsc --noEmit` propre, `npm run integrity` vert, eslint du composant propre. Pas de capture ni de build (cloud).
 
 **Prochaines surfaces** : pages paires `/comparer-regions/[pair]`, hub `/comparer` + EN `/compare`, `/classements/*` (verdict en haut).
+
+## 2026-11-28 ~19:15 UTC — paires de villes : verdict dès l'en-tête (FR `/comparer/[pair]` + EN `/compare/[pair]`)
+
+**Surface** : les ≈ 720 paires (gabarit au CTR de 3,4 %). Avant : le verdict n'était lisible qu'en bas du bloc animé (~2 s), rien à l'écran d'ouverture sur téléphone.
+
+**Changé** : composant serveur `components/PairVerdict.tsx` sous le titre — « X devance Y : 7,1 contre 6,9 », axes gagnés par chaque ville (écart ≥ 0,3, 3 max), loyer T2 si connu, légende du sens de la note, ancres `#duel` / `#profils`, liens vers les deux fiches. Notes lues via `CITIES_SEED` (valeurs rendues). Palette indigo/rose, 0 JS, 0 dépendance.
+
+**Contrôles** : `npx tsc --noEmit` propre, `npm run integrity` vert, rendu `renderToStaticMarkup` Lyon/Bordeaux FR et EN vérifié. Pas de build ni de capture (cloud).
+
+**Prochaines surfaces** : `/classements/*` (verdict en haut), hub `/comparer` + EN `/compare`, triplets `TripletView`.

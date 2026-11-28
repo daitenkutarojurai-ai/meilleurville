@@ -4,6 +4,7 @@ import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VsBattle } from "@/components/VsBattle";
+import { PairVerdict } from "@/components/PairVerdict";
 import { EmojiBadge } from "@/components/EmojiBadge";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { CITIES_SEED } from "@/data/cities-seed";
@@ -277,7 +278,7 @@ function TripletPage({ cities }: { cities: [(typeof CITIES_SEED)[number], (typeo
       </section>
 
       {/* Profile picks */}
-      <section className="band band-pink py-10 sm:py-14">
+      <section id="profils" className="band band-pink py-10 sm:py-14 scroll-mt-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="flex items-center gap-3 mb-6">
             <EmojiBadge emoji="🧭" tone="pink" size="sm" />
@@ -538,11 +539,12 @@ export default async function EnComparePair({ params }: Props) {
               ? `On the overall score, ${overallWinner.name} comes out ahead — but the right answer depends on what you're optimising for. Here's the full breakdown.`
               : `${a.name} and ${b.name} tie on the overall score. The decision comes down to which axes matter most to you.`}
           </p>
+          <PairVerdict a={a} b={b} locale="en" />
         </div>
       </section>
 
       {/* Duel */}
-      <section className="band band-indigo py-10 sm:py-14">
+      <section id="duel" className="band band-indigo py-10 sm:py-14 scroll-mt-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 space-y-8">
           <VsBattle a={a} b={b} locale="en" />
 

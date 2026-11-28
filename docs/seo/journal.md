@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-11-28 · routine 4/4 Rotation (samedi, design au service du clic) · /comparer/[pair] FR + /compare/[pair] EN
+  - Livré : `components/PairVerdict.tsx` (serveur, 0 JS) — verdict dès l'en-tête (score global rendu, 3 axes gagnés par ville, loyer T2, légende « 10 = mieux », ancres #duel/#profils, fiches villes).
+  - Cible : gabarit `/comparer/*` (CTR 3,4 %, strat. § 2.3) ; le verdict animé de VsBattle n'apparaissait qu'après ~2 s, en bas du bloc.
+  - Suite : /classements/* (verdict en haut), hub /comparer.
 - 2026-11-28 · routine 3/4 Contenu à demande prouvée · 3 comparaisons A vs B
   - Livré : guides concarneau-vs-quimper, albi-vs-castres, dax-vs-mont-de-marsan (comparatif-2027 ; notes rendues, loyers, Insee Filosofi/recensement 2022, FAQ) ; +7 liens entrants (retraite/famille/10-choses).
   - Cibles : « concarneau ou quimper », « albi ou castres », « dax ou mont-de-marsan » (suggestions WebSearch ; concarneau 1 194, albi 620, dax 1 276 impr., cibles § 5).

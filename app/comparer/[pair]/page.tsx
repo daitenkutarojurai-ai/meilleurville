@@ -13,6 +13,7 @@ import { getHousing } from "@/data/housing";
 import React from "react";
 import { TripletView } from "./TripletView";
 import { VsBattle } from "@/components/VsBattle";
+import { PairVerdict } from "@/components/PairVerdict";
 import { fitTitle } from "@/lib/brand";
 
 type Props = { params: Promise<{ pair: string }> };
@@ -254,11 +255,12 @@ export default async function PairPage({ params }: Props) {
           <p className="text-[var(--text-secondary)] text-base sm:text-lg">
             Duel critère par critère, avec verdict final.
           </p>
+          <PairVerdict a={seedA} b={seedB} />
         </div>
       </section>
 
       {/* Duel */}
-      <section className="band band-indigo py-10 sm:py-14">
+      <section id="duel" className="band band-indigo py-10 sm:py-14 scroll-mt-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 space-y-8">
           <VsBattle a={seedA} b={seedB} />
 
@@ -354,7 +356,7 @@ export default async function PairPage({ params }: Props) {
       </section>
 
       {/* Pour qui ? */}
-      <section className="band band-pink py-10 sm:py-14">
+      <section id="profils" className="band band-pink py-10 sm:py-14 scroll-mt-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="flex items-center gap-3 mb-6">
             <EmojiBadge emoji="🧭" tone="pink" size="sm" />
