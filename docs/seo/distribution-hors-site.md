@@ -34,7 +34,13 @@ Une vidéo de 15 à 19 secondes par sujet, avec un chiffre par plan, est le form
   vendredi et dimanche (`--plan` pour le voir).
 - **Facebook + Instagram : automatique.** Workflow `shorts-publish` (17h UTC les jours de créneau) : rend la vidéo
   du jour et la publie en Reel (`scripts/shorts-publish.ts`, jeton de page de `social-weekly`, expire le 2027-01-24).
-  À la main : `gh workflow run shorts-publish.yml -f mode=check|dry-run|publish [-f slot=AAAA-MM-JJ]`.
+  À la main : `gh workflow run shorts-publish.yml -f mode=check|dry-run|ig-test|publish [-f slot=AAAA-MM-JJ]`.
+  **2026-11-29** : les vidéos sortaient en `yuvj420p` plage pleine (JPEG de sharp), que l'envoi direct Instagram
+  refusait (ProcessingFailedError ; le Reel du 27/11 n'est parti que sur Facebook). Encodage désormais en
+  `yuv420p` plage TV BT.709. `mode=ig-test` envoie la vidéo à Instagram jusqu'au traitement terminé, sans
+  publier. Un run planifié vise le créneau d'il y a 12 h : les crons partent jusqu'à 7 h en retard, et celui
+  du dimanche passé minuit publiait la vidéo du lundi. Classements soleil, santé et gastronomie retirés de la
+  rotation : l'accroche promet soleil, soins ou table, le score n'en mesure rien.
 - **YouTube : programmé à l'avance.** `shorts-weekly` rend un lot (`-f from=AAAA-MM-JJ -f count=12`) ; les vidéos
   sont envoyées et programmées (18h, date du créneau) depuis une fenêtre Chrome dédiée (profil
   `E:\mavilleideal\.yt-chrome-profile`, port 9333, connectée à la chaîne MaVilleIdeal) par un script puppeteer.
@@ -44,7 +50,9 @@ Une vidéo de 15 à 19 secondes par sujet, avec un chiffre par plan, est le form
   `youtube.json` dans le dossier garde les liens et évite les doublons si on relance). Lot 1 : 12 vidéos du
   26/11 au 14/12, dossier `E:\mavilleideal\shorts\2026-11-26-voix\` (ancienne voix, laissées telles quelles à la
   demande du propriétaire). Lot 2 : 12 vidéos du 16/12 au 04/01, dossier `E:\mavilleideal\shorts\2026-12-16-lot2\`.
-  Prochain lot à rendre vers le 31/12 (`gh workflow run shorts-weekly.yml -f from=2027-01-06 -f count=12`).
+  Lot 3 (rendu le 2026-11-29, nouvel encodage) : 12 vidéos du 06/01 au 25/01, dossier
+  `E:\mavilleideal\shorts\2027-01-06-lot3\`. Prochain lot à rendre vers le 20/01
+  (`gh workflow run shorts-weekly.yml -f from=2027-01-27 -f count=12`).
 - **Mail après chaque publication (2026-11-27)** : étape « Mail de confirmation » de `shorts-publish`
   (`scripts/shorts-notify.ts`, Brevo, secrets `BREVO_API_KEY` + `NOTIFY_EMAIL`) : lien Facebook, Instagram et
   YouTube (vidéo du créneau publique ? oEmbed : 200 = en ligne), ou ce qui a échoué. À 5 vidéos YouTube programmées
