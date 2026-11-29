@@ -4602,6 +4602,21 @@
       "emoji": "🌲"
     },
     {
+      "slug": "laon-vs-saint-quentin-comparatif-2027",
+      "title": "Laon ou Saint-Quentin : où vivre dans l'Aisne en 2027 ?",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "granville-vs-saint-lo-comparatif-2027",
+      "title": "Granville ou Saint-Lô : où vivre dans la Manche en 2027 ?",
+      "emoji": "🌊"
+    },
+    {
+      "slug": "angers-vs-le-mans-comparatif-2027",
+      "title": "Angers ou Le Mans : où vivre en Pays de la Loire en 2027 ?",
+      "emoji": "🏎️"
+    },
+    {
       "slug": "poitiers-vs-limoges-comparatif-2027",
       "title": "Poitiers ou Limoges : où vivre en Nouvelle-Aquitaine en 2027 ?",
       "emoji": "🏛️"
@@ -12379,6 +12394,11 @@
       "count": 26
     },
     {
+      "slug": "comparatif-villes",
+      "label": "comparatif villes",
+      "count": 24
+    },
+    {
       "slug": "nantes",
       "label": "Nantes",
       "count": 22
@@ -12386,11 +12406,6 @@
     {
       "slug": "comparatif",
       "label": "comparatif",
-      "count": 21
-    },
-    {
-      "slug": "comparatif-villes",
-      "label": "comparatif villes",
       "count": 21
     },
     {
@@ -12624,6 +12639,11 @@
       "count": 10
     },
     {
+      "slug": "normandie",
+      "label": "Normandie",
+      "count": 10
+    },
+    {
       "slug": "ou-vivre",
       "label": "où vivre",
       "count": 10
@@ -12694,8 +12714,8 @@
       "count": 9
     },
     {
-      "slug": "normandie",
-      "label": "Normandie",
+      "slug": "le-mans",
+      "label": "Le Mans",
       "count": 9
     },
     {
@@ -12774,13 +12794,13 @@
       "count": 8
     },
     {
-      "slug": "le-mans",
-      "label": "Le Mans",
+      "slug": "loyers",
+      "label": "loyers",
       "count": 8
     },
     {
-      "slug": "loyers",
-      "label": "loyers",
+      "slug": "pays-de-la-loire",
+      "label": "Pays de la Loire",
       "count": 8
     },
     {
@@ -12801,6 +12821,11 @@
     {
       "slug": "aix-en-provence",
       "label": "Aix-en-Provence",
+      "count": 7
+    },
+    {
+      "slug": "angers",
+      "label": "Angers",
       "count": 7
     },
     {
@@ -12884,11 +12909,6 @@
       "count": 7
     },
     {
-      "slug": "pays-de-la-loire",
-      "label": "Pays de la Loire",
-      "count": 7
-    },
-    {
       "slug": "prix-au-m",
       "label": "prix au m²",
       "count": 7
@@ -12911,11 +12931,6 @@
     {
       "slug": "amiens",
       "label": "Amiens",
-      "count": 6
-    },
-    {
-      "slug": "angers",
-      "label": "Angers",
       "count": 6
     },
     {
@@ -12956,6 +12971,11 @@
     {
       "slug": "haute-savoie",
       "label": "Haute-Savoie",
+      "count": 6
+    },
+    {
+      "slug": "hauts-de-france",
+      "label": "Hauts-de-France",
       "count": 6
     },
     {
@@ -13106,11 +13126,6 @@
     {
       "slug": "famille-monoparentale-drom",
       "label": "famille monoparentale DROM",
-      "count": 5
-    },
-    {
-      "slug": "hauts-de-france",
-      "label": "Hauts-de-France",
       "count": 5
     },
     {
@@ -13416,6 +13431,11 @@
     {
       "slug": "saint-etienne",
       "label": "Saint-Étienne",
+      "count": 4
+    },
+    {
+      "slug": "sarthe",
+      "label": "Sarthe",
       "count": 4
     },
     {
@@ -14021,11 +14041,6 @@
     {
       "slug": "sans-voiture-nouvelle-aquitaine-2026",
       "label": "sans voiture Nouvelle-Aquitaine 2026",
-      "count": 3
-    },
-    {
-      "slug": "sarthe",
-      "label": "Sarthe",
       "count": 3
     },
     {

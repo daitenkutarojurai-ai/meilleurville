@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-11-29 · routine 3/4 Contenu à demande prouvée · 3 comparaisons A vs B
+  - Livré : guides laon-vs-saint-quentin, granville-vs-saint-lo, angers-vs-le-mans (comparatif-2027 ; notes rendues, loyers, Insee Filosofi/recensement 2022, FAQ) ; +4 liens entrants (10 choses Laon, vivre-a-angers, etudiant-a-le-mans, retraite-a-saint-lo).
+  - Cibles : « laon ou saint-quentin », « granville ou saint-lô », « angers ou le mans » (WebSearch : aucun comparatif dédié, résultats génériques ; villes cibles § 5 : angers 1 705, laon 958, granville 763 impr.).
+  - Suite : classements « ville moyenne », ZRR 2026, « où vivre en Loire-Atlantique ».
 - 2026-11-29 · routine 2/4 Croissance SEO · chantier A (titres/descriptions), gabarits avis-honnete, quartiers, questions (593 villes chacun)
   - Avis : « Avis sur X 2026 · … » → « Avis sur X 2027 : ce qu'on aime, ce qui coince » ; description 0 → 4 chiffres rendus (note, 1er point fort, 1er point faible, T2). Quartiers : « Quartiers d'X : où habiter en 2027 ? » + fourchette T2 et quartier mieux noté (nommé seulement hors ex æquo). Questions : « X : fait-il bon y vivre ? 16 réponses 2027 » + note, sécurité, T2 (OG « 13 questions » → 16).
   - Cibles § 7 : /villes/cannes/avis-honnete 898 impr. 0,89 %, antony 781 (0,26 %, « avis antony » pos. 13,3), viry-chatillon 576 (0,35 %), dax/quartiers 659 (0,61 %), massy/quartiers 614, trappes/questions 1 190 (0,92 %). Titres ≤ 60 et descriptions ≤ 158 sur les 3 × 593 rendus.

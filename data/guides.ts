@@ -9354,6 +9354,129 @@ export const GUIDES: Guide[] = [
     tags: ["Dax","Mont-de-Marsan","comparatif villes","Landes","Nouvelle-Aquitaine","dax ou mont-de-marsan"],
   },
   {
+    slug: "laon-vs-saint-quentin-comparatif-2027",
+    title: "Laon ou Saint-Quentin : où vivre dans l'Aisne en 2027 ?",
+    metaTitle: "Laon ou Saint-Quentin 2027 : loyers, notes, verdict",
+    metaDesc: "Laon ou Saint-Quentin ? T2 à 550 € contre 480 €, achat à 1 400 € contre 1 500 €/m², notes /10 : le comparatif chiffré des deux villes de l'Aisne.",
+    category: "comparaison",
+    emoji: "🏰",
+    readMinutes: 6,
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    intro: "Laon ou Saint-Quentin : Laon est mieux notée (7,2/10 contre 6,2), surtout sur la sécurité (6,5 contre 4,7), la nature (6,4 contre 5,0) et le télétravail (7,5 contre 5,1). Saint-Quentin est plus grande, mieux desservie (transports 7,7 contre 6,4) et plus abordable à la location (T2 à 480 € contre 550 €).\n\nSaint-Quentin compte 52 995 habitants et Laon 24 066 (recensement 2022) ; les deux perdent des habitants. Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement à Laon et à Saint-Quentin ?",
+        body: "Saint-Quentin est environ 13 % moins chère à la location, mais Laon est un peu moins chère à l'achat (7 %). T2 : 550 € à Laon contre 480 € à Saint-Quentin ; T3 : 740 € contre 650 € ; achat : 1 400 €/m² contre 1 500 €/m².\n\nLoyer T1 : Laon 390 €, Saint-Quentin 350 €. Loyer T2 : Laon 550 €, Saint-Quentin 480 €. Loyer T3 : Laon 740 €, Saint-Quentin 650 €. Achat au m² : Laon 1 400 €, Saint-Quentin 1 500 €. Note « coût de la vie » : 8,3/10 des deux côtés.\n\nPar quartier, un T2 coûte 530 € dans la Ville Haute, 510 € en Ville Basse et 490 € à Braine à Laon ; 490 € dans le centre Art déco, 470 € à Isle / Parc et 450 € à Remicourt à Saint-Quentin.",
+      },
+      {
+        heading: "Quelles sont les notes de Laon et de Saint-Quentin ?",
+        body: "Laon devant sur presque tous les axes : sécurité (6,5 contre 4,7), nature (6,4 contre 5,0), télétravail (7,5 contre 5,1), culture (8,7 contre 7,5), écoles (6,6 contre 5,5) et qualité de vie (6,2 contre 5,5). Saint-Quentin devant sur les transports (7,7 contre 6,4). Le coût de la vie est à égalité (8,3).\n\nNote globale : Laon 7,2, Saint-Quentin 6,2. Qualité de vie : Laon 6,2, Saint-Quentin 5,5. Coût de la vie : 8,3 des deux côtés. Sécurité : Laon 6,5, Saint-Quentin 4,7. Nature : Laon 6,4, Saint-Quentin 5,0. Culture : Laon 8,7, Saint-Quentin 7,5. Transports : Laon 6,4, Saint-Quentin 7,7. Télétravail : Laon 7,5, Saint-Quentin 5,1. Écoles : Laon 6,6, Saint-Quentin 5,5.",
+      },
+      {
+        heading: "Niveau de vie, âges et tendance démographique",
+        body: "Les revenus sont proches et modestes : niveau de vie médian de 18 000 € par an à Laon (environ 1 500 € par mois) contre 18 400 € à Saint-Quentin (environ 1 530 € par mois), avec un taux de pauvreté de 31 % contre 29 % (Insee, Filosofi 2021).\n\nLes deux villes perdent des habitants entre 2016 et 2022 : -4,5 % à Laon, -2,5 % à Saint-Quentin (Insee, recensement 2022). La part des 60 ans ou plus est de 26,4 % à Laon et de 28,3 % à Saint-Quentin ; celle des 15-29 ans, de 20,7 % et 20,3 %.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "À Laon, la Ville Haute médiévale, perchée autour de la cathédrale, concentre le patrimoine et les ruelles piétonnes ; la Ville Basse, autour de la gare, est plus pratique au quotidien ; Braine est pavillonnaire. À Saint-Quentin, le centre Art déco et la basilique forment un cœur d'architecture reconstruite après la Grande Guerre, avec le parc des Champs-Élysées, tandis que Remicourt et Isle sont résidentiels.",
+      },
+      {
+        heading: "Le verdict : Laon ou Saint-Quentin ?",
+        body: "Laon si vous cherchez une petite ville patrimoniale, mieux notée sur la sécurité et le télétravail, pour un loyer un peu plus haut (70 € de plus par mois pour un T2). Saint-Quentin si vous voulez une ville deux fois plus grande, mieux desservie, avec des loyers parmi les plus bas de nos fiches, en acceptant une note de sécurité nettement plus faible. Visitez les deux et comparez les quartiers.",
+      },
+      {
+        heading: "FAQ : Laon ou Saint-Quentin",
+        body: "**Quelle ville est la moins chère ?** Saint-Quentin à la location (480 € contre 550 € pour un T2), Laon à l'achat (1 400 € contre 1 500 €/m²).\n\n**Quelle ville est la plus sûre ?** Laon dans nos notes (6,5 contre 4,7 sur 10).\n\n**Où télétravailler ?** Laon, mieux notée (7,5 contre 5,1) ; voir nos guides sur la vie dans les Hauts-de-France.\n\n**Où faire ses études ?** Saint-Quentin a un guide dédié : étudiant à Saint-Quentin.",
+      },
+    ],
+    relatedCities: ["laon","saint-quentin","reims","amiens","soissons"],
+    relatedGuides: ["10-choses-a-faire-a-laon-2026","10-choses-a-faire-a-saint-quentin-2026","etudiant-a-saint-quentin-2026","vivre-en-hauts-de-france-guide-2026","reims-vs-amiens-comparatif-2026"],
+    tags: ["Laon","Saint-Quentin","comparatif villes","Aisne","Hauts-de-France","laon ou saint-quentin"],
+  },
+  {
+    slug: "granville-vs-saint-lo-comparatif-2027",
+    title: "Granville ou Saint-Lô : où vivre dans la Manche en 2027 ?",
+    metaTitle: "Granville ou Saint-Lô 2027 : loyers, notes, verdict",
+    metaDesc: "Granville ou Saint-Lô ? T2 à 610 € contre 570 €, achat à 2 100 € contre 1 600 €/m², notes /10 : le comparatif chiffré des deux villes de la Manche.",
+    category: "comparaison",
+    emoji: "🌊",
+    readMinutes: 6,
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    intro: "Granville ou Saint-Lô : Saint-Lô est mieux notée (6,9/10 contre 5,6) et moins chère (T2 à 570 € contre 610 €, achat à 1 600 €/m² contre 2 100 €), avec une sécurité nettement meilleure (8,2 contre 6,1). Granville a la mer, un niveau de vie plus élevé et la qualité de vie (6,2 contre 5,9), mais une population très âgée.\n\nSaint-Lô compte 19 352 habitants et Granville 12 799 (recensement 2022). Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement à Granville et à Saint-Lô ?",
+        body: "Saint-Lô est environ 7 % moins chère à la location et 24 % à l'achat. T2 : 610 € à Granville contre 570 € à Saint-Lô ; T3 : 820 € contre 760 € ; achat : 2 100 €/m² contre 1 600 €/m².\n\nLoyer T1 : Granville 440 €, Saint-Lô 400 €. Loyer T2 : Granville 610 €, Saint-Lô 570 €. Loyer T3 : Granville 820 €, Saint-Lô 760 €. Achat au m² : Granville 2 100 €, Saint-Lô 1 600 €. Note « coût de la vie » : Granville 5,9, Saint-Lô 7,6.\n\nPar quartier, un T2 coûte 640 € dans la Haute-Ville, 620 € au Plat Gousset et 590 € à Donville-les-Bains à Granville ; 550 € dans le centre reconstruit à Saint-Lô.",
+      },
+      {
+        heading: "Quelles sont les notes de Granville et de Saint-Lô ?",
+        body: "Saint-Lô devant sur la sécurité (8,2 contre 6,1), le télétravail (7,5 contre 4,8), le coût de la vie (7,6 contre 5,9), les transports (5,6 contre 4,0) et les écoles (6,6 contre 5,3). Granville devant sur la qualité de vie (6,2 contre 5,9) et la culture (5,5 contre 5,1). La nature est à égalité (7,0 et 7,1).\n\nNote globale : Granville 5,6, Saint-Lô 6,9. Qualité de vie : Granville 6,2, Saint-Lô 5,9. Coût de la vie : Granville 5,9, Saint-Lô 7,6. Sécurité : Granville 6,1, Saint-Lô 8,2. Nature : Granville 7,0, Saint-Lô 7,1. Culture : Granville 5,5, Saint-Lô 5,1. Transports : Granville 4,0, Saint-Lô 5,6. Télétravail : Granville 4,8, Saint-Lô 7,5. Écoles : Granville 5,3, Saint-Lô 6,6.",
+      },
+      {
+        heading: "Niveau de vie, âges et tendance démographique",
+        body: "Granville est plus aisée : niveau de vie médian de 22 430 € par an (environ 1 870 € par mois) contre 21 010 € à Saint-Lô (environ 1 750 € par mois), avec un taux de pauvreté de 14 % contre 19 % (Insee, Filosofi 2021).\n\nL'écart d'âge est net (Insee, recensement 2022) : 46,7 % de 60 ans ou plus à Granville contre 29,5 % à Saint-Lô, et 15,0 % de 15-29 ans contre 21,6 %. Entre 2016 et 2022, Granville est stable (-0,8 %) quand Saint-Lô gagne 2,1 % d'habitants.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "Granville est une station balnéaire et un port : la Haute-Ville fortifiée domine la mer, le Plat Gousset est résidentiel, Donville-les-Bains pavillonnaire, et la gare met Paris à environ trois heures de train. Saint-Lô, ville préfecture reconstruite après 1944, est plus intérieure et administrative : un centre reconstruit, un rythme calme, et la côte à environ trois quarts d'heure en voiture.",
+      },
+      {
+        heading: "Le verdict : Granville ou Saint-Lô ?",
+        body: "Granville si vous voulez habiter au bord de la mer, avec un public plus aisé et plus âgé, et si vous acceptez de payer 500 € de plus au m² à l'achat. Saint-Lô si vous cherchez un budget plus bas, une meilleure sécurité dans nos notes, une population plus jeune et plus de possibilités de télétravail, sans la mer à la porte.",
+      },
+      {
+        heading: "FAQ : Granville ou Saint-Lô",
+        body: "**Quelle ville est la moins chère ?** Saint-Lô : 570 € contre 610 € pour un T2, 1 600 € contre 2 100 €/m² à l'achat.\n\n**Quelle ville est la plus sûre ?** Saint-Lô dans nos notes (8,2 contre 6,1 sur 10).\n\n**Où prendre sa retraite ?** Granville pour la mer ; Saint-Lô pour le budget : voir notre guide retraite à Saint-Lô.\n\n**Où sortir le week-end ?** Nos idées pour chaque ville : 10 choses à faire à Granville et à Saint-Lô.",
+      },
+    ],
+    relatedCities: ["granville","saint-lo","cherbourg","caen"],
+    relatedGuides: ["10-choses-a-faire-a-granville-2026","10-choses-a-faire-a-saint-lo-2026","retraite-a-saint-lo-2026","vivre-en-normandie-guide-2026","caen-vs-rouen-comparatif-2026"],
+    tags: ["Granville","Saint-Lô","comparatif villes","Manche","Normandie","granville ou saint-lô"],
+  },
+  {
+    slug: "angers-vs-le-mans-comparatif-2027",
+    title: "Angers ou Le Mans : où vivre en Pays de la Loire en 2027 ?",
+    metaTitle: "Angers ou Le Mans 2027 : loyers, notes, verdict",
+    metaDesc: "Angers ou Le Mans ? T2 à 750 € contre 650 €, achat à 3 000 € contre 1 900 €/m², notes /10 : le comparatif chiffré des deux villes de la Loire.",
+    category: "comparaison",
+    emoji: "🏎️",
+    readMinutes: 6,
+    publishedAt: "2026-11-29",
+    updatedAt: "2026-11-29",
+    intro: "Angers ou Le Mans : Angers est mieux notée (6,7/10 contre 5,7), surtout sur les écoles (7,9 contre 6,2), le télétravail (7,8 contre 5,3) et la qualité de vie (7,2 contre 5,5). Le Mans est nettement moins chère : T2 à 650 € contre 750 €, et achat à 1 900 €/m² contre 3 000 €.\n\nAngers compte 157 555 habitants et Le Mans 145 182 (recensement 2022) ; les deux gagnent des habitants. Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement à Angers et au Mans ?",
+        body: "Le Mans est environ 13 % moins chère à la location et 37 % à l'achat. T2 : 750 € à Angers contre 650 € au Mans ; T3 : 1 000 € contre 870 € ; achat : 3 000 €/m² contre 1 900 €/m².\n\nLoyer T1 : Angers 540 €, Le Mans 470 €. Loyer T2 : Angers 750 €, Le Mans 650 €. Loyer T3 : Angers 1 000 €, Le Mans 870 €. Achat au m² : Angers 3 000 €, Le Mans 1 900 €. Note « coût de la vie » : Angers 6,2, Le Mans 6,4.\n\nPar quartier, un T2 coûte 780 € dans le centre-ville, 750 € à la Doutre et 680 € à Belle-Beille à Angers ; 730 € dans la Cité Plantagenêt, 680 € dans le quartier Sud et 620 € à Pontlieue au Mans.",
+      },
+      {
+        heading: "Quelles sont les notes d'Angers et du Mans ?",
+        body: "Angers devant sur presque tous les axes : écoles (7,9 contre 6,2), télétravail (7,8 contre 5,3), qualité de vie (7,2 contre 5,5), transports (7,0 contre 6,1), culture (7,3 contre 6,2), nature (5,6 contre 4,8) et sécurité (5,7 contre 5,3). Le Mans est devant sur le coût de la vie, de peu (6,4 contre 6,2).\n\nNote globale : Angers 6,7, Le Mans 5,7. Qualité de vie : Angers 7,2, Le Mans 5,5. Coût de la vie : Angers 6,2, Le Mans 6,4. Sécurité : Angers 5,7, Le Mans 5,3. Nature : Angers 5,6, Le Mans 4,8. Culture : Angers 7,3, Le Mans 6,2. Transports : Angers 7,0, Le Mans 6,1. Télétravail : Angers 7,8, Le Mans 5,3. Écoles : Angers 7,9, Le Mans 6,2.",
+      },
+      {
+        heading: "Niveau de vie, âges et tendance démographique",
+        body: "Les revenus sont proches : niveau de vie médian de 21 450 € par an à Angers (environ 1 790 € par mois) contre 21 180 € au Mans (environ 1 765 € par mois), avec un taux de pauvreté de 21 % contre 22 % (Insee, Filosofi 2021).\n\nAngers est la ville la plus jeune (Insee, recensement 2022) : 31,4 % de 15-29 ans contre 21,7 % au Mans, et 22,4 % de 60 ans ou plus contre 27,6 %. Entre 2016 et 2022, Angers a gagné 4,2 % d'habitants, Le Mans 1,5 %.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "Angers est une ville universitaire : le centre-ville autour du château, la Doutre (quartier branché de l'autre côté de la Maine) et Belle-Beille (étudiant) rythment la vie. Le Mans s'organise autour de la Cité Plantagenêt, vieille ville médiévale la mieux notée de nos quartiers, avec un quartier Sud résidentiel et Pontlieue plus populaire ; la ville vit aussi au rythme des 24 Heures du Mans.",
+      },
+      {
+        heading: "Le verdict : Angers ou Le Mans ?",
+        body: "Angers pour les études, les écoles, le télétravail et une ville plus jeune, au prix d'environ 100 € de plus par mois pour un T2 et de 1 100 € de plus au m² à l'achat. Le Mans pour acheter nettement moins cher, avec une ville de taille comparable et une note globale plus modeste. À budget d'achat égal, Le Mans offre bien plus de surface ; pour un projet centré sur l'école ou l'emploi qualifié, Angers marque des points.",
+      },
+      {
+        heading: "FAQ : Angers ou Le Mans",
+        body: "**Quelle ville est la moins chère ?** Le Mans : 650 € contre 750 € pour un T2, 1 900 € contre 3 000 €/m² à l'achat.\n\n**Quelle ville est la plus sûre ?** Angers, de peu dans nos notes (5,7 contre 5,3 sur 10).\n\n**Où étudier ?** Angers, plus jeune et mieux notée sur les écoles : voir notre guide étudiant à Angers.\n\n**Où acheter ?** Notre guide acheter à Angers et notre guide acheter au Mans détaillent les quartiers et budgets.",
+      },
+    ],
+    relatedCities: ["angers","le-mans","nantes","tours","laval"],
+    relatedGuides: ["vivre-a-angers-2026","etudiant-a-angers-2026","etudiant-a-le-mans-2026","acheter-a-angers-quel-quartier-budget-2026","acheter-a-le-mans-quel-quartier-budget-2026","angers-vs-tours-comparatif-2026","le-mans-vs-tours-comparatif-2026"],
+    tags: ["Angers","Le Mans","comparatif villes","Maine-et-Loire","Sarthe","Pays de la Loire","angers ou le mans"],
+  },
+  {
     slug: "poitiers-vs-limoges-comparatif-2027",
     title: "Poitiers ou Limoges : où vivre en Nouvelle-Aquitaine en 2027 ?",
     metaTitle: "Poitiers ou Limoges 2027 : loyers, notes, verdict",
@@ -32000,6 +32123,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["laon"],
     relatedGuides: [
+      "laon-vs-saint-quentin-comparatif-2027",
       "vivre-en-hauts-de-france-guide-2026",
     ],
     tags: ["10 choses à faire à Laon", "activités Laon 2026", "sorties Laon", "que faire à Laon", "cathédrale gothique remparts Chemin Dames Reims Champagne"],
@@ -36540,6 +36664,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["angers", "nantes", "tours", "le-mans", "cholet"],
     relatedGuides: [
+      "angers-vs-le-mans-comparatif-2027",
       "acheter-a-angers-quel-quartier-budget-2026",
       "10-choses-a-faire-a-angers-2026",
       "budget-mensuel-realiste-nantes-2026",
@@ -39745,6 +39870,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["le-mans", "angers", "laval", "tours", "alencon"],
     relatedGuides: [
+      "angers-vs-le-mans-comparatif-2027",
       "travail-a-le-mans-2026",
       "demenager-a-le-mans-2026",
       "acheter-a-le-mans-quel-quartier-budget-2026",
@@ -46979,6 +47105,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["saint-lo", "bayeux", "caen", "cherbourg"],
     relatedGuides: [
+      "granville-vs-saint-lo-comparatif-2027",
       "vivre-en-normandie-guide-2026",
       "retraite-france-guide",
       "villes-seniors-retraite-france",
