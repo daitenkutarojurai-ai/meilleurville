@@ -11067,6 +11067,36 @@
       "emoji": "⛰️"
     },
     {
+      "slug": "things-to-do-in-gourdon-2026",
+      "title": "Things to do in Gourdon: a hilltop old town and the Cougnac caves, with Sarlat a short drive away",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "things-to-do-in-joigny-2026",
+      "title": "Things to do in Joigny: Yonne riverbanks, half-timbered houses and a Renaissance château",
+      "emoji": "🍇"
+    },
+    {
+      "slug": "things-to-do-in-saint-girons-2026",
+      "title": "Things to do in Saint-Girons: gateway to the Ariège Pyrenees, Saint-Lizier and the Étang de Lers",
+      "emoji": "⛰️"
+    },
+    {
+      "slug": "things-to-do-in-romorantin-lanthenay-2026",
+      "title": "Things to do in Romorantin-Lanthenay: the capital of the Sologne, with Chambord and Cheverny nearby",
+      "emoji": "🌲"
+    },
+    {
+      "slug": "things-to-do-in-mayenne-2026",
+      "title": "Things to do in Mayenne: a château above the river, a greenway and the Roman site of Jublains",
+      "emoji": "🏯"
+    },
+    {
+      "slug": "things-to-do-in-ile-de-re-2026",
+      "title": "Things to do on the Île de Ré: Vauban ramparts, the Baleines lighthouse, salt marshes and bike paths",
+      "emoji": "🏝️"
+    },
+    {
       "slug": "buying-an-apartment-under-100000-euros-france-2026",
       "title": "Buying an apartment in France for under €100,000: 108 cities, and what the price hides",
       "emoji": "🔑"
@@ -11771,12 +11801,12 @@
     {
       "slug": "travel",
       "label": "travel",
-      "count": 377
+      "count": 383
     },
     {
       "slug": "city-guide",
       "label": "city guide",
-      "count": 371
+      "count": 377
     },
     {
       "slug": "moving-to-france",
@@ -11806,7 +11836,7 @@
     {
       "slug": "nouvelle-aquitaine",
       "label": "nouvelle-aquitaine",
-      "count": 102
+      "count": 103
     },
     {
       "slug": "relocation",
@@ -11826,7 +11856,7 @@
     {
       "slug": "occitanie",
       "label": "occitanie",
-      "count": 92
+      "count": 94
     },
     {
       "slug": "solo-travel",
@@ -11881,7 +11911,7 @@
     {
       "slug": "pays-de-la-loire",
       "label": "pays de la loire",
-      "count": 63
+      "count": 64
     },
     {
       "slug": "brittany",
@@ -11916,7 +11946,7 @@
     {
       "slug": "centre-val-de-loire",
       "label": "centre-val de loire",
-      "count": 40
+      "count": 41
     },
     {
       "slug": "provence-alpes-cote-d-azur",
@@ -11936,7 +11966,7 @@
     {
       "slug": "bourgogne-franche-comte",
       "label": "bourgogne-franche-comte",
-      "count": 30
+      "count": 31
     },
     {
       "slug": "budget",
@@ -11946,12 +11976,12 @@
     {
       "slug": "burgundy",
       "label": "burgundy",
-      "count": 21
+      "count": 22
     },
     {
       "slug": "loire-valley",
       "label": "loire valley",
-      "count": 20
+      "count": 21
     },
     {
       "slug": "alsace",
@@ -12019,6 +12049,11 @@
       "count": 12
     },
     {
+      "slug": "pyrenees",
+      "label": "pyrenees",
+      "count": 12
+    },
+    {
       "slug": "train-holidays-with-children",
       "label": "train holidays with children",
       "count": 12
@@ -12031,11 +12066,6 @@
     {
       "slug": "auvergne",
       "label": "auvergne",
-      "count": 11
-    },
-    {
-      "slug": "pyrenees",
-      "label": "pyrenees",
       "count": 11
     },
     {
@@ -12539,6 +12569,11 @@
       "count": 3
     },
     {
+      "slug": "charente-maritime",
+      "label": "charente-maritime",
+      "count": 3
+    },
+    {
       "slug": "cherbourg",
       "label": "cherbourg",
       "count": 3
@@ -12601,6 +12636,11 @@
     {
       "slug": "healthcare-france",
       "label": "healthcare france",
+      "count": 3
+    },
+    {
+      "slug": "ile-de-re",
+      "label": "ile de re",
       "count": 3
     },
     {
