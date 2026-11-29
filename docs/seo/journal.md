@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-11-29 · routine 4/4 Rotation (dimanche, palmarès et bilan)
+  - Palmarès de novembre déjà publié ; décembre sort le 2 (brouillon, règle du mois futur). Rien publié.
+  - Livré : `docs/seo/bilan-2026-S48.md` ; case comparaisons § 6 cochée dans la stratégie.
+  - Suite : publier décembre le 2/12 ; export Search Console à redéposer avant le 23/12.
 - 2026-11-29 · routine 3/4 Contenu à demande prouvée · 3 comparaisons A vs B
   - Livré : guides laon-vs-saint-quentin, granville-vs-saint-lo, angers-vs-le-mans (comparatif-2027 ; notes rendues, loyers, Insee Filosofi/recensement 2022, FAQ) ; +4 liens entrants (10 choses Laon, vivre-a-angers, etudiant-a-le-mans, retraite-a-saint-lo).
   - Cibles : « laon ou saint-quentin », « granville ou saint-lô », « angers ou le mans » (WebSearch : aucun comparatif dédié, résultats génériques ; villes cibles § 5 : angers 1 705, laon 958, granville 763 impr.).

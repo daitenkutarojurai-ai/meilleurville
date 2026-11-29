@@ -120,7 +120,7 @@ apparaît plus souvent, plus bas, et le CTR baisse.
       (moment où la presse reprend le palmarès « Villes et villages où il fait bon vivre »).
 - [ ] Classements par taille de ville (grandes, moyennes, petites) : « ville moyenne » 263 impr., pos. 10,9.
 - [ ] Newsletter : vérifier la confirmation (double opt-in), puis inscription après une note, un quiz, une comparaison.
-- [ ] Comparaisons A vs B : traiter toutes les paires demandées dans `cibles.md` § 6, puis
+- [x] Comparaisons A vs B : paires `cibles.md` § 6 toutes traitées — 2026-11-27 (suite : paires voisines des villes avec traction, 18 guides livrés S48). Puis
       les paires voisines des villes avec traction.
 - [ ] Un **classement de données par mois**, pensé pour la presse :
       - un communiqué dans `/presse` ;
