@@ -357,7 +357,9 @@ async function encode(file: string, seconds: number, frameAt: (t: number) => Fra
       "-y", "-loglevel", "error",
       "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
       "-i", voiceWav, "-i", musicWav,
-      "-filter_complex", filter, "-map", "0:v", "-map", "[a]",
+      // Les JPEG de sharp sont en plage pleine (yuvj420p) : sans conversion explicite la vidéo sort marquée
+      // « pc », et l'API Instagram la refuse (ProcessingFailedError, 2026-11-26 et 11-27). Plage TV + BT.709.
+      "-filter_complex", `[0:v]scale=in_range=full:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[v];${filter}`, "-map", "[v]", "-map", "[a]",
       "-t", seconds.toFixed(2), "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
       "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", file,
     ],

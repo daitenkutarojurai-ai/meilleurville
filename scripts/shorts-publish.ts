@@ -4,6 +4,8 @@
  *
  *   npx tsx --tsconfig tsconfig.json scripts/shorts-publish.ts --dir shorts-out [--dry-run] [--only fb|ig]
  *   npx tsx --tsconfig tsconfig.json scripts/shorts-publish.ts --check      # droits du jeton, rien n'est publié
+ *   npx tsx --tsconfig tsconfig.json scripts/shorts-publish.ts --dir shorts-out --ig-test   # envoi Instagram jusqu'au
+ *     traitement terminé, sans publier (le conteneur non publié expire seul en 24 h)
  *
  * Envoi direct du fichier (upload « resumable » de l'API Graph) : aucune URL publique à héberger.
  * Légende : section « Instagram Reels / Facebook » du .txt de chaque vidéo. Une vidéo dont le lien n'a pas
@@ -19,6 +21,7 @@ const arg = (n: string) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const DRY = args.includes("--dry-run");
+const IG_TEST = args.includes("--ig-test");
 const ONLY = arg("only");
 const token = process.env.FB_ACCESS_TOKEN ?? "";
 const page = process.env.FB_PAGE_ID ?? "";
@@ -72,13 +75,18 @@ async function igWait(id: string) {
   throw new Error("Instagram : traitement trop long");
 }
 
+// Envoi direct du fichier : conteneur prêt à publier (status_code FINISHED), dont on rend l'id.
+async function instagramContainer(file: string, caption: string): Promise<string> {
+  const c = await graph(`${ig}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true", thumb_offset: "1500" });
+  await upload(c.uri ?? `https://rupload.facebook.com/ig-api-upload/v21.0/${c.id}`, file);
+  await igWait(c.id);
+  return c.id;
+}
+
 async function instagramReel(file: string, caption: string): Promise<string> {
   let id: string;
   try {
-    const c = await graph(`${ig}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true", thumb_offset: "1500" });
-    await upload(c.uri ?? `https://rupload.facebook.com/ig-api-upload/v21.0/${c.id}`, file);
-    await igWait(c.id);
-    id = c.id;
+    id = await instagramContainer(file, caption);
   } catch (e) {
     // Le 2026-11-26, l'envoi direct a répondu 400 ProcessingFailedError : repli sur l'URL de la vidéo Facebook.
     if (!lastFbVideo) throw e;
@@ -123,6 +131,16 @@ async function main() {
     if (!v.linkOk) {
       entry.skipped = `lien ${v.link} non vérifié au rendu`;
       summary(`⏭ ${v.file} : lien ${v.link} non vérifié au rendu, non publié`);
+      continue;
+    }
+    if (IG_TEST) {
+      entry.skipped = "ig-test";
+      try {
+        summary(`Instagram (essai, rien de publié) : ${v.file} accepté, conteneur ${await instagramContainer(file, cap)} prêt`);
+      } catch (e) {
+        failures++;
+        summary(`Instagram (essai) : ÉCHEC ${v.file} : ${String(e).slice(0, 400)}`);
+      }
       continue;
     }
     if (DRY) {
