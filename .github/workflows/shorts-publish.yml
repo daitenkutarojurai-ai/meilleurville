@@ -70,11 +70,14 @@ jobs:
       - name: Droits du jeton
         run: npx --yes tsx --tsconfig tsconfig.json scripts/shorts-publish.ts --check
 
+      # Run planifié : créneau d'il y a 12 h. Les crons GitHub partent jusqu'à 7 h en retard (27/11 → 28/11 00h19) ;
+      # celui du dimanche passé minuit prenait le créneau du lundi (publié deux fois, dimanche sauté).
       - name: Rendu du créneau
         if: env.MODE == 'dry-run' || env.MODE == 'publish' || env.MODE == 'ig-test'
         run: >
           npx --yes tsx --tsconfig tsconfig.json scripts/shorts-video.ts --out shorts-out
           ${{ inputs.slot != '' && inputs.slot && format('--slot {0}', inputs.slot) || '' }}
+          ${{ github.event_name == 'schedule' && '--slot $(date -u -d "12 hours ago" +%F)' || '' }}
 
       - name: Publication Facebook + Instagram
         if: env.MODE == 'dry-run' || env.MODE == 'publish' || env.MODE == 'ig-test'
