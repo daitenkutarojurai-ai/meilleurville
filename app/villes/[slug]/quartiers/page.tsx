@@ -13,7 +13,41 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { getNeighborhoods } from "@/data/neighborhoods";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { cityAlternates } from "@/lib/i18n";
-import { fitTitle } from "@/lib/brand";
+import { clampMeta } from "@/lib/brand";
+import { formatScore } from "@/lib/utils";
+import { ofCity } from "@/lib/place-prep";
+
+const eur = (n: number) => n.toLocaleString("fr-FR");
+
+/** « Quartiers de X : où habiter en 2027 ? », raccourci sous 60 caractères. Requête visée :
+ *  « quartiers X » / « quel quartier habiter à X » (Search Console 2026-11 : /villes/dax/quartiers
+ *  659 impr. à 0,61 % en pos. 7,8, /villes/massy/quartiers 614 impr. à 0,81 %). */
+function districtsTitle(name: string): string {
+  for (const t of [
+    `Quartiers ${ofCity(name)} : où habiter en 2027 ?`,
+    `Quartiers ${ofCity(name)} : où habiter ?`,
+  ]) if (t.length <= 60) return t;
+  return `Quartiers ${ofCity(name)}`;
+}
+
+/** Fourchette de loyers T2 et quartiers extrêmes, nommés seulement s'ils ne sont pas ex æquo. */
+function districtsDescription(name: string, slug: string): string {
+  const ns = getNeighborhoods(slug);
+  if (ns.length < 2) {
+    return `Quartiers ${ofCity(name)} : sécurité, loyers, transports, ambiance. Où habiter selon votre profil.`;
+  }
+  const rents = ns.map((n) => n.avgRentT2);
+  const min = Math.min(...rents);
+  const max = Math.max(...rents);
+  const parts = [`${ns.length} quartiers ${ofCity(name)} comparés : T2 de ${eur(min)} à ${eur(max)} €/mois.`];
+  const top = Math.max(...ns.map((n) => n.scores.global));
+  const best = ns.filter((n) => n.scores.global === top);
+  const cheap = ns.filter((n) => n.avgRentT2 === min);
+  if (best.length === 1) parts.push(`Mieux noté : ${best[0].name} (${formatScore(top).replace(".", ",")}/10).`);
+  if (cheap.length === 1 && cheap[0] !== best[0]) parts.push(`Moins cher : ${cheap[0].name}.`);
+  parts.push("Sécurité, transports, ambiance.");
+  return clampMeta(parts.join(" "));
+}
 import { cityPropertyPrices } from "@/lib/property-prices";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
@@ -32,8 +66,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = CITIES_SEED.find((c) => c.slug === slug);
   if (!city) return {};
   return {
-    title: fitTitle(`Quartiers de ${city.name} · Quel quartier choisir ?`),
-    description: `Comparatif des quartiers de ${city.name} : sécurité, loyers, transports, ambiance. Trouvez le quartier fait pour vous.`,
+    title: districtsTitle(city.name),
+    description: districtsDescription(city.name, slug),
     alternates: cityAlternates("quartiers", slug),
   };
 }

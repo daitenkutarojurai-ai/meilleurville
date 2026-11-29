@@ -45,3 +45,21 @@ export const regionPrefix = (region: string) => REGION_PREFIX[region] ?? "en ";
 
 /** « en Bretagne », « dans les Hauts-de-France », « à La Réunion ». */
 export const inRegion = (region: string) => `${regionPrefix(region)}${region}`;
+
+/** Villes en H muet (« d'Hyères ») ; les autres H restent aspirés par prudence (« de Haguenau »). */
+const CITY_H_MUET = new Set(["Hyères", "Hendaye", "Hérouville-Saint-Clair", "Honfleur"]);
+
+/** « de Rennes », « d'Antony », « du Puy-en-Velay », « des Sables-d'Olonne », « de La Rochelle ». */
+export function ofCity(name: string): string {
+  if (name.startsWith("Le ")) return `du ${name.slice(3)}`;
+  if (name.startsWith("Les ")) return `des ${name.slice(4)}`;
+  if (/^[AEIOUYÉÈÊÂÎÔ]/.test(name) || CITY_H_MUET.has(name)) return `d'${name}`;
+  return `de ${name}`;
+}
+
+/** « à Rennes », « au Puy-en-Velay », « aux Sables-d'Olonne », « à La Rochelle ». */
+export function atCity(name: string): string {
+  if (name.startsWith("Le ")) return `au ${name.slice(3)}`;
+  if (name.startsWith("Les ")) return `aux ${name.slice(4)}`;
+  return `à ${name}`;
+}

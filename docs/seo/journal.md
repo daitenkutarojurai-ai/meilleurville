@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-11-29 · routine 2/4 Croissance SEO · chantier A (titres/descriptions), gabarits avis-honnete, quartiers, questions (593 villes chacun)
+  - Avis : « Avis sur X 2026 · … » → « Avis sur X 2027 : ce qu'on aime, ce qui coince » ; description 0 → 4 chiffres rendus (note, 1er point fort, 1er point faible, T2). Quartiers : « Quartiers d'X : où habiter en 2027 ? » + fourchette T2 et quartier mieux noté (nommé seulement hors ex æquo). Questions : « X : fait-il bon y vivre ? 16 réponses 2027 » + note, sécurité, T2 (OG « 13 questions » → 16).
+  - Cibles § 7 : /villes/cannes/avis-honnete 898 impr. 0,89 %, antony 781 (0,26 %, « avis antony » pos. 13,3), viry-chatillon 576 (0,35 %), dax/quartiers 659 (0,61 %), massy/quartiers 614, trappes/questions 1 190 (0,92 %). Titres ≤ 60 et descriptions ≤ 158 sur les 3 × 593 rendus.
+  - Nouveau : `ofCity` / `atCity` (lib/place-prep.ts) pour « d'Antony », « du Puy-en-Velay », « au Puy ». Suite : B pour concarneau, laon, granville, carcassonne, bordeaux ; relire le CTR de ces 3 gabarits à l'export de décembre.
 - 2026-11-28 · routine 4/4 Rotation (samedi, design au service du clic) · /comparer/[pair] FR + /compare/[pair] EN
   - Livré : `components/PairVerdict.tsx` (serveur, 0 JS) — verdict dès l'en-tête (score global rendu, 3 axes gagnés par ville, loyer T2, légende « 10 = mieux », ancres #duel/#profils, fiches villes).
   - Cible : gabarit `/comparer/*` (CTR 3,4 %, strat. § 2.3) ; le verdict animé de VsBattle n'apparaissait qu'après ~2 s, en bas du bloc.

@@ -10,7 +10,25 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { buildHonestReview } from "@/lib/honest-reviews";
 import { cityAlternates } from "@/lib/i18n";
-import { fitTitle } from "@/lib/brand";
+import { clampMeta } from "@/lib/brand";
+import { getHousing } from "@/data/housing";
+import { formatScore } from "@/lib/utils";
+
+const fr = (n: number) => formatScore(n).replace(".", ",");
+const eur = (n: number) => n.toLocaleString("fr-FR");
+const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** « Avis sur X 2027 : ce qu'on aime, ce qui coince », raccourci par paliers sous 60 caractères.
+ *  Requêtes visées (Search Console 2026-11) : « avis antony » (pos. 13,3), « avis saintes » (16,9),
+ *  « cannes avis » ; gabarit à 0,26-0,89 % de CTR en position 7-12. */
+function reviewTitle(name: string): string {
+  for (const t of [
+    `Avis sur ${name} 2027 : ce qu'on aime, ce qui coince`,
+    `Avis sur ${name} 2027 : points forts et faibles`,
+    `Avis sur ${name} 2027`,
+  ]) if (t.length <= 60) return t;
+  return `Avis sur ${name}`;
+}
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -29,8 +47,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
   return {
     // « Avis sur X » : la fiche ville vise « vivre à X », cette page la requête « X avis ».
-    title: fitTitle(`Avis sur ${city.name} 2026 · Ce qu'on aime, ce qui coince`),
-    description: `Synthèse honnête sur ${city.name} : ce qui marche vraiment, ce qui cloche, pour qui c'est fait.`,
+    // La description porte les chiffres que la page rend (note, 1er point fort, 1er point faible, T2).
+    title: reviewTitle(city.name),
+    description: reviewDescription(city),
     alternates: cityAlternates("avis-honnete", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -40,6 +59,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: `Coups de cœur, points de vigilance, profils qui s'y plaisent (ou pas). Synthèse zéro chiffre inventé.`,
     },
   };
+}
+
+function reviewDescription(city: (typeof CITIES_SEED)[number]): string {
+  const review = buildHonestReview(city);
+  const parts = [`Avis sur ${city.name} : note ${fr(city.scores.global)}/10.`];
+  const pro = review.strengths[0];
+  const con = review.weaknesses[0];
+  if (pro) parts.push(`On aime : ${lc(pro.label)} ${fr(pro.score)}/10.`);
+  if (con) parts.push(`Ça coince : ${lc(con.label)} ${fr(con.score)}/10.`);
+  const rent = getHousing(city.slug)?.avgRentT2;
+  if (rent) parts.push(`T2 ≈ ${eur(rent)} €.`);
+  parts.push("Pour qui c'est fait, pour qui non.");
+  return clampMeta(parts.join(" "));
 }
 
 export default async function HonestReviewPage({ params }: Props) {

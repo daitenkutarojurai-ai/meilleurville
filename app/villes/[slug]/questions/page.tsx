@@ -10,7 +10,24 @@ import { cityFaq } from "@/lib/city-faq";
 import { HelpCircle, ArrowLeft } from "lucide-react";
 import Link from "@/components/AppLink";
 import { cityAlternates } from "@/lib/i18n";
-import { fitTitle } from "@/lib/brand";
+import { clampMeta } from "@/lib/brand";
+import { getHousing } from "@/data/housing";
+import { formatScore } from "@/lib/utils";
+import { atCity } from "@/lib/place-prep";
+
+const fr = (n: number) => formatScore(n).replace(".", ",");
+const eur = (n: number) => n.toLocaleString("fr-FR");
+
+/** « X : fait-il bon y vivre ? 16 réponses 2027 » — ouvre sur la question que pose la page
+ *  (/villes/trappes/questions : 1 190 impr., 0,92 % de CTR en pos. 8,0, Search Console 2026-11). */
+function questionsTitle(name: string, n: number): string {
+  for (const t of [
+    `${name} : fait-il bon y vivre ? ${n} réponses 2027`,
+    `${name} : fait-il bon y vivre ? (2027)`,
+    `${name} : questions fréquentes 2027`,
+  ]) if (t.length <= 60) return t;
+  return name;
+}
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -25,16 +42,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const city = CITIES_SEED.find((c) => c.slug === slug);
   if (!city) return {};
+  const faqCount = cityFaq(city, "fr").length;
+  const rent = getHousing(city.slug)?.avgRentT2;
   return {
-    title: fitTitle(`${city.name} — questions fréquentes & réponses 2027`),
-    description: `Toutes les questions qu'on se pose avant de vivre à ${city.name} : loyers, sécurité, trajets, climat 2040, écoles, télétravail.`,
+    title: questionsTitle(city.name, faqCount),
+    description: clampMeta(`Fait-il bon vivre ${atCity(city.name)} ? Note ${fr(city.scores.global)}/10, sécurité ${fr(city.scores.safety)}/10${rent ? `, T2 ≈ ${eur(rent)} €` : ""}. ${faqCount} questions, ${faqCount} réponses chiffrées : loyers, trajets, écoles, climat 2040.`),
     alternates: cityAlternates("questions", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
       images: ["/opengraph-image"],
       title: `${city.name} — questions fréquentes 2027`,
-      description: `13 questions, 13 réponses chiffrées sur ${city.name}.`,
+      description: `${faqCount} questions, ${faqCount} réponses chiffrées sur ${city.name}.`,
     },
   };
 }
