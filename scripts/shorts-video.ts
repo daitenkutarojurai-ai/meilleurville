@@ -76,9 +76,12 @@ const VILLES = [
   "angers", "senlis", "agde", "strasbourg", "montpellier", "alencon", "albi",
 ];
 // Classements, du plus demandé (cibles.md § 4) au moins demandé.
+// Retirés le 2026-11-29 : soleil, sante, gastronomie. Leur accroche parlée promet l'ensoleillement, les soins
+// ou la table, mais le score ne mesure rien de tout ça (composite nature / qualité de vie / coût… :
+// Gérardmer sortait 3ᵉ « soleil »). À remettre quand le barème lira une vraie donnée.
 const CLASSEMENTS: RankingSlug[] = [
-  "budget", "securite", "bord-de-mer", "culture", "climat", "teletravail", "famille", "retraite", "soleil",
-  "nature", "etudiant", "mobilite", "sante", "gastronomie", "jeunes-actifs", "logement", "investissement",
+  "budget", "securite", "bord-de-mer", "culture", "climat", "teletravail", "famille", "retraite",
+  "nature", "etudiant", "mobilite", "jeunes-actifs", "logement", "investissement",
   "ecologie", "cyclistes",
 ] as RankingSlug[];
 const TOP5_REGIONS = [
