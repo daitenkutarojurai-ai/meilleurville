@@ -87489,6 +87489,348 @@ export const GUIDES: Guide[] = [
     tags: ["10 choses à faire à Saint-Chamond", "activités Saint-Chamond 2026", "parc du Pilat", "vallée du Gier", "Loire"]
   },
   {
+    slug: "10-choses-a-faire-à-albertville-2026",
+    title: "10 choses à faire à Albertville",
+    metaTitle: "10 choses à faire à Albertville",
+    metaDesc: "Cité médiévale de Conflans, héritage des JO de 1992, Beaufortain et Tarentaise : 10 choses à faire à Albertville.",
+    category: "tourisme",
+    emoji: "🎿",
+    readMinutes: 4,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Albertville compte environ 19 000 habitants (notre fiche ville) et un loyer T3 de 1 000 € par mois dans notre estimation, contre 1 100 € à Chambéry. Albertville est une ville-carrefour : le Beaufortain, la Tarentaise et le Val d'Arly s'ouvrent à ses portes, et elle a accueilli les Jeux olympiques d'hiver de 1992. Ce guide dit ce qu'on y fait, et surtout ce qu'on rejoint depuis la ville.",
+    sections: [
+      {
+        heading: "1. La cité médiévale de Conflans",
+        body: "C'est le morceau d'histoire de la ville : un bourg perché, avec ruelles, maisons anciennes et vues sur la vallée. Montez-y à pied et comptez une bonne heure."
+      },
+      {
+        heading: "2. Les ruelles et les ateliers de Conflans",
+        body: "Au-delà des remparts, le quartier abrite des ateliers d'artisans et d'artistes. Les horaires varient selon les saisons : passez de préférence l'après-midi."
+      },
+      {
+        heading: "3. Le centre d'Albertville et la place de l'Hôtel-de-Ville",
+        body: "Le bas de la ville est plus fonctionnel que pittoresque : commerces, cafés, marché. Il sert de base pratique, pas de raison de venir."
+      },
+      {
+        heading: "4. Sur les traces des Jeux olympiques de 1992",
+        body: "La ville a été l'épicentre des Jeux d'hiver de 1992. Les équipements construits à l'époque servent encore, et l'histoire olympique se lit dans les installations de la vallée."
+      },
+      {
+        heading: "5. Le Beaufortain et le lac de Roselend",
+        body: "Le Beaufortain est le massif qui domine la ville, avec ses alpages, ses villages de pierre et son fromage. Le lac de Roselend, sur la route, est la sortie à la journée la plus demandée en été."
+      },
+      {
+        heading: "6. La Tarentaise et les stations",
+        body: "La vallée de la Tarentaise ouvre sur de grandes stations de ski. Albertville sert de base moins chère que le pied des pistes : vérifiez les temps de trajet en hiver, la route sature le samedi."
+      },
+      {
+        heading: "7. Le Val d'Arly et les Aravis",
+        body: "Le Val d'Arly offre ski de fond, randonnée et villages d'altitude, sans l'échelle des grandes stations."
+      },
+      {
+        heading: "8. Chambéry et Annecy",
+        body: "Deux villes plus grandes se rejoignent en voiture ou en train. Chambéry pour son centre historique, Annecy pour le lac : la sortie logique pour une journée de pluie."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer d'un T3 est de 1 000 € par mois dans notre estimation, contre 1 100 € à Chambéry. Albertville convient à qui veut la montagne sans les prix des stations ; elle convient peu à qui cherche une ambiance de ville animée le soir."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Une demi-journée suffit pour Conflans et le centre. Prévoyez deux à trois jours si vous partez dans le Beaufortain ou en Tarentaise."
+      }
+    ],
+    relatedCities: ["albertville","chambery","annecy"],
+    relatedGuides: ["10-choses-a-faire-a-chambery-2026","10-choses-a-faire-a-annecy-2026"],
+    tags: ["10 choses à faire à Albertville","activités Albertville 2026","Savoie","Conflans","Beaufortain","JO 1992"]
+  },
+  {
+    slug: "10-choses-a-faire-à-biscarrosse-2026",
+    title: "10 choses à faire à Biscarrosse",
+    metaTitle: "10 choses à faire à Biscarrosse",
+    metaDesc: "Plages de l'Atlantique, lacs des Landes, musée de l'Hydraviation, surf et vélo : 10 choses à faire à Biscarrosse.",
+    category: "tourisme",
+    emoji: "🏄",
+    readMinutes: 4,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Biscarrosse compte environ 14 000 habitants (notre fiche ville) et un loyer T3 de 1 050 € par mois dans notre estimation, contre 1 500 € à Arcachon. Biscarrosse est une station de la côte landaise : océan d'un côté, grands lacs de l'autre, forêt de pins entre les deux. Ce guide dit ce qu'on y fait, de la plage à l'histoire de l'hydraviation.",
+    sections: [
+      {
+        heading: "1. Les plages de l'océan Atlantique",
+        body: "C'est la raison de venir : un long ruban de sable, des vagues, une baignade surveillée en saison. L'eau reste fraîche et le courant peut être fort ; respectez les drapeaux."
+      },
+      {
+        heading: "2. Le surf à Biscarrosse-Plage",
+        body: "La côte landaise est un spot de surf reconnu. Des écoles proposent des cours en saison pour débutants."
+      },
+      {
+        heading: "3. Les lacs de Biscarrosse",
+        body: "Le grand lac d'eau douce, côté intérieur, offre une baignade plus calme et des activités nautiques. C'est l'option quand l'océan est agité."
+      },
+      {
+        heading: "4. Le musée de l'Hydraviation",
+        body: "La ville a été un centre de l'aviation sur l'eau : le musée de l'Hydraviation en raconte l'histoire. À visiter par temps gris."
+      },
+      {
+        heading: "5. Les pistes cyclables dans la forêt",
+        body: "Des pistes aménagées traversent la pinède entre la ville et la plage. C'est le moyen le plus simple de se déplacer l'été."
+      },
+      {
+        heading: "6. Le centre-ville et le marché",
+        body: "Le bourg est modeste, avec commerces, cafés et marché. On y vient pour manger, pas pour un monument."
+      },
+      {
+        heading: "7. Les sorties en bateau sur le lac",
+        body: "Selon la saison, des loueurs et des clubs proposent bateau, voile et paddle sur le lac."
+      },
+      {
+        heading: "8. Le bassin d'Arcachon et la dune du Pilat",
+        body: "Le bassin d'Arcachon et la dune du Pilat se rejoignent en voiture. C'est la sortie à la journée évidente, à éviter en plein août si vous détestez les embouteillages."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer d'un T3 est de 1 050 € par mois dans notre estimation, contre 1 500 € à Arcachon. Biscarrosse convient aux familles, aux surfeurs et aux amateurs de nature ; elle convient peu à qui cherche un patrimoine historique ou une vie culturelle dense l'hiver."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Le week-end suffit pour la plage et le musée. Comptez une semaine pour profiter des lacs et de la forêt."
+      }
+    ],
+    relatedCities: ["biscarrosse","arcachon","dax"],
+    relatedGuides: ["10-choses-a-faire-a-arcachon-2026","10-choses-a-faire-a-dax-2026"],
+    tags: ["10 choses à faire à Biscarrosse","activités Biscarrosse 2026","Landes","plage","lac","surf"]
+  },
+  {
+    slug: "10-choses-a-faire-à-villeneuve-sur-lot-2026",
+    title: "10 choses à faire à Villeneuve-sur-Lot",
+    metaTitle: "10 choses à faire à Villeneuve-sur-Lot",
+    metaDesc: "Bastide du XIIIe siècle, bords du Lot, Pujols et Bonaguil : 10 choses à faire à Villeneuve-sur-Lot.",
+    category: "tourisme",
+    emoji: "🏰",
+    readMinutes: 4,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Villeneuve-sur-Lot compte environ 23 500 habitants (notre fiche ville) et un loyer T3 de 810 € par mois dans notre estimation, contre 750 € à Agen. Villeneuve-sur-Lot est une bastide fondée au XIIIe siècle, posée sur la rivière Lot, entourée de vergers et de villages perchés. Ce guide dit ce qu'on y fait et ce qu'on rejoint depuis la ville.",
+    sections: [
+      {
+        heading: "1. La bastide et ses portes",
+        body: "Le centre garde le plan régulier des bastides et des portes anciennes. Il se parcourt à pied en une heure environ."
+      },
+      {
+        heading: "2. L'église Sainte-Catherine",
+        body: "L'église domine le cœur de la ville. À voir de l'extérieur et, si elle est ouverte, de l'intérieur."
+      },
+      {
+        heading: "3. Les ponts et les bords du Lot",
+        body: "La rivière structure la ville. Les quais et les ponts offrent les meilleures vues, surtout en fin de journée."
+      },
+      {
+        heading: "4. Le musée de Gajac",
+        body: "Le musée de Gajac présente les collections de la ville. Vérifiez les horaires avant de vous déplacer."
+      },
+      {
+        heading: "5. Pujols, village perché",
+        body: "Pujols est classé parmi les plus beaux villages de France. Il se rejoint en voiture depuis le centre et se visite en une heure."
+      },
+      {
+        heading: "6. Le Lot à vélo et en bateau",
+        body: "Des itinéraires longent la rivière, et la navigation de plaisance y est possible selon les secteurs. Comptez une demi-journée."
+      },
+      {
+        heading: "7. Le château de Bonaguil",
+        body: "Forteresse tardive des environs, remarquable par son architecture défensive. C'est la grande sortie en voiture."
+      },
+      {
+        heading: "8. Monflanquin et Penne-d'Agenais",
+        body: "D'autres bastides et villages perchés se visitent dans le département. Combinez-en deux par journée, pas plus."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer d'un T3 est de 810 € par mois dans notre estimation, contre 750 € à Agen. Villeneuve-sur-Lot convient à qui veut du patrimoine et de la campagne à petit budget ; elle convient peu à qui cherche une vie nocturne ou un réseau de transports dense."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Une demi-journée pour la ville. Deux à trois jours en comptant les villages et le château."
+      }
+    ],
+    relatedCities: ["villeneuve-sur-lot","agen"],
+    relatedGuides: ["10-choses-a-faire-a-agen-2026"],
+    tags: ["10 choses à faire à Villeneuve-sur-Lot","activités Villeneuve-sur-Lot 2026","Lot-et-Garonne","bastide","Pujols","Lot"]
+  },
+  {
+    slug: "10-choses-a-faire-à-condom-2026",
+    title: "10 choses à faire à Condom",
+    metaTitle: "10 choses à faire à Condom",
+    metaDesc: "Cathédrale Saint-Pierre, Armagnac, La Romieu et abbaye de Flaran : 10 choses à faire à Condom.",
+    category: "tourisme",
+    emoji: "🥃",
+    readMinutes: 4,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Condom compte environ 6 800 habitants (notre fiche ville) et un loyer T3 de 680 € par mois dans notre estimation, contre 640 € à Auch. Condom est une petite ville du Gers, capitale historique de l'Armagnac, sur le chemin de Saint-Jacques-de-Compostelle. Ce guide dit ce qu'on y fait : cathédrale, chais et villages de Gascogne.",
+    sections: [
+      {
+        heading: "1. La cathédrale Saint-Pierre",
+        body: "Édifice gothique qui domine le centre. C'est le monument principal de la ville et le point de départ naturel de la visite."
+      },
+      {
+        heading: "2. Le centre ancien et les bords de la Baïse",
+        body: "Les rues anciennes se parcourent en une heure. La rivière longe le centre, avec des quais agréables."
+      },
+      {
+        heading: "3. Le musée de l'Armagnac",
+        body: "La ville consacre un musée à l'eau-de-vie qui l'a fait connaître. Vérifiez les horaires, variables selon la saison."
+      },
+      {
+        heading: "4. Les chais et les visites de domaines",
+        body: "Plusieurs producteurs des environs accueillent les visiteurs pour des dégustations. Appelez avant de venir : beaucoup travaillent sur rendez-vous."
+      },
+      {
+        heading: "5. La collégiale de La Romieu",
+        body: "Village voisin au cloître remarquable, classé parmi les plus beaux villages de France. Montez à la tour pour la vue sur la campagne."
+      },
+      {
+        heading: "6. Larressingle, la cité fortifiée",
+        body: "Petit village médiéval enclos dans ses remparts. Il se visite en une demi-heure : combinez-le avec une autre étape."
+      },
+      {
+        heading: "7. L'abbaye de Flaran",
+        body: "Ancienne abbaye cistercienne des environs, un des lieux de visite les plus cités du Gers. Prévoyez une heure à une heure et demie."
+      },
+      {
+        heading: "8. Le chemin de Saint-Jacques",
+        body: "Le GR 65 traverse la région : même sans faire tout le pèlerinage, une étape à pied entre deux villages donne la mesure du paysage."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer d'un T3 est de 680 € par mois dans notre estimation, contre 640 € à Auch. Condom convient aux amateurs de gastronomie, de patrimoine et de calme ; elle convient peu à qui veut des transports en commun ou des sorties tardives."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Une demi-journée pour la ville. Deux jours si vous ajoutez La Romieu, Larressingle et Flaran. Une voiture est presque indispensable."
+      }
+    ],
+    relatedCities: ["condom","auch"],
+    relatedGuides: ["10-choses-a-faire-a-auch-2026"],
+    tags: ["10 choses à faire à Condom","activités Condom 2026","Gers","Armagnac","Gascogne","Chemin de Saint-Jacques"]
+  },
+  {
+    slug: "10-choses-a-faire-à-jarnac-2026",
+    title: "10 choses à faire à Jarnac",
+    metaTitle: "10 choses à faire à Jarnac",
+    metaDesc: "Maisons de cognac Courvoisier et Hine, bords de la Charente, ville de Mitterrand : 10 choses à faire à Jarnac.",
+    category: "tourisme",
+    emoji: "🥂",
+    readMinutes: 4,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Jarnac compte environ 5 500 habitants (notre fiche ville) et un loyer T3 de 600 € par mois dans notre estimation, contre 620 € à Cognac. Jarnac est une petite ville de la Charente, au cœur du pays du cognac. Elle a donné son nom à l'expression « un coup de Jarnac » et c'est la ville natale de François Mitterrand. Ce guide dit ce qu'on y fait.",
+    sections: [
+      {
+        heading: "1. Les maisons de cognac : Courvoisier et Hine",
+        body: "Deux noms de cognac ont leurs chais à Jarnac. Les visites comprennent la découverte des chais et une dégustation ; réservez avant de venir."
+      },
+      {
+        heading: "2. Les quais de la Charente",
+        body: "La rivière traverse la ville, avec des quais pour la promenade. Les anciens chais s'alignent le long de l'eau."
+      },
+      {
+        heading: "3. Une balade en bateau sur la Charente",
+        body: "Selon la saison, des promenades en bateau sont proposées sur la Charente. Renseignez-vous sur les horaires."
+      },
+      {
+        heading: "4. Le centre-ville et l'église Saint-Pierre",
+        body: "Le bourg se parcourt en une demi-heure. Son église et ses rues forment l'essentiel de la promenade."
+      },
+      {
+        heading: "5. Sur les traces de François Mitterrand",
+        body: "Jarnac est la ville natale de François Mitterrand. Renseignez-vous auprès de l'office de tourisme sur ce qui se visite."
+      },
+      {
+        heading: "6. L'origine du « coup de Jarnac »",
+        body: "L'expression vient d'un duel resté célèbre au XVIe siècle. C'est une anecdote locale qui se raconte volontiers."
+      },
+      {
+        heading: "7. Cognac, la voisine",
+        body: "Cognac, plus grande, se rejoint en voiture. Ses maisons et son centre historique complètent la visite."
+      },
+      {
+        heading: "8. Angoulême",
+        body: "La préfecture de la Charente se rejoint en voiture ou en train. Plateau urbain, remparts et bande dessinée en font la sortie culturelle."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer d'un T3 est de 600 € par mois dans notre estimation, contre 620 € à Cognac. Jarnac convient aux curieux de cognac et aux amateurs de calme ; elle convient peu à qui veut une offre culturelle ou commerciale étendue."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Une demi-journée suffit pour la ville et une maison de cognac. Deux jours si vous ajoutez Cognac."
+      }
+    ],
+    relatedCities: ["jarnac","cognac","angouleme"],
+    relatedGuides: ["10-choses-a-faire-a-cognac-2026","10-choses-a-faire-a-angouleme-2026"],
+    tags: ["10 choses à faire à Jarnac","activités Jarnac 2026","Charente","cognac","Courvoisier","Hine"]
+  },
+  {
+    slug: "10-choses-a-faire-à-gaillac-2026",
+    title: "10 choses à faire à Gaillac",
+    metaTitle: "10 choses à faire à Gaillac",
+    metaDesc: "Vignoble de Gaillac, abbaye Saint-Michel, bastides du Tarn et Albi à proximité : 10 choses à faire à Gaillac.",
+    category: "tourisme",
+    emoji: "🍇",
+    readMinutes: 4,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Gaillac compte environ 15 800 habitants (notre fiche ville) et un loyer T3 de 800 € par mois dans notre estimation, contre 840 € à Albi. Gaillac est la ville d'un vignoble parmi les plus anciens de France, sur le Tarn, à côté d'Albi. Ce guide dit ce qu'on y fait : vin, abbaye et bastides du Tarn.",
+    sections: [
+      {
+        heading: "1. Les vins de Gaillac",
+        body: "C'est la raison principale de venir. Le vignoble produit des blancs, des rouges et des effervescents ; les domaines des environs accueillent les visiteurs, souvent sur rendez-vous."
+      },
+      {
+        heading: "2. L'abbaye Saint-Michel",
+        body: "L'ancienne abbaye domine les bords du Tarn. Elle abrite des lieux de visite et ouvre sur la ville."
+      },
+      {
+        heading: "3. Le parc de Foucaud",
+        body: "Un parc en centre-ville, avec pièces d'eau et pavillons. Idéal pour une pause entre deux visites."
+      },
+      {
+        heading: "4. Le centre ancien et ses places",
+        body: "Les ruelles et les places se parcourent en une heure. Cafés et commerces s'y concentrent."
+      },
+      {
+        heading: "5. Les bords du Tarn",
+        body: "La rivière borde la ville. Une promenade au bord de l'eau est possible, à vérifier selon les secteurs."
+      },
+      {
+        heading: "6. Lisle-sur-Tarn et Castelnau-de-Montmiral",
+        body: "Deux bastides des environs, la première en bord de rivière, la seconde perchée. Elles se visitent en voiture dans la même journée."
+      },
+      {
+        heading: "7. Cordes-sur-Ciel",
+        body: "Village perché, un des plus visités du Tarn. Venez tôt ou hors saison pour éviter la foule."
+      },
+      {
+        heading: "8. Albi, cité épiscopale",
+        body: "La cité épiscopale d'Albi est inscrite au patrimoine mondial de l'UNESCO. C'est la grande visite de la région, à une courte distance en voiture ou en train."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer d'un T3 est de 800 € par mois dans notre estimation, contre 840 € à Albi. Gaillac convient aux amateurs de vin et de patrimoine tarnais ; elle convient peu à qui cherche une ville touristique en soi."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Une demi-journée pour la ville et l'abbaye. Deux jours avec Albi, Cordes-sur-Ciel et les bastides."
+      }
+    ],
+    relatedCities: ["gaillac","albi"],
+    relatedGuides: ["10-choses-a-faire-a-albi-2026"],
+    tags: ["10 choses à faire à Gaillac","activités Gaillac 2026","Tarn","vin","bastide","Albi"]
+  },
+  {
     "slug": "villes-escalade-crossfit-street-workout-582-villes-2026",
     "title": "Où s'entraîner en France ? Escalade, CrossFit et street workout dans 582 villes",
     "metaTitle": "Escalade, CrossFit, street workout : 582 villes comparées",

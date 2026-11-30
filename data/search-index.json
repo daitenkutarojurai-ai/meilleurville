@@ -12327,6 +12327,36 @@
       "emoji": "⛰️"
     },
     {
+      "slug": "10-choses-a-faire-à-albertville-2026",
+      "title": "10 choses à faire à Albertville",
+      "emoji": "🎿"
+    },
+    {
+      "slug": "10-choses-a-faire-à-biscarrosse-2026",
+      "title": "10 choses à faire à Biscarrosse",
+      "emoji": "🏄"
+    },
+    {
+      "slug": "10-choses-a-faire-à-villeneuve-sur-lot-2026",
+      "title": "10 choses à faire à Villeneuve-sur-Lot",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "10-choses-a-faire-à-condom-2026",
+      "title": "10 choses à faire à Condom",
+      "emoji": "🥃"
+    },
+    {
+      "slug": "10-choses-a-faire-à-jarnac-2026",
+      "title": "10 choses à faire à Jarnac",
+      "emoji": "🥂"
+    },
+    {
+      "slug": "10-choses-a-faire-à-gaillac-2026",
+      "title": "10 choses à faire à Gaillac",
+      "emoji": "🍇"
+    },
+    {
       "slug": "villes-escalade-crossfit-street-workout-582-villes-2026",
       "title": "Où s'entraîner en France ? Escalade, CrossFit et street workout dans 582 villes",
       "emoji": "🧗"
@@ -12819,6 +12849,11 @@
       "count": 8
     },
     {
+      "slug": "surf",
+      "label": "surf",
+      "count": 8
+    },
+    {
       "slug": "aix-en-provence",
       "label": "Aix-en-Provence",
       "count": 7
@@ -12919,14 +12954,19 @@
       "count": 7
     },
     {
-      "slug": "surf",
-      "label": "surf",
+      "slug": "savoie",
+      "label": "Savoie",
       "count": 7
     },
     {
       "slug": "week-end-celibataire-hauts-de-france",
       "label": "week-end célibataire Hauts-de-France",
       "count": 7
+    },
+    {
+      "slug": "albi",
+      "label": "Albi",
+      "count": 6
     },
     {
       "slug": "amiens",
@@ -12981,6 +13021,11 @@
     {
       "slug": "ile-de-france",
       "label": "Île-de-France",
+      "count": 6
+    },
+    {
+      "slug": "landes",
+      "label": "Landes",
       "count": 6
     },
     {
@@ -13044,11 +13089,6 @@
       "count": 6
     },
     {
-      "slug": "savoie",
-      "label": "Savoie",
-      "count": 6
-    },
-    {
       "slug": "toulon",
       "label": "Toulon",
       "count": 6
@@ -13071,11 +13111,6 @@
     {
       "slug": "accessibilite",
       "label": "accessibilité",
-      "count": 5
-    },
-    {
-      "slug": "albi",
-      "label": "Albi",
       "count": 5
     },
     {
@@ -13141,11 +13176,6 @@
     {
       "slug": "jura",
       "label": "Jura",
-      "count": 5
-    },
-    {
-      "slug": "landes",
-      "label": "Landes",
       "count": 5
     },
     {
@@ -13239,6 +13269,11 @@
       "count": 4
     },
     {
+      "slug": "bastide",
+      "label": "Bastide",
+      "count": 4
+    },
+    {
       "slug": "cahors",
       "label": "Cahors",
       "count": 4
@@ -13294,6 +13329,11 @@
       "count": 4
     },
     {
+      "slug": "gascogne",
+      "label": "Gascogne",
+      "count": 4
+    },
+    {
       "slug": "herault",
       "label": "Hérault",
       "count": 4
@@ -13306,6 +13346,11 @@
     {
       "slug": "investissement",
       "label": "investissement",
+      "count": 4
+    },
+    {
+      "slug": "lac",
+      "label": "lac",
       "count": 4
     },
     {
@@ -13569,6 +13614,11 @@
       "count": 3
     },
     {
+      "slug": "charente",
+      "label": "Charente",
+      "count": 3
+    },
+    {
       "slug": "colocation",
       "label": "colocation",
       "count": 3
@@ -13679,11 +13729,6 @@
       "count": 3
     },
     {
-      "slug": "gascogne",
-      "label": "Gascogne",
-      "count": 3
-    },
-    {
       "slug": "guadeloupe",
       "label": "Guadeloupe",
       "count": 3
@@ -13719,13 +13764,13 @@
       "count": 3
     },
     {
-      "slug": "lac",
-      "label": "lac",
+      "slug": "littoral",
+      "label": "littoral",
       "count": 3
     },
     {
-      "slug": "littoral",
-      "label": "littoral",
+      "slug": "lot",
+      "label": "Lot",
       "count": 3
     },
     {
@@ -14101,6 +14146,11 @@
     {
       "slug": "t2",
       "label": "T2",
+      "count": 3
+    },
+    {
+      "slug": "tarn",
+      "label": "Tarn",
       "count": 3
     },
     {

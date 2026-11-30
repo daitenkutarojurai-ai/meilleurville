@@ -2437,3 +2437,7 @@ Compteurs mesurés : FR 368, EN 371 (`grep -c 'slug: "things-to-do-in-.*-2026"'`
 Compteurs mesurés : FR 378 (`10-choses-a-faire-*`, dont 2 doublons ile-de-re / les-andelys), EN 377 ; search-index régénéré, tsc + integrity verts.
 Prochain run : FR quasi saturé (restent de petites villes : challans, vierzon, marmande, muret…) → mesurer la demande GSC avant tout lot FR ; sinon jumelles EN des guides FR neufs.
 - 2026-11-28 content(comparaisons) : FR `montpellier-vs-nimes-comparatif-2027`, `poitiers-vs-limoges-comparatif-2027` + EN `rouen-vs-le-havre-expat-comparison-2026` (sans jumelle FR). Compteur mesuré : 49 guides FR `*-vs-*-comparatif-*`. Prochain lot : rouen-vs-le-havre FR, nancy-vs-strasbourg, avignon-vs-nimes.
+
+**Tourisme batch 82 — FR, 2026-11-30** : +6 `10-choses-a-faire-a-*-2026` (albertville, biscarrosse, villeneuve-sur-lot, condom, jarnac, gaillac), loyers T3 de `data/housing.ts`, aucun tarif ni horaire.
+Compteurs mesurés : FR 384 (`grep -c 'slug: "10-choses-a-faire-.*-2026"'`), EN 377 ; search-index 1 761 FR / 1 647 EN. tsc + integrity verts.
+Prochain run : batch EN (6 jumelles de ces 6 villes, mêmes chiffres), puis FR seulement si demande GSC prouvée.
