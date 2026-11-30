@@ -9600,6 +9600,129 @@ export const GUIDES: Guide[] = [
     tags: ["Alençon","Le Mans","comparatif villes","Orne","Sarthe","Normandie","alençon ou le mans"],
   },
   {
+    slug: "amboise-vs-tours-comparatif-2027",
+    title: "Amboise ou Tours : où vivre en Touraine en 2027 ?",
+    metaTitle: "Amboise ou Tours 2027 : loyers, notes, verdict",
+    metaDesc: "Amboise ou Tours ? T2 à 660 € contre 700 €, achat à 2 600 € contre 2 700 €/m², notes /10 : le comparatif chiffré des deux villes d'Indre-et-Loire.",
+    category: "comparaison",
+    emoji: "🏰",
+    readMinutes: 6,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Amboise ou Tours : Amboise est mieux notée (7,9/10 contre 6,4) et un peu moins chère (T2 à 660 € contre 700 €, achat à 2 600 € contre 2 700 €/m²). Tours reprend la main sur les transports (7,0 contre 5,6) et les écoles (7,9 contre 7,7). Le choix se joue donc moins sur le prix, presque identique, que sur la taille : une petite ville de château contre une métropole étudiante.\n\nTours compte 138 668 habitants et Amboise 13 132 (recensement 2022) ; les deux gagnent des habitants. Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement à Amboise et à Tours ?",
+        body: "Amboise est environ 6 % moins chère à la location et 4 % à l'achat : l'écart est mince. T2 : 660 € à Amboise contre 700 € à Tours ; T3 : 880 € contre 940 € ; achat : 2 600 €/m² contre 2 700 €/m².\n\nLoyer T1 : Amboise 470 €, Tours 510 €. Loyer T2 : Amboise 660 €, Tours 700 €. Loyer T3 : Amboise 880 €, Tours 940 €. Achat au m² : Amboise 2 600 €, Tours 2 700 €. Note « coût de la vie » : Amboise 6,7, Tours 5,9 (10 = plus abordable).\n\nPar quartier, loyer d'un T2 — Amboise : Centre historique 680 €, Clos Lucé 660 €, Saint-Denis 590 € ; Tours : Les Prébendes 820 €, Vieux-Tours 760 €, Quartier Bordeaux 720 €.",
+      },
+      {
+        heading: "Quelles sont les notes d'Amboise et de Tours ?",
+        body: "Amboise devant sur la qualité de vie (8,7 contre 6,6), la culture (9,0 contre 7,3), la nature (7,1 contre 5,0), la sécurité (7,5 contre 5,5), le coût de la vie (6,7 contre 5,9) et le télétravail (7,5 contre 7,3). Tours devant sur les transports (7,0 contre 5,6) et les écoles (7,9 contre 7,7).\n\nNote globale : Amboise 7,9, Tours 6,4. Qualité de vie : Amboise 8,7, Tours 6,6. Coût de la vie : Amboise 6,7, Tours 5,9. Sécurité : Amboise 7,5, Tours 5,5. Nature : Amboise 7,1, Tours 5,0. Culture : Amboise 9,0, Tours 7,3. Transports : Amboise 5,6, Tours 7,0. Télétravail : Amboise 7,5, Tours 7,3. Écoles : Amboise 7,7, Tours 7,9.",
+      },
+      {
+        heading: "Niveau de vie, âges et dynamique",
+        body: "Amboise est un peu plus aisée : niveau de vie médian de 22 160 € par an (environ 1 850 € par mois) contre 21 250 € par an (environ 1 770 € par mois) à Tours, avec un taux de pauvreté de 16 % contre 21 % (Insee, Filosofi 2021).\n\nTours est la ville des jeunes (Insee, recensement 2022) : 29,7 % de 15-29 ans contre 15,3 % à Amboise, et 23,5 % de 60 ans ou plus contre 32,9 %. Entre 2016 et 2022, la population évolue de +2,9 % à Amboise et de +1,5 % à Tours.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "À Amboise, le centre historique au pied du château royal, le quartier du Clos Lucé (où Léonard de Vinci a fini sa vie en 1519) et Saint-Denis forment une petite ville de bord de Loire, avec écoles, collège, lycée, hôpital et commerces à proximité, mais une forte affluence touristique l'été. À Tours, le Vieux-Tours et ses places animées, Les Prébendes (résidentiel, le plus cher) et le Quartier Bordeaux composent une vraie ville universitaire, avec le tramway et le pôle ferroviaire de la région. D'après les sites d'avis d'habitants, un train relie Amboise à Tours en une demi-heure environ : vivre à Amboise et travailler à Tours est un schéma courant.",
+      },
+      {
+        heading: "Le verdict : Amboise ou Tours ?",
+        body: "Amboise si vous télétravaillez, êtes retraité ou cherchez le calme d'une petite ville de patrimoine, mieux notée sur la sécurité, la nature et la culture, pour 40 € de moins par mois sur un T2. Tours si vous travaillez ou étudiez sur place, voulez vous passer de voiture et avez besoin d'une offre de transports et d'emploi plus large. Les prix étant presque identiques, comparez surtout votre trajet quotidien : le train rend les deux options compatibles.",
+      },
+      {
+        heading: "FAQ : Amboise ou Tours",
+        body: "**Quelle ville est la moins chère ?** Amboise : 660 € contre 700 € pour un T2, 2 600 € contre 2 700 €/m² à l'achat. L'écart reste faible.\n\n**Quelle ville est la plus sûre ?** Amboise dans nos notes (7,5 contre 5,5 sur 10).\n\n**Où prendre sa retraite ?** Amboise pour le calme et le patrimoine, Tours pour les services et la desserte ; voir notre guide retraite à Tours.\n\n**Peut-on vivre à Amboise sans voiture ?** Plus facilement à Tours (transports 7,0 contre 5,6) ; à Amboise, le train vers Tours couvre l'essentiel des trajets longs.\n\n**Que visiter ?** Voir nos 10 choses à faire à Amboise et nos 10 choses à faire à Tours.",
+      },
+    ],
+    relatedCities: ["amboise","tours","blois","orleans","chinon"],
+    relatedGuides: ["10-choses-a-faire-a-amboise-2026","10-choses-a-faire-a-tours-2026","vivre-a-tours-2026","retraite-a-tours-2026","vivre-en-touraine-guide-2025","angers-vs-tours-comparatif-2026"],
+    tags: ["Amboise","Tours","comparatif villes","Indre-et-Loire","Centre-Val de Loire","amboise ou tours"],
+  },
+  {
+    slug: "saint-flour-vs-aurillac-comparatif-2027",
+    title: "Saint-Flour ou Aurillac : où vivre dans le Cantal en 2027 ?",
+    metaTitle: "Saint-Flour ou Aurillac 2027 : loyers, notes, verdict",
+    metaDesc: "Saint-Flour ou Aurillac ? T2 à 470 € contre 420 €, achat à 1 000 € contre 1 200 €/m², notes /10 : le comparatif chiffré des deux villes du Cantal.",
+    category: "comparaison",
+    emoji: "⛰️",
+    readMinutes: 6,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Saint-Flour ou Aurillac : Saint-Flour est mieux notée (7,1/10 contre 5,6), notamment sur la sécurité (8,8 contre 6,1) et la nature (8,5 contre 7,2). Aurillac ne passe devant que sur les transports (4,0 contre 3,4) et un loyer un peu plus bas (T2 à 420 € contre 470 €), alors qu'acheter coûte plus cher (1 200 € contre 1 000 €/m²). Aurillac reste la préfecture et le plus gros bassin d'emploi du département.\n\nAurillac compte 26 189 habitants et Saint-Flour 6 390 (recensement 2022) ; Aurillac gagne des habitants, Saint-Flour en perd. Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement à Saint-Flour et à Aurillac ?",
+        body: "À la location, Aurillac est environ 11 % moins chère ; à l'achat, c'est Saint-Flour, environ 17 % moins chère. T2 : 470 € à Saint-Flour contre 420 € à Aurillac ; T3 : 630 € contre 560 € ; achat : 1 000 €/m² contre 1 200 €/m².\n\nLoyer T1 : Saint-Flour 330 €, Aurillac 310 €. Loyer T2 : Saint-Flour 470 €, Aurillac 420 €. Loyer T3 : Saint-Flour 630 €, Aurillac 560 €. Achat au m² : Saint-Flour 1 000 €, Aurillac 1 200 €. Note « coût de la vie » : Saint-Flour 8,5, Aurillac 6,7 (10 = plus abordable) : notre note ne suit pas le seul loyer.\n\nPar quartier, loyer d'un T2 — Saint-Flour : Ville haute 480 €, Ville basse 460 €, Gorges de la Truyère 430 € ; Aurillac : centre-ville 430 €, Delzons 400 €, Tronquières 390 €.",
+      },
+      {
+        heading: "Quelles sont les notes de Saint-Flour et d'Aurillac ?",
+        body: "Saint-Flour devant sur la sécurité (8,8 contre 6,1), le coût de la vie (8,5 contre 6,7), la nature (8,5 contre 7,2), le télétravail (6,3 contre 3,8), la culture (6,9 contre 5,5), la qualité de vie (6,8 contre 6,2) et les écoles (5,5 contre 5,3). Aurillac devant sur les transports (4,0 contre 3,4).\n\nNote globale : Saint-Flour 7,1, Aurillac 5,6. Qualité de vie : Saint-Flour 6,8, Aurillac 6,2. Coût de la vie : Saint-Flour 8,5, Aurillac 6,7. Sécurité : Saint-Flour 8,8, Aurillac 6,1. Nature : Saint-Flour 8,5, Aurillac 7,2. Culture : Saint-Flour 6,9, Aurillac 5,5. Transports : Saint-Flour 3,4, Aurillac 4,0. Télétravail : Saint-Flour 6,3, Aurillac 3,8. Écoles : Saint-Flour 5,5, Aurillac 5,3.",
+      },
+      {
+        heading: "Niveau de vie, âges et dynamique",
+        body: "Les revenus sont proches : niveau de vie médian de 21 380 € par an à Saint-Flour (environ 1 780 € par mois) contre 21 860 € à Aurillac (environ 1 820 € par mois), avec un taux de pauvreté de 14 % contre 16 % (Insee, Filosofi 2021).\n\nLes deux villes sont âgées (Insee, recensement 2022) : 34,3 % de 60 ans ou plus à Saint-Flour, 34,2 % à Aurillac ; 17,7 % de 15-29 ans contre 19,5 %. Entre 2016 et 2022, la population évolue de −1,8 % à Saint-Flour et de +0,9 % à Aurillac.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "Saint-Flour est perchée sur un promontoire basaltique : la ville haute (cathédrale gothique, remparts) concentre le patrimoine, la ville basse les commerces et les services, et les gorges de la Truyère offrent la nature à proximité. C'est le pôle de services du nord-est du Cantal, mais la ville est excentrée. Aurillac, préfecture, a le centre-ville, des secteurs résidentiels comme Delzons et un quartier sportif, Tronquières ; c'est le principal bassin d'emploi du département, avec les repères d'une vraie ville pour une installation à l'année.",
+      },
+      {
+        heading: "Le verdict : Saint-Flour ou Aurillac ?",
+        body: "Saint-Flour si vous télétravaillez ou êtes retraité, cherchez le calme, la sécurité et un achat à 1 000 €/m², et acceptez l'éloignement et des transports faibles (3,4). Aurillac si vous avez besoin d'un emploi sur place, des services d'une préfecture et d'un loyer un peu plus bas (50 € de moins par mois pour un T2). Pour les actifs sans télétravail, Aurillac est le choix réaliste ; pour un budget d'achat serré, Saint-Flour.",
+      },
+      {
+        heading: "FAQ : Saint-Flour ou Aurillac",
+        body: "**Quelle ville est la moins chère ?** Cela dépend : Aurillac à la location (420 € contre 470 € pour un T2), Saint-Flour à l'achat (1 000 € contre 1 200 €/m²).\n\n**Quelle ville est la plus sûre ?** Saint-Flour dans nos notes (8,8 contre 6,1 sur 10).\n\n**Où télétravailler ?** Saint-Flour est mieux notée (6,3 contre 3,8), à vérifier sur la couverture de votre adresse.\n\n**Où trouver un emploi ?** Aurillac, le plus gros bassin d'emploi du Cantal.\n\n**Que visiter ?** Voir nos 10 choses à faire à Saint-Flour et nos 10 choses à faire à Aurillac.",
+      },
+    ],
+    relatedCities: ["saint-flour","aurillac","clermont-ferrand","le-puy-en-velay","mende"],
+    relatedGuides: ["10-choses-a-faire-a-saint-flour-2026","10-choses-a-faire-a-aurillac-2026","vivre-en-auvergne-profonde-guide-2026","vivre-en-auvergne-guide-2025","retraite-a-le-puy-en-velay-2026"],
+    tags: ["Saint-Flour","Aurillac","comparatif villes","Cantal","Auvergne","saint-flour ou aurillac"],
+  },
+  {
+    slug: "agde-vs-beziers-comparatif-2027",
+    title: "Agde ou Béziers : où vivre dans l'Hérault en 2027 ?",
+    metaTitle: "Agde ou Béziers 2027 : loyers, notes, verdict",
+    metaDesc: "Agde ou Béziers ? T2 à 690 € contre 530 €, achat à 2 500 € contre 1 500 €/m², notes /10 : le comparatif chiffré des deux villes de l'Hérault.",
+    category: "comparaison",
+    emoji: "🏖️",
+    readMinutes: 6,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Agde ou Béziers : Agde est mieux notée (5,9/10 contre 4,3) et plus sûre (4,5 contre 3,5), mais Béziers est nettement moins chère (T2 à 530 € contre 690 €, achat à 1 500 € contre 2 500 €/m²). Béziers n'est devant sur aucun axe de nos fiches ; transports (4,9) et coût de la vie (6,4) sont à égalité. Le vrai arbitrage : la mer et le niveau de vie d'un côté, le budget et une ville de 80 000 habitants de l'autre.\n\nBéziers compte 80 815 habitants et Agde 29 612 (recensement 2022) ; les deux gagnent des habitants. Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement à Agde et à Béziers ?",
+        body: "Béziers est environ 23 % moins chère à la location et 40 % à l'achat. T2 : 690 € à Agde contre 530 € à Béziers ; T3 : 930 € contre 720 € ; achat : 2 500 €/m² contre 1 500 €/m².\n\nLoyer T1 : Agde 490 €, Béziers 380 €. Loyer T2 : Agde 690 €, Béziers 530 €. Loyer T3 : Agde 930 €, Béziers 720 €. Achat au m² : Agde 2 500 €, Béziers 1 500 €. Note « coût de la vie » : 6,4 des deux côtés (10 = plus abordable).\n\nPar quartier, loyer d'un T2 — Agde : Cap d'Agde 720 €, Vieille Ville 690 €, Marseillan 660 € ; Béziers : Le Plateau 570 €, Allées Paul-Riquet 560 €, centre historique 540 €.",
+      },
+      {
+        heading: "Quelles sont les notes d'Agde et de Béziers ?",
+        body: "Agde devant sur la qualité de vie (6,8 contre 4,7), la sécurité (4,5 contre 3,5), la nature (7,1 contre 5,6), la culture (6,9 contre 6,6), le télétravail (5,1 contre 3,8) et les écoles (5,5 contre 3,6). À égalité : les transports (4,9) et le coût de la vie (6,4). Aucune note n'est supérieure à Béziers.\n\nNote globale : Agde 5,9, Béziers 4,3. Qualité de vie : Agde 6,8, Béziers 4,7. Coût de la vie : 6,4 des deux côtés. Sécurité : Agde 4,5, Béziers 3,5. Nature : Agde 7,1, Béziers 5,6. Culture : Agde 6,9, Béziers 6,6. Transports : 4,9 des deux côtés. Télétravail : Agde 5,1, Béziers 3,8. Écoles : Agde 5,5, Béziers 3,6.",
+      },
+      {
+        heading: "Niveau de vie, âges et dynamique",
+        body: "L'écart de revenus est net : niveau de vie médian de 20 410 € par an à Agde (environ 1 700 € par mois) contre 16 830 € à Béziers (environ 1 400 € par mois), avec un taux de pauvreté de 22 % contre 36 % (Insee, Filosofi 2021).\n\nAgde est la plus âgée (Insee, recensement 2022) : 43,3 % de 60 ans ou plus contre 29,6 % à Béziers, et 12,1 % de 15-29 ans contre 17,7 %. Entre 2016 et 2022, la population évolue de +7,0 % à Agde et de +5,7 % à Béziers.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "À Agde, la vieille ville (l'une des plus anciennes de France), le Grau d'Agde, plus résidentiel et prisé des familles et des retraités, et le Cap d'Agde, très touristique, offrent une vie à la mer ; l'été change fortement l'ambiance. Béziers est une ville de 80 000 habitants autour des allées Paul-Riquet et de la cathédrale Saint-Nazaire : le centre ancien est le moins cher mais demande souvent des travaux, et la commune figure en zone à risque important d'inondation (territoire Béziers-Agde) : vérifiez adresse par adresse. Les deux villes ont une gare.",
+      },
+      {
+        heading: "Le verdict : Agde ou Béziers ?",
+        body: "Agde si vous voulez vivre près de la mer, avec une meilleure note de sécurité, de nature et d'écoles, pour 160 € de plus par mois sur un T2 et 1 000 € de plus au m². Béziers si le budget prime : c'est l'une des villes littorales les moins chères du Midi, avec les services d'une ville de 80 000 habitants, au prix de notes de sécurité (3,5) et d'écoles (3,6) faibles, à vérifier quartier par quartier.",
+      },
+      {
+        heading: "FAQ : Agde ou Béziers",
+        body: "**Quelle ville est la moins chère ?** Béziers : 530 € contre 690 € pour un T2, 1 500 € contre 2 500 €/m² à l'achat.\n\n**Quelle ville est la plus sûre ?** Agde dans nos notes (4,5 contre 3,5 sur 10), deux notes basses : visitez avant de choisir.\n\n**Où prendre sa retraite ?** Agde est déjà la plus âgée (43,3 % de 60 ans ou plus), avec la mer ; Béziers pour le budget : voir notre guide retraite à Béziers.\n\n**Où élever des enfants ?** Agde est mieux notée sur les écoles (5,5 contre 3,6) ; voir aussi notre guide famille à Béziers.\n\n**Que visiter ?** Voir nos 10 choses à faire à Agde et nos 10 choses à faire à Béziers.",
+      },
+    ],
+    relatedCities: ["agde","beziers","sete","narbonne","montpellier"],
+    relatedGuides: ["10-choses-a-faire-a-agde-2026","10-choses-a-faire-a-beziers-2026","vivre-a-beziers-2026","retraite-a-beziers-2026","famille-a-beziers-2026","vivre-en-occitanie-guide-2026"],
+    tags: ["Agde","Béziers","comparatif villes","Hérault","Occitanie","agde ou béziers"],
+  },
+  {
     slug: "poitiers-vs-limoges-comparatif-2027",
     title: "Poitiers ou Limoges : où vivre en Nouvelle-Aquitaine en 2027 ?",
     metaTitle: "Poitiers ou Limoges 2027 : loyers, notes, verdict",
@@ -31591,6 +31714,7 @@ export const GUIDES: Guide[] = [
     relatedGuides: [
       "vivre-en-auvergne-guide-2025",
       "vivre-en-auvergne-rhone-alpes-guide-2025",
+      "saint-flour-vs-aurillac-comparatif-2027",
     ],
     tags: ["10 choses à faire à Aurillac", "activités Aurillac 2026", "sorties Aurillac", "que faire à Aurillac", "Festival rue Plomb Cantal Puy Mary Salers volcans Conques"],
   },
@@ -34327,6 +34451,7 @@ export const GUIDES: Guide[] = [
     relatedCities: ["amboise"],
     relatedGuides: [
       "vivre-en-centre-val-de-loire-guide-2026",
+      "amboise-vs-tours-comparatif-2027",
     ],
     tags: ["10 choses à faire à Amboise", "activités Amboise 2026", "sorties Amboise", "que faire à Amboise", "château royal Clos Lucé Vinci Chenonceau Chambord Loire UNESCO"],
   },
@@ -36887,6 +37012,7 @@ export const GUIDES: Guide[] = [
       "quitter-tours-guide-2026",
       "10-choses-a-faire-a-tours-2026",
       "10-choses-a-faire-a-amboise-2026",
+      "amboise-vs-tours-comparatif-2027",
     ],
     tags: ["vivre à Tours 2026", "s'installer à Tours", "quartiers Tours où habiter", "déménager à Tours guide", "Tours TGV Paris Loire budget 2026"],
   },
@@ -38425,6 +38551,7 @@ export const GUIDES: Guide[] = [
       "10-choses-a-faire-a-beziers-2026",
       "10-choses-a-faire-a-sete-2026",
       "vivre-a-montpellier-2026",
+      "agde-vs-beziers-comparatif-2027",
     ],
     tags: ["vivre à Béziers 2026", "s'installer à Béziers", "quartiers Béziers où habiter", "déménager à Béziers guide", "Béziers Méditerranée prix bas budget 2026"],
   },
@@ -67703,7 +67830,8 @@ export const GUIDES: Guide[] = [
       "10-choses-a-faire-a-sete-2026",
       "10-choses-a-faire-a-beziers-2026",
       "10-choses-a-faire-a-narbonne-2026",
-      "10-choses-a-faire-a-montpellier-2026"
+      "10-choses-a-faire-a-montpellier-2026",
+      "agde-vs-beziers-comparatif-2027",
     ],
     tags: ["10 choses à faire à Agde", "activités Agde 2026", "que faire dans l'Hérault", "sorties Occitanie littoral", "cathédrale basalte Éphèbe écluse ronde mont Saint-Loup"]
   },
@@ -79915,7 +80043,8 @@ export const GUIDES: Guide[] = [
       "10-choses-a-faire-a-aurillac-2026",
       "10-choses-a-faire-a-clermont-ferrand-2026",
       "10-choses-a-faire-a-millau-2026",
-      "10-choses-a-faire-au-puy-en-velay-2026"
+      "10-choses-a-faire-au-puy-en-velay-2026",
+      "saint-flour-vs-aurillac-comparatif-2027",
     ],
     tags: ["10 choses à faire à Saint-Flour", "activités Saint-Flour 2026", "que faire dans le Cantal", "sorties Auvergne volcans", "ville haute cathédrale Garabit Truyère Margeride"]
   },

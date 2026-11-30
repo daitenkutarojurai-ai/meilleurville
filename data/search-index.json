@@ -4632,6 +4632,21 @@
       "emoji": "🏎️"
     },
     {
+      "slug": "amboise-vs-tours-comparatif-2027",
+      "title": "Amboise ou Tours : où vivre en Touraine en 2027 ?",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "saint-flour-vs-aurillac-comparatif-2027",
+      "title": "Saint-Flour ou Aurillac : où vivre dans le Cantal en 2027 ?",
+      "emoji": "⛰️"
+    },
+    {
+      "slug": "agde-vs-beziers-comparatif-2027",
+      "title": "Agde ou Béziers : où vivre dans l'Hérault en 2027 ?",
+      "emoji": "🏖️"
+    },
+    {
       "slug": "poitiers-vs-limoges-comparatif-2027",
       "title": "Poitiers ou Limoges : où vivre en Nouvelle-Aquitaine en 2027 ?",
       "emoji": "🏛️"
@@ -12431,7 +12446,7 @@
     {
       "slug": "comparatif-villes",
       "label": "comparatif villes",
-      "count": 27
+      "count": 30
     },
     {
       "slug": "bretagne",
@@ -12619,6 +12634,11 @@
       "count": 12
     },
     {
+      "slug": "occitanie",
+      "label": "Occitanie",
+      "count": 12
+    },
+    {
       "slug": "vacances-sans-voiture",
       "label": "vacances sans voiture",
       "count": 12
@@ -12641,11 +12661,6 @@
     {
       "slug": "normandie",
       "label": "Normandie",
-      "count": 11
-    },
-    {
-      "slug": "occitanie",
-      "label": "Occitanie",
       "count": 11
     },
     {
@@ -12716,6 +12731,11 @@
     {
       "slug": "securite",
       "label": "sécurité",
+      "count": 10
+    },
+    {
+      "slug": "tours",
+      "label": "Tours",
       "count": 10
     },
     {
@@ -12799,11 +12819,6 @@
       "count": 9
     },
     {
-      "slug": "tours",
-      "label": "Tours",
-      "count": 9
-    },
-    {
       "slug": "week-end-celibataire-nouvelle-aquitaine",
       "label": "week-end célibataire Nouvelle-Aquitaine",
       "count": 9
@@ -12811,6 +12826,11 @@
     {
       "slug": "alpes",
       "label": "alpes",
+      "count": 8
+    },
+    {
+      "slug": "auvergne",
+      "label": "Auvergne",
       "count": 8
     },
     {
@@ -12876,11 +12896,6 @@
     {
       "slug": "angers",
       "label": "Angers",
-      "count": 7
-    },
-    {
-      "slug": "auvergne",
-      "label": "Auvergne",
       "count": 7
     },
     {
@@ -13184,6 +13199,11 @@
       "count": 5
     },
     {
+      "slug": "herault",
+      "label": "Hérault",
+      "count": 5
+    },
+    {
       "slug": "hossegor",
       "label": "Hossegor",
       "count": 5
@@ -13299,8 +13319,23 @@
       "count": 4
     },
     {
+      "slug": "beziers",
+      "label": "Béziers",
+      "count": 4
+    },
+    {
       "slug": "cahors",
       "label": "Cahors",
+      "count": 4
+    },
+    {
+      "slug": "cantal",
+      "label": "Cantal",
+      "count": 4
+    },
+    {
+      "slug": "centre-val-de-loire",
+      "label": "Centre-Val de Loire",
       "count": 4
     },
     {
@@ -13351,11 +13386,6 @@
     {
       "slug": "gascogne",
       "label": "Gascogne",
-      "count": 4
-    },
-    {
-      "slug": "herault",
-      "label": "Hérault",
       "count": 4
     },
     {
@@ -13604,11 +13634,6 @@
       "count": 3
     },
     {
-      "slug": "beziers",
-      "label": "Béziers",
-      "count": 3
-    },
-    {
       "slug": "blois",
       "label": "Blois",
       "count": 3
@@ -13616,16 +13641,6 @@
     {
       "slug": "budget-etudiant",
       "label": "budget étudiant",
-      "count": 3
-    },
-    {
-      "slug": "cantal",
-      "label": "Cantal",
-      "count": 3
-    },
-    {
-      "slug": "centre-val-de-loire",
-      "label": "Centre-Val de Loire",
       "count": 3
     },
     {

@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-11-30 · routine 3/4 Contenu à demande prouvée (2ᵉ run) · 3 comparaisons A vs B
+  - Livré : guides amboise-vs-tours, saint-flour-vs-aurillac, agde-vs-beziers (comparatif-2027 ; notes rendues, loyers, Insee, FAQ) ; +6 liens entrants (vivre-a-tours, vivre-a-beziers, 10 choses Amboise/Saint-Flour/Aurillac/Agde).
+  - Cibles : « amboise ou tours », « saint-flour ou aurillac », « agde ou béziers » (WebSearch : aucun comparatif habitant dédié ; cibles § 5 : amboise 891, agde 960, saint-flour 607 impr.). FR 1 767 guides.
+  - Suite : classements « ville moyenne », ZRR 2026, « où vivre en Loire-Atlantique » ; paires dax/mont-de-marsan faites, reste montlucon/gueret, narbonne/perpignan.
 - 2026-11-30 · routine 2/4 Croissance SEO · chantier B (fiche ville « vivre à X / avis »), Concarneau, Laon, Granville, Carcassonne, Bordeaux
   - `lib/city-local-facts.ts` : 3 faits recoupés (2 sources chacun) par ville → bloc « Ce qui distingue X » + réponse FAQ « Fait-il bon vivre à X ? » (JSON-LD FAQPage), FR + EN. Villes couvertes : 10 → 15.
   - Faits : Ville Close/Mérimée 1899, Filets Bleus 1905, station marine 1859 · 7 km de remparts, cathédrale 1155-1235, fin du Poma 27/08/2016 · carnaval Unesco 2016, Chausey, villa Dior · Cité Unesco 1997, bastide Saint-Louis, canal du Midi 1996 · port de la Lune 28/06/2007, tram APS 21/12/2003, LGV 2 h 04 depuis 2017.
