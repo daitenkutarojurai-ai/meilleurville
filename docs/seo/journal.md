@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-11-30 · routine contenu · 4 guides (3 comparatifs A vs B FR + 1 jumelle EN)
+  - Livré : guides ile-de-re-vs-la-rochelle, senlis-vs-chantilly, alencon-vs-le-mans (-comparatif-2027, FR) + ile-de-re-vs-la-rochelle-expat-comparison-2027 (EN) ; notes rendues, loyers, Insee, FAQ ; +6 liens entrants.
+  - Cibles : villes à traction cibles § 5 (ile-de-re 73 clics, senlis, alençon) sans comparatif dédié. Compteurs mesurés : FR 1 764 guides, EN 1 648 (search-index).
+  - Suite : amboise vs tours, saint-flour vs aurillac, agde vs béziers (cibles § 5, aucun comparatif).
 - 2026-11-29 · routine 4/4 Rotation (dimanche, palmarès et bilan)
   - Palmarès de novembre déjà publié ; décembre sort le 2 (brouillon, règle du mois futur). Rien publié.
   - Livré : `docs/seo/bilan-2026-S48.md` ; case comparaisons § 6 cochée dans la stratégie.

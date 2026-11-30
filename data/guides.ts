@@ -9477,6 +9477,129 @@ export const GUIDES: Guide[] = [
     tags: ["Angers","Le Mans","comparatif villes","Maine-et-Loire","Sarthe","Pays de la Loire","angers ou le mans"],
   },
   {
+    slug: "ile-de-re-vs-la-rochelle-comparatif-2027",
+    title: "Île de Ré ou La Rochelle : où vivre en Charente-Maritime en 2027 ?",
+    metaTitle: "Île de Ré ou La Rochelle 2027 : loyers, notes, verdict",
+    metaDesc: "Île de Ré ou La Rochelle ? T2 à 1 200 € contre 820 €, achat à 7 500 € contre 4 200 €/m², notes /10 : le comparatif chiffré des deux adresses.",
+    category: "comparaison",
+    emoji: "⛵",
+    readMinutes: 6,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Île de Ré ou La Rochelle : l'île est mieux notée (7,6/10 contre 7,2) sur la qualité de vie, la sécurité et les écoles, mais elle coûte nettement plus cher : T2 à 1 200 € contre 820 € à La Rochelle, achat à 7 500 € contre 4 200 €/m². La Rochelle prend l'avantage sur les transports (7,0 contre 4,2) et sur le coût de la vie (4,6 contre 3,7), des notes qui restent basses des deux côtés.\n\nLa Rochelle compte 79 961 habitants et notre fiche Île de Ré 2 309 (recensement 2022) : on compare donc une grande ville de la côte à la commune de l'île que nous notons, pas à l'ensemble des dix villages. Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement sur l'Île de Ré et à La Rochelle ?",
+        body: "La Rochelle est environ 32 % moins chère à la location et 44 % à l'achat. T2 : 1 200 € sur l'Île de Ré contre 820 € à La Rochelle ; T3 : 1 650 € contre 1 100 € ; achat : 7 500 €/m² contre 4 200 €/m².\n\nLoyer T1 : Île de Ré 820 €, La Rochelle 600 €. Loyer T2 : Île de Ré 1 200 €, La Rochelle 820 €. Loyer T3 : Île de Ré 1 650 €, La Rochelle 1 100 €. Achat au m² : Île de Ré 7 500 €, La Rochelle 4 200 €. Note « coût de la vie » : Île de Ré 3,7, La Rochelle 4,6 (10 = plus abordable).\n\nPar quartier, loyer d'un T2 — Île de Ré : Saint-Martin-de-Ré 1 250 €, La Flotte 1 200 €, Ars-en-Ré 1 100 € ; La Rochelle : Vieux-Port 900 €, Les Minimes 780 €.",
+      },
+      {
+        heading: "Quelles sont les notes de Île de Ré et de La Rochelle ?",
+        body: "L'Île de Ré devant sur la sécurité (8,6 contre 6,5), la nature (8,5 contre 7,2), les écoles (8,7 contre 7,4), la qualité de vie (9,0 contre 8,1) et la culture (7,8 contre 6,9). La Rochelle devant sur les transports (7,0 contre 4,2) et le coût de la vie (4,6 contre 3,7). À égalité : le télétravail (8,8).\n\nNote globale : Île de Ré 7,6, La Rochelle 7,2. Qualité de vie : Île de Ré 9,0, La Rochelle 8,1. Coût de la vie : Île de Ré 3,7, La Rochelle 4,6. Sécurité : Île de Ré 8,6, La Rochelle 6,5. Nature : Île de Ré 8,5, La Rochelle 7,2. Culture : Île de Ré 7,8, La Rochelle 6,9. Transports : Île de Ré 4,2, La Rochelle 7,0. Télétravail : 8,8 des deux côtés. Écoles : Île de Ré 8,7, La Rochelle 7,4.",
+      },
+      {
+        heading: "Niveau de vie, âges et climat",
+        body: "L'Île de Ré est plus aisée : niveau de vie médian de 24 540 € par an (environ 2 050 € par mois) contre 22 200 € par an (environ 1 850 € par mois) à La Rochelle (Insee, Filosofi 2021).\n\nL'Île de Ré est la plus âgée (Insee, recensement 2022) : 40,1 % de 60 ans ou plus contre 30,0 % à La Rochelle, et 18,9 % de 15-29 ans contre 36,4 %. Entre 2016 et 2022, la population évolue de +0,9 % sur l'Île de Ré et de +5,6 % à La Rochelle.\n\nSelon nos fiches climat, l'Île de Ré compte environ 2 350 heures de soleil par an, La Rochelle 2 190.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "À La Rochelle, le Vieux-Port (tours, arcades, restaurants), Les Minimes (grand port de plaisance, résidentiel et proche des plages) et la gare composent une ville de 80 000 habitants où le vélo suffit au quotidien, avec un vrai marché de l'emploi et une université. Sur l'île de Ré, Saint-Martin-de-Ré (fortifications de Vauban inscrites à l'Unesco en 2008), La Flotte et Ars-en-Ré forment des villages blancs reliés par des pistes cyclables, avec un pont depuis 1988 : le calme est réel, mais une grande part des emplois et des services spécialisés reste sur le continent.",
+      },
+      {
+        heading: "Le verdict : Île de Ré ou La Rochelle ?",
+        body: "La Rochelle si vous travaillez sur place ou en alternance avec Paris, si vous voulez un vrai centre-ville, des transports et un budget plus raisonnable (environ 380 € de moins par mois pour un T2, 3 300 € de moins au m² à l'achat). L'Île de Ré si vous télétravaillez ou êtes retraité, que la qualité de vie prime et que vous acceptez un prix au m² supérieur de 79 % à celui de La Rochelle.",
+      },
+      {
+        heading: "FAQ : Île de Ré ou La Rochelle",
+        body: "**Quelle ville est la moins chère ?** La Rochelle : 820 € contre 1 200 € pour un T2, 4 200 € contre 7 500 €/m² à l'achat.\n\n**Quelle ville est la plus sûre ?** Île de Ré dans nos notes (8,6 contre 6,5 sur 10).\n\n**Où prendre sa retraite ?** L'Île de Ré pour le calme et la sécurité, si le budget le permet ; La Rochelle pour les services : voir notre guide retraite à l'Île de Ré et notre guide retraite à La Rochelle.\n\n**Où élever des enfants ?** La Rochelle, plus grande, a un guide dédié : famille à La Rochelle ; l'île est mieux notée sur les écoles (8,7 contre 7,4) mais plus isolée.\n\n**Peut-on vivre à l'année sur l'Île de Ré sans voiture ?** Le vélo suffit entre villages, mais une grande part des emplois et des services spécialisés reste côté continent ; comptez le trajet par le pont dans vos déplacements.",
+      },
+    ],
+    relatedCities: ["ile-de-re","la-rochelle","rochefort","nantes","bordeaux"],
+    relatedGuides: ["retraite-a-ile-de-re-2026","retraite-a-la-rochelle-2026","famille-a-la-rochelle-2026","10-choses-a-faire-a-ile-de-re-2026","vivre-en-charente-maritime-guide-2026","vannes-vs-la-rochelle-comparatif-2027"],
+    tags: ["Île de Ré","La Rochelle","comparatif villes","Charente-Maritime","Nouvelle-Aquitaine","île de ré ou la rochelle"],
+  },
+  {
+    slug: "senlis-vs-chantilly-comparatif-2027",
+    title: "Senlis ou Chantilly : où vivre dans l'Oise en 2027 ?",
+    metaTitle: "Senlis ou Chantilly 2027 : loyers, notes, verdict",
+    metaDesc: "Senlis ou Chantilly ? T2 à 760 € contre 1 000 €, achat à 2 900 € contre 5 200 €/m², notes /10 : le comparatif chiffré des deux villes de l'Oise.",
+    category: "comparaison",
+    emoji: "🏰",
+    readMinutes: 6,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Senlis ou Chantilly : Senlis est mieux notée (7,7/10 contre 6,0) et moins chère (T2 à 760 € contre 1 000 €, achat à 2 900 € contre 5 200 €/m²). Chantilly ne passe devant sur aucun axe de nos fiches : transports et nature sont identiques (6,4), et le coût de la vie y est nettement plus lourd (3,7 contre 6,3). Elle garde le niveau de vie médian le plus élevé (27 440 € contre 26 930 €) et le château comme carte de visite.\n\nSenlis compte 15 238 habitants et Chantilly 10 740 (recensement 2022) ; Senlis gagne des habitants, Chantilly est stable. Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement à Senlis et à Chantilly ?",
+        body: "Senlis est environ 24 % moins chère à la location et 44 % à l'achat. T2 : 760 € à Senlis contre 1 000 € à Chantilly ; T3 : 1 030 € contre 1 350 € ; achat : 2 900 €/m² contre 5 200 €/m².\n\nLoyer T1 : Senlis 540 €, Chantilly 720 €. Loyer T2 : Senlis 760 €, Chantilly 1 000 €. Loyer T3 : Senlis 1 030 €, Chantilly 1 350 €. Achat au m² : Senlis 2 900 €, Chantilly 5 200 €. Note « coût de la vie » : Senlis 6,3, Chantilly 3,7 (10 = plus abordable).\n\nPar quartier, loyer d'un T2 — Senlis : Cité Royale 780 €, Bourneville 740 €, Quartier Nord 690 € ; Chantilly : Centre Chantilly 1 050 €, Lys-Chantilly 990 €.",
+      },
+      {
+        heading: "Quelles sont les notes de Senlis et de Chantilly ?",
+        body: "Senlis devant sur le coût de la vie (6,3 contre 3,7), le télétravail (8,8 contre 6,3), la qualité de vie (7,8 contre 6,8), la sécurité (Senlis 7,5, Chantilly 6,5), les écoles (8,7 contre 7,7) et la culture (7,8 contre 6,9). À égalité : la nature (6,4) et les transports (6,4).\n\nNote globale : Senlis 7,7, Chantilly 6,0. Qualité de vie : Senlis 7,8, Chantilly 6,8. Coût de la vie : Senlis 6,3, Chantilly 3,7. Sécurité : Senlis 7,5, Chantilly 6,5. Nature : 6,4 des deux côtés. Culture : Senlis 7,8, Chantilly 6,9. Transports : 6,4 des deux côtés. Télétravail : Senlis 8,8, Chantilly 6,3. Écoles : Senlis 8,7, Chantilly 7,7.",
+      },
+      {
+        heading: "Niveau de vie, âges et climat",
+        body: "Chantilly est plus aisée : niveau de vie médian de 27 440 € par an (environ 2 290 € par mois) contre 26 930 € par an (environ 2 240 € par mois) à Senlis, avec le même taux de pauvreté (10 %) (Insee, Filosofi 2021).\n\nChantilly est la plus âgée (Insee, recensement 2022) : 28,6 % de 60 ans ou plus contre 25,6 % à Senlis, et 31,0 % de 15-29 ans contre 34,7 %. Entre 2016 et 2022, la population évolue de +4,4 % à Senlis et de −0,5 % à Chantilly.\n\nSelon nos fiches climat, Senlis compte environ 1 750 heures de soleil par an, Chantilly 1 700.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "À Senlis, la Cité Royale (cathédrale Notre-Dame, rues médiévales, remparts), Bourneville et le Quartier Nord, plus pavillonnaire, composent une petite ville de patrimoine, calme et verte, au bord de la forêt d'Halatte. À Chantilly, le centre et Lys-Chantilly s'organisent autour du domaine (château, Grandes Écuries, hippodrome) et de la forêt : une ville résidentielle haut de gamme, dont nos fiches notent le TER vers Paris à environ 25 minutes.",
+      },
+      {
+        heading: "Le verdict : Senlis ou Chantilly ?",
+        body: "Senlis si vous voulez payer moins cher (240 € de moins par mois pour un T2, 2 300 € de moins au m² à l'achat), des écoles mieux notées et une ville de patrimoine tranquille, avec une population en légère hausse. Chantilly si la rapidité du TER vers Paris et l'adresse comptent plus que le budget, et que vous acceptez un coût de la vie nettement plus élevé. Nos notes de transports étant identiques, comparez le trajet réel vers votre lieu de travail avant de choisir.",
+      },
+      {
+        heading: "FAQ : Senlis ou Chantilly",
+        body: "**Quelle ville est la moins chère ?** Senlis : 760 € contre 1 000 € pour un T2, 2 900 € contre 5 200 €/m² à l'achat.\n\n**Quelle ville est la plus sûre ?** Senlis dans nos notes (7,5 contre 6,5 sur 10).\n\n**Où sortir le week-end ?** Les deux villes se visitent à la journée : voir nos 10 choses à faire à Senlis et nos 10 choses à faire à Chantilly.\n\n**Où prendre sa retraite ?** Senlis pour le budget et le calme ; Chantilly pour l'adresse, si le prix de l'immobilier ne pose pas question.\n\n**Quelle ville est la mieux notée pour les écoles ?** Senlis (8,7 contre 7,7 sur 10).",
+      },
+    ],
+    relatedCities: ["senlis","chantilly","compiegne","creil","pontoise"],
+    relatedGuides: ["10-choses-a-faire-a-senlis-2026","10-choses-a-faire-a-chantilly-2026","10-choses-a-faire-a-pontoise-2026","vivre-en-hauts-de-france-guide-2026"],
+    tags: ["Senlis","Chantilly","comparatif villes","Oise","Hauts-de-France","senlis ou chantilly"],
+  },
+  {
+    slug: "alencon-vs-le-mans-comparatif-2027",
+    title: "Alençon ou Le Mans : où vivre entre Normandie et Maine en 2027 ?",
+    metaTitle: "Alençon ou Le Mans 2027 : loyers, notes, verdict",
+    metaDesc: "Alençon ou Le Mans ? T2 à 460 € contre 650 €, achat à 1 400 € contre 1 900 €/m², notes /10 : le comparatif chiffré des deux villes voisines.",
+    category: "comparaison",
+    emoji: "🏎️",
+    readMinutes: 6,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Alençon ou Le Mans : à égalité sur la note globale (5,7/10), mais pas pour les mêmes raisons. Alençon est bien moins chère (T2 à 460 € contre 650 €, achat à 1 400 € contre 1 900 €/m²) et mieux notée sur la sécurité (7,1 contre 5,3) ; Le Mans l'emporte sur les transports (6,1 contre 4,2), la culture (6,2 contre 5,1) et le télétravail (5,3 contre 3,8).\n\nLe Mans compte 145 182 habitants et Alençon 25 667 (recensement 2022) ; les deux villes sont séparées par une cinquantaine de kilomètres. Alençon perd des habitants, Le Mans en gagne. Les notes sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement à Alençon et au Mans ?",
+        body: "Alençon est environ 29 % moins chère à la location et 26 % à l'achat. T2 : 460 € à Alençon contre 650 € au Mans ; T3 : 620 € contre 870 € ; achat : 1 400 €/m² contre 1 900 €/m².\n\nLoyer T1 : Alençon 340 €, Le Mans 470 €. Loyer T2 : Alençon 460 €, Le Mans 650 €. Loyer T3 : Alençon 620 €, Le Mans 870 €. Achat au m² : Alençon 1 400 €, Le Mans 1 900 €. Note « coût de la vie » : Alençon 8,0, Le Mans 6,4 (10 = plus abordable).\n\nPar quartier, loyer d'un T2 — Alençon : Centre historique 490 €, Perseigne 440 €, Chapelle-Longuet 400 € ; Le Mans : Cité Plantagenêt 730 €, Quartier Sud 680 €, Pontlieue 620 €.",
+      },
+      {
+        heading: "Quelles sont les notes de Alençon et du Mans ?",
+        body: "Alençon devant sur la sécurité (7,1 contre 5,3), le coût de la vie (8,0 contre 6,4), la nature (5,7 contre 4,8) et les écoles (6,6 contre 6,2). Le Mans devant sur les transports (6,1 contre 4,2), le télétravail (5,3 contre 3,8) et la culture (6,2 contre 5,1). À égalité : la qualité de vie (5,5).\n\nNote globale : Alençon 5,7, Le Mans 5,7. Qualité de vie : 5,5 des deux côtés. Coût de la vie : Alençon 8,0, Le Mans 6,4. Sécurité : Alençon 7,1, Le Mans 5,3. Nature : Alençon 5,7, Le Mans 4,8. Culture : Alençon 5,1, Le Mans 6,2. Transports : Alençon 4,2, Le Mans 6,1. Télétravail : Alençon 3,8, Le Mans 5,3. Écoles : Alençon 6,6, Le Mans 6,2.",
+      },
+      {
+        heading: "Niveau de vie, âges et climat",
+        body: "Le Mans est plus aisé : niveau de vie médian de 21 180 € par an (environ 1 770 € par mois) contre 19 220 € par an (environ 1 600 € par mois) à Alençon, avec un taux de pauvreté de 22 % contre 28 % (Insee, Filosofi 2021).\n\nAlençon est la plus âgée (Insee, recensement 2022) : 29,7 % de 60 ans ou plus contre 27,6 % au Mans, et 37,3 % de 15-29 ans contre 38,3 %. Entre 2016 et 2022, la population évolue de −1,8 % à Alençon et de +1,5 % au Mans.\n\nSelon nos fiches climat, Alençon compte environ 1 700 heures de soleil par an, Le Mans 1 830.",
+      },
+      {
+        heading: "Quartiers et ambiance",
+        body: "À Alençon, le centre historique (basilique Notre-Dame, dentelle au point d'Alençon, savoir-faire inscrit à l'Unesco en 2010), Perseigne et Chapelle-Longuet composent une préfecture de l'Orne calme, aux portes du parc naturel régional Normandie-Maine. Au Mans, la Cité Plantagenêt (vieille ville, cathédrale Saint-Julien, enceinte gallo-romaine), le Quartier Sud et Pontlieue forment une agglomération de 145 000 habitants avec tramway, université et le circuit des 24 Heures.",
+      },
+      {
+        heading: "Le verdict : Alençon ou Le Mans ?",
+        body: "Alençon si le budget et la tranquillité priment : environ 190 € de moins par mois pour un T2, 500 € de moins au m² à l'achat, et une sécurité mieux notée, au prix d'un télétravail (3,8) et de transports (4,2) faibles. Le Mans si vous voulez une vraie ville, des transports, une offre culturelle et d'emploi plus large, avec un niveau de vie médian plus élevé (21 180 € contre 19 220 €) et une sécurité à surveiller par quartier.",
+      },
+      {
+        heading: "FAQ : Alençon ou Le Mans",
+        body: "**Quelle ville est la moins chère ?** Alençon : 460 € contre 650 € pour un T2, 1 400 € contre 1 900 €/m² à l'achat.\n\n**Quelle ville est la plus sûre ?** Alençon dans nos notes (7,1 contre 5,3 sur 10).\n\n**Où faire ses études ?** Le Mans, qui a une université et un guide dédié : étudiant au Mans.\n\n**Où prendre sa retraite ?** Alençon pour le budget et le calme ; voir aussi nos 10 choses à faire à Alençon.\n\n**Quelle ville est la plus dynamique ?** Le Mans, qui gagne des habitants (+1,5 % depuis 2016) quand Alençon en perd (−1,8 %).",
+      },
+    ],
+    relatedCities: ["alencon","le-mans","laval","angers","caen"],
+    relatedGuides: ["10-choses-a-faire-a-alencon-2026","10-choses-a-faire-a-le-mans-2026","etudiant-a-le-mans-2026","vivre-en-normandie-interieure-guide-2026","vivre-en-sarthe-maine-guide-2025","angers-vs-le-mans-comparatif-2027"],
+    tags: ["Alençon","Le Mans","comparatif villes","Orne","Sarthe","Normandie","alençon ou le mans"],
+  },
+  {
     slug: "poitiers-vs-limoges-comparatif-2027",
     title: "Poitiers ou Limoges : où vivre en Nouvelle-Aquitaine en 2027 ?",
     metaTitle: "Poitiers ou Limoges 2027 : loyers, notes, verdict",
@@ -33016,6 +33139,7 @@ export const GUIDES: Guide[] = [
     relatedGuides: [
       "vivre-en-normandie-guide-2026",
       "vivre-en-normandie-interieure-guide-2026",
+      "alencon-vs-le-mans-comparatif-2027",
     ],
     tags: ["10 choses à faire à Alençon", "activités Alençon 2026", "sorties Alençon", "que faire à Alençon", "Point d'Alençon dentelle UNESCO sainte Thérèse Bagnoles Suisse normande"],
   },
@@ -34322,6 +34446,7 @@ export const GUIDES: Guide[] = [
     relatedGuides: [
       "vivre-en-hauts-de-france-guide-2026",
       "vivre-en-ile-de-france-guide-2025",
+      "senlis-vs-chantilly-comparatif-2027",
     ],
     tags: ["10 choses à faire à Chantilly", "activités Chantilly 2026", "sorties Chantilly", "que faire à Chantilly", "château Condé Grandes Écuries hippodrome Le Nôtre crème Senlis"],
   },
@@ -39876,6 +40001,7 @@ export const GUIDES: Guide[] = [
       "acheter-a-le-mans-quel-quartier-budget-2026",
       "10-choses-a-faire-a-le-mans-2026",
       "etudiant-a-angers-2026",
+      "alencon-vs-le-mans-comparatif-2027",
     ],
     tags: ["étudiant Le Mans 2026", "étudier au Mans", "logement étudiant Le Mans", "budget étudiant Le Mans", "Le Mans Université acoustique ENSIM"],
   },
@@ -46649,6 +46775,7 @@ export const GUIDES: Guide[] = [
       "vivre-a-la-rochelle-2026",
       "retraite-france-guide",
       "retraite-soleil-meilleures-villes-france-2025",
+      "ile-de-re-vs-la-rochelle-comparatif-2027",
     ],
     tags: ["retraite île de Ré 2026", "retraite Charente-Maritime", "immobilier île de Ré retraité", "vivre à l'année île de Ré", "retraite insulaire"],
   },
@@ -47345,6 +47472,7 @@ export const GUIDES: Guide[] = [
       "10-choses-a-faire-a-la-rochelle-2026",
       "retraite-a-royan-2026",
       "retraite-a-ile-de-re-2026",
+      "ile-de-re-vs-la-rochelle-comparatif-2027",
     ],
     tags: ["retraite La Rochelle 2026", "prendre sa retraite à La Rochelle", "retraite Charente-Maritime", "retraite bord de mer Atlantique", "budget retraité La Rochelle"],
   },
@@ -75603,7 +75731,8 @@ export const GUIDES: Guide[] = [
       "10-choses-a-faire-a-chantilly-2026",
       "10-choses-a-faire-a-compiegne-2026",
       "10-choses-a-faire-a-beauvais-2026",
-      "10-choses-a-faire-a-soissons-2026"
+      "10-choses-a-faire-a-soissons-2026",
+      "senlis-vs-chantilly-comparatif-2027",
     ],
     tags: ["10 choses à faire à Senlis", "activités Senlis 2026", "que faire dans l'Oise", "sorties Hauts-de-France patrimoine", "cathédrale gothique rempart gallo-romain château royal"]
   },

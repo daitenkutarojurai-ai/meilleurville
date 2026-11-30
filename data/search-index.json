@@ -4617,6 +4617,21 @@
       "emoji": "🏎️"
     },
     {
+      "slug": "ile-de-re-vs-la-rochelle-comparatif-2027",
+      "title": "Île de Ré ou La Rochelle : où vivre en Charente-Maritime en 2027 ?",
+      "emoji": "⛵"
+    },
+    {
+      "slug": "senlis-vs-chantilly-comparatif-2027",
+      "title": "Senlis ou Chantilly : où vivre dans l'Oise en 2027 ?",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "alencon-vs-le-mans-comparatif-2027",
+      "title": "Alençon ou Le Mans : où vivre entre Normandie et Maine en 2027 ?",
+      "emoji": "🏎️"
+    },
+    {
       "slug": "poitiers-vs-limoges-comparatif-2027",
       "title": "Poitiers ou Limoges : où vivre en Nouvelle-Aquitaine en 2027 ?",
       "emoji": "🏛️"
@@ -12414,6 +12429,11 @@
       "count": 31
     },
     {
+      "slug": "comparatif-villes",
+      "label": "comparatif villes",
+      "count": 27
+    },
+    {
       "slug": "bretagne",
       "label": "Bretagne",
       "count": 26
@@ -12422,11 +12442,6 @@
       "slug": "lyon",
       "label": "Lyon",
       "count": 26
-    },
-    {
-      "slug": "comparatif-villes",
-      "label": "comparatif villes",
-      "count": 24
     },
     {
       "slug": "nantes",
@@ -12484,6 +12499,11 @@
       "count": 16
     },
     {
+      "slug": "la-rochelle",
+      "label": "La Rochelle",
+      "count": 16
+    },
+    {
       "slug": "retraite",
       "label": "retraite",
       "count": 16
@@ -12511,11 +12531,6 @@
     {
       "slug": "coworking",
       "label": "coworking",
-      "count": 15
-    },
-    {
-      "slug": "la-rochelle",
-      "label": "La Rochelle",
       "count": 15
     },
     {
@@ -12624,6 +12639,11 @@
       "count": 11
     },
     {
+      "slug": "normandie",
+      "label": "Normandie",
+      "count": 11
+    },
+    {
       "slug": "occitanie",
       "label": "Occitanie",
       "count": 11
@@ -12654,6 +12674,11 @@
       "count": 10
     },
     {
+      "slug": "le-mans",
+      "label": "Le Mans",
+      "count": 10
+    },
+    {
       "slug": "lifestyle",
       "label": "lifestyle",
       "count": 10
@@ -12666,11 +12691,6 @@
     {
       "slug": "loire",
       "label": "Loire",
-      "count": 10
-    },
-    {
-      "slug": "normandie",
-      "label": "Normandie",
       "count": 10
     },
     {
@@ -12741,11 +12761,6 @@
     {
       "slug": "grand-est",
       "label": "Grand Est",
-      "count": 9
-    },
-    {
-      "slug": "le-mans",
-      "label": "Le Mans",
       "count": 9
     },
     {
@@ -12914,6 +12929,11 @@
       "count": 7
     },
     {
+      "slug": "hauts-de-france",
+      "label": "Hauts-de-France",
+      "count": 7
+    },
+    {
       "slug": "logement",
       "label": "logement",
       "count": 7
@@ -12936,6 +12956,11 @@
     {
       "slug": "nice",
       "label": "Nice",
+      "count": 7
+    },
+    {
+      "slug": "nouvelle-aquitaine",
+      "label": "Nouvelle-Aquitaine",
       "count": 7
     },
     {
@@ -13014,11 +13039,6 @@
       "count": 6
     },
     {
-      "slug": "hauts-de-france",
-      "label": "Hauts-de-France",
-      "count": 6
-    },
-    {
       "slug": "ile-de-france",
       "label": "Île-de-France",
       "count": 6
@@ -13061,11 +13081,6 @@
     {
       "slug": "nancy",
       "label": "Nancy",
-      "count": 6
-    },
-    {
-      "slug": "nouvelle-aquitaine",
-      "label": "Nouvelle-Aquitaine",
       "count": 6
     },
     {
@@ -13121,6 +13136,11 @@
     {
       "slug": "bourgogne",
       "label": "Bourgogne",
+      "count": 5
+    },
+    {
+      "slug": "charente-maritime",
+      "label": "Charente-Maritime",
       "count": 5
     },
     {
@@ -13219,6 +13239,11 @@
       "count": 5
     },
     {
+      "slug": "sarthe",
+      "label": "Sarthe",
+      "count": 5
+    },
+    {
       "slug": "ski",
       "label": "ski",
       "count": 5
@@ -13276,11 +13301,6 @@
     {
       "slug": "cahors",
       "label": "Cahors",
-      "count": 4
-    },
-    {
-      "slug": "charente-maritime",
-      "label": "Charente-Maritime",
       "count": 4
     },
     {
@@ -13476,11 +13496,6 @@
     {
       "slug": "saint-etienne",
       "label": "Saint-Étienne",
-      "count": 4
-    },
-    {
-      "slug": "sarthe",
-      "label": "Sarthe",
       "count": 4
     },
     {
@@ -13741,6 +13756,11 @@
     {
       "slug": "hors-saison-val-de-loire",
       "label": "hors saison Val de Loire",
+      "count": 3
+    },
+    {
+      "slug": "ile-de-re",
+      "label": "Île de Ré",
       "count": 3
     },
     {

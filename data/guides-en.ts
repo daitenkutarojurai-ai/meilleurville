@@ -71202,6 +71202,46 @@ export const EN_GUIDES: EnGuide[] = [
     tags: ["Rouen","Le Havre","Normandy","city comparison","moving to France"],
   },
   {
+    slug: "ile-de-re-vs-la-rochelle-expat-comparison-2027",
+    title: "Île de Ré or La Rochelle: Which Should You Live In?",
+    metaTitle: "Île de Ré vs La Rochelle 2027: Rents, Scores, Verdict",
+    metaDesc: "Île de Ré or La Rochelle? Two-room rent €1,200 vs €820, buying €7,500 vs €4,200 per m², scores out of 10: a data-led comparison of the two Atlantic addresses.",
+    category: "city-guide",
+    emoji: "⛵",
+    readMinutes: 6,
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    intro: "Île de Ré or La Rochelle: the island scores higher overall (7.6 out of 10 against 7.2), with better marks for quality of life, safety and schools, but it is far more expensive: a two-room flat (T2) at €1,200 a month against €820, and €7,500 per m² to buy against €4,200. La Rochelle wins on transport (7.0 against 4.2) and, narrowly, on cost of living (4.6 against 3.7), both low scores.\n\nLa Rochelle has 79,961 residents; our Île de Ré profile covers a commune of 2,309 (INSEE 2022 census), so this compares a real coastal city with the part of the island we score, not all ten villages. Scores are from our city profiles (out of 10, 10 = best); rents are our own estimates.",
+    sections: [
+      {
+        heading: "How do housing costs compare on Île de Ré and in La Rochelle?",
+        body: "La Rochelle is about 32 percent cheaper to rent and 44 percent cheaper to buy. A T2 costs €1,200 a month on the island against €820 in La Rochelle; a three-room (T3) €1,650 against €1,100; buying €7,500 per m² against €4,200.\n\nStudio or one-room (T1): Île de Ré €820, La Rochelle €600. T2: Île de Ré €1,200, La Rochelle €820. T3: Île de Ré €1,650, La Rochelle €1,100. Purchase price per m²: Île de Ré €7,500, La Rochelle €4,200. Cost-of-living score: Île de Ré 3.7, La Rochelle 4.6 (10 = most affordable).\n\nBy neighbourhood, a T2 runs €1,250 in Saint-Martin-de-Ré, €1,200 in La Flotte and €1,100 in Ars-en-Ré, against €900 in the Vieux-Port and €780 in Les Minimes in La Rochelle.",
+      },
+      {
+        heading: "Which scores higher?",
+        body: "Île de Ré leads on overall score (7.6 against 7.2), quality of life (9.0 against 8.1), safety (8.6 against 6.5), nature (8.5 against 7.2), schools (8.7 against 7.4) and culture (7.8 against 6.9). La Rochelle leads on transport (7.0 against 4.2) and cost of living (4.6 against 3.7). Remote work is level at 8.8.\n\nOverall: Île de Ré 7.6, La Rochelle 7.2. Quality of life: 9.0 and 8.1. Cost of living: 3.7 and 4.6. Safety: 8.6 and 6.5. Nature: 8.5 and 7.2. Culture: 7.8 and 6.9. Transport: 4.2 and 7.0. Remote work: 8.8 on both. Schools: 8.7 and 7.4. In both places, cost of living is the weakest score.",
+      },
+      {
+        heading: "What about incomes, age and sunshine?",
+        body: "The island is wealthier: median standard of living €24,540 a year (about €2,050 a month) against €22,200 in La Rochelle (about €1,850), according to INSEE Filosofi 2021. La Rochelle's poverty rate is 18 percent.\n\nThe island is much older (INSEE 2022 census): 40.1 percent of residents are 60 or over against 30.0 percent in La Rochelle, and 18.9 percent are 15 to 29 against 36.4 percent. Between 2016 and 2022 the island's population grew 0.9 percent, La Rochelle's 5.6 percent.\n\nAccording to our climate profiles, the island gets about 2,350 hours of sun a year and La Rochelle 2,190.",
+      },
+      {
+        heading: "What is daily life like in each?",
+        body: "La Rochelle is a city of about 80,000: the Vieux-Port with its towers and arcades, Les Minimes with its large marina and nearby beaches, a station, a university, and a bike-friendly centre. On Île de Ré, Saint-Martin-de-Ré (Vauban's fortifications are UNESCO-listed since 2008), La Flotte and Ars-en-Ré are white-walled villages linked by cycle paths, reached by a bridge opened in 1988. The calm is real, but a large share of jobs and specialist services is on the mainland.",
+      },
+      {
+        heading: "Verdict: Île de Ré or La Rochelle?",
+        body: "La Rochelle if you work locally or commute to Paris part of the week, want a proper centre, public transport and a more reasonable budget (about €380 less a month for a T2 and €3,300 less per m² to buy). Île de Ré if you work remotely or are retired, put quality of life first and accept a price per m² 79 percent above La Rochelle's. Rent for a season on the island before buying.",
+      },
+      {
+        heading: "FAQ: Île de Ré or La Rochelle",
+        body: "**Which is cheaper?** La Rochelle: €820 against €1,200 for a T2, €4,200 against €7,500 per m² to buy.\n\n**Which is safer?** Île de Ré in our scores (8.6 against 6.5 out of 10).\n\n**Where should I retire?** The island for calm and safety if the budget allows, La Rochelle for services; see retiring in Île de Ré and retiring in La Rochelle.\n\n**Where should I raise children?** The island has the higher schools score (8.7 against 7.4), La Rochelle is larger and less isolated; see our family guide to La Rochelle.",
+      },
+    ],
+    relatedCities: ["ile-de-re","la-rochelle","rochefort","nantes","bordeaux"],
+    tags: ["Île de Ré","La Rochelle","Charente-Maritime","city comparison","moving to France"],
+  },
+  {
     slug: "pel-cel-per-saving-for-a-french-home-deposit-2026",
     title: "PEL, CEL and PER: using French savings plans for a home deposit",
     metaTitle: "PEL, CEL, PER: Saving for a French Home Deposit (2027)",

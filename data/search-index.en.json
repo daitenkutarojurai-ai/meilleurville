@@ -11717,6 +11717,11 @@
       "emoji": "⚓"
     },
     {
+      "slug": "ile-de-re-vs-la-rochelle-expat-comparison-2027",
+      "title": "Île de Ré or La Rochelle: Which Should You Live In?",
+      "emoji": "⛵"
+    },
+    {
       "slug": "pel-cel-per-saving-for-a-french-home-deposit-2026",
       "title": "PEL, CEL and PER: using French savings plans for a home deposit",
       "emoji": "💳"
@@ -11811,7 +11816,7 @@
     {
       "slug": "moving-to-france",
       "label": "moving to france",
-      "count": 336
+      "count": 337
     },
     {
       "slug": "single-parent-in-france",
@@ -12304,6 +12309,11 @@
       "count": 6
     },
     {
+      "slug": "la-rochelle",
+      "label": "la rochelle",
+      "count": 6
+    },
+    {
       "slug": "lorraine",
       "label": "lorraine",
       "count": 6
@@ -12369,11 +12379,6 @@
       "count": 5
     },
     {
-      "slug": "la-rochelle",
-      "label": "la rochelle",
-      "count": 5
-    },
-    {
       "slug": "le-mans",
       "label": "le mans",
       "count": 5
@@ -12394,6 +12399,11 @@
       "count": 5
     },
     {
+      "slug": "charente-maritime",
+      "label": "charente-maritime",
+      "count": 4
+    },
+    {
       "slug": "french-alps",
       "label": "french alps",
       "count": 4
@@ -12411,6 +12421,11 @@
     {
       "slug": "heatwave",
       "label": "heatwave",
+      "count": 4
+    },
+    {
+      "slug": "ile-de-re",
+      "label": "ile de re",
       "count": 4
     },
     {
@@ -12569,11 +12584,6 @@
       "count": 3
     },
     {
-      "slug": "charente-maritime",
-      "label": "charente-maritime",
-      "count": 3
-    },
-    {
       "slug": "cherbourg",
       "label": "cherbourg",
       "count": 3
@@ -12636,11 +12646,6 @@
     {
       "slug": "healthcare-france",
       "label": "healthcare france",
-      "count": 3
-    },
-    {
-      "slug": "ile-de-re",
-      "label": "ile de re",
       "count": 3
     },
     {
