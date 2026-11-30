@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-11-30 · routine 4/4 Rotation (lundi, EN utile)
+  - `npm run parity` : 0 route FR sans jumelle EN. Livré : 4 jumelles EN natives metz-vs-nancy, angers-vs-tours, dijon-vs-besancon, le-mans-vs-tours (`-expat-comparison-2027`) ; notes rendues, loyers, Insee 2022/Filosofi 2021, FAQ.
+  - Cibles : guides FR `*-vs-*` à traction (cibles § 4 : metz-vs-nancy 4 188 impr., angers-vs-tours 1 293, dijon-vs-besancon 1 080, le-mans-vs-tours 1 196). EN 1 652 guides.
+  - Suite : annecy-vs-chambery, toulouse-vs-bordeaux EN existent déjà ; FR le-mans-vs-tours dit « Centre-Val de Loire » pour Le Mans (erreur : Pays de la Loire) et 1 700 €/m² (rendu 1 900) → à corriger.
 - 2026-11-30 · routine 3/4 Contenu à demande prouvée (2ᵉ run) · 3 comparaisons A vs B
   - Livré : guides amboise-vs-tours, saint-flour-vs-aurillac, agde-vs-beziers (comparatif-2027 ; notes rendues, loyers, Insee, FAQ) ; +6 liens entrants (vivre-a-tours, vivre-a-beziers, 10 choses Amboise/Saint-Flour/Aurillac/Agde).
   - Cibles : « amboise ou tours », « saint-flour ou aurillac », « agde ou béziers » (WebSearch : aucun comparatif habitant dédié ; cibles § 5 : amboise 891, agde 960, saint-flour 607 impr.). FR 1 767 guides.

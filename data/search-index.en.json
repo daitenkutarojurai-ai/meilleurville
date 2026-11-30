@@ -11722,6 +11722,26 @@
       "emoji": "⛵"
     },
     {
+      "slug": "metz-vs-nancy-expat-comparison-2027",
+      "title": "Metz or Nancy: Which Lorraine City Should You Live In?",
+      "emoji": "🥨"
+    },
+    {
+      "slug": "angers-vs-tours-expat-comparison-2027",
+      "title": "Angers or Tours: Which Loire Valley City Should You Choose?",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "dijon-vs-besancon-expat-comparison-2027",
+      "title": "Dijon or Besançon: Which Should You Live In?",
+      "emoji": "🍷"
+    },
+    {
+      "slug": "le-mans-vs-tours-expat-comparison-2027",
+      "title": "Le Mans or Tours: Which Should You Live In?",
+      "emoji": "⚙️"
+    },
+    {
       "slug": "pel-cel-per-saving-for-a-french-home-deposit-2026",
       "title": "PEL, CEL and PER: using French savings plans for a home deposit",
       "emoji": "💳"
@@ -11816,7 +11836,7 @@
     {
       "slug": "moving-to-france",
       "label": "moving to france",
-      "count": 337
+      "count": 341
     },
     {
       "slug": "single-parent-in-france",
@@ -11874,14 +11894,14 @@
       "count": 92
     },
     {
-      "slug": "hauts-de-france",
-      "label": "hauts-de-france",
+      "slug": "grand-est",
+      "label": "grand est",
       "count": 84
     },
     {
-      "slug": "grand-est",
-      "label": "grand est",
-      "count": 83
+      "slug": "hauts-de-france",
+      "label": "hauts-de-france",
+      "count": 84
     },
     {
       "slug": "single-parent-holidays",
@@ -11916,7 +11936,7 @@
     {
       "slug": "pays-de-la-loire",
       "label": "pays de la loire",
-      "count": 64
+      "count": 65
     },
     {
       "slug": "brittany",
@@ -11981,12 +12001,12 @@
     {
       "slug": "burgundy",
       "label": "burgundy",
-      "count": 22
+      "count": 23
     },
     {
       "slug": "loire-valley",
       "label": "loire valley",
-      "count": 21
+      "count": 23
     },
     {
       "slug": "alsace",
@@ -12059,6 +12079,11 @@
       "count": 12
     },
     {
+      "slug": "tours",
+      "label": "tours",
+      "count": 12
+    },
+    {
       "slug": "train-holidays-with-children",
       "label": "train holidays with children",
       "count": 12
@@ -12071,6 +12096,11 @@
     {
       "slug": "auvergne",
       "label": "auvergne",
+      "count": 11
+    },
+    {
+      "slug": "dijon",
+      "label": "dijon",
       "count": 11
     },
     {
@@ -12094,11 +12124,6 @@
       "count": 10
     },
     {
-      "slug": "dijon",
-      "label": "dijon",
-      "count": 10
-    },
-    {
       "slug": "lifestyle",
       "label": "lifestyle",
       "count": 10
@@ -12116,11 +12141,6 @@
     {
       "slug": "toulouse",
       "label": "toulouse",
-      "count": 10
-    },
-    {
-      "slug": "tours",
-      "label": "tours",
       "count": 10
     },
     {
@@ -12189,6 +12209,16 @@
       "count": 8
     },
     {
+      "slug": "metz",
+      "label": "metz",
+      "count": 8
+    },
+    {
+      "slug": "nancy",
+      "label": "nancy",
+      "count": 8
+    },
+    {
       "slug": "normandie",
       "label": "normandie",
       "count": 8
@@ -12206,6 +12236,11 @@
     {
       "slug": "alps",
       "label": "alps",
+      "count": 7
+    },
+    {
+      "slug": "angers",
+      "label": "angers",
       "count": 7
     },
     {
@@ -12229,18 +12264,13 @@
       "count": 7
     },
     {
-      "slug": "metz",
-      "label": "metz",
+      "slug": "lorraine",
+      "label": "lorraine",
       "count": 7
     },
     {
       "slug": "montpellier",
       "label": "montpellier",
-      "count": 7
-    },
-    {
-      "slug": "nancy",
-      "label": "nancy",
       "count": 7
     },
     {
@@ -12279,11 +12309,6 @@
       "count": 6
     },
     {
-      "slug": "angers",
-      "label": "angers",
-      "count": 6
-    },
-    {
       "slug": "annecy",
       "label": "annecy",
       "count": 6
@@ -12294,8 +12319,18 @@
       "count": 6
     },
     {
+      "slug": "city-comparison",
+      "label": "city comparison",
+      "count": 6
+    },
+    {
       "slug": "clermont-ferrand",
       "label": "clermont ferrand",
+      "count": 6
+    },
+    {
+      "slug": "franche-comte",
+      "label": "franche-comte",
       "count": 6
     },
     {
@@ -12314,8 +12349,8 @@
       "count": 6
     },
     {
-      "slug": "lorraine",
-      "label": "lorraine",
+      "slug": "le-mans",
+      "label": "le mans",
       "count": 6
     },
     {
@@ -12369,18 +12404,8 @@
       "count": 5
     },
     {
-      "slug": "franche-comte",
-      "label": "franche-comte",
-      "count": 5
-    },
-    {
       "slug": "guadeloupe",
       "label": "guadeloupe",
-      "count": 5
-    },
-    {
-      "slug": "le-mans",
-      "label": "le mans",
       "count": 5
     },
     {
@@ -12531,6 +12556,11 @@
     {
       "slug": "bayonne",
       "label": "bayonne",
+      "count": 3
+    },
+    {
+      "slug": "besancon",
+      "label": "besancon",
       "count": 3
     },
     {
