@@ -1,4 +1,9 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-11-30 · routine 2/4 Croissance SEO · chantier B (fiche ville « vivre à X / avis »), Concarneau, Laon, Granville, Carcassonne, Bordeaux
+  - `lib/city-local-facts.ts` : 3 faits recoupés (2 sources chacun) par ville → bloc « Ce qui distingue X » + réponse FAQ « Fait-il bon vivre à X ? » (JSON-LD FAQPage), FR + EN. Villes couvertes : 10 → 15.
+  - Faits : Ville Close/Mérimée 1899, Filets Bleus 1905, station marine 1859 · 7 km de remparts, cathédrale 1155-1235, fin du Poma 27/08/2016 · carnaval Unesco 2016, Chausey, villa Dior · Cité Unesco 1997, bastide Saint-Louis, canal du Midi 1996 · port de la Lune 28/06/2007, tram APS 21/12/2003, LGV 2 h 04 depuis 2017.
+  - Cibles (cibles § 5) : concarneau 1 194 impr., laon 958, granville 763, carcassonne 645, bordeaux 1 704. Chiffres non tranchés (nombre de tours, de bœufs, 1810 ha) écartés.
+  - Suite : saint-flour, limoges, angers, senlis, agde.
 - 2026-11-30 · routine contenu · 4 guides (3 comparatifs A vs B FR + 1 jumelle EN)
   - Livré : guides ile-de-re-vs-la-rochelle, senlis-vs-chantilly, alencon-vs-le-mans (-comparatif-2027, FR) + ile-de-re-vs-la-rochelle-expat-comparison-2027 (EN) ; notes rendues, loyers, Insee, FAQ ; +6 liens entrants.
   - Cibles : villes à traction cibles § 5 (ile-de-re 73 clics, senlis, alençon) sans comparatif dédié. Compteurs mesurés : FR 1 764 guides, EN 1 648 (search-index).

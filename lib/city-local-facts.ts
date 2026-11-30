@@ -199,6 +199,96 @@ export const CITY_LOCAL_FACTS: Record<string, CityLocalFact[]> = {
       source: "Ville de Cannes, Chemins de mémoire (ministère des Armées)",
     },
   ],
+  // 2026-11-30 — /villes/concarneau : 1 194 impressions, 21 clics (cibles.md § 5).
+  concarneau: [
+    {
+      fr: "La Ville Close, vieille ville fortifiée sur un îlot d'environ 350 m de long au milieu du port, se rejoint à pied par un pont ; ses remparts, repris par Vauban au XVIIe siècle, sont classés monument historique depuis 1899.",
+      en: "The Ville Close, the walled old town on an islet about 350 m long in the middle of the harbour, is reached on foot by a bridge; its ramparts, reworked by Vauban in the 17th century, have been a listed monument since 1899.",
+      source: "Ministère de la Culture (base Mérimée), Tourisme Bretagne",
+    },
+    {
+      fr: "Le festival des Filets Bleus, né en 1905 pour venir en aide aux familles de pêcheurs pendant la crise de la sardine, est présenté comme le plus ancien festival de Bretagne ; il se tient chaque mois d'août sur le port.",
+      en: "The Filets Bleus festival, founded in 1905 to support fishing families during the sardine crisis, is billed as Brittany's oldest festival; it takes over the harbour every August.",
+      source: "Tourisme Bretagne, Festival des Filets Bleus",
+    },
+    {
+      fr: "La station de biologie marine, fondée en 1859 par Victor Coste, professeur au Collège de France, est la plus ancienne encore en activité ; elle se visite par son aquarium, le Marinarium.",
+      en: "The marine biology station, founded in 1859 by Victor Coste, a professor at the Collège de France, is the oldest still in operation; its aquarium, the Marinarium, is open to visitors.",
+      source: "Muséum national d'Histoire naturelle, Patrimoine de Bretagne",
+    },
+  ],
+  // 2026-11-30 — /villes/laon : 958 impressions, 21 clics.
+  laon: [
+    {
+      fr: "La ville haute est perchée sur une butte d'une centaine de mètres au-dessus de la plaine picarde, encore ceinte d'environ 7 km de remparts, en grande partie du XIIIe siècle : on vit entre une ville haute historique et une ville basse autour de la gare.",
+      en: "The upper town sits on a hill about a hundred metres above the Picardy plain, still ringed by some 7 km of ramparts, mostly 13th-century: daily life splits between a historic upper town and a lower town around the station.",
+      source: "Encyclopædia Universalis, Aisne Tourisme",
+    },
+    {
+      fr: "La cathédrale Notre-Dame, commencée vers 1155 et achevée vers 1235, est l'un des premiers grands édifices gothiques de France ; des bœufs sculptés grandeur nature, hommage aux attelages qui ont monté la pierre, veillent en haut de ses tours.",
+      en: "Notre-Dame cathedral, begun around 1155 and finished around 1235, is one of France's first great Gothic buildings; life-size carved oxen, a tribute to the teams that hauled the stone uphill, stand at the top of its towers.",
+      source: "Ministère de la Culture, Columbia University (Mapping Gothic France)",
+    },
+    {
+      fr: "Le Poma 2000, mini-métro à câble qui reliait la gare à la ville haute depuis 1989, a cessé de rouler le 27 août 2016, faute de financer son entretien : la montée se fait depuis en bus, en voiture ou à pied par les escaliers.",
+      en: "The Poma 2000, a cable-hauled mini-metro linking the station to the upper town since 1989, stopped running on 27 August 2016 because its upkeep could not be funded: the climb is now by bus, car or on foot up the steps.",
+      source: "Assemblée nationale (questions écrites), remontees-mecaniques.net",
+    },
+  ],
+  // 2026-11-30 — /villes/granville : 763 impressions, 21 clics.
+  granville: [
+    {
+      fr: "Le carnaval de Granville, dont les traces remontent au XVIIe siècle, est inscrit depuis 2016 au patrimoine culturel immatériel de l'humanité par l'Unesco ; il réunit chaque février près de 150 000 personnes.",
+      en: "The Granville carnival, traced back to the 17th century, has been on UNESCO's Intangible Cultural Heritage list since 2016 and draws close to 150,000 people every February.",
+      source: "Ministère de la Culture, Unesco",
+    },
+    {
+      fr: "Les îles Chausey, à une quinzaine de kilomètres au large, font partie de la commune : seule la Grande Île est habitée, et des vedettes la desservent depuis le port de Granville, quotidiennement l'été.",
+      en: "The Chausey Islands, about fifteen kilometres offshore, belong to the commune: only Grande Île is inhabited, and boats serve it from Granville harbour, daily in summer.",
+      source: "Office de tourisme Granville Terre et Mer, DREAL Normandie",
+    },
+    {
+      fr: "Christian Dior a grandi à la villa Les Rhumbs, sur la falaise ; la maison et son jardin, propriété de la Ville, abritent depuis 1997 le musée Christian Dior, ouvert d'avril à novembre.",
+      en: "Christian Dior grew up at the Villa Les Rhumbs, on the clifftop; the house and its garden, owned by the town, have housed the Christian Dior museum since 1997, open from April to November.",
+      source: "Musée Christian Dior, Normandie Tourisme",
+    },
+  ],
+  // 2026-11-30 — /villes/carcassonne : 645 impressions, 21 clics.
+  carcassonne: [
+    {
+      fr: "La Cité, ville fortifiée à double enceinte restaurée par Viollet-le-Duc de 1853 à 1879, est inscrite au patrimoine mondial de l'Unesco depuis 1997.",
+      en: "La Cité, the double-walled fortified town restored by Viollet-le-Duc from 1853 to 1879, has been a UNESCO World Heritage Site since 1997.",
+      source: "Unesco, Office de tourisme de Carcassonne",
+    },
+    {
+      fr: "Les habitants vivent surtout dans la ville basse, la bastide Saint-Louis, bâtie au XIIIe siècle de l'autre côté de l'Aude sur un plan en damier autour de la place Carnot, où se tient le marché.",
+      en: "Most residents live in the lower town, the Bastide Saint-Louis, laid out in the 13th century across the Aude on a grid plan around Place Carnot, home of the market.",
+      source: "Office de tourisme de Carcassonne, Aude Tourisme",
+    },
+    {
+      fr: "Le canal du Midi, détourné par Carcassonne en 1810, longe la ville basse ; il est lui aussi inscrit à l'Unesco, depuis le 7 décembre 1996, ce qui donne à la ville deux biens du patrimoine mondial.",
+      en: "The Canal du Midi, rerouted through Carcassonne in 1810, runs past the lower town; it too has been on the UNESCO list since 7 December 1996, giving the city two World Heritage properties.",
+      source: "Unesco, Office de tourisme de Carcassonne",
+    },
+  ],
+  // 2026-11-30 — /villes/bordeaux : 1 704 impressions, 20 clics.
+  bordeaux: [
+    {
+      fr: "« Bordeaux, port de la Lune » est inscrit au patrimoine mondial de l'Unesco depuis le 28 juin 2007 : 1 731 hectares, l'un des plus vastes ensembles urbains classés, soit près de la moitié de la ville.",
+      en: "\"Bordeaux, Port of the Moon\" has been a UNESCO World Heritage Site since 28 June 2007: 1,731 hectares, one of the largest listed urban areas, close to half the city.",
+      source: "Unesco, Ville de Bordeaux",
+    },
+    {
+      fr: "Le tramway, ouvert le 21 décembre 2003, est le premier au monde à rouler sans caténaire dans le centre historique grâce à l'alimentation par le sol (APS) d'Alstom.",
+      en: "The tram, opened on 21 December 2003, was the world's first to run without overhead wires through a historic centre, using Alstom's ground-level power supply (APS).",
+      source: "Bordeaux Métropole, Alstom",
+    },
+    {
+      fr: "Depuis l'ouverture de la LGV Sud Europe Atlantique le 2 juillet 2017, Paris n'est plus qu'à environ 2 h 04 en TGV direct, contre 3 h 14 auparavant.",
+      en: "Since the Sud Europe Atlantique high-speed line opened on 2 July 2017, Paris is about 2 h 04 away by direct TGV, down from 3 h 14.",
+      source: "Région Nouvelle-Aquitaine, Assemblée nationale",
+    },
+  ],
 };
 
 export function cityLocalFacts(slug: string): CityLocalFact[] {
