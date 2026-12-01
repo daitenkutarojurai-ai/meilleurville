@@ -1,26 +1,29 @@
 {
-  "_doc": "Reels faits à la main (projet Remotion ~/mavilleideale-reels), publiés en Reels Facebook + Instagram par .github/workflows/reels-publish.yml à 18h (Paris) le jour dit. Le MP4 est un asset de la release GitHub « reels-assets ». Jours libres : mardi, jeudi, samedi (lun/mer/ven/dim = shorts-publish). YouTube reste programmé à la main depuis Studio.",
+  "_doc": "Reels faits à la main (projet Remotion ~/mavilleideale-reels), publiés en Reels Facebook + Instagram par .github/workflows/reels-publish.yml à 18h (Paris) le jour dit. Le MP4 est un asset de la release GitHub « reels-assets ». Jours libres : mardi, jeudi, samedi (lun/mer/ven/dim = shorts-publish). YouTube est programmé à la même heure depuis Studio (champ youtube = id du Short).",
   "reels": [
     {
       "date": "2026-12-03",
       "file": "2026-12-03-paris-vs-marseille.mp4",
       "title": "Paris vs Marseille (jeu de baston pixel art)",
       "link": "https://www.mavilleideale.fr/",
-      "caption": "Paris 🆚 Marseille : on a laissé les chiffres trancher. 6 rounds, 6 critères, notes sur 10 🗼🐟\n\nParis gagne aux points (5,1 contre 3,8)… sauf que 348 villes font mieux que Paris. La n°1 ? Obernai, 11 500 habitants, 8,4/10.\n\nTeam Paris ou team Marseille ? Dis-le en commentaire 👇\nTa ville est notée sur mavilleideale.fr (593 villes).\n\n#paris #marseille #parisvsmarseille #obernai #alsace #villesdefrance #demenagement #qualitedevie #classement #pixelart"
+      "caption": "Paris 🆚 Marseille : on a laissé les chiffres trancher. 6 rounds, 6 critères, notes sur 10 🗼🐟\n\nParis gagne aux points (5,1 contre 3,8)… sauf que 348 villes font mieux que Paris. La n°1 ? Obernai, 11 500 habitants, 8,4/10.\n\nTeam Paris ou team Marseille ? Dis-le en commentaire 👇\nTa ville est notée sur mavilleideale.fr (593 villes).\n\n#paris #marseille #parisvsmarseille #obernai #alsace #villesdefrance #demenagement #qualitedevie #classement #pixelart",
+      "youtube": "b_ghtLQ73D0"
     },
     {
       "date": "2026-12-05",
       "file": "2026-12-05-presidentielle-2027-villes.mp4",
       "title": "Présidentielle 2027 : le pays contre ses villes (émission TV pixel art)",
       "link": "https://www.mavilleideale.fr/presidentielle-2027",
-      "caption": "Présidentielle 2027 : le pays contre ses villes 🗳️\n\nL'extrême droite est à 40 % dans les sondages nationaux. Mais projetés sur le vote 2022 de 593 villes, ces sondages placent la gauche en tête dans 328 villes, l'extrême droite dans 262. Dans les villes de plus de 100 000 habitants : 36 sur 42 à gauche. Marseille ? 1,3 point d'écart.\n\n⚠️ Projection mécanique, par famille politique (pas par candidat), moyenne de 6 sondages au 16/10/2026. Pas un pronostic.\n\nEt ta ville, elle est de quelle couleur ? Dis-le en commentaire 👇\nLa projection de ta ville : mavilleideale.fr\n\n#presidentielle2027 #election2027 #politique #france #villes #carte #pixelart"
+      "caption": "Présidentielle 2027 : le pays contre ses villes 🗳️\n\nL'extrême droite est à 40 % dans les sondages nationaux. Mais projetés sur le vote 2022 de 593 villes, ces sondages placent la gauche en tête dans 328 villes, l'extrême droite dans 262. Dans les villes de plus de 100 000 habitants : 36 sur 42 à gauche. Marseille ? 1,3 point d'écart.\n\n⚠️ Projection mécanique, par famille politique (pas par candidat), moyenne de 6 sondages au 16/10/2026. Pas un pronostic.\n\nEt ta ville, elle est de quelle couleur ? Dis-le en commentaire 👇\nLa projection de ta ville : mavilleideale.fr\n\n#presidentielle2027 #election2027 #politique #france #villes #carte #pixelart",
+      "youtube": "PKmMwI8r6-Q"
     },
     {
       "date": "2026-12-10",
       "file": "2026-12-10-toulouse-vs-bordeaux.mp4",
       "title": "Toulouse vs Bordeaux : chocolatine ou pain au chocolat ? (RPG pixel art)",
       "link": "https://www.mavilleideale.fr/comparer/bordeaux-vs-toulouse",
-      "caption": "Chocolatine ou pain au chocolat ? Avant de trancher, Toulouse affronte Bordeaux 🥐⚔️\n\nSoleil, loyer, sécurité, écoles, qualité de vie, nature… Bordeaux gagne d'un cheveu : 6,9 contre 6,6 sur 10.\n\nMais le vrai combat, c'est le nom. Chocolatine ou pain au chocolat ? Vote en commentaire 👇\nCompare ta ville sur mavilleideale.fr\n\n#toulouse #bordeaux #chocolatine #painauchocolat #sudouest #garonne #villesdefrance #pixelart"
+      "caption": "Chocolatine ou pain au chocolat ? Avant de trancher, Toulouse affronte Bordeaux 🥐⚔️\n\nSoleil, loyer, sécurité, écoles, qualité de vie, nature… Bordeaux gagne d'un cheveu : 6,9 contre 6,6 sur 10.\n\nMais le vrai combat, c'est le nom. Chocolatine ou pain au chocolat ? Vote en commentaire 👇\nCompare ta ville sur mavilleideale.fr\n\n#toulouse #bordeaux #chocolatine #painauchocolat #sudouest #garonne #villesdefrance #pixelart",
+      "youtube": "HqvXKzSk1jE"
     }
   ]
 }
