@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-01 · routine 3/4 Contenu à demande prouvée · 3 comparaisons A vs B
+  - Livré : guides montlucon-vs-gueret, boulogne-sur-mer-vs-dunkerque, ales-vs-nimes (comparatif-2027 ; notes rendues, loyers, Insee, FAQ) ; +7 liens entrants (10 choses ×6, vivre-a-nimes).
+  - Cibles : « montluçon ou guéret », « boulogne-sur-mer ou dunkerque », « alès ou nîmes » (WebSearch : aucun comparatif dédié ; cibles § 5 : montluçon 841, guéret 878, narbonne 1 520 impr.). FR 1 772 guides.
+  - Suite : classements « ville moyenne », ZRR 2026, « où vivre en Loire-Atlantique » ; dinan/saint-malo, perigueux, bayeux.
 - 2026-11-30 · routine 4/4 Rotation (lundi, EN utile)
   - `npm run parity` : 0 route FR sans jumelle EN. Livré : 4 jumelles EN natives metz-vs-nancy, angers-vs-tours, dijon-vs-besancon, le-mans-vs-tours (`-expat-comparison-2027`) ; notes rendues, loyers, Insee 2022/Filosofi 2021, FAQ.
   - Cibles : guides FR `*-vs-*` à traction (cibles § 4 : metz-vs-nancy 4 188 impr., angers-vs-tours 1 293, dijon-vs-besancon 1 080, le-mans-vs-tours 1 196). EN 1 652 guides.

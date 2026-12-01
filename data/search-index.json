@@ -4647,6 +4647,21 @@
       "emoji": "🏖️"
     },
     {
+      "slug": "montlucon-vs-gueret-comparatif-2027",
+      "title": "Montluçon ou Guéret : où vivre au cœur de la France en 2027 ?",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "boulogne-sur-mer-vs-dunkerque-comparatif-2027",
+      "title": "Boulogne-sur-Mer ou Dunkerque : quel port du Nord choisir en 2027 ?",
+      "emoji": "⚓"
+    },
+    {
+      "slug": "ales-vs-nimes-comparatif-2027",
+      "title": "Alès ou Nîmes : où vivre dans le Gard en 2027 ?",
+      "emoji": "🏟️"
+    },
+    {
       "slug": "grenoble-vs-annecy-comparatif-2027",
       "title": "Grenoble ou Annecy : où vivre dans les Alpes en 2027 ?",
       "emoji": "🏔️"
@@ -12444,14 +12459,14 @@
       "count": 36
     },
     {
+      "slug": "comparatif-villes",
+      "label": "comparatif villes",
+      "count": 35
+    },
+    {
       "slug": "famille-monoparentale-ile-de-france",
       "label": "famille monoparentale Île-de-France",
       "count": 34
-    },
-    {
-      "slug": "comparatif-villes",
-      "label": "comparatif villes",
-      "count": 32
     },
     {
       "slug": "bordeaux",
@@ -12624,6 +12639,11 @@
       "count": 13
     },
     {
+      "slug": "occitanie",
+      "label": "Occitanie",
+      "count": 13
+    },
+    {
       "slug": "budget",
       "label": "budget",
       "count": 12
@@ -12641,11 +12661,6 @@
     {
       "slug": "mer",
       "label": "mer",
-      "count": 12
-    },
-    {
-      "slug": "occitanie",
-      "label": "Occitanie",
       "count": 12
     },
     {
@@ -12869,6 +12884,11 @@
       "count": 8
     },
     {
+      "slug": "hauts-de-france",
+      "label": "Hauts-de-France",
+      "count": 8
+    },
+    {
       "slug": "loyers",
       "label": "loyers",
       "count": 8
@@ -12956,11 +12976,6 @@
     {
       "slug": "haute-savoie",
       "label": "Haute-Savoie",
-      "count": 7
-    },
-    {
-      "slug": "hauts-de-france",
-      "label": "Hauts-de-France",
       "count": 7
     },
     {
@@ -13154,6 +13169,11 @@
       "count": 5
     },
     {
+      "slug": "auvergne-rhone-alpes",
+      "label": "Auvergne-Rhône-Alpes",
+      "count": 5
+    },
+    {
       "slug": "bord-de-mer",
       "label": "bord de mer",
       "count": 5
@@ -13239,6 +13259,16 @@
       "count": 5
     },
     {
+      "slug": "nimes",
+      "label": "Nîmes",
+      "count": 5
+    },
+    {
+      "slug": "nord",
+      "label": "Nord",
+      "count": 5
+    },
+    {
       "slug": "perigueux",
       "label": "Périgueux",
       "count": 5
@@ -13321,11 +13351,6 @@
     {
       "slug": "apl",
       "label": "APL",
-      "count": 4
-    },
-    {
-      "slug": "auvergne-rhone-alpes",
-      "label": "Auvergne-Rhône-Alpes",
       "count": 4
     },
     {
@@ -13461,16 +13486,6 @@
     {
       "slug": "narbonne",
       "label": "Narbonne",
-      "count": 4
-    },
-    {
-      "slug": "nimes",
-      "label": "Nîmes",
-      "count": 4
-    },
-    {
-      "slug": "nord",
-      "label": "Nord",
       "count": 4
     },
     {
@@ -13766,6 +13781,11 @@
     {
       "slug": "frontaliers-suisse",
       "label": "frontaliers Suisse",
+      "count": 3
+    },
+    {
+      "slug": "gard",
+      "label": "Gard",
       "count": 3
     },
     {
