@@ -118,3 +118,6 @@
   - Livré : guides aix-les-bains-vs-annecy-comparatif-2027 (« vivre à aix-les-bains ou annecy », 178 impr., pos. 25), savoie-vs-haute-savoie-comparatif-2027 (90 impr., pos. 6,6 ; moyennes simples des villes de nos fiches), vivre-en-loire-atlantique-guide-2027 (« où vivre en loire-atlantique » 105 + 99 impr., pos. 34-37) ; notes rendues, loyers, Insee, FAQ ; +8 liens entrants.
   - Compteur FR mesuré : 1735 guides. Pas de jumelle EN : metz-nancy-living-guide-2026 couvre déjà le sujet.
   - Suite : jumelles EN seulement si traction ; paires restantes de cibles.md § 6 : peu (la plupart existent déjà).
+- 2026-12-01 · routine contenu · 2 comparaisons FR + 1 jumelle EN
+  - Livré : guides grenoble-vs-annecy, nancy-vs-strasbourg (FR, -comparatif-2027) et annecy-vs-chambery-expat-comparison-2027 (EN, jumelle d'une page FR à 1 448 impr.) ; notes rendues, loyers, Insee, FAQ ; +4 liens entrants.
+  - Mesuré : FR 1 769 guides, EN 1 653 (search-index). Suite : lyon vs saint-étienne, avignon vs nîmes, jumelles EN de toulouse-bordeaux/aix-marseille déjà faites.

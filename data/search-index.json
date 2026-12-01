@@ -4647,6 +4647,16 @@
       "emoji": "🏖️"
     },
     {
+      "slug": "grenoble-vs-annecy-comparatif-2027",
+      "title": "Grenoble ou Annecy : où vivre dans les Alpes en 2027 ?",
+      "emoji": "🏔️"
+    },
+    {
+      "slug": "nancy-vs-strasbourg-comparatif-2027",
+      "title": "Nancy ou Strasbourg : où vivre dans le Grand Est en 2027 ?",
+      "emoji": "🏛️"
+    },
+    {
       "slug": "poitiers-vs-limoges-comparatif-2027",
       "title": "Poitiers ou Limoges : où vivre en Nouvelle-Aquitaine en 2027 ?",
       "emoji": "🏛️"
@@ -12439,14 +12449,14 @@
       "count": 34
     },
     {
+      "slug": "comparatif-villes",
+      "label": "comparatif villes",
+      "count": 32
+    },
+    {
       "slug": "bordeaux",
       "label": "Bordeaux",
       "count": 31
-    },
-    {
-      "slug": "comparatif-villes",
-      "label": "comparatif villes",
-      "count": 30
     },
     {
       "slug": "bretagne",
@@ -12509,6 +12519,16 @@
       "count": 19
     },
     {
+      "slug": "strasbourg",
+      "label": "Strasbourg",
+      "count": 17
+    },
+    {
+      "slug": "annecy",
+      "label": "Annecy",
+      "count": 16
+    },
+    {
       "slug": "famille-monoparentale-grand-est",
       "label": "famille monoparentale Grand Est",
       "count": 16
@@ -12522,16 +12542,6 @@
       "slug": "retraite",
       "label": "retraite",
       "count": 16
-    },
-    {
-      "slug": "strasbourg",
-      "label": "Strasbourg",
-      "count": 16
-    },
-    {
-      "slug": "annecy",
-      "label": "Annecy",
-      "count": 15
     },
     {
       "slug": "atlantique",
@@ -12579,6 +12589,11 @@
       "count": 14
     },
     {
+      "slug": "grenoble",
+      "label": "Grenoble",
+      "count": 14
+    },
+    {
       "slug": "paris",
       "label": "Paris",
       "count": 14
@@ -12591,11 +12606,6 @@
     {
       "slug": "famille-monoparentale-pays-de-la-loire",
       "label": "famille monoparentale Pays de la Loire",
-      "count": 13
-    },
-    {
-      "slug": "grenoble",
-      "label": "Grenoble",
       "count": 13
     },
     {
@@ -12689,6 +12699,11 @@
       "count": 10
     },
     {
+      "slug": "grand-est",
+      "label": "Grand Est",
+      "count": 10
+    },
+    {
       "slug": "le-mans",
       "label": "Le Mans",
       "count": 10
@@ -12776,11 +12791,6 @@
     {
       "slug": "frontalier",
       "label": "frontalier",
-      "count": 9
-    },
-    {
-      "slug": "grand-est",
-      "label": "Grand Est",
       "count": 9
     },
     {
@@ -12944,6 +12954,11 @@
       "count": 7
     },
     {
+      "slug": "haute-savoie",
+      "label": "Haute-Savoie",
+      "count": 7
+    },
+    {
       "slug": "hauts-de-france",
       "label": "Hauts-de-France",
       "count": 7
@@ -12966,6 +12981,11 @@
     {
       "slug": "mulhouse",
       "label": "Mulhouse",
+      "count": 7
+    },
+    {
+      "slug": "nancy",
+      "label": "Nancy",
       "count": 7
     },
     {
@@ -13049,11 +13069,6 @@
       "count": 6
     },
     {
-      "slug": "haute-savoie",
-      "label": "Haute-Savoie",
-      "count": 6
-    },
-    {
       "slug": "ile-de-france",
       "label": "Île-de-France",
       "count": 6
@@ -13091,11 +13106,6 @@
     {
       "slug": "monoparental-metropole-de-lyon",
       "label": "monoparental métropole de Lyon",
-      "count": 6
-    },
-    {
-      "slug": "nancy",
-      "label": "Nancy",
       "count": 6
     },
     {
@@ -13311,6 +13321,11 @@
     {
       "slug": "apl",
       "label": "APL",
+      "count": 4
+    },
+    {
+      "slug": "auvergne-rhone-alpes",
+      "label": "Auvergne-Rhône-Alpes",
       "count": 4
     },
     {
@@ -13624,13 +13639,13 @@
       "count": 3
     },
     {
-      "slug": "auvergne-rhone-alpes",
-      "label": "Auvergne-Rhône-Alpes",
+      "slug": "banlieue",
+      "label": "banlieue",
       "count": 3
     },
     {
-      "slug": "banlieue",
-      "label": "banlieue",
+      "slug": "bas-rhin",
+      "label": "Bas-Rhin",
       "count": 3
     },
     {
@@ -13791,6 +13806,11 @@
     {
       "slug": "investissement-immobilier",
       "label": "investissement immobilier",
+      "count": 3
+    },
+    {
+      "slug": "isere",
+      "label": "Isère",
       "count": 3
     },
     {

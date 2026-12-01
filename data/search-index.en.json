@@ -11742,6 +11742,11 @@
       "emoji": "⚙️"
     },
     {
+      "slug": "annecy-vs-chambery-expat-comparison-2027",
+      "title": "Annecy or Chambéry: Which Should You Live In?",
+      "emoji": "🏔️"
+    },
+    {
       "slug": "pel-cel-per-saving-for-a-french-home-deposit-2026",
       "title": "PEL, CEL and PER: using French savings plans for a home deposit",
       "emoji": "💳"
@@ -11836,7 +11841,7 @@
     {
       "slug": "moving-to-france",
       "label": "moving to france",
-      "count": 341
+      "count": 342
     },
     {
       "slug": "single-parent-in-france",
@@ -12104,6 +12109,11 @@
       "count": 11
     },
     {
+      "slug": "savoie",
+      "label": "savoie",
+      "count": 11
+    },
+    {
       "slug": "buying-property",
       "label": "buying property",
       "count": 10
@@ -12131,11 +12141,6 @@
     {
       "slug": "nantes",
       "label": "nantes",
-      "count": 10
-    },
-    {
-      "slug": "savoie",
-      "label": "savoie",
       "count": 10
     },
     {
@@ -12244,6 +12249,11 @@
       "count": 7
     },
     {
+      "slug": "annecy",
+      "label": "annecy",
+      "count": 7
+    },
+    {
       "slug": "caen",
       "label": "caen",
       "count": 7
@@ -12251,6 +12261,11 @@
     {
       "slug": "car-free-holidays-france",
       "label": "car-free holidays france",
+      "count": 7
+    },
+    {
+      "slug": "city-comparison",
+      "label": "city comparison",
       "count": 7
     },
     {
@@ -12309,18 +12324,8 @@
       "count": 6
     },
     {
-      "slug": "annecy",
-      "label": "annecy",
-      "count": 6
-    },
-    {
       "slug": "brest",
       "label": "brest",
-      "count": 6
-    },
-    {
-      "slug": "city-comparison",
-      "label": "city comparison",
       "count": 6
     },
     {
@@ -12424,6 +12429,11 @@
       "count": 5
     },
     {
+      "slug": "chambery",
+      "label": "chambery",
+      "count": 4
+    },
+    {
       "slug": "charente-maritime",
       "label": "charente-maritime",
       "count": 4
@@ -12436,6 +12446,11 @@
     {
       "slug": "french-guiana",
       "label": "french guiana",
+      "count": 4
+    },
+    {
+      "slug": "haute-savoie",
+      "label": "haute-savoie",
       "count": 4
     },
     {
@@ -12609,11 +12624,6 @@
       "count": 3
     },
     {
-      "slug": "chambery",
-      "label": "chambery",
-      "count": 3
-    },
-    {
       "slug": "cherbourg",
       "label": "cherbourg",
       "count": 3
@@ -12666,11 +12676,6 @@
     {
       "slug": "french-property-market",
       "label": "French property market",
-      "count": 3
-    },
-    {
-      "slug": "haute-savoie",
-      "label": "haute-savoie",
       "count": 3
     },
     {
