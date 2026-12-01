@@ -1,0 +1,89 @@
+# Publication des reels faits à la main (projet Remotion ~/mavilleideale-reels) en Reels Facebook + Instagram.
+# Calendrier : social/reels-schedule.json ; vidéos : assets de la release GitHub « reels-assets ».
+# Les jours libres du calendrier automatique (shorts-publish = lun/mer/ven/dim) : mardi, jeudi, samedi à 18h Paris.
+# Réutilise scripts/shorts-publish.ts (mêmes secrets, même envoi direct). Manuel : check / dry-run / publish.
+name: reels-publish
+
+on:
+  schedule:
+    # 17h00 UTC = 18h à Paris l'hiver.
+    - cron: "0 17 * * 2,4,6"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = droits du jeton · dry-run = télécharge et montre la légende · publish = publie"
+        type: choice
+        options: [dry-run, check, publish]
+        default: dry-run
+      date:
+        description: "Date du reel AAAA-MM-JJ (vide = aujourd'hui)"
+        type: string
+        default: ""
+
+concurrency:
+  group: shorts-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ inputs.mode || 'publish' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Droits du jeton
+        run: npx --yes tsx --tsconfig tsconfig.json scripts/shorts-publish.ts --check
+
+      # Les crons GitHub partent parfois des heures en retard : on prend la date d'il y a 12 h.
+      - name: Reel du jour
+        id: pick
+        if: env.MODE != 'check'
+        env:
+          DAY_INPUT: ${{ inputs.date }}
+        run: |
+          DAY="${DAY_INPUT:-$(date -u -d '12 hours ago' +%F)}"
+          mkdir -p reels-out
+          node -e '
+            const fs = require("fs");
+            const day = process.argv[1];
+            const r = JSON.parse(fs.readFileSync("social/reels-schedule.json", "utf8")).reels.find((x) => x.date === day);
+            if (!r) { console.log(`Aucun reel prévu le ${day}`); process.exit(0); }
+            fs.writeFileSync("reels-out/manifest.json", JSON.stringify([{ file: r.file, link: r.link, linkOk: true, title: r.title, slot: r.date }], null, 2));
+            fs.writeFileSync("reels-out/" + r.file.replace(/\.mp4$/, ".txt"), "=== Instagram Reels / Facebook ===\n" + r.caption + "\n");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `file=${r.file}\nlink=${r.link}\n`);
+          ' "$DAY"
+
+      - name: Téléchargement et vérification du lien
+        if: steps.pick.outputs.file != ''
+        run: |
+          gh release download reels-assets --pattern "${{ steps.pick.outputs.file }}" --dir reels-out
+          test "$(curl -s -o /dev/null -w '%{http_code}' '${{ steps.pick.outputs.link }}')" = 200
+
+      - name: Publication Facebook + Instagram
+        if: steps.pick.outputs.file != ''
+        run: >
+          npx --yes tsx --tsconfig tsconfig.json scripts/shorts-publish.ts --dir reels-out
+          ${{ env.MODE == 'dry-run' && '--dry-run' || '' }}
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.pick.outputs.file != ''
+        with:
+          name: reels-publish
+          path: reels-out/*.json
+          if-no-files-found: ignore

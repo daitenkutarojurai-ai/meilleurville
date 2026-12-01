@@ -1,0 +1,12 @@
+{
+  "_doc": "Reels faits à la main (projet Remotion ~/mavilleideale-reels), publiés en Reels Facebook + Instagram par .github/workflows/reels-publish.yml à 18h (Paris) le jour dit. Le MP4 est un asset de la release GitHub « reels-assets ». Jours libres : mardi, jeudi, samedi (lun/mer/ven/dim = shorts-publish). YouTube reste programmé à la main depuis Studio.",
+  "reels": [
+    {
+      "date": "2026-12-03",
+      "file": "2026-12-03-paris-vs-marseille.mp4",
+      "title": "Paris vs Marseille (jeu de baston pixel art)",
+      "link": "https://www.mavilleideale.fr/",
+      "caption": "Paris 🆚 Marseille : on a laissé les chiffres trancher. 6 rounds, 6 critères, notes sur 10 🗼🐟\n\nParis gagne aux points (5,1 contre 3,8)… sauf que 348 villes font mieux que Paris. La n°1 ? Obernai, 11 500 habitants, 8,4/10.\n\nTeam Paris ou team Marseille ? Dis-le en commentaire 👇\nTa ville est notée sur mavilleideale.fr (593 villes).\n\n#paris #marseille #parisvsmarseille #obernai #alsace #villesdefrance #demenagement #qualitedevie #classement #pixelart"
+    }
+  ]
+}
