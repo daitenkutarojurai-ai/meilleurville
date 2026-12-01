@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-01 · routine 4/4 Rotation (mardi, diffusion et liens)
+  - Livré : kit presse « chaleur 2040 » (`docs/seo/kits-presse/2026-12-01-chaleur-2040.md`), communiqué sur `/presse`, 2 CSV (573 villes, 97 départements ; `scripts/export-presse-climat.ts`).
+  - Cible : autorité (7 domaines référents) ; chiffres mesurés : 255 villes ≥ 30 j, 79 ≥ 50 j, 35 au plafond (70 j), médiane 29. Estimation indicative annoncée comme telle.
+  - Suite : le propriétaire envoie les 2 kits (loyers, chaleur) ; mardi 8/12 : taxe foncière ; 15/12 : palmarès 2027 par département.
 - 2026-12-01 · routine 3/4 Contenu à demande prouvée · 3 comparaisons A vs B
   - Livré : guides montlucon-vs-gueret, boulogne-sur-mer-vs-dunkerque, ales-vs-nimes (comparatif-2027 ; notes rendues, loyers, Insee, FAQ) ; +7 liens entrants (10 choses ×6, vivre-a-nimes).
   - Cibles : « montluçon ou guéret », « boulogne-sur-mer ou dunkerque », « alès ou nîmes » (WebSearch : aucun comparatif dédié ; cibles § 5 : montluçon 841, guéret 878, narbonne 1 520 impr.). FR 1 772 guides.

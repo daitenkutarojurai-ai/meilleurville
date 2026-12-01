@@ -169,6 +169,39 @@ export default function PressePage() {
         </Card>
 
         <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
+          Communiqué : chaleur 2040, jusqu&apos;à 70 jours à plus de 30 °C dans le Sud-Est
+        </h2>
+        <Card className="p-5 mb-6 text-sm text-[var(--text-secondary)] leading-relaxed space-y-3">
+          <p className="font-bold text-[var(--text-primary)]">
+            À Lyon, 14 jours à plus de 30 °C aujourd&apos;hui, 46 attendus vers 2040 : l&apos;écart entre villes se creuse
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Sur 573 villes de métropole suivies, 255 dépasseraient 30 jours à plus de 30 °C par an vers 2040, et 79 dépasseraient 50 jours. Le nombre médian est de 29.</li>
+            <li>35 villes, toutes du pourtour méditerranéen (Marseille, Nîmes, Montpellier, Perpignan, Avignon, Agde, Narbonne…), arrivent au maximum de notre estimation : 70 jours et 75 nuits tropicales par an.</li>
+            <li>Paris passerait de 4 à 29 jours, Toulouse de 14 à 42, Bordeaux de 14 à 32. À l&apos;autre bout, Brest ne dépasserait pas 12 jours et Rennes 14.</li>
+          </ul>
+          <p>
+            Méthode : nous ajoutons à la température moyenne de juillet de chaque ville un écart de zone (15 zones) tiré des projections Météo-France ARPEGE, puis
+            nous en déduisons un nombre de jours à plus de 30 °C et de nuits à plus de 20 °C. C&apos;est une estimation indicative, pas une prévision locale : l&apos;incertitude
+            régionale est d&apos;environ 0,5 °C, et les villes d&apos;une même zone partagent le même écart, d&apos;où les ex æquo.
+          </p>
+          <p>
+            Citation possible : « Ce n&apos;est pas une prévision à la rue près, mais l&apos;ordre de grandeur est assez net pour peser dans un projet d&apos;installation à vingt ans. »
+          </p>
+          <p className="flex flex-wrap gap-3">
+            <a href="/presse/chaleur-2040-villes-mavilleideale.csv" download className="text-[var(--accent)] underline underline-offset-2">
+              Chaleur 2040 par ville (CSV)
+            </a>
+            <a href="/presse/chaleur-2040-par-departement-mavilleideale.csv" download className="text-[var(--accent)] underline underline-offset-2">
+              Synthèse par département (CSV)
+            </a>
+            <Link href="/climat-2040-timelapse" className="text-[var(--accent)] underline underline-offset-2">
+              Le climat 2040 ville par ville
+            </Link>
+          </p>
+        </Card>
+
+        <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
           Conditions de reprise
         </h2>
         <Card className="p-5 mb-12 flex gap-4">
