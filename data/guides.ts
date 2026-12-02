@@ -83180,6 +83180,416 @@ export const GUIDES: Guide[] = [
     ]
   },
   {
+    slug: "10-choses-a-faire-a-vierzon-2026",
+    title: "10 choses à faire à Vierzon",
+    metaTitle: "10 choses à faire à Vierzon",
+    metaDesc: "Beffroi, abbaye Notre-Dame, canal de Berry à vélo, carrefour Berry-Sologne : 10 choses à faire à Vierzon, dans le Cher.",
+    category: "tourisme",
+    emoji: "🚲",
+    readMinutes: 4,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Vierzon compte environ 26 000 habitants dans notre fiche. Ville du Cher, à la jonction du Berry et de la Sologne, elle est surtout un nœud ferroviaire où l'on s'arrête, et vaut une demi-journée de plus. Ce guide dit quoi y voir sans en faire trop.",
+    sections: [
+      {
+        heading: "1. Le beffroi",
+        body: "Le beffroi domine le centre et reste l'image la plus reconnaissable de Vierzon. Le monter ou non dépend des jours d'ouverture : vérifiez-les avant de venir."
+      },
+      {
+        heading: "2. L'ancienne abbaye Notre-Dame",
+        body: "L'église, héritière d'une abbaye bénédictine, est le monument religieux principal. Un quart d'heure suffit, une demi-heure si vous aimez l'architecture."
+      },
+      {
+        heading: "3. Les bords du Cher et de l'Yèvre",
+        body: "Deux rivières traversent la ville et offrent des promenades plates, au calme. C'est le meilleur endroit pour marcher entre deux trains."
+      },
+      {
+        heading: "4. Le canal de Berry à vélo",
+        body: "Le canal de Berry est aménagé pour le vélo et passe par Vierzon. Le tracé est plat : pas besoin d'être sportif pour faire un tronçon."
+      },
+      {
+        heading: "5. Le centre-ville et l'hôtel de ville",
+        body: "Le cœur de ville se fait à pied en moins d'une heure. L'hôtel de ville, de la fin du XIXe siècle, mérite un coup d'œil de l'extérieur."
+      },
+      {
+        heading: "6. Le marché",
+        body: "Les commerces et le marché animent le centre à des jours fixes. Renseignez-vous sur le jour avant de caler votre visite."
+      },
+      {
+        heading: "7. La Sologne voisine",
+        body: "Étangs, forêts et châteaux commencent juste au nord. Sans voiture, l'offre est mince : prévoyez un véhicule ou un vélo."
+      },
+      {
+        heading: "8. Le Berry autour",
+        body: "Bourges, ses remparts et sa cathédrale sont à une courte distance en train ou en voiture. Vierzon fait une base correcte pour rayonner dans le Cher."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer moyen d'un T3 y est de 650 € par mois dans notre estimation, contre 760 € à Bourges et 640 € à Châteauroux. Vierzon convient à qui veut un coût de vie bas et un accès ferroviaire, moins à qui cherche une grande offre culturelle."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "La gare est un carrefour sur l'axe Paris-Orléans-Limoges-Toulouse et vers Bourges et Tours. Une demi-journée suffit pour le centre et les bords de rivière ; ajoutez un jour pour le canal à vélo."
+      }
+    ],
+    relatedCities: [
+      "vierzon",
+      "bourges",
+      "chateauroux"
+    ],
+    relatedGuides: [
+      "10-choses-a-faire-a-bourges-2026",
+      "10-choses-a-faire-a-chateauroux-2026"
+    ],
+    tags: [
+      "10 choses à faire à Vierzon",
+      "activités Vierzon 2026",
+      "que faire dans le Cher",
+      "canal de Berry"
+    ]
+  },
+  {
+    slug: "10-choses-a-faire-a-clamecy-2026",
+    title: "10 choses à faire à Clamecy",
+    metaTitle: "10 choses à faire à Clamecy",
+    metaDesc: "Collégiale Saint-Martin, musée Romain Rolland, canal du Nivernais, mémoire du flottage : 10 choses à faire à Clamecy, dans la Nièvre.",
+    category: "tourisme",
+    emoji: "🪵",
+    readMinutes: 4,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Clamecy compte environ 4 800 habitants dans notre fiche. Petite ville de la Nièvre, au bord de l'Yonne et du canal du Nivernais, elle a vécu du flottage du bois vers Paris. Ce guide dit quoi voir en une demi-journée, collégiale et musée compris.",
+    sections: [
+      {
+        heading: "1. La collégiale Saint-Martin",
+        body: "Église gothique qui domine la ville depuis le centre, elle est le principal monument de Clamecy. Sa silhouette se repère de loin depuis les bords de l'Yonne."
+      },
+      {
+        heading: "2. Le musée d'Art et d'Histoire Romain Rolland",
+        body: "Il présente les collections de la ville et rappelle l'écrivain Romain Rolland, né à Clamecy. Vérifiez les jours d'ouverture, qui changent selon la saison."
+      },
+      {
+        heading: "3. Le quartier de Bethléem",
+        body: "Clamecy a longtemps abrité les évêques de Bethléem, ce qui lui donne un quartier au nom inattendu. Un détour court pour comprendre l'histoire locale."
+      },
+      {
+        heading: "4. La mémoire du flottage du bois",
+        body: "Le bois du Morvan descendait l'Yonne en trains de bûches jusqu'à Paris. La ville en garde des traces dans ses rues et ses collections."
+      },
+      {
+        heading: "5. Les bords de l'Yonne et le canal du Nivernais",
+        body: "Les berges se parcourent à pied ou à vélo, sur un chemin plat. Le canal du Nivernais est aménagé pour la randonnée et la plaisance."
+      },
+      {
+        heading: "6. Le centre ancien",
+        body: "Ruelles, maisons anciennes et petites places se parcourent à pied en une heure. Le marché anime le centre à des jours fixes."
+      },
+      {
+        heading: "7. Le Morvan à proximité",
+        body: "Le parc naturel régional du Morvan commence à une courte distance en voiture. Forêts, lacs et sentiers se visitent mieux avec un véhicule."
+      },
+      {
+        heading: "8. Vézelay et Auxerre autour",
+        body: "La colline de Vézelay et la ville d'Auxerre sont hors commune, accessibles en voiture. Clamecy sert de point de chute calme pour les deux."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer moyen d'un T3 y est de 600 € par mois dans notre estimation, contre 710 € à Nevers et 660 € à Auxerre. Clamecy convient à qui veut un cadre fluvial très calme, moins à qui a besoin de transports et de commerces nombreux."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Sans voiture, comptez des correspondances : vérifiez la desserte avant de partir. Une demi-journée suffit pour la collégiale, le musée et les berges."
+      }
+    ],
+    relatedCities: [
+      "clamecy",
+      "nevers",
+      "auxerre"
+    ],
+    relatedGuides: [
+      "10-choses-a-faire-a-nevers-2026",
+      "10-choses-a-faire-a-auxerre-2026"
+    ],
+    tags: [
+      "10 choses à faire à Clamecy",
+      "activités Clamecy 2026",
+      "que faire dans la Nièvre",
+      "canal du Nivernais"
+    ]
+  },
+  {
+    slug: "10-choses-a-faire-a-montmorillon-2026",
+    title: "10 choses à faire à Montmorillon",
+    metaTitle: "10 choses à faire à Montmorillon",
+    metaDesc: "Cité de l'écrit, Octogone, crypte Saint-Laurent, macarons : 10 choses à faire à Montmorillon, dans la Vienne.",
+    category: "tourisme",
+    emoji: "📚",
+    readMinutes: 4,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Montmorillon compte environ 6 500 habitants dans notre fiche. Petite ville de la Vienne au bord de la Gartempe, elle s'est donné une identité : le livre, avec ses libraires et ses artisans de l'écrit. Ce guide dit quoi voir en une journée.",
+    sections: [
+      {
+        heading: "1. La Cité de l'écrit et des métiers du livre",
+        body: "C'est la raison de venir : des librairies, des ateliers de reliure et d'autres métiers du livre ont investi le quartier ancien. Les horaires des boutiques varient, certaines sont fermées en semaine."
+      },
+      {
+        heading: "2. L'Octogone",
+        body: "Cette petite chapelle funéraire octogonale, d'époque médiévale, est l'un des monuments les plus singuliers de la ville. Elle se visite à l'extérieur en quelques minutes."
+      },
+      {
+        heading: "3. La crypte de Saint-Laurent",
+        body: "Elle conserve des fresques médiévales et se visite selon les horaires en vigueur. Prévoyez de vérifier les créneaux avant de vous déplacer."
+      },
+      {
+        heading: "4. Le pont Vieux et la Gartempe",
+        body: "Le pont de pierre et les berges donnent la meilleure vue sur la ville. La promenade est plate et dure vingt minutes à une demi-heure."
+      },
+      {
+        heading: "5. L'église Notre-Dame",
+        body: "Elle fait partie du patrimoine religieux de la ville. Jetez-y un œil en passant, elle se trouve sur le parcours du centre."
+      },
+      {
+        heading: "6. Les macarons de Montmorillon",
+        body: "La ville est connue pour ses macarons, une spécialité locale vendue en boutique. C'est le souvenir à rapporter."
+      },
+      {
+        heading: "7. Le centre ancien",
+        body: "Ruelles, façades anciennes et petites places se parcourent à pied en une heure environ. Le marché anime la ville à des jours fixes."
+      },
+      {
+        heading: "8. La vallée de la Gartempe",
+        body: "La rivière se prête à la promenade et à la randonnée autour de la ville. Sans voiture, restez sur les berges."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer moyen d'un T3 y est de 580 € par mois dans notre estimation, contre 880 € à Poitiers. Montmorillon convient à qui veut une petite ville calme et très abordable, moins à qui cherche des transports denses."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Poitiers est la grande ville voisine ; la liaison se fait en voiture, ou en transport régional dont il faut vérifier les horaires. Une journée suffit pour le quartier du livre, l'Octogone et la crypte."
+      }
+    ],
+    relatedCities: [
+      "montmorillon",
+      "poitiers"
+    ],
+    relatedGuides: [
+      "10-choses-a-faire-a-poitiers-2026"
+    ],
+    tags: [
+      "10 choses à faire à Montmorillon",
+      "activités Montmorillon 2026",
+      "que faire dans la Vienne",
+      "cité de l'écrit"
+    ]
+  },
+  {
+    slug: "10-choses-a-faire-a-mauriac-2026",
+    title: "10 choses à faire à Mauriac",
+    metaTitle: "10 choses à faire à Mauriac",
+    metaDesc: "Basilique Notre-Dame-des-Miracles, vieille ville, Salers, gorges de la Dordogne : 10 choses à faire à Mauriac, dans le Cantal.",
+    category: "tourisme",
+    emoji: "⛪",
+    readMinutes: 4,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Mauriac compte environ 3 900 habitants dans notre fiche. C'est une petite ville du nord du Cantal, connue pour sa basilique romane, à portée de Salers et de la Dordogne. Ce guide dit quoi y faire et quand la voiture devient nécessaire.",
+    sections: [
+      {
+        heading: "1. La basilique Notre-Dame-des-Miracles",
+        body: "Église romane en pierre sombre, elle est le monument principal de Mauriac. Elle se visite librement aux heures d'ouverture de l'église."
+      },
+      {
+        heading: "2. Le centre ancien",
+        body: "Les rues autour de la basilique forment un petit ensemble de maisons de pierre. Une heure suffit pour en faire le tour à pied."
+      },
+      {
+        heading: "3. Les places et le marché",
+        body: "Les places rythment la vie de la ville, avec un marché à des jours fixes. Renseignez-vous sur les jours avant votre visite."
+      },
+      {
+        heading: "4. Les paysages du Cantal",
+        body: "Plateaux, pâturages et horizons volcaniques entourent la ville. Les routes autour se prêtent à la balade en voiture ou à vélo."
+      },
+      {
+        heading: "5. Salers",
+        body: "Ce village de caractère est à une courte distance en voiture. C'est la sortie classique depuis Mauriac, avec son fromage du même nom."
+      },
+      {
+        heading: "6. Les gorges de la Dordogne",
+        body: "La rivière et ses barrages sont à portée de voiture. Les lacs permettent baignade et activités nautiques en été, selon les bases ouvertes."
+      },
+      {
+        heading: "7. La randonnée",
+        body: "Sentiers de pays et chemins de randonnée partent des environs. Une carte topo ou une application suffisent pour une demi-journée."
+      },
+      {
+        heading: "8. Les produits du terroir",
+        body: "Fromages du Cantal et charcuteries se trouvent sur place. C'est ce qu'on rapporte d'un séjour ici."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer moyen d'un T3 y est de 520 € par mois dans notre estimation, contre 560 € à Aurillac. Mauriac convient à qui cherche un cadre rural très peu cher, moins à qui dépend des transports en commun."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "La voiture est quasi indispensable : vérifiez la desserte avant de partir. Une demi-journée suffit pour la ville, un jour de plus pour Salers et la Dordogne."
+      }
+    ],
+    relatedCities: [
+      "mauriac",
+      "aurillac"
+    ],
+    relatedGuides: [
+      "10-choses-a-faire-a-aurillac-2026"
+    ],
+    tags: [
+      "10 choses à faire à Mauriac",
+      "activités Mauriac 2026",
+      "que faire dans le Cantal",
+      "basilique de Mauriac"
+    ]
+  },
+  {
+    slug: "10-choses-a-faire-a-saint-amand-montrond-2026",
+    title: "10 choses à faire à Saint-Amand-Montrond",
+    metaTitle: "10 choses à faire à Saint-Amand-Montrond",
+    metaDesc: "Abbaye de Noirlac, tour de Montrond, canal de Berry, Culan et Meillant : 10 choses à faire à Saint-Amand-Montrond, dans le Cher.",
+    category: "tourisme",
+    emoji: "🏰",
+    readMinutes: 4,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Saint-Amand-Montrond compte environ 10 500 habitants dans notre fiche. Sous-préfecture du Cher, proche du centre géographique revendiqué de la France, elle sert de base pour l'abbaye de Noirlac et les châteaux du sud du Berry. Ce guide dit quoi voir en une journée.",
+    sections: [
+      {
+        heading: "1. L'abbaye de Noirlac",
+        body: "Abbaye cistercienne à quelques kilomètres, c'est le grand site du secteur. Elle accueille aussi des événements culturels : vérifiez le calendrier et les horaires de visite."
+      },
+      {
+        heading: "2. La tour de Montrond",
+        body: "Il reste les vestiges de la forteresse de Montrond, qui domine la ville. Le site se visite selon les périodes d'ouverture."
+      },
+      {
+        heading: "3. L'église Saint-Amand",
+        body: "L'église du centre mérite un passage rapide. Elle se trouve sur le trajet du cœur de ville."
+      },
+      {
+        heading: "4. Le musée Saint-Vic",
+        body: "Le musée de la ville présente des collections d'art et d'histoire locale. Vérifiez les jours d'ouverture avant de vous déplacer."
+      },
+      {
+        heading: "5. Le canal de Berry et le Cher",
+        body: "La ville est desservie par le canal de Berry, aménagé pour la marche et le vélo. Le terrain est plat et sans difficulté."
+      },
+      {
+        heading: "6. Bruère-Allichamps, centre de la France",
+        body: "Le village voisin revendique le centre géographique de la France métropolitaine, avec sa borne. Arrêt rapide, surtout pour la photo et l'anecdote."
+      },
+      {
+        heading: "7. Le château de Culan",
+        body: "Forteresse médiévale située hors commune, accessible en voiture. Les visites se font selon les horaires de la saison."
+      },
+      {
+        heading: "8. Le château de Meillant",
+        body: "Autre château du secteur, de style Renaissance et gothique, lui aussi hors commune. À combiner avec Noirlac sur une journée."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer moyen d'un T3 y est de 720 € par mois dans notre estimation, contre 760 € à Bourges et 650 € à Montluçon. Saint-Amand convient à qui veut un point de chute économique pour le patrimoine du Cher, moins à qui cherche une vie nocturne."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "La voiture est le moyen le plus simple de relier la ville, Noirlac et les châteaux : vérifiez la desserte en transport avant de partir. Une journée suffit pour la ville et Noirlac ; ajoutez une demi-journée par château."
+      }
+    ],
+    relatedCities: [
+      "saint-amand-montrond",
+      "bourges",
+      "montlucon"
+    ],
+    relatedGuides: [
+      "10-choses-a-faire-a-bourges-2026",
+      "10-choses-a-faire-a-montlucon-2026"
+    ],
+    tags: [
+      "10 choses à faire à Saint-Amand-Montrond",
+      "activités Saint-Amand-Montrond 2026",
+      "que faire dans le Cher",
+      "abbaye de Noirlac"
+    ]
+  },
+  {
+    slug: "10-choses-a-faire-a-montbrison-2026",
+    title: "10 choses à faire à Montbrison",
+    metaTitle: "10 choses à faire à Montbrison",
+    metaDesc: "Collégiale Notre-Dame-d'Espérance, salle de la Diana, fourme, monts du Forez : 10 choses à faire à Montbrison, dans la Loire.",
+    category: "tourisme",
+    emoji: "🧀",
+    readMinutes: 4,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Montbrison compte environ 15 400 habitants dans notre fiche. Ancienne capitale du Forez, dans la Loire, elle est tournée vers la plaine et les monts du Forez, à portée de Saint-Étienne. Ce guide dit quoi voir en une journée.",
+    sections: [
+      {
+        heading: "1. La collégiale Notre-Dame-d'Espérance",
+        body: "Église gothique qui domine le centre, c'est le principal monument de la ville. Elle se visite aux heures d'ouverture de l'église."
+      },
+      {
+        heading: "2. La Diana et sa salle héraldique",
+        body: "La Diana, société historique du Forez, abrite une salle ornée de blasons médiévaux. La visite se fait selon les horaires d'ouverture : vérifiez-les."
+      },
+      {
+        heading: "3. Le musée d'Allard",
+        body: "Le musée des beaux-arts de la ville présente peintures et collections locales. Les jours d'ouverture varient selon la saison."
+      },
+      {
+        heading: "4. Le vieux centre",
+        body: "Rues, places et façades anciennes se parcourent à pied en moins d'une heure. Le marché anime le centre à des jours fixes."
+      },
+      {
+        heading: "5. La fourme de Montbrison",
+        body: "Ce fromage à pâte persillée est une appellation d'origine protégée du Forez. On l'achète en fromagerie ou au marché."
+      },
+      {
+        heading: "6. Les jardins et les bords du Vizézy",
+        body: "Le Vizézy traverse la ville et ses berges offrent des promenades calmes. Une pause verte facile entre deux monuments."
+      },
+      {
+        heading: "7. Les monts du Forez",
+        body: "À l'ouest, le massif offre randonnées et petites stations pour la montagne douce. Prévoyez la voiture pour y monter."
+      },
+      {
+        heading: "8. Chalmazel et ses pistes",
+        body: "Cette station des monts du Forez est hors commune. L'enneigement dépend de l'année : vérifiez avant de vous déplacer."
+      },
+      {
+        heading: "9. Combien coûte le séjour, et à qui s'adresse la ville",
+        body: "Le loyer moyen d'un T3 y est de 790 € par mois dans notre estimation, contre 770 € à Saint-Étienne et 700 € à Roanne. Montbrison convient à qui veut une ville historique à taille humaine près de la métropole stéphanoise, moins à qui cherche une grande offre culturelle."
+      },
+      {
+        heading: "10. Y aller et combien de temps rester",
+        body: "Saint-Étienne est la grande ville voisine, accessible en voiture ou en transport régional dont il faut vérifier les horaires. Une journée suffit pour la collégiale, la Diana, le musée et le centre."
+      }
+    ],
+    relatedCities: [
+      "montbrison",
+      "saint-etienne",
+      "roanne"
+    ],
+    relatedGuides: [
+      "10-choses-a-faire-a-saint-etienne-2026",
+      "10-choses-a-faire-a-roanne-2026"
+    ],
+    tags: [
+      "10 choses à faire à Montbrison",
+      "activités Montbrison 2026",
+      "que faire dans la Loire",
+      "fourme de Montbrison"
+    ]
+  },
+  {
     slug: "10-choses-a-faire-a-gaillac-2026",
     title: "10 choses à faire à Gaillac",
     metaTitle: "10 choses à faire à Gaillac",
