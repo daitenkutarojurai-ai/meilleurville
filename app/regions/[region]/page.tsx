@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
+import { VideoSection } from "@/components/VideoSection";
 import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
@@ -404,6 +405,8 @@ export default async function RegionPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <VideoSection path={`/regions/${regionSlug}`} heading={`Où vivre ${inRegion(regionName)} ? La vidéo`} intro="Notre top 5 des villes de la région, en moins d'une minute." band="band-pink" />
 
       <section className="band band-white py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">

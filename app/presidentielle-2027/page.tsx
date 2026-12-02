@@ -4,6 +4,7 @@ import { Vote, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
+import { VideoSection } from "@/components/VideoSection";
 import { PoliticalMap } from "@/components/PoliticalMap";
 import { PollTracker } from "@/components/PollTracker";
 import { PoliticalNewsFeed } from "@/components/PoliticalNewsFeed";
@@ -220,6 +221,8 @@ export default function Presidentielle2027Page() {
           text="Envoyez le lien de la source : chaque ajout au fil est vérifié et daté."
         />
       </div>
+
+      <VideoSection path="/presidentielle-2027" heading="La présidentielle vue des villes, en vidéo" intro="Projection mécanique par famille politique, pas un pronostic." band="band-indigo" />
 
       <div className="mx-auto max-w-3xl px-4 pb-10 sm:px-6">
         <FeedbackWidget />

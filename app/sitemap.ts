@@ -186,6 +186,7 @@ function staticSection(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/parent-solo`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/orientation-politique`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/presidentielle-2027`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE_URL}/videos`, lastModified: STATIC_UPDATED, changeFrequency: "weekly", priority: 0.6 },
     { url: `${BASE_URL}/projection-5ans`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/copilot`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/quitter`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },

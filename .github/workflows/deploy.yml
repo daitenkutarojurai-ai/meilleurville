@@ -121,6 +121,12 @@ jobs:
         if: steps.changed.outputs.go == 'true'
         run: npm run sitemap:check || echo "::warning::sitemap:check en échec — publication maintenue"
 
+      # Affiches des vidéos YouTube passées en ligne depuis le dernier commit (lib/videos.ts) :
+      # sans elles, la carte vidéo retombe sur un fond dégradé. Jamais bloquant.
+      - name: Video posters
+        if: steps.changed.outputs.go == 'true'
+        run: npx tsx --tsconfig tsconfig.json scripts/video-posters.ts || echo "::warning::video-posters en échec — cartes sans affiche"
+
       - name: Build FR
         if: steps.changed.outputs.go == 'true'
         env:

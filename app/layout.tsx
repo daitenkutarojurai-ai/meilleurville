@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SOCIAL_FR } from "@/lib/social";
 import { Inter, Instrument_Serif } from "next/font/google";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -141,7 +142,7 @@ const organizationJsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/icon-512.png`,
-      sameAs: [],
+      sameAs: IS_EN ? [] : SOCIAL_FR.map((s) => s.href),
       description: IS_EN
         ? "BestCitiesInFrance — independent reference for choosing where to live in France. City rankings, resident reviews and a matching quiz built on official data (Insee, Ministry of Interior, observatoires des loyers)."
         : "MaVilleIdéale — la référence indépendante pour choisir où vivre en France. Classements de villes, avis d'habitants, quiz de matching basés sur des données publiques (Insee, SSMSI, observatoires des loyers).",

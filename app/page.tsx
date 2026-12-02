@@ -13,6 +13,8 @@ import { NewsletterSection } from "@/components/NewsletterSection";
 import { Footer } from "@/components/Footer";
 import { FranceHeatmap } from "@/components/FranceHeatmap";
 import { TopFiveCities } from "@/components/TopFiveCities";
+import { VideoSection } from "@/components/VideoSection";
+import { allVideos } from "@/lib/videos";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { CityMarquee } from "@/components/CityMarquee";
 import { ScrollReveal } from "@/components/effects/ScrollReveal";
@@ -21,6 +23,15 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { CITIES_COUNT, RANKINGS_COUNT } from "@/lib/site-stats";
 import { HOMEPAGE_CITIES } from "@/lib/home-data";
 import { scoreColor } from "@/lib/utils";
+
+// Vidéos passées au client : les 4 dernières en ligne au build + celles des 14 jours suivants, pour que
+// l'étagère suive les mises en ligne entre deux déploiements.
+const HOME_VIDEOS = (() => {
+  const now = new Date().toISOString();
+  const horizon = new Date(Date.now() + 14 * 86_400_000).toISOString();
+  const shorts = allVideos().filter((v) => v.kind === "short");
+  return [...shorts.filter((v) => v.live > now && v.live <= horizon), ...shorts.filter((v) => v.live <= now).slice(0, 4)];
+})();
 
 export default function HomePage() {
   return (
@@ -124,6 +135,16 @@ export default function HomePage() {
           </section>
         );
       })()}
+
+      {/* Dernières vidéos : les 4 plus récentes déjà en ligne (les programmées apparaissent à leur heure). */}
+      <VideoSection
+        videos={HOME_VIDEOS}
+        heading="Nos dernières vidéos"
+        intro="Duels de villes, classements, tops régionaux : nos données en moins d'une minute."
+        band="band-pink"
+        max={4}
+        moreHref="/videos"
+      />
 
       {/* Trending comparisons */}
       <section className="band band-aqua py-8 sm:py-16">

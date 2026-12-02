@@ -15,6 +15,7 @@ import { TripletView } from "./TripletView";
 import { VsBattle } from "@/components/VsBattle";
 import { PairVerdict } from "@/components/PairVerdict";
 import { fitTitle } from "@/lib/brand";
+import { VideoSection } from "@/components/VideoSection";
 
 type Props = { params: Promise<{ pair: string }> };
 
@@ -287,6 +288,12 @@ export default async function PairPage({ params }: Props) {
           </Link>
         </div>
       </section>
+
+      <VideoSection
+        path={`/comparer/${pair}`}
+        heading={`${seedA.name} vs ${seedB.name} en vidéo`}
+        intro="Le duel raconté en vidéo. Abonnez-vous pour voir passer les prochains."
+      />
 
       {/* Climat + immobilier */}
       <section className="band band-sky py-10 sm:py-14">

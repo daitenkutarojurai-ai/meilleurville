@@ -1,0 +1,13 @@
+{
+  "_doc": "Vidéos YouTube longues (format paysage) de la chaîne @MaVilleIdeal, affichées sur le site par lib/videos.ts. Les Shorts viennent déjà de reels-schedule.json et scripts/shorts-youtube.json. date + heure (Paris) = mise en ligne : la vidéo n'apparaît sur le site qu'à partir de là. cities = slugs des villes concernées, page = page où la vidéo est la plus utile.",
+  "videos": [
+    {
+      "id": "ywlmL8K51Aw",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "title": "Lyon ou Bordeaux ? Le documentaire",
+      "cities": ["lyon", "bordeaux"],
+      "page": "/comparer/lyon-vs-bordeaux"
+    }
+  ]
+}

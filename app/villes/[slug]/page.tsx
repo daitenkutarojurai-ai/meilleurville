@@ -9,6 +9,7 @@ import { buildCityProfileData } from "@/lib/city-profile-data";
 import { CityJsonLd } from "@/components/CityJsonLd";
 import { CityGuidesList } from "@/components/CityGuidesList";
 import { CityNewsSection } from "@/components/CityNewsSection";
+import { VideoSection } from "@/components/VideoSection";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { ORIGIN_BY_LOCALE, pathAlternates } from "@/lib/i18n";
 import { cityFaq } from "@/lib/city-faq";
@@ -85,6 +86,7 @@ export default async function CityPage({ params }: Props) {
       <CityJsonLd city={city} faq={faq} photo={photo} />
       <Navbar />
       <CityProfile city={city} data={buildCityProfileData(city)} faq={faq} photo={photo} installGuideHref={installGuide ? `/guides/${installGuide.slug}` : undefined} />
+      <VideoSection path={`/villes/${city.slug}`} heading={`${city.name} en vidéo`} intro={`Nos vidéos où ${city.name} est à l'affiche : duels, chiffres clés, classements.`} band="band-pink" />
       <CityNewsSection slug={city.slug} name={city.name} />
       <CityGuidesList slug={city.slug} name={city.name} />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 pb-12">

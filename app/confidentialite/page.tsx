@@ -52,6 +52,8 @@ Aucune donnée n'est utilisée pour de la publicité ciblée ou du profilage com
 • Mesure d'audience Google Analytics 4 : ses cookies ne sont déposés que si vous cliquez « Ça me va » dans le bandeau. Par défaut, et si vous refusez, le consentement reste « refusé » et aucun cookie d'analyse n'est déposé. Vous pouvez changer d'avis en effaçant les données du site dans votre navigateur.
 • Mesure d'audience Cloudflare Web Analytics : un simple décompte des pages vues, sans cookie ni stockage sur votre appareil et sans identifiant de visiteur, exempté de consentement au titre de la mesure d'audience strictement statistique (recommandation CNIL).
 
+Vidéos YouTube : une page qui montre une vidéo affiche une simple image hébergée par MaVilleIdéale. Rien n'est chargé depuis YouTube tant que vous ne cliquez pas sur « lecture » ; à ce moment seulement, le lecteur s'ouvre en mode « confidentialité renforcée » (youtube-nocookie.com) et relève de la politique de confidentialité de Google.
+
 Le site est référencé dans Google Search Console pour suivre son indexation : il s'agit d'un outil pour webmasters qui ne dépose aucun cookie sur votre navigateur et ne collecte aucune donnée d'usage individuelle.
 
 Booking.com peut déposer ses propres cookies si vous cliquez sur un lien partenaire et arrivez sur leur site — ces cookies relèvent alors de la politique de confidentialité de Booking.com, et non de la nôtre. De même, un clic sur un lien partenaire Awin passe par le domaine awin1.com, qui dépose son cookie de suivi avant de vous rediriger vers le partenaire ; aucun script Awin n'est chargé sur nos pages.`,

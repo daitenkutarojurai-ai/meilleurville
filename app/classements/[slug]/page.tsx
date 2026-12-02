@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
+import { VideoSection } from "@/components/VideoSection";
 import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
@@ -752,6 +753,8 @@ export default async function RankingPage({ params }: Props) {
         </div>
       </div>
       </section>
+
+      <VideoSection path={`/classements/${slug}`} heading="Ce classement en vidéo" intro="Le top 5, révélé du dernier au premier, en moins d'une minute." band="band-sky" />
 
       <section className="band band-pink">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 py-12">

@@ -2,6 +2,8 @@ import Link from "@/components/AppLink";
 import { Heart } from "lucide-react";
 import { DEFAULT_LOCALE } from "@/lib/i18n";
 import { BrandMark } from "@/components/BrandMark";
+import { SocialIcon } from "@/components/SocialIcons";
+import { SOCIAL_FR } from "@/lib/social";
 
 const LINKS_FR = {
   Explorer: [
@@ -160,6 +162,35 @@ export function Footer() {
             <p className="mt-4 text-xs text-[#A9B2C0] leading-relaxed">
               {PUBLISHER_LINE}
             </p>
+            {DEFAULT_LOCALE === "fr" && (
+              <div className="mt-5">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-white">Suivez-nous</p>
+                <ul className="flex gap-2">
+                  {SOCIAL_FR.map((s) => (
+                    <li key={s.key}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="me noopener"
+                        aria-label={`MaVilleIdéale sur ${s.label}`}
+                        title={s.label}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition-colors hover:bg-white hover:text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      >
+                        <SocialIcon name={s.key} className="h-[18px] w-[18px]" />
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <Link
+                      href="/videos"
+                      className="inline-flex h-10 items-center rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white hover:text-[#4F46E5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Nos vidéos
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            )}
           </div>
 
           {/* Link groups */}
