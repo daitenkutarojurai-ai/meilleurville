@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-02 · routine 4/4 Rotation (mercredi, design au service du clic)
+  - Livré : bloc « En bref » en tête des 19 classements FR/EN (`components/RankingVerdict.tsx`) : top 3, ex æquo dit, liens comparer / avis / classement complet.
+  - Cible : gabarit classements (CTR 2,4 %, position ≈ 9) ; clic vers fiches et paires.
+  - Suite : hub `/comparer`, `TripletView`, quartiers.
 - 2026-12-02 · routine 3/4 Contenu à demande prouvée · 3 comparaisons A vs B
   - Livré : guides bayeux-vs-caen, perigueux-vs-bergerac, cannes-vs-nice (comparatif-2027 ; notes rendues, loyers, Insee, FAQ) ; +8 liens entrants (10 choses ×6, vivre-a-caen, vivre-a-nice).
   - Cibles : « bayeux ou caen », « périgueux ou bergerac », « cannes ou nice » (WebSearch : que du tourisme/forums, aucun comparatif habitant ; cibles § 5 : cannes 2 481, bayeux 468, périgueux 595 impr.). FR 1 783 guides.

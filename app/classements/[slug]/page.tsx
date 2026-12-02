@@ -14,6 +14,7 @@ import { HOUSING } from "@/data/housing";
 import { GUIDES } from "@/data/guides";
 import { scoreColor } from "@/lib/utils";
 import { clampMeta } from "@/lib/brand";
+import { RankingVerdict } from "@/components/RankingVerdict";
 
 // Titres de résultat Google quand le H1 (`headline`) dépasse ~60 caractères.
 // Description de résultat propre à un classement dont le texte éditorial ouvre mal un extrait
@@ -249,6 +250,7 @@ export default async function RankingPage({ params }: Props) {
           <p className="max-w-2xl mx-auto text-[var(--text-secondary)] text-lg">
             {meta.description}
           </p>
+          <RankingVerdict top={ranked.slice(0, 3)} total={ranked.length} />
         </div>
       </section>
 
@@ -278,7 +280,7 @@ export default async function RankingPage({ params }: Props) {
 
           {/* Full table */}
           <div>
-            <h2 className="mb-4 inline-flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]">
+            <h2 id="classement-complet" className="mb-4 inline-flex scroll-mt-24 items-center gap-2 text-lg font-semibold text-[var(--text-primary)]">
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]" aria-hidden />
               Classement complet
             </h2>

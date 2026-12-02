@@ -1864,3 +1864,10 @@ Captures `next dev` + playwright `/villes/lyon/bruit` 1440 et 390 px, `scrollWid
 **Contrôles** : `npx tsc --noEmit` propre, `npm run integrity` vert, rendu `renderToStaticMarkup` Lyon/Bordeaux FR et EN vérifié. Pas de build ni de capture (cloud).
 
 **Prochaines surfaces** : `/classements/*` (verdict en haut), hub `/comparer` + EN `/compare`, triplets `TripletView`.
+
+## 2026-12-02 ~19:15 UTC — `/classements/[slug]` + EN `/rankings/[slug]` : bloc « En bref »
+
+**Surface** : les 19 classements × 2 locales (CTR 2,4 %). Avant : le lecteur devait descendre sous le chapô pour voir qui est premier.
+**Changé** : composant serveur `components/RankingVerdict.tsx` dans le hero (zéro JS) — top 3 cliquable avec les notes du classement, ex æquo en tête annoncé, légende « 10 = meilleur », boutons « Voir tout le classement » (`#classement-complet`), « Comparer A et B » (si la paire existe), « Vous y vivez ? Donnez votre avis » (`#discussions`).
+**Contrôles** : `tsc` propre, `integrity` vert, rendu `renderToStaticMarkup` budget FR / famille EN vérifié. Pas de build ni capture (cloud).
+**Suite** : hub `/comparer` + EN `/compare`, triplets `TripletView`, quartiers.

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RANKING_META, getRankedCities, type RankingSlug } from "@/lib/rankings";
 import { rankingEn } from "@/lib/rankings-en";
+import { RankingVerdict } from "@/components/RankingVerdict";
 import { scoreColor } from "@/lib/utils";
 import { ORIGIN_BY_LOCALE, hreflangLanguagesEn } from "@/lib/i18n";
 import { jsonLdScript } from "@/lib/jsonld";
@@ -111,12 +112,13 @@ export default async function EnRankingDetailPage({ params }: Props) {
         <p className="text-[var(--text-secondary)] text-lg max-w-3xl">
           {en.description}
         </p>
+        <RankingVerdict top={ranked.slice(0, 3)} total={ranked.length} locale="en" />
       </div>
       </section>
 
       <section className="band band-indigo">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
-        <h2 className="text-xl font-bold mb-4 text-[var(--text-primary)]">
+        <h2 id="classement-complet" className="text-xl font-bold mb-4 scroll-mt-24 text-[var(--text-primary)]">
           Top {top30.length} · {en.label}
         </h2>
         <ol className="space-y-2">
