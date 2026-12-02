@@ -4567,6 +4567,21 @@
       "emoji": "🌞"
     },
     {
+      "slug": "bayeux-vs-caen-comparatif-2027",
+      "title": "Bayeux ou Caen : où vivre dans le Calvados en 2027 ?",
+      "emoji": "🧵"
+    },
+    {
+      "slug": "perigueux-vs-bergerac-comparatif-2027",
+      "title": "Périgueux ou Bergerac : où vivre en Dordogne en 2027 ?",
+      "emoji": "🍇"
+    },
+    {
+      "slug": "cannes-vs-nice-comparatif-2027",
+      "title": "Cannes ou Nice : où vivre sur la Côte d'Azur en 2027 ?",
+      "emoji": "🌴"
+    },
+    {
       "slug": "dinard-vs-saint-malo-comparatif-2027",
       "title": "Dinard ou Saint-Malo : où vivre sur la Côte d'Émeraude en 2027 ?",
       "emoji": "🌊"
@@ -12489,14 +12504,14 @@
       "count": 41
     },
     {
-      "slug": "qualite-de-vie",
-      "label": "qualité de vie",
+      "slug": "comparatif-villes",
+      "label": "comparatif villes",
       "count": 40
     },
     {
-      "slug": "comparatif-villes",
-      "label": "comparatif villes",
-      "count": 37
+      "slug": "qualite-de-vie",
+      "label": "qualité de vie",
+      "count": 40
     },
     {
       "slug": "vacances-en-train-avec-enfants",
@@ -12704,6 +12719,11 @@
       "count": 12
     },
     {
+      "slug": "normandie",
+      "label": "Normandie",
+      "count": 12
+    },
+    {
       "slug": "vacances-sans-voiture",
       "label": "vacances sans voiture",
       "count": 12
@@ -12726,11 +12746,6 @@
     {
       "slug": "nature",
       "label": "nature",
-      "count": 11
-    },
-    {
-      "slug": "normandie",
-      "label": "Normandie",
       "count": 11
     },
     {
@@ -12824,6 +12839,11 @@
       "count": 9
     },
     {
+      "slug": "caen",
+      "label": "Caen",
+      "count": 9
+    },
+    {
       "slug": "classement-2027",
       "label": "classement 2027",
       "count": 9
@@ -12904,11 +12924,6 @@
       "count": 8
     },
     {
-      "slug": "caen",
-      "label": "Caen",
-      "count": 8
-    },
-    {
       "slug": "canicule",
       "label": "canicule",
       "count": 8
@@ -12916,6 +12931,11 @@
     {
       "slug": "dijon",
       "label": "Dijon",
+      "count": 8
+    },
+    {
+      "slug": "dordogne",
+      "label": "Dordogne",
       "count": 8
     },
     {
@@ -12931,6 +12951,16 @@
     {
       "slug": "loyers",
       "label": "loyers",
+      "count": 8
+    },
+    {
+      "slug": "nice",
+      "label": "Nice",
+      "count": 8
+    },
+    {
+      "slug": "nouvelle-aquitaine",
+      "label": "Nouvelle-Aquitaine",
       "count": 8
     },
     {
@@ -12989,11 +13019,6 @@
       "count": 7
     },
     {
-      "slug": "dordogne",
-      "label": "Dordogne",
-      "count": 7
-    },
-    {
       "slug": "dpe",
       "label": "DPE",
       "count": 7
@@ -13041,16 +13066,6 @@
     {
       "slug": "nancy",
       "label": "Nancy",
-      "count": 7
-    },
-    {
-      "slug": "nice",
-      "label": "Nice",
-      "count": 7
-    },
-    {
-      "slug": "nouvelle-aquitaine",
-      "label": "Nouvelle-Aquitaine",
       "count": 7
     },
     {
@@ -13106,6 +13121,11 @@
     {
       "slug": "comparaison",
       "label": "comparaison",
+      "count": 6
+    },
+    {
+      "slug": "cote-d-azur",
+      "label": "Côte d'Azur",
       "count": 6
     },
     {
@@ -13179,6 +13199,11 @@
       "count": 6
     },
     {
+      "slug": "perigueux",
+      "label": "Périgueux",
+      "count": 6
+    },
+    {
       "slug": "que-faire-dans-les-yvelines",
       "label": "que faire dans les Yvelines",
       "count": 6
@@ -13244,11 +13269,6 @@
       "count": 5
     },
     {
-      "slug": "cote-d-azur",
-      "label": "Côte d'Azur",
-      "count": 5
-    },
-    {
       "slug": "cout-de-la-vie",
       "label": "coût de la vie",
       "count": 5
@@ -13306,11 +13326,6 @@
     {
       "slug": "nord",
       "label": "Nord",
-      "count": 5
-    },
-    {
-      "slug": "perigueux",
-      "label": "Périgueux",
       "count": 5
     },
     {
@@ -13674,6 +13689,11 @@
       "count": 3
     },
     {
+      "slug": "alpes-maritimes",
+      "label": "Alpes-Maritimes",
+      "count": 3
+    },
+    {
       "slug": "altitude",
       "label": "altitude",
       "count": 3
@@ -13701,6 +13721,11 @@
     {
       "slug": "bas-rhin",
       "label": "Bas-Rhin",
+      "count": 3
+    },
+    {
+      "slug": "bergerac",
+      "label": "Bergerac",
       "count": 3
     },
     {

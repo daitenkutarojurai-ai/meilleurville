@@ -9062,6 +9062,129 @@ export const GUIDES: Guide[] = [
     tags: ["Narbonne","Perpignan","comparatif villes","Occitanie","narbonne ou perpignan"],
   },
   {
+    slug: "bayeux-vs-caen-comparatif-2027",
+    title: "Bayeux ou Caen : où vivre dans le Calvados en 2027 ?",
+    metaTitle: "Bayeux ou Caen 2027 : loyers, notes, verdict",
+    metaDesc: "Bayeux ou Caen ? Loyers T2 (570 € contre 700 €), prix au m², notes /10, transports : le comparatif chiffré des deux villes du Calvados.",
+    category: "comparaison",
+    emoji: "🧵",
+    readMinutes: 6,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Bayeux ou Caen : Bayeux est moins chère (T2 à 570 € contre 700 €, achat à 2 200 €/m² contre 2 500 €), plus sûre et plus culturelle dans nos notes ; Caen gagne nettement sur les transports (7,0/10 contre 4,6), le télétravail et les écoles. Sur la note globale, Caen devance de peu (6,4 contre 6,1).\n\nLes deux villes sont à une vingtaine de minutes de train l'une de l'autre. Les notes ci-dessous sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement ?",
+        body: "Bayeux est moins chère sur tous les postes : environ 130 € par mois de moins sur un T2 et 12 % de moins à l'achat. T2 : 570 € contre 700 € ; T3 : 760 € contre 930 € ; achat : 2 200 €/m² contre 2 500 €/m².\n\nLoyer T1 : Bayeux 410 €, Caen 510 €. Loyer T2 : Bayeux 570 €, Caen 700 €. Loyer T3 : Bayeux 760 €, Caen 930 €. Achat au m² : Bayeux 2 200 €, Caen 2 500 €. Note « coût de la vie » : 6,2/10 des deux côtés.",
+      },
+      {
+        heading: "Quelles sont les notes de Bayeux et Caen ?",
+        body: "Caen devant sur la note globale (6,4 contre 6,1), les transports (7,0 contre 4,6), le télétravail (6,3 contre 4,8) et les écoles (7,4 contre 6,2). Bayeux devant sur la sécurité (6,3 contre 5,9), la nature (6,1 contre 5,6) et la culture (7,3 contre 6,6). Qualité de vie et coût de la vie sont à égalité.\n\nNote globale : Bayeux 6,1, Caen 6,4. Qualité de vie : 6,6 des deux côtés. Sécurité : Bayeux 6,3, Caen 5,9. Nature : Bayeux 6,1, Caen 5,6. Culture : Bayeux 7,3, Caen 6,6. Transports : Bayeux 4,6, Caen 7,0. Télétravail : Bayeux 4,8, Caen 6,3. Écoles : Bayeux 6,2, Caen 7,4.",
+      },
+      {
+        heading: "Taille, emploi et niveau de vie",
+        body: "Bayeux compte environ 14 000 habitants, Caen environ 109 000 : Caen est la préfecture, avec l'université, les grands employeurs et le réseau de tramway ; Bayeux est une petite ville patrimoniale (tapisserie, centre médiéval) où la voiture reste utile dès qu'on sort du centre.\n\nNiveau de vie médian (Insee, Filosofi 2021) : 21 430 € par an à Bayeux (environ 1 790 € par mois) contre 21 600 € à Caen (environ 1 800 €). Le taux de pauvreté est de 17 % à Bayeux contre 21 % à Caen.",
+      },
+      {
+        heading: "Climat",
+        body: "Même climat océanique doux : nos fiches donnent environ 1 700 heures de soleil par an à Bayeux (19,5 °C en juillet, 4 °C en janvier) et 1 726 à Caen (19 °C en juillet, 5,2 °C en janvier). L'écart est trop faible pour trancher.",
+      },
+      {
+        heading: "Le verdict : Bayeux ou Caen",
+        body: "Caen si vous travaillez sur place, avez besoin des transports en commun, d'une université ou d'un large choix d'écoles et d'emplois. Bayeux si vous cherchez le calme, un loyer plus bas, une ville plus sûre dans nos notes et que vous télétravaillez ou avez une voiture : la gare vous met à une vingtaine de minutes de Caen quand il le faut.",
+      },
+      {
+        heading: "FAQ : Bayeux ou Caen",
+        body: "**Quelle ville est la moins chère ?** Bayeux : 570 € contre 700 € pour un T2, 2 200 € contre 2 500 €/m² à l'achat.\n\n**Quelle ville est la plus sûre ?** Bayeux dans nos notes (6,3 contre 5,9 sur 10).\n\n**Quelle ville pour une famille ?** Caen est mieux notée sur les écoles (7,4 contre 6,2) et les transports ; Bayeux séduit les familles qui veulent une petite ville calme.\n\n**Peut-on habiter à Bayeux et travailler à Caen ?** Oui, c'est un trajet courant en train ou en voiture, mais nos notes de transports à Bayeux (4,6/10) rappellent que le quotidien hors du centre dépend de la voiture.",
+      },
+    ],
+    relatedCities: ["bayeux", "caen", "cherbourg", "rouen", "saint-lo"],
+    relatedGuides: ["vivre-a-caen-2026", "retraite-a-caen-2026", "10-choses-a-faire-a-bayeux-2026", "10-choses-a-faire-a-caen-2026", "caen-vs-rouen-comparatif-2026"],
+    tags: ["Bayeux", "Caen", "comparatif villes", "Calvados", "Normandie", "bayeux ou caen"],
+  },
+  {
+    slug: "perigueux-vs-bergerac-comparatif-2027",
+    title: "Périgueux ou Bergerac : où vivre en Dordogne en 2027 ?",
+    metaTitle: "Périgueux ou Bergerac 2027 : loyers, notes, verdict",
+    metaDesc: "Périgueux ou Bergerac ? Loyers T2 (540 € contre 490 €), prix au m², notes /10, culture : le comparatif chiffré des deux villes de Dordogne.",
+    category: "comparaison",
+    emoji: "🍇",
+    readMinutes: 6,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Périgueux ou Bergerac : Périgueux est mieux notée (5,9/10 contre 5,3), surtout sur la culture (7,3 contre 5,9) et les écoles ; Bergerac est un peu moins chère (T2 à 490 € contre 540 €) et plus chaude l'été. Les prix à l'achat sont identiques (1 700 €/m²).\n\nLes deux villes sont à environ une heure de route l'une de l'autre. Les notes ci-dessous sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement ?",
+        body: "Bergerac est moins chère à la location, pas à l'achat. T2 : 490 € contre 540 € (environ 9 % de moins) ; T3 : 660 € contre 720 € ; achat : 1 700 €/m² dans les deux villes.\n\nLoyer T1 : Périgueux 390 €, Bergerac 360 €. Loyer T2 : Périgueux 540 €, Bergerac 490 €. Loyer T3 : Périgueux 720 €, Bergerac 660 €. Achat au m² : 1 700 € des deux côtés. Note « coût de la vie » : Périgueux 6,6/10, Bergerac 6,4/10.",
+      },
+      {
+        heading: "Quelles sont les notes de Périgueux et Bergerac ?",
+        body: "Périgueux devant sur toutes les notes sauf la nature, à égalité (5,9). Écart principal : la culture (7,3 contre 5,9), puis les écoles (5,8 contre 5,3) et les transports (4,6 contre 4,0).\n\nNote globale : Périgueux 5,9, Bergerac 5,3. Qualité de vie : Périgueux 5,9, Bergerac 5,7. Sécurité : Périgueux 5,7, Bergerac 5,5. Nature : 5,9 des deux côtés. Culture : Périgueux 7,3, Bergerac 5,9. Transports : Périgueux 4,6, Bergerac 4,0. Télétravail : Périgueux 4,8, Bergerac 4,3. Écoles : Périgueux 5,8, Bergerac 5,3.\n\nAucune des deux n'est bien notée sur les transports ni le télétravail : vérifiez la fibre et la voiture avant de signer.",
+      },
+      {
+        heading: "Taille, emploi et niveau de vie",
+        body: "Périgueux, préfecture de la Dordogne, compte environ 30 000 habitants ; Bergerac, au cœur du vignoble, environ 26 000. Périgueux concentre les administrations et les services ; Bergerac vit du vin, du tourisme et d'une communauté étrangère installée de longue date.\n\nNiveau de vie médian (Insee, Filosofi 2021) : 20 740 € par an à Périgueux (environ 1 730 € par mois) contre 20 040 € à Bergerac (environ 1 670 €). Le taux de pauvreté est de 22 % dans les deux villes.",
+      },
+      {
+        heading: "Climat",
+        body: "Bergerac est un peu plus chaude l'été : environ 2 000 heures de soleil par an et 25 °C en juillet, contre 2 050 heures et 23,5 °C à Périgueux. Les hivers sont proches (5 °C à Bergerac, 5,5 °C à Périgueux).",
+      },
+      {
+        heading: "Le verdict : Périgueux ou Bergerac",
+        body: "Périgueux si vous voulez une vraie ville-préfecture : plus de culture, de services et de scolarité, pour un loyer un peu plus haut. Bergerac si le budget compte, si vous aimez un cadre plus calme, tourné vers le vignoble. Dans les deux cas, prévoyez une voiture.",
+      },
+      {
+        heading: "FAQ : Périgueux ou Bergerac",
+        body: "**Quelle ville est la moins chère ?** Bergerac en location (490 € contre 540 € pour un T2) ; à égalité à l'achat (1 700 €/m²).\n\n**Quelle ville est la mieux notée ?** Périgueux : 5,9 contre 5,3 sur 10.\n\n**Où prendre sa retraite ?** Les deux sont calmes et ensoleillées ; Périgueux offre plus de services, Bergerac un loyer plus bas.\n\n**Quelle ville pour une famille ?** Périgueux, mieux notée sur les écoles (5,8 contre 5,3) et les équipements.",
+      },
+    ],
+    relatedCities: ["perigueux", "bergerac", "brive-la-gaillarde", "limoges", "agen"],
+    relatedGuides: ["10-choses-a-faire-a-perigueux-2026", "10-choses-a-faire-a-bergerac-2026"],
+    tags: ["Périgueux", "Bergerac", "comparatif villes", "Dordogne", "Nouvelle-Aquitaine", "périgueux ou bergerac"],
+  },
+  {
+    slug: "cannes-vs-nice-comparatif-2027",
+    title: "Cannes ou Nice : où vivre sur la Côte d'Azur en 2027 ?",
+    metaTitle: "Cannes ou Nice 2027 : loyers, notes, verdict",
+    metaDesc: "Cannes ou Nice ? Loyers T2 (1 250 € contre 1 100 €), prix au m², notes /10, sécurité : le comparatif chiffré des deux villes de la Riviera.",
+    category: "comparaison",
+    emoji: "🌴",
+    readMinutes: 6,
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    intro: "Cannes ou Nice : pour vivre à l'année, Nice est mieux notée (5,4/10 contre 4,8) et moins chère (T2 à 1 100 € contre 1 250 €, achat à 5 200 €/m² contre 6 500 €). Cannes ne gagne que sur le soleil, de peu. Aucune des deux n'est abordable : le coût de la vie est noté 3,1 et 3,3 sur 10.\n\nLes deux villes sont à une quarantaine de minutes de train. Les notes ci-dessous sont celles de nos fiches ville (sur 10, 10 = meilleur) ; les loyers sont notre estimation.",
+    sections: [
+      {
+        heading: "Quel est le budget logement ?",
+        body: "Nice est moins chère que Cannes : 150 € par mois de moins sur un T2 (12 %) et 20 % de moins à l'achat. T2 : 1 250 € à Cannes contre 1 100 € à Nice ; T3 : 1 700 € contre 1 500 € ; achat : 6 500 €/m² contre 5 200 €/m².\n\nLoyer T1 : Cannes 850 €, Nice 780 €. Loyer T2 : Cannes 1 250 €, Nice 1 100 €. Loyer T3 : Cannes 1 700 €, Nice 1 500 €. Achat au m² : Cannes 6 500 €, Nice 5 200 €. Note « coût de la vie » : Cannes 3,1/10, Nice 3,3/10.",
+      },
+      {
+        heading: "Quelles sont les notes de Cannes et Nice ?",
+        body: "Nice devant sur toutes les notes : globale (5,4 contre 4,8), transports (6,7 contre 5,5), télétravail (6,3 contre 5,3), écoles (5,3 contre 4,5), sécurité (5,1 contre 4,5).\n\nNote globale : Cannes 4,8, Nice 5,4. Qualité de vie : Cannes 5,9, Nice 6,2. Sécurité : Cannes 4,5, Nice 5,1. Nature : Cannes 7,0, Nice 7,4. Culture : Cannes 7,3, Nice 7,6. Transports : Cannes 5,5, Nice 6,7. Télétravail : Cannes 5,3, Nice 6,3. Écoles : Cannes 4,5, Nice 5,3. Coût de la vie : Cannes 3,1, Nice 3,3.",
+      },
+      {
+        heading: "Taille, emploi et niveau de vie",
+        body: "Cannes compte environ 73 000 habitants, Nice environ 343 000 : Nice est la métropole, avec l'aéroport, l'université, un tramway et un marché de l'emploi bien plus large ; Cannes est une ville-station, très liée aux festivals, congrès et au tourisme.\n\nNiveau de vie médian (Insee, Filosofi 2021) : 21 210 € par an à Cannes (environ 1 770 € par mois) contre 21 570 € à Nice (environ 1 800 €). Le taux de pauvreté est de 21 % à Cannes et 22 % à Nice : un revenu médian de cet ordre, face à ces loyers, laisse peu de marge.",
+      },
+      {
+        heading: "Climat",
+        body: "Les deux villes partagent le même climat méditerranéen : environ 2 730 heures de soleil par an à Cannes et 2 690 à Nice, 26,5 °C en juillet des deux côtés, 9,5 °C en janvier à Cannes contre 10,5 °C à Nice. Ne choisissez pas sur la météo.",
+      },
+      {
+        heading: "Le verdict : Cannes ou Nice",
+        body: "Nice pour la plupart des profils : moins chère, mieux notée, plus de transports, d'emplois et de vie hors saison. Cannes si vous cherchez une ville plus petite et plus balnéaire et que votre budget absorbe un loyer plus élevé. Dans les deux cas, comparez les quartiers avant de signer.",
+      },
+      {
+        heading: "FAQ : Cannes ou Nice",
+        body: "**Quelle ville est la moins chère ?** Nice : 1 100 € contre 1 250 € pour un T2, 5 200 € contre 6 500 €/m² à l'achat.\n\n**Quelle ville est la plus sûre ?** Nice dans nos notes (5,1 contre 4,5 sur 10), avec de forts écarts selon les quartiers.\n\n**Où prendre sa retraite ?** Nice offre plus de transports et de services de santé ; voir nos guides retraite à Nice et à Cannes.\n\n**Peut-on habiter à Cannes et travailler à Nice ?** Oui, par le TER (une quarantaine de minutes), mais les loyers de Cannes ne compensent pas le trajet.",
+      },
+    ],
+    relatedCities: ["cannes", "nice", "antibes", "toulon", "marseille"],
+    relatedGuides: ["vivre-a-nice-2026", "retraite-a-nice-2026", "retraite-a-cannes-2026", "10-choses-a-faire-a-nice-2026", "10-choses-a-faire-a-cannes-2026", "cannes-vs-antibes-comparatif-2027"],
+    tags: ["Cannes", "Nice", "comparatif villes", "Alpes-Maritimes", "Côte d'Azur", "cannes ou nice"],
+  },
+  {
     slug: "dinard-vs-saint-malo-comparatif-2027",
     title: "Dinard ou Saint-Malo : où vivre sur la Côte d'Émeraude en 2027 ?",
     metaTitle: "Dinard ou Saint-Malo 2027 : loyers, notes, verdict",
@@ -26093,8 +26216,7 @@ export const GUIDES: Guide[] = [
     relatedCities: ["nice"],
     relatedGuides: [
       "nice-vs-marseille-comparatif-2026",
-      "teletravailler-depuis-provence-guide-2026",
-    ],
+      "teletravailler-depuis-provence-guide-2026", "cannes-vs-nice-comparatif-2027"],
     tags: ["10 choses à faire à Nice", "activités Nice 2026", "sorties Nice", "que faire à Nice", "visites Nice locaux Côte d'Azur"],
   },
   {
@@ -27233,8 +27355,7 @@ export const GUIDES: Guide[] = [
     relatedCities: ["caen"],
     relatedGuides: [
       "normandie-rouen-caen-le-havre-guide-2025",
-      "quitter-caen-guide-2026",
-    ],
+      "quitter-caen-guide-2026", "bayeux-vs-caen-comparatif-2027"],
     tags: ["10 choses à faire à Caen", "activités Caen 2026", "sorties Caen", "que faire à Caen", "Normandie Débarquement Mémorial Caen visiteurs"],
   },
   {
@@ -28315,8 +28436,7 @@ export const GUIDES: Guide[] = [
     relatedCities: ["cannes"],
     relatedGuides: [
       "cote-azur-abordable-arriere-pays-paca-2025",
-      "vivre-en-provence-paca-guide-2025",
-    ],
+      "vivre-en-provence-paca-guide-2025", "cannes-vs-nice-comparatif-2027"],
     tags: ["10 choses à faire à Cannes", "activités Cannes 2026", "sorties Cannes", "que faire à Cannes", "Festival Cannes îles Lérins Croisette Grasse"],
   },
   {
@@ -30890,8 +31010,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["perigueux"],
     relatedGuides: [
-      "vivre-en-nouvelle-aquitaine-guide-2025",
-    ],
+      "vivre-en-nouvelle-aquitaine-guide-2025", "perigueux-vs-bergerac-comparatif-2027"],
     tags: ["10 choses à faire à Périgueux", "activités Périgueux 2026", "sorties Périgueux", "que faire à Périgueux", "Saint-Front Vesunna Lascaux Sarlat truffe Périgord"],
   },
   {
@@ -35054,8 +35173,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["bayeux"],
     relatedGuides: [
-      "vivre-en-normandie-guide-2026",
-    ],
+      "vivre-en-normandie-guide-2026", "bayeux-vs-caen-comparatif-2027"],
     tags: ["10 choses à faire à Bayeux", "activités Bayeux 2026", "sorties Bayeux", "que faire à Bayeux", "tapisserie UNESCO cathédrale Débarquement Omaha Pointe du Hoc"],
   },
   {
@@ -36888,8 +37006,7 @@ export const GUIDES: Guide[] = [
       "budget-mensuel-realiste-nice-2026",
       "10-choses-a-faire-a-nice-2026",
       "10-choses-a-faire-a-antibes-2026",
-      "10-choses-a-faire-a-cannes-2026",
-    ],
+      "10-choses-a-faire-a-cannes-2026", "cannes-vs-nice-comparatif-2027"],
     tags: ["vivre à Nice 2026", "s'installer à Nice", "quartiers Nice où habiter", "déménager à Nice guide", "Nice Côte d'Azur budget climat 2026"],
   },
   {
@@ -37594,8 +37711,7 @@ export const GUIDES: Guide[] = [
       "acheter-a-caen-quel-quartier-budget-2026",
       "quitter-caen-guide-2026",
       "10-choses-a-faire-a-caen-2026",
-      "10-choses-a-faire-a-bayeux-2026",
-    ],
+      "10-choses-a-faire-a-bayeux-2026", "bayeux-vs-caen-comparatif-2027"],
     tags: ["vivre à Caen 2026", "s'installer à Caen", "quartiers Caen où habiter", "déménager à Caen guide", "Caen Normandie mer sécurité budget 2026"],
   },
   {
@@ -67827,8 +67943,7 @@ export const GUIDES: Guide[] = [
       "10-choses-a-faire-a-sarlat-la-caneda-2026",
       "10-choses-a-faire-a-perigueux-2026",
       "10-choses-a-faire-a-agen-2026",
-      "10-choses-a-faire-a-bordeaux-2026"
-    ],
+      "10-choses-a-faire-a-bordeaux-2026", "perigueux-vs-bergerac-comparatif-2027"],
     tags: ["10 choses à faire à Bergerac", "activités Bergerac 2026", "que faire en Dordogne", "sorties Périgord vignoble", "Cyrano cloître des Récollets musée du Tabac Monbazillac"]
   },
   {

@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-02 · routine 3/4 Contenu à demande prouvée · 3 comparaisons A vs B
+  - Livré : guides bayeux-vs-caen, perigueux-vs-bergerac, cannes-vs-nice (comparatif-2027 ; notes rendues, loyers, Insee, FAQ) ; +8 liens entrants (10 choses ×6, vivre-a-caen, vivre-a-nice).
+  - Cibles : « bayeux ou caen », « périgueux ou bergerac », « cannes ou nice » (WebSearch : que du tourisme/forums, aucun comparatif habitant ; cibles § 5 : cannes 2 481, bayeux 468, périgueux 595 impr.). FR 1 783 guides.
+  - Suite : classements « ville moyenne », ZRR 2026, « où vivre en Loire-Atlantique » ; vannes/la-rochelle, saint-brieuc, cholet.
 - 2026-12-02 · routine 2/4 Croissance SEO · chantier B (fiche ville « vivre à X / avis »), Montpellier, Strasbourg, Alençon, Senlis, Limoges
   - `lib/city-local-facts.ts` : 3 faits recoupés (2 sources chacun) par ville → bloc « Ce qui distingue X » + réponse FAQ « Fait-il bon vivre à X ? » (JSON-LD FAQPage), FR + EN. Villes couvertes : 15 → 20.
   - Faits : gratuité 21/12/2023, faculté de médecine 1220, Antigone/Bofill 1979 · Unesco 1988 + Neustadt 2017, Christkindelsmärik 1570, Parlement européen · point d'Alençon PCI 16/11/2010, Thérèse 02/01/1873, PNR Normandie-Maine 1975 · Hugues Capet 987, château royal, cathédrale ~1153-1191 · Ville créative 31/10/2017, IG porcelaine 01/12/2017, gare 1929 (MH 1975).
