@@ -11747,6 +11747,11 @@
       "emoji": "🏔️"
     },
     {
+      "slug": "dinard-vs-saint-malo-expat-comparison-2027",
+      "title": "Dinard or Saint-Malo: Which Should You Live In?",
+      "emoji": "⛵"
+    },
+    {
       "slug": "pel-cel-per-saving-for-a-french-home-deposit-2026",
       "title": "PEL, CEL and PER: using French savings plans for a home deposit",
       "emoji": "💳"
@@ -11841,7 +11846,7 @@
     {
       "slug": "moving-to-france",
       "label": "moving to france",
-      "count": 342
+      "count": 343
     },
     {
       "slug": "single-parent-in-france",
@@ -11946,7 +11951,7 @@
     {
       "slug": "brittany",
       "label": "brittany",
-      "count": 59
+      "count": 60
     },
     {
       "slug": "single-supplement",
@@ -12189,6 +12194,11 @@
       "count": 8
     },
     {
+      "slug": "city-comparison",
+      "label": "city comparison",
+      "count": 8
+    },
+    {
       "slug": "france-climate-2040",
       "label": "france climate 2040",
       "count": 8
@@ -12261,11 +12271,6 @@
     {
       "slug": "car-free-holidays-france",
       "label": "car-free holidays france",
-      "count": 7
-    },
-    {
-      "slug": "city-comparison",
-      "label": "city comparison",
       "count": 7
     },
     {
@@ -12786,6 +12791,11 @@
     {
       "slug": "rueil-malmaison",
       "label": "rueil-malmaison",
+      "count": 3
+    },
+    {
+      "slug": "saint-malo",
+      "label": "saint-malo",
       "count": 3
     },
     {

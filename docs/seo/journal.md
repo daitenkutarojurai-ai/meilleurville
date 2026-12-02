@@ -129,3 +129,6 @@
 - 2026-12-01 · routine contenu · 2 comparaisons FR + 1 jumelle EN
   - Livré : guides grenoble-vs-annecy, nancy-vs-strasbourg (FR, -comparatif-2027) et annecy-vs-chambery-expat-comparison-2027 (EN, jumelle d'une page FR à 1 448 impr.) ; notes rendues, loyers, Insee, FAQ ; +4 liens entrants.
   - Mesuré : FR 1 769 guides, EN 1 653 (search-index). Suite : lyon vs saint-étienne, avignon vs nîmes, jumelles EN de toulouse-bordeaux/aix-marseille déjà faites.
+- 2026-12-02 · routine contenu · 2 comparaisons FR + 1 jumelle EN
+  - Livré : guides dinan-vs-saint-malo, lyon-vs-saint-etienne (FR, -comparatif-2027) et dinard-vs-saint-malo-expat-comparison-2027 (EN, jumelle d'une page FR) ; notes rendues, loyers, Insee, FAQ ; +9 liens entrants. Villes à traction (cibles § 5) : dinan, dinard, saint-malo.
+  - Mesuré : FR 1 780 guides, EN 1 654 (search-index). Suite : avignon vs nîmes, cannes vs nice, jumelle EN de dinan-vs-saint-malo si traction.

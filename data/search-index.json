@@ -4672,6 +4672,16 @@
       "emoji": "🏛️"
     },
     {
+      "slug": "dinan-vs-saint-malo-comparatif-2027",
+      "title": "Dinan ou Saint-Malo : où vivre sur la Rance et la Côte d'Émeraude en 2027 ?",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "lyon-vs-saint-etienne-comparatif-2027",
+      "title": "Lyon ou Saint-Étienne : où vivre entre Rhône et Loire en 2027 ?",
+      "emoji": "🚋"
+    },
+    {
       "slug": "poitiers-vs-limoges-comparatif-2027",
       "title": "Poitiers ou Limoges : où vivre en Nouvelle-Aquitaine en 2027 ?",
       "emoji": "🏛️"
@@ -12484,14 +12494,14 @@
       "count": 40
     },
     {
+      "slug": "comparatif-villes",
+      "label": "comparatif villes",
+      "count": 37
+    },
+    {
       "slug": "vacances-en-train-avec-enfants",
       "label": "vacances en train avec enfants",
       "count": 36
-    },
-    {
-      "slug": "comparatif-villes",
-      "label": "comparatif villes",
-      "count": 35
     },
     {
       "slug": "famille-monoparentale-ile-de-france",
@@ -12506,12 +12516,12 @@
     {
       "slug": "bretagne",
       "label": "Bretagne",
-      "count": 26
+      "count": 27
     },
     {
       "slug": "lyon",
       "label": "Lyon",
-      "count": 26
+      "count": 27
     },
     {
       "slug": "nantes",
@@ -12709,6 +12719,11 @@
       "count": 11
     },
     {
+      "slug": "loire",
+      "label": "Loire",
+      "count": 11
+    },
+    {
       "slug": "nature",
       "label": "nature",
       "count": 11
@@ -12761,11 +12776,6 @@
     {
       "slug": "lmnp",
       "label": "LMNP",
-      "count": 10
-    },
-    {
-      "slug": "loire",
-      "label": "Loire",
       "count": 10
     },
     {
@@ -13079,6 +13089,11 @@
       "count": 6
     },
     {
+      "slug": "auvergne-rhone-alpes",
+      "label": "Auvergne-Rhône-Alpes",
+      "count": 6
+    },
+    {
       "slug": "besancon",
       "label": "Besançon",
       "count": 6
@@ -13196,11 +13211,6 @@
     {
       "slug": "accessibilite",
       "label": "accessibilité",
-      "count": 5
-    },
-    {
-      "slug": "auvergne-rhone-alpes",
-      "label": "Auvergne-Rhône-Alpes",
       "count": 5
     },
     {
@@ -13326,6 +13336,11 @@
     {
       "slug": "que-faire-dans-les-hauts-de-seine",
       "label": "que faire dans les Hauts-de-Seine",
+      "count": 5
+    },
+    {
+      "slug": "saint-etienne",
+      "label": "Saint-Étienne",
       "count": 5
     },
     {
@@ -13581,11 +13596,6 @@
     {
       "slug": "retraite-cote-d-azur",
       "label": "retraite Côte d'Azur",
-      "count": 4
-    },
-    {
-      "slug": "saint-etienne",
-      "label": "Saint-Étienne",
       "count": 4
     },
     {
@@ -14169,6 +14179,11 @@
       "count": 3
     },
     {
+      "slug": "rhone",
+      "label": "Rhône",
+      "count": 3
+    },
+    {
       "slug": "riom",
       "label": "Riom",
       "count": 3
@@ -14176,6 +14191,11 @@
     {
       "slug": "rural",
       "label": "rural",
+      "count": 3
+    },
+    {
+      "slug": "saint-malo",
+      "label": "Saint-Malo",
       "count": 3
     },
     {
