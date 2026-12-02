@@ -289,6 +289,96 @@ export const CITY_LOCAL_FACTS: Record<string, CityLocalFact[]> = {
       source: "Région Nouvelle-Aquitaine, Assemblée nationale",
     },
   ],
+  // 2026-12-02 — /villes/montpellier : 1 330 impressions, position 19,3 ; « avis montpellier » 475 impr., pos. 17,1.
+  montpellier: [
+    {
+      fr: "Depuis le 21 décembre 2023, bus et tramways sont gratuits pour tous les habitants de la Métropole, à toute heure, sur simple pass gratuité : Montpellier est la plus grande métropole européenne à l'avoir fait.",
+      en: "Since 21 December 2023, buses and trams have been free for every resident of the Métropole, at all hours, with a free pass: Montpellier is the largest European metro area to have done so.",
+      source: "Montpellier Méditerranée Métropole, Banque des Territoires",
+    },
+    {
+      fr: "Sa faculté de médecine reçoit ses statuts le 17 août 1220 et enseigne sans interruption depuis : elle se présente comme la plus ancienne école universitaire de médecine encore en activité.",
+      en: "Its medical school received its statutes on 17 August 1220 and has taught without a break ever since; it presents itself as the oldest university medical school still in operation.",
+      source: "Université de Montpellier, ministère de la Culture",
+    },
+    {
+      fr: "Le quartier Antigone, confié à l'architecte Ricardo Bofill en 1979 et bâti dans les années 1980-1990, aligne 36 hectares d'immeubles néoclassiques entre la place de la Comédie et le Lez.",
+      en: "The Antigone district, commissioned from architect Ricardo Bofill in 1979 and built through the 1980s and 1990s, lines up 36 hectares of neoclassical blocks between Place de la Comédie and the Lez.",
+      source: "Ministère de la Culture (Drac Occitanie), Le Routard",
+    },
+  ],
+  // 2026-12-02 — /villes/strasbourg : 1 735 impressions, position 17,0 ; « strasbourg avis » 142 impr., pos. 13,4.
+  strasbourg: [
+    {
+      fr: "La Grande-Île est inscrite au patrimoine mondial de l'Unesco depuis 1988 ; l'inscription a été étendue en juillet 2017 à la Neustadt, le quartier impérial allemand, pour un ensemble de 183 hectares.",
+      en: "The Grande-Île has been a UNESCO World Heritage Site since 1988; in July 2017 the listing was extended to the Neustadt, the German imperial district, for a combined 183 hectares.",
+      source: "Unesco, Ville de Strasbourg",
+    },
+    {
+      fr: "Le Christkindelsmärik, créé en 1570, est l'un des plus anciens marchés de Noël d'Europe ; il s'est fixé place Broglie en 1871 et a longtemps été le seul de France.",
+      en: "The Christkindelsmärik, founded in 1570, is one of Europe's oldest Christmas markets; it settled on Place Broglie in 1871 and was long the only one in France.",
+      source: "Ville de Strasbourg, Office de tourisme de Strasbourg",
+    },
+    {
+      fr: "La ville est le siège officiel du Parlement européen, où se tiennent ses sessions plénières mensuelles, et accueille aussi le Conseil de l'Europe et la Cour européenne des droits de l'homme.",
+      en: "The city is the official seat of the European Parliament, which holds its monthly plenary sessions here, and is also home to the Council of Europe and the European Court of Human Rights.",
+      source: "Parlement européen, Conseil de l'Europe",
+    },
+  ],
+  // 2026-12-02 — /villes/alencon : 1 172 impressions, position 11,5, CTR 0,68 % ; « alençon avis » 211 impr., pos. 12,6.
+  alencon: [
+    {
+      fr: "Le savoir-faire de la dentelle au point d'Alençon, une dentelle à l'aiguille faite entièrement à la main, est inscrit au patrimoine culturel immatériel de l'Unesco depuis le 16 novembre 2010 ; il faut sept à dix ans pour le maîtriser.",
+      en: "The craft of Alençon needle lace, made entirely by hand, has been on UNESCO's Intangible Cultural Heritage list since 16 November 2010; mastering it takes seven to ten years.",
+      source: "Unesco, ministère de la Culture",
+    },
+    {
+      fr: "Sainte Thérèse de Lisieux y est née le 2 janvier 1873, au 50 rue Saint-Blaise : la maison de la famille Martin, prolongée par une chapelle des années 1920, se visite.",
+      en: "Saint Thérèse of Lisieux was born here on 2 January 1873, at 50 rue Saint-Blaise; the Martin family house, extended by a 1920s chapel, is open to visitors.",
+      source: "Sanctuaire d'Alençon, Orne Tourisme",
+    },
+    {
+      fr: "La forêt d'Écouves, aux portes de la ville, fait partie du parc naturel régional Normandie-Maine, créé en 1975 à cheval sur l'Orne, la Sarthe, la Mayenne et la Manche.",
+      en: "The Écouves forest, on the city's doorstep, belongs to the Normandie-Maine regional nature park, created in 1975 across the Orne, Sarthe, Mayenne and Manche departments.",
+      source: "Parc naturel régional Normandie-Maine, Insee",
+    },
+  ],
+  // 2026-12-02 — /villes/senlis : 1 149 impressions, position 7,2 ; « senlis avis » 120 impr., pos. 6,1.
+  senlis: [
+    {
+      fr: "C'est à Senlis, en 987, qu'une assemblée des grands du royaume élit Hugues Capet roi des Francs, quelques jours avant son sacre à Noyon : le début de la dynastie capétienne.",
+      en: "It was at Senlis, in 987, that an assembly of the realm's magnates elected Hugh Capet king of the Franks, a few days before his coronation at Noyon: the start of the Capetian dynasty.",
+      source: "Larousse, Hérodote",
+    },
+    {
+      fr: "Le château royal, reconstruit au XIIe siècle sur un site d'origine mérovingienne, est présenté comme le plus ancien palais des rois capétiens encore conservé en élévation.",
+      en: "The royal château, rebuilt in the 12th century on a site of Merovingian origin, is described as the oldest Capetian royal palace still standing above ground.",
+      source: "Ville de Senlis, Office de tourisme Chantilly-Senlis",
+    },
+    {
+      fr: "La cathédrale Notre-Dame, commencée vers 1153 et consacrée en 1191, compte parmi les premiers grands édifices gothiques de France.",
+      en: "Notre-Dame cathedral, begun around 1153 and consecrated in 1191, is one of the earliest major Gothic buildings in France.",
+      source: "Columbia University (Mapping Gothic France), Le Routard",
+    },
+  ],
+  // 2026-12-02 — /villes/limoges : « vivre à limoges » 175 impr., pos. 16,5 ; guide vivre-a-limoges 935 impr., pos. 11,7.
+  limoges: [
+    {
+      fr: "Limoges est labellisée Ville créative de l'Unesco depuis le 31 octobre 2017, dans la catégorie artisanat et arts populaires, pour ses arts du feu (porcelaine, émail, vitrail).",
+      en: "Limoges has been a UNESCO Creative City since 31 October 2017, in the crafts and folk art category, for its fire arts (porcelain, enamel, stained glass).",
+      source: "Destination Limoges, France.fr",
+    },
+    {
+      fr: "La porcelaine y naît après la découverte du kaolin à Saint-Yrieix à la fin des années 1760 ; l'indication géographique « Porcelaine de Limoges », homologuée par l'INPI le 1er décembre 2017, impose une fabrication et une décoration en Haute-Vienne.",
+      en: "Porcelain-making took off after kaolin was found at nearby Saint-Yrieix in the late 1760s; the \"Porcelaine de Limoges\" geographical indication, approved by INPI on 1 December 2017, requires manufacture and decoration in the Haute-Vienne.",
+      source: "INPI, Larousse",
+    },
+    {
+      fr: "La gare des Bénédictins, œuvre de Roger Gonthier ouverte en 1929, avec son dôme et son campanile, est inscrite aux monuments historiques depuis 1975 et régulièrement citée parmi les plus belles gares de France.",
+      en: "The Bénédictins station, designed by Roger Gonthier and opened in 1929, with its dome and bell tower, has been a listed historic monument since 1975 and is often cited among France's most beautiful stations.",
+      source: "Région Nouvelle-Aquitaine, Destination Limoges",
+    },
+  ],
 };
 
 export function cityLocalFacts(slug: string): CityLocalFact[] {

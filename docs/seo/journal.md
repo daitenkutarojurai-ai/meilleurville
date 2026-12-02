@@ -1,4 +1,9 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-02 · routine 2/4 Croissance SEO · chantier B (fiche ville « vivre à X / avis »), Montpellier, Strasbourg, Alençon, Senlis, Limoges
+  - `lib/city-local-facts.ts` : 3 faits recoupés (2 sources chacun) par ville → bloc « Ce qui distingue X » + réponse FAQ « Fait-il bon vivre à X ? » (JSON-LD FAQPage), FR + EN. Villes couvertes : 15 → 20.
+  - Faits : gratuité 21/12/2023, faculté de médecine 1220, Antigone/Bofill 1979 · Unesco 1988 + Neustadt 2017, Christkindelsmärik 1570, Parlement européen · point d'Alençon PCI 16/11/2010, Thérèse 02/01/1873, PNR Normandie-Maine 1975 · Hugues Capet 987, château royal, cathédrale ~1153-1191 · Ville créative 31/10/2017, IG porcelaine 01/12/2017, gare 1929 (MH 1975).
+  - Cibles : « avis montpellier » 475 impr. pos. 17,1 · « strasbourg avis » pos. 13,4 · « alençon avis » 211 pos. 12,6 · « senlis avis » pos. 6,1 · « vivre à limoges » pos. 16,5. Chiffres non tranchés écartés (hauteur du campanile, année exacte du kaolin).
+  - Suite : angers, saint-flour, agde, colmar, le-puy-en-velay ; relire ces fiches à l'export de décembre.
 - 2026-12-01 · routine 4/4 Rotation (mardi, diffusion et liens)
   - Livré : kit presse « chaleur 2040 » (`docs/seo/kits-presse/2026-12-01-chaleur-2040.md`), communiqué sur `/presse`, 2 CSV (573 villes, 97 départements ; `scripts/export-presse-climat.ts`).
   - Cible : autorité (7 domaines référents) ; chiffres mesurés : 255 villes ≥ 30 j, 79 ≥ 50 j, 35 au plafond (70 j), médiane 29. Estimation indicative annoncée comme telle.
