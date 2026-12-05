@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-05 · routine 4/4 Rotation (samedi, design au service du clic)
+  - Livré : hub `/comparer` + EN `/compare` : `components/DuelCard.tsx` (notes rendues des deux villes, « devant », légende 10 = meilleur) sur les 50 duels populaires FR / 120 EN.
+  - Cible : hub /comparer (1 088 impr., CTR 3,4 %, pos. 9,9) ; clic vers les paires (CTR 3,4 %).
+  - Suite : triplets `TripletView`, quartiers, `/avis`.
 - 2026-12-02 · routine 4/4 Rotation (mercredi, design au service du clic)
   - Livré : bloc « En bref » en tête des 19 classements FR/EN (`components/RankingVerdict.tsx`) : top 3, ex æquo dit, liens comparer / avis / classement complet.
   - Cible : gabarit classements (CTR 2,4 %, position ≈ 9) ; clic vers fiches et paires.

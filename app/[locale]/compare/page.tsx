@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
+import { DuelCard } from "@/components/DuelCard";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CITIES_SEED } from "@/data/cities-seed";
@@ -55,17 +56,11 @@ export default function EnCompareIndex() {
       <section className="band band-sky">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
         <h2 className="text-xl sm:text-2xl font-bold mb-4"><span className="gradient-text">Popular comparisons</span></h2>
+        <p className="mb-4 text-sm text-[var(--text-secondary)]">Overall score as shown on each city page (10 = best). Open a duel for the criterion-by-criterion breakdown.</p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {pairs.map(([a, b]) => (
             <li key={`${a}-${b}`}>
-              <Link
-                href={`/compare/${a}-vs-${b}`}
-                className="block rounded-xl bg-white p-4 shadow-[0_10px_28px_-20px_rgba(8,145,178,0.6)] ring-1 ring-[#BAE6FD] transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-[#38BDF8]"
-              >
-                <span className="font-semibold text-[var(--text-primary)]">{byName.get(a)}</span>
-                {" "}<span className="rounded-full grad-head-5 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider align-middle">vs</span>{" "}
-                <span className="font-semibold text-[var(--text-primary)]">{byName.get(b)}</span>
-              </Link>
+              <DuelCard href={`/compare/${a}-vs-${b}`} a={a} b={b} locale="en" />
             </li>
           ))}
         </ul>

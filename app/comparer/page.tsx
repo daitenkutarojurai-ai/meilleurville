@@ -7,6 +7,7 @@ import { CompareTool } from "./CompareTool";
 import { CITIES_CORE } from "@/lib/cities-light";
 import { comparePairSlug } from "@/lib/comparer-pairs";
 import Link from "@/components/AppLink";
+import { DuelCard } from "@/components/DuelCard";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { hubTitle } from "@/lib/brand";
 import { pathAlternates } from "@/lib/i18n";
@@ -133,26 +134,15 @@ export default function ComparerPage() {
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
               Les <span className="font-display gradient-text-anim italic pr-1">duels</span> qu&apos;on lit le plus
             </h2>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">Note globale rendue de chaque ville (10 = meilleur). Cliquez pour le détail critère par critère.</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            {POPULAR_PAIRS.map(({ a, labelA, b, labelB }) => {
+            {POPULAR_PAIRS.map(({ a, b }) => {
               // La paire éditoriale peut être écrite dans l'ordre inverse de
               // SEO_PAIRS ; trois des cinquante l'étaient et liaient un 404.
               const pairSlug = comparePairSlug(a, b);
               if (!pairSlug) return null;
-              return (
-              <Link
-                key={`${a}-${b}`}
-                href={`/comparer/${pairSlug}`}
-                className="group relative overflow-hidden rounded-xl bg-white shadow-[0_10px_28px_-20px_rgba(8,145,178,0.6)] ring-1 ring-[#BAE6FD] hover:ring-[#38BDF8] hover:shadow-lg hover:-translate-y-0.5 transition-all px-4 py-3"
-              >
-                <div className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[#4338CA] transition-colors leading-snug flex flex-col items-center gap-1 text-center sm:flex-row sm:justify-between sm:gap-2 sm:text-left">
-                  <span className="max-w-full sm:truncate">{labelA}</span>
-                  <span className="shrink-0 rounded-full grad-head-5 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">vs</span>
-                  <span className="max-w-full sm:truncate">{labelB}</span>
-                </div>
-              </Link>
-              );
+              return <DuelCard key={`${a}-${b}`} href={`/comparer/${pairSlug}`} a={a} b={b} />;
             })}
           </div>
         </div>

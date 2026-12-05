@@ -1871,3 +1871,10 @@ Captures `next dev` + playwright `/villes/lyon/bruit` 1440 et 390 px, `scrollWid
 **Changé** : composant serveur `components/RankingVerdict.tsx` dans le hero (zéro JS) — top 3 cliquable avec les notes du classement, ex æquo en tête annoncé, légende « 10 = meilleur », boutons « Voir tout le classement » (`#classement-complet`), « Comparer A et B » (si la paire existe), « Vous y vivez ? Donnez votre avis » (`#discussions`).
 **Contrôles** : `tsc` propre, `integrity` vert, rendu `renderToStaticMarkup` budget FR / famille EN vérifié. Pas de build ni capture (cloud).
 **Suite** : hub `/comparer` + EN `/compare`, triplets `TripletView`, quartiers.
+
+## 2026-12-05 ~19:15 UTC — hub `/comparer` + EN `/compare` : cartes de duel avec notes
+
+**Surface** : hub des comparaisons (CTR 3,4 %, pos. 9,9). Avant : les duels populaires n'étaient que deux noms ; le visiteur devait ouvrir la paire pour voir qui l'emporte.
+**Changé** : composant serveur `components/DuelCard.tsx` (zéro JS) : note globale rendue de chaque ville en couleur de palier, pastille « devant » (lecteurs d'écran inclus), « Voir le duel → », phrase de légende (10 = meilleur). Branché sur FR (50 duels) et EN (≤ 120). Notes via `CITIES_SEED` (rendues).
+**Contrôles** : `tsc` propre, `integrity` vert, rendu `renderToStaticMarkup` FR/EN vérifié. Pas de build ni capture (cloud).
+**Suite** : triplets `TripletView`, quartiers, `/avis`.
