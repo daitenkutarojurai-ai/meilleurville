@@ -11097,6 +11097,36 @@
       "emoji": "🏝️"
     },
     {
+      "slug": "things-to-do-in-vierzon-2026",
+      "title": "Things to do in Vierzon: belfry, canal de Berry by bike and the Berry–Sologne crossroads",
+      "emoji": "🚲"
+    },
+    {
+      "slug": "things-to-do-in-clamecy-2026",
+      "title": "Things to do in Clamecy: a collegiate church, Romain Rolland and the memory of timber floating",
+      "emoji": "🪵"
+    },
+    {
+      "slug": "things-to-do-in-montmorillon-2026",
+      "title": "Things to do in Montmorillon: the book town, the Octagon and the Saint-Laurent crypt",
+      "emoji": "📚"
+    },
+    {
+      "slug": "things-to-do-in-mauriac-2026",
+      "title": "Things to do in Mauriac: a Romanesque basilica, Salers and the Dordogne gorges",
+      "emoji": "⛪"
+    },
+    {
+      "slug": "things-to-do-in-saint-amand-montrond-2026",
+      "title": "Things to do in Saint-Amand-Montrond: Noirlac abbey, the Montrond tower and the châteaux of southern Berry",
+      "emoji": "🏰"
+    },
+    {
+      "slug": "things-to-do-in-montbrison-2026",
+      "title": "Things to do in Montbrison: the collegiate church, the Diana hall and the Forez mountains",
+      "emoji": "🧀"
+    },
+    {
       "slug": "buying-an-apartment-under-100000-euros-france-2026",
       "title": "Buying an apartment in France for under €100,000: 108 cities, and what the price hides",
       "emoji": "🔑"
@@ -11836,12 +11866,12 @@
     {
       "slug": "travel",
       "label": "travel",
-      "count": 383
+      "count": 389
     },
     {
       "slug": "city-guide",
       "label": "city guide",
-      "count": 377
+      "count": 383
     },
     {
       "slug": "moving-to-france",
@@ -11866,12 +11896,12 @@
     {
       "slug": "auvergne-rhone-alpes",
       "label": "auvergne-rhone-alpes",
-      "count": 106
+      "count": 108
     },
     {
       "slug": "nouvelle-aquitaine",
       "label": "nouvelle-aquitaine",
-      "count": 103
+      "count": 104
     },
     {
       "slug": "relocation",
@@ -11981,7 +12011,7 @@
     {
       "slug": "centre-val-de-loire",
       "label": "centre-val de loire",
-      "count": 41
+      "count": 43
     },
     {
       "slug": "provence-alpes-cote-d-azur",
@@ -11994,14 +12024,14 @@
       "count": 34
     },
     {
-      "slug": "job-market-france",
-      "label": "job market france",
+      "slug": "bourgogne-franche-comte",
+      "label": "bourgogne-franche-comte",
       "count": 32
     },
     {
-      "slug": "bourgogne-franche-comte",
-      "label": "bourgogne-franche-comte",
-      "count": 31
+      "slug": "job-market-france",
+      "label": "job market france",
+      "count": 32
     },
     {
       "slug": "budget",

@@ -2443,3 +2443,5 @@ Compteurs mesurés : FR 384 (`grep -c 'slug: "10-choses-a-faire-.*-2026"'`), EN 
 Prochain run : batch EN (6 jumelles de ces 6 villes, mêmes chiffres), puis FR seulement si demande GSC prouvée.
 
 **Tourisme batch 83 — FR, 2026-12-02** : +6 `10-choses-a-faire-a-*-2026` (vierzon, clamecy, montmorillon, mauriac, saint-amand-montrond, montbrison), loyers T3 de `data/housing.ts`, aucun tarif ni horaire. Compteurs mesurés : FR 384, EN 377 (jumelles manquantes : ces 6) ; search-index 1 778 FR / 1 653 EN. **Prochain run : batch EN** (6 jumelles).
+
+**Tourisme batch 84 — EN, 2026-12-06** : +6 `things-to-do-in-*-2026` (vierzon, clamecy, montmorillon, mauriac, saint-amand-montrond, montbrison), mêmes loyers T3 que les jumelles FR. Compteurs mesurés : EN 383, FR 384 (parité à 1 près, écart de nommage `au-`/`le-`) ; search-index 1 784 FR / 1 660 EN. **Prochain run : batch FR** (4-8 villes non couvertes, les plus visitées d'abord).
