@@ -37,6 +37,8 @@ NEXT_PUBLIC_DEFAULT_LOCALE = "fr"
 NEXT_PUBLIC_BASE_URL = "https://www.mavilleideale.fr"
 BREVO_LIST_ID_FR = "4"
 BREVO_LIST_ID_EN = "5"
+# Page feedback goes to Discord via hq-notify; set to "on" to get emails again.
+FEEDBACK_EMAIL = "off"
 # Global daily cap on Claude API calls (cost backstop, enforced in lib/ai-budget.ts).
 # Over budget → the AI endpoints serve their non-AI fallback. Tune without a deploy
 # via `wrangler secret`/dashboard, or here. This bounds worst-case Anthropic spend.

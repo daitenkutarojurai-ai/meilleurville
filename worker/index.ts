@@ -501,7 +501,7 @@ async function handleFeedback(request: Request): Promise<Response> {
 
   const { path, sentiment, comment, locale } = parsed.data;
   const stored = await addPageFeedback({ path, sentiment, comment, locale });
-  const sent = await maybeForwardFeedback(stored);
+  const sent = process.env.FEEDBACK_EMAIL !== "off" ? await maybeForwardFeedback(stored) : false;
   return json({ ok: true, id: stored.id, emailDelivered: sent }, { status: 201 });
 }
 
