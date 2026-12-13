@@ -34,7 +34,8 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  # write : la vidéo Instagram est déposée quelques minutes sur la release ig-staging (envoi video_url)
+  contents: write
 
 jobs:
   publish:
@@ -52,6 +53,7 @@ jobs:
       # Mail de confirmation après publication (scripts/shorts-notify.ts) : Brevo, vers l'adresse du propriétaire.
       BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
       NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+      GH_TOKEN: ${{ github.token }}
       MODE: ${{ inputs.mode || 'publish' }}
     steps:
       - uses: actions/checkout@v4

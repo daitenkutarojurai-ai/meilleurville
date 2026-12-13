@@ -64,7 +64,7 @@ jobs:
             const day = process.argv[1];
             const r = JSON.parse(fs.readFileSync("social/reels-schedule.json", "utf8")).reels.find((x) => x.date === day);
             if (!r) { console.log(`Aucun reel prévu le ${day}`); process.exit(0); }
-            fs.writeFileSync("reels-out/manifest.json", JSON.stringify([{ file: r.file, link: r.link, linkOk: true, title: r.title, slot: r.date }], null, 2));
+            fs.writeFileSync("reels-out/manifest.json", JSON.stringify([{ file: r.file, link: r.link, linkOk: true, title: r.title, slot: r.date, videoUrl: "https://github.com/" + process.env.GITHUB_REPOSITORY + "/releases/download/reels-assets/" + encodeURIComponent(r.file) }], null, 2));
             fs.writeFileSync("reels-out/" + r.file.replace(/\.mp4$/, ".txt"), "=== Instagram Reels / Facebook ===\n" + r.caption + "\n");
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `file=${r.file}\nlink=${r.link}\n`);
           ' "$DAY"

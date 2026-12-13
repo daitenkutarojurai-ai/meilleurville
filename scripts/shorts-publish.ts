@@ -10,9 +10,17 @@
  * Envoi direct du fichier (upload « resumable » de l'API Graph) : aucune URL publique à héberger.
  * Légende : section « Instagram Reels / Facebook » du .txt de chaque vidéo. Une vidéo dont le lien n'a pas
  * répondu 200 au rendu (manifest.linkOk = false) n'est pas publiée.
+ *
+ * Instagram récupère d'abord la vidéo par une URL publique (video_url) quand il y en a une (2026-12-13, Linear HQ-6) :
+ * l'envoi direct (rupload) répond « 400 ProcessingFailedError » pour la plupart des vidéos de plus de ~45 s sur ces
+ * comptes, et les octets n'arrivent jamais, alors que video_url accepte les mêmes fichiers. L'URL est le videoUrl du
+ * manifeste (reels : leur asset de release) ou, dans GitHub Actions, la vidéo déposée quelques minutes sur la release
+ * « ig-staging » (GH_TOKEN avec contents: write), retirée après la publication. Ensuite : envoi direct, puis la
+ * vidéo Facebook en dernier recours.
  */
 import { appendFileSync, readFileSync, statSync, writeFileSync } from "fs";
-import { join, resolve } from "path";
+import { basename, join, resolve } from "path";
+import { execFileSync } from "child_process";
 
 const GRAPH = "https://graph.facebook.com/v21.0";
 const args = process.argv.slice(2);
@@ -83,18 +91,66 @@ async function instagramContainer(file: string, caption: string): Promise<string
   return c.id;
 }
 
-async function instagramReel(file: string, caption: string): Promise<string> {
-  let id: string;
+// URL publique pour video_url : la vidéo déposée sur la release « ig-staging » (dans GitHub Actions seulement).
+const STAGING = "ig-staging";
+function stagePublic(file: string): string | null {
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!repo || !(process.env.GH_TOKEN || process.env.GITHUB_TOKEN)) return null;
   try {
-    id = await instagramContainer(file, caption);
+    try {
+      execFileSync("gh", ["release", "view", STAGING, "-R", repo], { stdio: "ignore" });
+    } catch {
+      execFileSync("gh", ["release", "create", STAGING, "-R", repo, "--prerelease", "--title", "Instagram staging (fichiers temporaires)",
+        "--notes", "Vidéos déposées quelques minutes pour qu'Instagram les récupère (video_url), puis retirées. Voir scripts/shorts-publish.ts."]);
+    }
+    execFileSync("gh", ["release", "upload", STAGING, file, "--clobber", "-R", repo]);
+    return `https://github.com/${repo}/releases/download/${STAGING}/${basename(file)}`;
   } catch (e) {
-    // Le 2026-11-26, l'envoi direct a répondu 400 ProcessingFailedError : repli sur l'URL de la vidéo Facebook.
-    if (!lastFbVideo) throw e;
-    console.warn(`Instagram, envoi direct refusé (${String(e).slice(0, 120)}) : repli sur la vidéo Facebook ${lastFbVideo}`);
-    const c = await graph(`${ig}/media`, { media_type: "REELS", video_url: await fbVideoSource(lastFbVideo), caption, share_to_feed: "true", thumb_offset: "1500" });
-    await igWait(c.id);
-    id = c.id;
+    console.warn(`dépôt de ${basename(file)} sur la release ${STAGING} impossible (${String(e).slice(0, 160)})`);
+    return null;
   }
+}
+function unstage(file: string) {
+  try {
+    execFileSync("gh", ["release", "delete-asset", STAGING, basename(file), "-y", "-R", process.env.GITHUB_REPOSITORY ?? ""], { stdio: "ignore" });
+  } catch {}
+}
+
+async function instagramReel(file: string, caption: string, videoUrl?: string): Promise<string> {
+  const errors: string[] = [];
+  let id: string | undefined;
+  const staged = videoUrl ? null : stagePublic(file);
+  const url = videoUrl ?? staged;
+  if (url) {
+    try {
+      const c = await graph(`${ig}/media`, { media_type: "REELS", video_url: url, caption, share_to_feed: "true", thumb_offset: "1500" });
+      await igWait(c.id);
+      id = c.id;
+    } catch (e) {
+      errors.push(`video_url : ${String(e).slice(0, 160)}`);
+      console.warn(`Instagram, video_url refusé (${String(e).slice(0, 160)}) : essai de l'envoi direct`);
+    }
+  }
+  if (staged) unstage(file);
+  if (!id) {
+    try {
+      id = await instagramContainer(file, caption);
+    } catch (e) {
+      errors.push(`envoi direct : ${String(e).slice(0, 160)}`);
+    }
+  }
+  if (!id && lastFbVideo) {
+    // Dernier recours : l'URL de la vidéo déjà publiée sur Facebook.
+    try {
+      console.warn(`Instagram : repli sur la vidéo Facebook ${lastFbVideo}`);
+      const c = await graph(`${ig}/media`, { media_type: "REELS", video_url: await fbVideoSource(lastFbVideo), caption, share_to_feed: "true", thumb_offset: "1500" });
+      await igWait(c.id);
+      id = c.id;
+    } catch (e) {
+      errors.push(`via Facebook : ${String(e).slice(0, 160)}`);
+    }
+  }
+  if (!id) throw new Error(errors.join(" | "));
   const m = await graph(`${ig}/media_publish`, { creation_id: id });
   const info = await graph(m.id, { fields: "permalink" }, "GET");
   return info.permalink as string;
@@ -119,7 +175,7 @@ async function main() {
     return;
   }
   const dir = resolve(arg("dir") ?? "shorts-out");
-  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")) as { file: string; link: string; linkOk: boolean; title: string; slot: string | null }[];
+  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")) as { file: string; link: string; linkOk: boolean; title: string; slot: string | null; videoUrl?: string }[];
   let failures = 0;
   // Résultat par plateforme, relu par scripts/shorts-notify.ts pour le mail de confirmation.
   const published: { file: string; title: string; slot: string | null; skipped?: string; results: Record<string, { ok: boolean; url?: string; error?: string }> }[] = [];
@@ -149,10 +205,10 @@ async function main() {
       continue;
     }
     summary(`## ${v.title}`);
-    for (const [key, name, fn] of [["fb", "Facebook", facebookReel], ["ig", "Instagram", instagramReel]] as const) {
+    for (const [key, name] of [["fb", "Facebook"], ["ig", "Instagram"]] as const) {
       if (ONLY && ONLY !== key) continue;
       try {
-        const url = await fn(file, cap);
+        const url = key === "ig" ? await instagramReel(file, cap, v.videoUrl) : await facebookReel(file, cap);
         entry.results[key] = { ok: true, url };
         summary(`- ${name} : ${url}`);
       } catch (e) {
