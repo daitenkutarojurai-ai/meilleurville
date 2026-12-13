@@ -31,6 +31,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
+      # Variable de dépôt ROUTINES_PAUSED=1 quand les routines cloud sont volontairement arrêtées : le contrôle
+      # des commits de routine est alors sauté, le reste (déploiement, collecte, production) continue.
+      ROUTINES_PAUSED: ${{ vars.ROUTINES_PAUSED }}
     steps:
       - name: Check routines, deploy, data and production
         run: |
@@ -44,7 +47,8 @@ jobs:
           n=$(gh api "repos/$REPO/commits?sha=main&since=$since&per_page=100" \
                 --jq '[.[] | select(.commit.message | test("scheduled-agent"))] | length')
           echo "Commits de routines sur 24 h : $n"
-          [ "$n" -gt 0 ] || problems+=("Aucun commit de routine depuis 24 h (quota hebdo atteint ? routines en pause ?) : https://claude.ai/code/routines")
+          if [ "${ROUTINES_PAUSED:-}" = 1 ]; then echo "Routines en pause (ROUTINES_PAUSED=1) : contrôle sauté"; else
+            [ "$n" -gt 0 ] || problems+=("Aucun commit de routine depuis 24 h (quota hebdo atteint ? routines en pause ?) : https://claude.ai/code/routines"); fi
 
           # 2. Publication : la prod suit-elle main ?
           head=$(gh api "repos/$REPO/commits/main" --jq .sha)
