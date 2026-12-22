@@ -9,6 +9,8 @@
  */
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Star, Check, Loader2, PenLine, Share2, Bell } from "lucide-react";
+import { EmailOffer, useCanOffer } from "@/components/EmailOffer";
+import { recordCityView } from "@/lib/recent-cities";
 
 const MIN_PUBLIC = 3;
 const CRITERIA = [
@@ -99,6 +101,11 @@ export function QuickCityRating({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // L'alerte se propose juste après la note, une seule fois ; sinon il reste le lien vers le formulaire.
+  const canOfferAlert = useCanOffer("alert");
+  const offerAlert = justRated > 0 && canOfferAlert;
+
+  useEffect(() => recordCityView(citySlug, cityName), [citySlug, cityName]);
 
   useEffect(() => {
     let alive = true;
@@ -218,10 +225,15 @@ export function QuickCityRating({
               <Share2 className="h-4 w-4" aria-hidden />{" "}
               {copied ? t("Lien copié", "Link copied") : t("Demander à vos voisins", "Ask your neighbours")}
             </button>
-            <a href="#discussions" className={btn}>
-              <Bell className="h-4 w-4" aria-hidden /> {t("Être prévenu des nouveaux avis", "Get new reviews by email")}
-            </a>
+            {offerAlert ? null : (
+              <a href="#alerte" className={btn}>
+                <Bell className="h-4 w-4" aria-hidden /> {t("Être prévenu des nouveaux avis", "Get new reviews by email")}
+              </a>
+            )}
           </div>
+          {offerAlert ? (
+            <EmailOffer kind="alert" citySlug={citySlug} cityName={cityName} locale={locale} className="mt-3" />
+          ) : null}
         </div>
       ) : (
         <div>

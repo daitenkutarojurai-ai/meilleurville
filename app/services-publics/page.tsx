@@ -82,7 +82,7 @@ export default function PublicServicesHubPage() {
           Index composite agrégeant quatre piliers du quotidien : écoles &amp;
           petite enfance, mairie &amp; démarches, La Poste &amp; France Services,
           médiathèque. Score 0-10, 10 = maillage de services complet — les quatre niveaux
-          sont <strong>estimés</strong> par strate de population et par département, pas
+          sont <strong>estimés</strong>{" "}par strate de population et par département, pas
           relevés dans un annuaire d&apos;équipements. Filtre 15 000 habitants minimum.
         </p>
 
@@ -209,14 +209,14 @@ export default function PublicServicesHubPage() {
         <Card className="mt-3">
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
-              <strong className="text-[var(--text-primary)]">Écoles &amp; enfance (35 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Écoles &amp; enfance (35 %)</strong>{" "}—
               maillage estimé par strate, dans le découpage de l&apos;annuaire DEPP
               (écoles, collèges, lycées) mais sans le lire, plus un malus de tension crèche
               par département. Communes &gt; 30 000 hab. : maillage complet. Bourgs &lt; 5 000
               hab. : RPI + bus scolaire.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Mairie &amp; démarches (25 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Mairie &amp; démarches (25 %)</strong>{" "}—
               amplitude d&apos;ouverture + démarches CNI / passeport en présence
               + Maison France Services (~2 800 implantations 2024).
             </li>
@@ -227,13 +227,13 @@ export default function PublicServicesHubPage() {
               très tendus.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Médiathèque (15 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Médiathèque (15 %)</strong>{" "}—
               présence estimée par strate, calée sur l&apos;observatoire BNF de la lecture
               publique. Quasi-systématique au-delà de 10 000 hab.
             </li>
           </ul>
           <p className="text-xs text-[var(--text-tertiary)] mt-4">
-            Ce classement trie des <strong>estimations</strong> par strate de population ×
+            Ce classement trie des <strong>estimations</strong>{" "}par strate de population ×
             département : aucun annuaire d&apos;équipements n&apos;est ingéré ici, donc une
             fermeture ou une ouverture récente n&apos;y figure pas. Pour le détail point par
             point, l&apos;annuaire de l&apos;administration sur service-public.fr reste la

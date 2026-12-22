@@ -400,7 +400,7 @@ export default function ParentSoloHubPage() {
             Les {bottom.length} villes qui pénalisent le plus le profil parent solo
           </h2>
           <p className="text-sm text-[var(--text-secondary)] mb-6 max-w-3xl">
-            Villes ≥ {MIN_POP.toLocaleString("fr-FR")} hab. au composite le plus bas — cumulent
+            Villes ≥ {MIN_POP.toLocaleString("fr-FR")}{" "}hab. au composite le plus bas — cumulent
             généralement coût élevé + transport faible, ou sécurité en dessous de la moyenne
             malgré un coût correct. Ce n&apos;est pas une condamnation : c&apos;est un signal que la
             configuration parent solo y demande plus d&apos;organisation, plus d&apos;aides à activer
@@ -565,10 +565,10 @@ export default function ParentSoloHubPage() {
               pour la délinquance enregistrée, observatoires des loyers) et documentés dans notre{" "}
               <Link href="/methode" className="underline">méthode</Link>.
               Ce n&apos;est donc <strong className="text-[var(--text-primary)]">ni un taux de
-              délinquance publié, ni un indice de loyer mesuré, ni un salaire local</strong> : aucune
+              délinquance publié, ni un indice de loyer mesuré, ni un salaire local</strong>{" "}: aucune
               donnée de revenu n&apos;entre dans ce classement, et le seuil de la colonne « revenu
               minimum » est un besoin calculé depuis le loyer, pas un revenu observé. Les quatre
-              notes sont <strong className="text-[var(--text-primary)]">estimées</strong> à l&apos;échelle
+              notes sont <strong className="text-[var(--text-primary)]">estimées</strong>{" "}à l&apos;échelle
               de la commune : la note de sécurité est une moyenne communale et ne dit rien d&apos;une
               rue, d&apos;un quartier ni des personnes qui y vivent. Le calcul, lui, est déterministe
               et reproductible, et aucun chiffre n&apos;est inventé.
@@ -576,7 +576,7 @@ export default function ParentSoloHubPage() {
             <p className="text-xs text-[var(--text-tertiary)]">
               Pour un revenu réellement mesuré à la commune (niveau de vie médian et taux de
               pauvreté, Insee Filosofi), voir la sous-page{" "}
-              <code className="text-xs">/villes/&lt;slug&gt;/statistiques</code> — cette mesure existe
+              <code className="text-xs">/villes/&lt;slug&gt;/statistiques</code>{" "}— cette mesure existe
               sur le site, elle n&apos;entre simplement pas dans ce composite.
             </p>
           </div>

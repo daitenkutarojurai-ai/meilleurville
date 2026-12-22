@@ -107,7 +107,7 @@ export default function VillesMoinsCheresPage() {
             range les villes par loyer T2 croissant. Sans surprise, la tête de liste est
             occupée par des communes de la diagonale des faibles densités — Creuse, Cantal,
             Haute-Vienne — où un deux-pièces se loue souvent sous les 450 €/mois, soit
-            largement en dessous du loyer T2 médian national ({medianT2.toLocaleString("fr-FR")} €).
+            largement en dessous du loyer T2 médian national ({medianT2.toLocaleString("fr-FR")}{" "}€).
             Loyer bas et marché de l&apos;emploi tendu vont souvent de pair : à confronter
             impérativement au score de qualité de vie affiché à droite de chaque ligne.
           </p>

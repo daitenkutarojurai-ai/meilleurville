@@ -255,7 +255,7 @@ export default async function QuitterPairPage({ params }: Props) {
             {monthlySavings != null && monthlySavings > 150 && (
               <li>
                 ✅ <strong>Vous cherchez du reste-à-vivre.</strong> Vous récupérez{" "}
-                {Math.round(monthlySavings)} €/mois sur les charges fixes — équivalent à une augmentation
+                {Math.round(monthlySavings)}{" "}€/mois sur les charges fixes — équivalent à une augmentation
                 nette d&apos;environ {Math.round(monthlySavings * 1.2)} € à {origin.name} (cotisations + IR).
               </li>
             )}

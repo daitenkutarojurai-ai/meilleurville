@@ -127,7 +127,7 @@ export default function ExpatRetourIndex() {
                 <Link href="/pour-qui/famille-a-l-etranger" className="underline">
                   les villes d&apos;où l&apos;on repart et revient facilement
                 </Link>{" "}
-                classent les {CITIES_COUNT} communes sur l&apos;accès aérien international —
+                classent les {CITIES_COUNT}{" "}communes sur l&apos;accès aérien international —
                 pas l&apos;aéroport le plus proche, mais ce qu&apos;on peut y prendre un
                 mardi de novembre — puis le confrontent au loyer, parce que les billets
                 s&apos;ajoutent au budget et qu&apos;il faut une chambre d&apos;amis quand

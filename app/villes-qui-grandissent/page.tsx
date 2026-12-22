@@ -360,19 +360,19 @@ export default function CityGrowthHubPage() {
               <strong className="text-[var(--text-primary)]">Calcul</strong> — la variation
               totale est (pop {INSEE_POP_YEAR} − pop {INSEE_POP_BASE_YEAR}) / pop
               {" "}
-              {INSEE_POP_BASE_YEAR} ; la variation annuelle est le taux d&apos;accroissement
+              {INSEE_POP_BASE_YEAR}{" "}; la variation annuelle est le taux d&apos;accroissement
               moyen géométrique sur six ans, plus honnête qu&apos;une division par le nombre
               d&apos;années. Une commune à +12,7 % sur six ans progresse en réalité de +2,0 %/an.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Filtre 15 000 habitants</strong> — en
+              <strong className="text-[var(--text-primary)]">Filtre 15 000 habitants</strong>{" "}— en
               dessous, une variation d&apos;un point s&apos;explique souvent par un lotissement
               livré ou une correction méthodologique du recensement, pas par un mouvement
               démographique. Les fiches par ville affichent malgré tout le chiffre réel des
               autres communes.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Seuil de stabilité</strong> — l&apos;Insee
+              <strong className="text-[var(--text-primary)]">Seuil de stabilité</strong>{" "}— l&apos;Insee
               recommande de ne pas interpréter une variation annuelle inférieure à
               0,15 %/an. Les communes qui restent dans cet intervalle sont regroupées à part,
               plutôt que présentées comme « en hausse » ou « en baisse ».

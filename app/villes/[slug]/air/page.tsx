@@ -167,13 +167,13 @@ export default async function AirPage({ params }: Props) {
           </h1>
         </div>
         <p className="mt-3 text-base text-[var(--text-secondary)]">
-          Exposition moyenne de {city.name} à quatre familles de pollution : dioxyde d&apos;azote,
+          Exposition moyenne de {city.name}{" "}à quatre familles de pollution : dioxyde d&apos;azote,
           particules fines, ozone et pollens.{" "}
           {a.measuredCount > 0 ? (
             <>
               {a.measuredCount === 3 ? "Les trois polluants sont" : a.measuredCount === 2 ? "Deux des trois polluants sont" : "Un des trois polluants est"}{" "}
               <strong>{a.measuredCount === 1 ? "mesuré" : "mesurés"}</strong> :{" "}
-              {a.measuredCount === 1 ? "sa note dérive" : "leur note dérive"} de la moyenne annuelle d&apos;une station de fond
+              {a.measuredCount === 1 ? "sa note dérive" : "leur note dérive"}{" "}de la moyenne annuelle d&apos;une station de fond
               urbaine ou périurbaine à moins de {AIR_MEASURED_MAX_KM} km, lue contre le seuil OMS et la
               limite européenne 2030.{" "}
             </>
@@ -184,7 +184,7 @@ export default async function AirPage({ params }: Props) {
               pas mesurées.{" "}
             </>
           )}
-          Les pollens restent <strong>estimés</strong> par bassin, d&apos;après les repères du RNSA,
+          Les pollens restent <strong>estimés</strong>{" "}par bassin, d&apos;après les repères du RNSA,
           sans reprendre ses relevés. Les moyennes mesurées des stations proches (jusqu&apos;à 25 km)
           sont détaillées juste en dessous. Pour la mesure horaire, consultez{" "}
           <a
@@ -257,7 +257,7 @@ export default async function AirPage({ params }: Props) {
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
               <strong className="text-[var(--text-primary)]">NO2 (trafic) :</strong> moyenne
-              annuelle mesurée à la station de fond quand elle est à moins de {AIR_MEASURED_MAX_KM} km
+              annuelle mesurée à la station de fond quand elle est à moins de {AIR_MEASURED_MAX_KM}{" "}km
               (seuil OMS de 10 µg/m³ → 6,5/10, limite européenne 2030 de 20 µg/m³ → 2,5/10). Sans
               station, estimation à partir de la population, du statut métropolitain et d&apos;un
               couloir autoroutier majeur dans le département.
@@ -270,7 +270,7 @@ export default async function AirPage({ params }: Props) {
               thermique dans les vallées encaissées.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Ozone (O3) :</strong> nombre de
+              <strong className="text-[var(--text-primary)]">Ozone (O3) :</strong>{" "}nombre de
               jours de l&apos;année où la moyenne sur 8 heures a dépassé 120 µg/m³ (valeur cible
               européenne : 25 jours au plus → 2,5/10). Une seule année : l&apos;ozone dépend de
               l&apos;été. Sans station, estimation par la chaleur, l&apos;ensoleillement et la

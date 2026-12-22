@@ -28,7 +28,7 @@ The site has no Data Protection Officer (DPO) and no joint controller — the pu
 • Email address — only if you subscribe to the newsletter or post a review.
 • Reviews and comments you publish voluntarily (text, scores, tags).
 • Technical access logs managed by our hosting provider Cloudflare: IP address (anonymised within 30 days), user-agent, requested URL. These logs are used to detect abuse and to size infrastructure.
-• Quiz answers and favourites — stored only in your browser via localStorage. This data is never sent to our server.
+• Quiz answers, favourites, recently viewed cities and whether you dismissed an email offer — stored only in your browser via localStorage. This data is never sent to our server.
 
 We never collect: precise geolocation, payment data, health data, political, religious or trade-union opinions, or any sensitive data within the meaning of article 9 of the GDPR.`,
   },
@@ -53,15 +53,13 @@ No data is used for behavioural advertising, profiling, or audience resale.`,
 
 The site is registered with Google Search Console to monitor indexing: this is a webmaster tool that does not place any cookies in your browser and does not collect individual usage data.
 
-Booking.com may place its own cookies when you click a partner link and land on their site — those cookies are then governed by Booking.com's own privacy policy, not ours.`,
+The vacation pages carry ordinary links to Booking.com, which earn us nothing. If you land on their site, any cookies it places are governed by Booking.com's own privacy policy, not ours.`,
   },
   {
-    title: "5. Affiliate links — Booking.com",
-    content: `BestCitiesInFrance is part of the Booking.com Partners programme. Some outbound links to Booking.com (the "Find a hotel" buttons, the sticky bar, the vacation pages) are affiliate links.
+    title: "5. Affiliate links",
+    content: `BestCitiesInFrance currently has no affiliate links: we earn no commission when you click a link on this site, including the "Find a hotel" links to Booking.com.
 
-In practice: if you click such a link and book accommodation on Booking, we earn a small commission from Booking. This does not change the price you pay. We never see your booking data — Booking only shares aggregated, anonymous statistics (clicks, bookings, total commission).
-
-All affiliate links are labelled "partner link" and carry the HTML rel="sponsored" attribute. Our editorial work (scores, rankings, reviews) is fully independent from this commercial relationship.`,
+If that changes, the links concerned will be labelled "partner link" and carry the HTML rel="sponsored" attribute, and this page will be updated. Our editorial work (scores, rankings, reviews) is independent from any commercial relationship.`,
   },
   {
     title: "6. Data retention",
@@ -93,7 +91,6 @@ If you believe your rights have been infringed, you can lodge a complaint with t
     content: `Your data may be processed by the following technical providers, exclusively for the purposes described above:
 
 • Cloudflare, Inc. (United States) — hosting, CDN, technical logs. Cloudflare is certified under the EU–US Data Privacy Framework, which governs personal-data transfers to the United States (European Commission adequacy decision of 10 July 2023).
-• Booking.com B.V. (Netherlands) — only if you click a partner link; no data is shared upstream.
 
 We never sell your data. We never share it with data brokers, ad networks or profiling platforms.`,
   },
@@ -105,7 +102,7 @@ We never sell your data. We never share it with data brokers, ad networks or pro
     title: "10. Policy updates",
     content: `We may update this policy to reflect technical, legal or editorial changes. Any material change (new data category, new processor, new purpose) will be highlighted at the top of this page for at least 30 days.
 
-Last updated: 4 November 2026.`,
+Last updated: 22 December 2026.`,
   },
 ];
 

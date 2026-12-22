@@ -127,7 +127,7 @@ export default async function EnCityTax({ params }: Props) {
           <AlertTriangle className="h-5 w-5 text-[#BE185D] shrink-0 mt-0.5" />
           <div className="text-sm text-[var(--text-primary)] leading-relaxed">
             <strong>Department-level estimate.</strong> The figures below are ranges computed at
-            the level of the {city.department} department. The municipal property tax and the
+            the level of the {city.department}{" "}department. The municipal property tax and the
             cadastral rental base vary sharply from one commune to the next (up to ±30%). Always
             verify against the seller&apos;s latest property-tax notice and the notary&apos;s
             estimate before committing.

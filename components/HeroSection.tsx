@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useMemo } from "react";
 import { Search, Sparkles, ArrowRight, MapPin, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
-import type { HomeCity } from "@/lib/home-data";
+import { unpackCities, type PackedCities } from "@/lib/home-cities-codec";
 import { WordsReveal, FadeBlurIn } from "@/components/effects/WordsReveal";
 import { MagneticButton } from "@/components/effects/MagneticButton";
 import { GrainOverlay } from "@/components/effects/GrainOverlay";
@@ -40,17 +40,18 @@ const FLOATING_DOTS = [
 // client bundle.
 export function HeroSection({
   locale = "fr",
-  cities,
+  cities: packed,
   citiesCount,
   rankingsCount,
 }: {
   locale?: "fr" | "en";
-  cities: HomeCity[];
+  cities: PackedCities;
   citiesCount: number;
   rankingsCount: number;
 }) {
   const L = (fr: string, en: string) => (locale === "en" ? en : fr);
   const cityHref = (slug: string) => (locale === "en" ? `/cities/${slug}` : `/villes/${slug}`);
+  const cities = useMemo(() => unpackCities(packed), [packed]);
   const [query, setQuery] = useState("");
   const [dismissed, setDismissed] = useState(false);
   const router = useRouter();

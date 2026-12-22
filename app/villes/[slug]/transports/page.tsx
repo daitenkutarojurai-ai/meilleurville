@@ -290,7 +290,7 @@ export default async function TransportsPage({ params }: Props) {
             {metroHub && metroHub.hub !== city.slug && (
               <>
                 {" "}Ces chiffres décrivent le trajet quotidien à l&apos;intérieur de la
-                ville. Si le bureau est à {HUB_LABEL[metroHub.hub]} et qu&apos;on n&apos;y
+                ville. Si le bureau est à {HUB_LABEL[metroHub.hub]}{" "}et qu&apos;on n&apos;y
                 retourne que deux ou trois jours par semaine, c&apos;est un autre calcul :{" "}
                 <Link href="/pour-qui/navetteurs-hybrides" className="underline">
                   les villes classées pour le télétravail hybride

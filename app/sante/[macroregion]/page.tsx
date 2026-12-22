@@ -118,7 +118,7 @@ export default async function MacroRegionHealthcarePage({ params }: Props) {
           {" "}{macro.label} référencées de plus de 10 000 habitants. Quatre dimensions :
           médecins généralistes, spécialistes, urgences/SAU, pharmacies. Généralistes,
           urgences et pharmacies sont <strong>mesurés</strong> (DREES, Insee) ; les
-          spécialistes sont <strong>estimés</strong> d&apos;après la distance au CHU et la
+          spécialistes sont <strong>estimés</strong>{" "}d&apos;après la distance au CHU et la
           taille de la ville.
         </p>
 

@@ -1,4 +1,5 @@
 import type { CityPhoto as Photo } from "@/lib/city-images";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 // Type-only import above: pulling a *value* out of lib/city-images would drag
 // data/city-images.json (540 records) into the client bundle of every page that
@@ -35,24 +36,24 @@ export function PhotoCredit({
     <span className={className}>
       {label} :{" "}
       {photo.authorUrl ? (
-        <a href={photo.authorUrl} target="_blank" rel="noopener nofollow" className="underline underline-offset-2 hover:text-[var(--text-primary)]">
+        <ExternalAnchor href={photo.authorUrl} target="_blank" rel="noopener nofollow" className="underline underline-offset-2 hover:text-[var(--text-primary)]">
           {author}
-        </a>
+        </ExternalAnchor>
       ) : (
         author
       )}{" "}
       ·{" "}
       {photo.licenseUrl ? (
-        <a href={photo.licenseUrl} target="_blank" rel="noopener nofollow license" className="underline underline-offset-2 hover:text-[var(--text-primary)]">
+        <ExternalAnchor href={photo.licenseUrl} target="_blank" rel="noopener nofollow license" className="underline underline-offset-2 hover:text-[var(--text-primary)]">
           {photo.license}
-        </a>
+        </ExternalAnchor>
       ) : (
         photo.license
       )}{" "}
       ·{" "}
-      <a href={photo.commonsUrl} target="_blank" rel="noopener nofollow" className="underline underline-offset-2 hover:text-[var(--text-primary)]">
+      <ExternalAnchor href={photo.commonsUrl} target="_blank" rel="noopener nofollow" className="underline underline-offset-2 hover:text-[var(--text-primary)]">
         Wikimedia Commons
-      </a>
+      </ExternalAnchor>
     </span>
   );
 }

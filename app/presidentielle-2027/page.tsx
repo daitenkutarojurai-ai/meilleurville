@@ -98,7 +98,7 @@ export default function Presidentielle2027Page() {
       <section className="relative overflow-hidden border-b border-[var(--border)] topo-bg py-10 sm:py-14">
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
           <p className="plaque plaque-small mb-4">
-            <Vote className="h-3.5 w-3.5" aria-hidden /> Élection présidentielle · 18 avril &amp; 2 mai 2027
+            <Vote className="h-3.5 w-3.5" aria-hidden />{" "}Élection présidentielle · 18 avril &amp; 2 mai 2027
           </p>
           <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             Présidentielle 2027 : <span className="ink-underline">sondages, dates</span> et votre ville
@@ -122,7 +122,7 @@ export default function Presidentielle2027Page() {
         <section aria-labelledby="sondages">
           <h2 id="sondages" className="mb-1 text-xl font-bold text-[var(--text-primary)]">Les sondages du 1ᵉʳ tour</h2>
           <p className="mb-4 text-sm text-[var(--text-secondary)]">
-            En tête de la moyenne : <strong>{CANDIDATE_2027_NAME[leader.key]}</strong> ({leader.pct.toLocaleString("fr-FR")} %).
+            En tête de la moyenne : <strong>{CANDIDATE_2027_NAME[leader.key]}</strong> ({leader.pct.toLocaleString("fr-FR")}{" "}%).
             Par famille, l&apos;extrême droite est à {POLL_AVERAGE_BLOCS.extreme_droite.toLocaleString("fr-FR")} % contre{" "}
             {NATIONAL_2022_BLOCS.extreme_droite.toLocaleString("fr-FR")} % en 2022, la gauche à{" "}
             {POLL_AVERAGE_BLOCS.gauche.toLocaleString("fr-FR")} % contre {NATIONAL_2022_BLOCS.gauche.toLocaleString("fr-FR")} %,

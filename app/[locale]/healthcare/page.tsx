@@ -255,7 +255,7 @@ export default function HealthcareHubPage() {
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Specialists (25%)</strong> — distance
-              to the nearest university-hospital site, across the {CHU_SITE_COUNT} host communes on
+              to the nearest university-hospital site, across the {CHU_SITE_COUNT}{" "}host communes on
               record: full access under 10 km, degraded access out to 30 km, then large agglomeration
               &gt; medium city &gt; rural. The distance is measured between commune centroids; wait
               times are not.

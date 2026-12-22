@@ -41,7 +41,8 @@ import { sendBrevoEmail } from "@/lib/brevo";
 import { rateLimit, rateLimitD1, getClientIp } from "@/lib/rate-limit";
 import { checkContent } from "@/lib/spam-filter";
 import { CITIES_SEED } from "@/data/cities-seed";
-import { FR_TO_EN_CITY_SUB } from "@/lib/i18n";
+import { FR_TO_EN_CITY_SUB, hreflangLanguagesEn } from "@/lib/i18n";
+import { guideDuelSlug } from "@/lib/comparer-pairs";
 import { isEnNoindexPath } from "@/lib/en-index-policy";
 import { isFrNoindexPath } from "@/lib/fr-index-policy";
 import {
@@ -929,6 +930,56 @@ function reversedPairPath(path: string, head: "compare" | "comparer"): string | 
   return `/${head}/${halves[1]}-vs-${halves[0]}${m[3] ? `/${m[3]}` : ""}`;
 }
 
+/**
+ * Chemin EN reçu sur le domaine FR → le chemin de sa jumelle FR, ou null.
+ *
+ * La Search Console FR liste en 404 des `/cities/<ville>/…`,
+ * `/household-cost/<ville>` et `/compare/<paire>` (2026-12-22). La traduction
+ * vient des tables de `lib/i18n.ts` (`hreflangLanguagesEn`), jamais d'un slug
+ * deviné. Le résultat n'est qu'un candidat : l'appelant vérifie que la page
+ * existe avant de rediriger.
+ */
+function enPathToFr(path: string): string | null {
+  const parts = path.split("/").filter(Boolean);
+  const [head, slug, sub] = parts;
+  if (head === "household-cost" && parts.length <= 2) return slug ? `/cout-menage/${slug}` : "/cout-menage";
+  // Seule sous-page EN sans jumelle propre : sa version FR est la fiche ville.
+  if (head === "cities" && parts.length === 3 && sub === "overview") return `/villes/${slug}`;
+  if (head === "compare" && parts.length === 3) return sub === "synthesis" ? `/comparer/${slug}/synthese` : null;
+  const fr = hreflangLanguagesEn(path)?.fr;
+  if (!fr) return null;
+  const target = new URL(fr).pathname;
+  return target === path ? null : target; // `/regions/x`, `/quiz` : même chemin des deux côtés
+}
+
+/**
+ * Où envoyer un chemin qui n'a pas de page sur le domaine FR : candidats dans
+ * l'ordre, tous à vérifier contre les assets. Aucun candidat = vrai 404.
+ */
+export function frRedirectCandidates(path: string): string[] {
+  const twin = enPathToFr(path);
+  const base = twin ?? path;
+  const out = twin ? [twin] : [];
+  const reversed = reversedPairPath(base, "comparer");
+  if (reversed) out.push(reversed);
+  const pair = base.match(/^\/comparer\/([a-z0-9-]+?)-vs-([a-z0-9-]+)$/);
+  const guide = pair ? guideDuelSlug(pair[1], pair[2]) : null;
+  if (guide) out.push(`/guides/${guide}`);
+  return out;
+}
+
+/**
+ * `/guides/<slug>/opengraph-image` → `/guides/<slug>`, ou null.
+ *
+ * Ces images par guide ont disparu avec l'export statique, mais le JSON-LD des
+ * guides les a annoncées jusqu'au 2026-12-22 : les deux tiers des 404 de la
+ * Search Console. Si le guide existe, on répond par l'image du site, celle que
+ * sa carte sociale déclare.
+ */
+function guideOfRetiredOgImage(path: string): string | null {
+  return path.match(/^(\/guides\/[a-z0-9-]+)\/opengraph-image$/)?.[1] ?? null;
+}
+
 /** `/guides/<slug retiré>` sur le domaine EN → l'URL EN canonique, ou null. */
 function retiredEnGuideTarget(pathname: string): string | null {
   const parts = pathname.replace(/\/+$/, "").split("/").filter(Boolean);
@@ -1127,10 +1178,16 @@ export default {
         return res;
       }
       if (asset.status !== 404) return asset;
-      const rev = locale !== "en" ? reversedPairPath(path, "comparer") : null;
-      if (rev) {
-        const revAsset = await env.ASSETS.fetch(new Request(new URL(rev, url), request));
-        if (revAsset.status !== 404) return Response.redirect(`${url.origin}${rev}${url.search}`, 301);
+      const assetExists = async (p: string) =>
+        (await env.ASSETS.fetch(new Request(new URL(p, url), request))).status !== 404;
+      const ogGuide = guideOfRetiredOgImage(path);
+      if (ogGuide && (await assetExists(locale === "en" ? `/en${ogGuide}` : ogGuide))) {
+        return Response.redirect(`${url.origin}/opengraph-image`, 301);
+      }
+      if (locale !== "en") {
+        for (const target of frRedirectCandidates(path)) {
+          if (await assetExists(target)) return Response.redirect(`${url.origin}${target}${url.search}`, 301);
+        }
       }
       return serve404();
     } catch (err) {

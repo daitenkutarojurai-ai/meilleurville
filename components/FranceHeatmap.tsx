@@ -3,6 +3,7 @@ import { EmojiBadge } from "@/components/EmojiBadge";
 import { memo, useMemo, useRef, useState, useEffect } from "react";
 import Link from "@/components/AppLink";
 import type { MapCity } from "@/lib/cities-light";
+import { unpackCities, type PackedCities } from "@/lib/home-cities-codec";
 import { DromStrip } from "@/components/DromStrip";
 import { scoreHex } from "@/lib/utils";
 import { regionToSlug } from "@/lib/regions";
@@ -159,7 +160,8 @@ const CityDotLayer = memo(function CityDotLayer({
               fill: d.color,
               // Animation lives in .fh-dot/.fh-dot-in (globals.css) — the old
               // per-dot inline transition strings were ~120 KB of HTML ×540.
-              "--fhd": `${d.delay}ms`,
+              // Only once mounted: the delay is read when the transition starts.
+              ...(mounted ? { "--fhd": `${d.delay}ms` } : null),
             } as React.CSSProperties}
             // On touch there is no hover state to preview with: a tap would go
             // straight to the city page, and the dots are dense enough that the
@@ -180,9 +182,15 @@ const CityDotLayer = memo(function CityDotLayer({
             onBlur={() => onHover(null)}
           >
             {/* The glow halo is decoration; leaving it hit-testable makes each
-                dot a r*2.6 target that swallows its neighbours' taps. */}
-            <circle cx={d.x} cy={d.y} r={r1(d.r * 2.6)} />
-            <circle cx={d.x} cy={d.y} r={r1(d.r * 1.6)} pointerEvents={coarse ? "none" : undefined} />
+                dot a r*2.6 target that swallows its neighbours' taps. Halo and
+                ring join after mount: the dots are still invisible then, and
+                two decorative circles per city weighed on the static HTML. */}
+            {mounted && (
+              <>
+                <circle cx={d.x} cy={d.y} r={r1(d.r * 2.6)} />
+                <circle cx={d.x} cy={d.y} r={r1(d.r * 1.6)} pointerEvents={coarse ? "none" : undefined} />
+              </>
+            )}
             <circle cx={d.x} cy={d.y} r={r1(d.r)} />
           </a>
         );
@@ -200,10 +208,11 @@ export type DeptBubble = {
   scores: MapCity["scores"];
 };
 
-export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities, departments }: { locale?: "fr" | "en"; showRegionToggle?: boolean; cities: MapCity[]; departments?: DeptBubble[] }) {
+export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities: source, departments }: { locale?: "fr" | "en"; showRegionToggle?: boolean; cities: MapCity[] | PackedCities; departments?: DeptBubble[] }) {
   const L = (fr: string, en: string) => (locale === "en" ? en : fr);
   const optionLabel = (o: { label: string; labelEn: string }) => (locale === "en" ? o.labelEn : o.label);
   const cityHref = (slug: string) => (locale === "en" ? `/cities/${slug}` : `/villes/${slug}`);
+  const cities: MapCity[] = useMemo(() => (Array.isArray(source) ? source : unpackCities(source)), [source]);
   const [hover, setHover] = useState<HoverState | null>(null);
   const [scoreKey, setScoreKey] = useState<ScoreKey>("global");
   const [view, setView] = useState<"cities" | "regions" | "departments">("cities");
@@ -553,8 +562,9 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities,
                 transform="translate(0 6)"
               />
 
-              {/* Heat layer — radial gradients per top city for current axis */}
-              {view === "cities" && <HeatLayer cities={cities} scoreKey={scoreKey} />}
+              {/* Heat layer — radial gradients per top city for current axis.
+                  Decoration: drawn after mount, kept out of the static HTML. */}
+              {mounted && view === "cities" && <HeatLayer cities={cities} scoreKey={scoreKey} />}
 
               {/* France filled shape — animated draw on mount */}
               <path
@@ -695,8 +705,8 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities,
                 </text>
               </g>
 
-              {/* Top-tier expanding rings for cities ≥ 7.5 */}
-              {view === "cities" && dots
+              {/* Top-tier expanding rings for cities ≥ 7.5 (decoration, after mount) */}
+              {mounted && view === "cities" && dots
                 .filter((d) => d.score >= 7.5)
                 .map((d, i) => (
                   <g key={`r-${d.slug}`} pointerEvents="none">
@@ -719,6 +729,7 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities,
                   100% { transform: scale(1); opacity: 1; }
                 }
                 .fh-dot circle { transition: fill 0.35s ease-out; }
+                .fh-dot > circle:only-child { opacity: 1; filter: none; pointer-events: auto; stroke: white; stroke-width: 1; }
               `}</style>
 
               {/* City dots — staggered fade-in, click to open city */}

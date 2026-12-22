@@ -73,7 +73,7 @@ export default function VacancesHub() {
             Où partir en vacances <span className="font-display italic gradient-text-anim">en France</span> ?
           </h1>
           <p className="text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            Le bon mois, la bonne destination, le bon budget. {CITIES_COUNT} villes classées
+            Le bon mois, la bonne destination, le bon budget. {CITIES_COUNT}{" "}villes classées
             sur la base du climat réel, de l&apos;affluence touristique et du score d&apos;adéquation
             par activité. Pas de top-10 magique, pas de listicles d&apos;agence.
           </p>
@@ -242,9 +242,9 @@ export default function VacancesHub() {
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
             Quatre signaux par ville et par mois : <strong>climat</strong> (température
             interpolée depuis les normales 1991-2020, jours de pluie et ensoleillement
-            par régime climatique), <strong>affluence touristique</strong> (pic d&apos;été
+            par régime climatique), <strong>affluence touristique</strong>{" "}(pic d&apos;été
             partout, ski en hiver, vignobles en mi-saison), <strong>adéquation à
-            l&apos;activité</strong> (la plage demande de la chaleur, le ski demande
+            l&apos;activité</strong>{" "}(la plage demande de la chaleur, le ski demande
             de l&apos;altitude), et le <strong>profil voyageur</strong> (famille,
             couple, solo, amis, seniors). Le score combine ces signaux selon ce que
             vous cherchez. Voir aussi la <Link href="/methode" className="underline">méthodologie globale du site</Link>.

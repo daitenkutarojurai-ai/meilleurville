@@ -194,7 +194,7 @@ export default async function RisquesPage({ params }: Props) {
               ONF + ECASC des départements à massifs méditerranéens et forêts résineuses landaises.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Inondation :</strong> proxy à partir
+              <strong className="text-[var(--text-primary)]">Inondation :</strong>{" "}proxy à partir
               des tags fleuve dans la fiche de la ville et de l&apos;altitude. <strong>Toujours
               vérifier le PPRI précis</strong> sur Géorisques avant tout achat.
             </li>

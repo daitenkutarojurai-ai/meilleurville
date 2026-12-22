@@ -180,7 +180,7 @@ export default async function CitySaisonsPage({ params }: Props) {
             Quand la saison décide où l&apos;on s&apos;installe
           </h3>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Ces quatre saisons disent à quel moment de l&apos;année {city.name} se vit
+            Ces quatre saisons disent à quel moment de l&apos;année {city.name}{" "}se vit
             dehors. Si c&apos;est le critère qui commande le choix de la ville
             elle-même, les{" "}
             <Link

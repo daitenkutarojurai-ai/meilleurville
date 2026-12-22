@@ -263,11 +263,11 @@ export default async function LeavingCityPage({ params }: Props) {
             How to read these numbers
           </h2>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            These are <strong>not</strong> real movement trajectories — we
+            These are <strong>not</strong>{" "}real movement trajectories — we
             don&apos;t have the account volume yet. It&apos;s an{" "}
             <strong>estimative model</strong>: for each profile we score every
             city on the axes that actually matter (official Insee, SSMSI, DEPP
-            data), then keep the ones that beat {origin.name} by at least half a
+            data), then keep the ones that beat {origin.name}{" "}by at least half a
             point. The &quot;+X&quot; figure is that profile-score gain. To
             explore all 17 profiles and any departure city, use the{" "}
             <Link href="/people-like-you" className="underline">interactive tool</Link>. See

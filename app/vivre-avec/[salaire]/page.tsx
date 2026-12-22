@@ -13,7 +13,10 @@ import {
 } from "@/lib/vivre-avec";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
-import { fitTitle } from "@/lib/brand";
+import { clampMeta } from "@/lib/brand";
+import { CITIES_SEED } from "@/data/cities-seed";
+import { HOUSING } from "@/data/housing";
+import { firstFitting, fr1, joinFr, tieSafeHead } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -26,13 +29,30 @@ export function generateStaticParams() {
   return SALARY_BRACKETS.map((s) => ({ salaire: slugForSalary(s) }));
 }
 
+const HOUSED = CITIES_SEED.filter((c) => HOUSING[c.slug]);
+/** Villes dont le loyer T2 (notre estimation) tient dans le budget, la mieux notée d'abord. */
+function affordable(budget: number) {
+  return HOUSED.filter((c) => HOUSING[c.slug].avgRentT2 <= budget).sort(
+    (a, b) => b.scores.global - a.scores.global || HOUSING[a.slug].avgRentT2 - HOUSING[b.slug].avgRentT2,
+  );
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { salaire } = await params;
   const salary = parseSalaryFromSlug(salaire);
   if (!salary) return {};
+  const budget = Math.round(salary * 0.33);
+  const ok = affordable(budget);
+  const examples = ok.slice(0, 3).map((c) => `${c.name} (${HOUSING[c.slug].avgRentT2} €)`);
   return {
-    title: fitTitle(`Vivre avec ${salary} €/mois en France 2027 · Top 10 villes adaptées`),
-    description: `Salaire net ${salary} €/mois : où vivre confortablement en France ? Top 10 villes compatibles avec budget logement ${Math.round(salary * 0.33)} €, calcul du reste à vivre + comparatif Paris.`,
+    title: firstFitting([
+      `Vivre avec ${fmtEuro(salary)} par mois : ${ok.length} villes où louer un T2 (2027)`,
+      `Vivre avec ${fmtEuro(salary)} par mois : ${ok.length} villes où louer un T2`,
+    ]),
+    description: clampMeta(
+      `Avec ${fmtEuro(salary)} net, visez ${fmtEuro(budget)} de loyer : un T2 y tient dans ${ok.length} villes sur ${HOUSED.length}, dont ${joinFr(examples)}.`,
+      165,
+    ),
     alternates: pathAlternates(`/vivre-avec/${salaire}`, `/living-on/${salaire}`),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -54,6 +74,9 @@ export default async function VivreAvecPage({ params }: Props) {
   if (!salary) notFound();
 
   const landing = buildSalaryLanding(salary);
+  const ok = affordable(landing.budget);
+  const okTop = tieSafeHead(ok, (c) => c.scores.global, 8);
+  const okShown = okTop.length > 0 ? okTop : ok.slice(0, 8);
   const breadcrumb = breadcrumbJsonLd([
     { name: "Accueil", path: "/" },
     { name: "Vivre avec", path: "/vivre-avec" },
@@ -91,21 +114,61 @@ export default async function VivreAvecPage({ params }: Props) {
             </Link>
           </Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] mb-2">
-            Vivre avec {fmtEuro(salary)}/mois en France
+            Vivre avec {fmtEuro(salary)} par mois : dans quelles villes ?
           </h1>
           <p className="text-[var(--text-secondary)]">
-            Budget logement raisonnable : {fmtEuro(landing.budget)}/mois (33 % du net). Top 10 villes
-            où ce budget tient + simulation reste à vivre.
+            À un tiers du salaire net, le loyer à viser est de {fmtEuro(landing.budget)}{" "}: d&apos;après notre
+            estimation des loyers, un T2 y tient dans {ok.length} de nos {HOUSED.length} villes.
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
+        {/* Réponse directe : où le T2 tient dans le budget */}
+        <section>
+          <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-2">
+            Les mieux notées où un T2 coûte {fmtEuro(landing.budget)} ou moins
+          </h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {okShown.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/villes/${c.slug}`}
+                  className="flex items-baseline justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3 hover:border-[var(--accent)]/40 transition-colors"
+                >
+                  <span className="min-w-0">
+                    <span className="font-semibold text-[var(--text-primary)]">{c.name}</span>{" "}
+                    <span className="text-xs text-[var(--text-secondary)]">{fr1(c.scores.global)}/10</span>
+                  </span>
+                  <span className="font-mono-data text-sm font-bold text-[var(--accent)]">
+                    T2 {fmtEuro(HOUSING[c.slug].avgRentT2)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Voir aussi{" "}
+            <Link href="/classements/villes-moins-cheres" className="text-[var(--accent)] underline">
+              les 50 loyers les plus bas
+            </Link>{" "}
+            et{" "}
+            <Link href="/classements/budget" className="text-[var(--accent)] underline">
+              les villes les moins chères où bien vivre
+            </Link>
+            .
+          </p>
+        </section>
+
         {/* Top 10 */}
         <section>
           <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-4">
-            Top 10 villes compatibles
+            Top 10 pour un profil type
           </h2>
+          <p className="-mt-2 mb-4 text-sm text-[var(--text-secondary)]">
+            Couple sans enfant, travail hybride, priorité au budget. Le loyer peut y dépasser un peu le
+            tiers du salaire : il est indiqué pour chaque ville.
+          </p>
           <ol className="space-y-2">
             {landing.topMatches.map((m, i) => (
               <li key={m.city.slug}>
@@ -126,7 +189,7 @@ export default async function VivreAvecPage({ params }: Props) {
                   </span>
                   <span className="flex items-baseline gap-2 flex-shrink-0">
                     <span className="text-xs text-[var(--text-tertiary)]">
-                      Score qdv {m.city.scores.global.toFixed(1)}
+                      {HOUSING[m.city.slug] ? `T2 ${fmtEuro(HOUSING[m.city.slug].avgRentT2)}` : `${fr1(m.city.scores.global)}/10`}
                     </span>
                     <span className="font-mono-data font-bold text-[var(--accent)] text-sm">
                       {m.score.toFixed(0)}% match

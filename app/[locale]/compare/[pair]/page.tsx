@@ -5,6 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VsBattle } from "@/components/VsBattle";
 import { PairVerdict } from "@/components/PairVerdict";
+import { PairNextStep } from "@/components/PairNextStep";
+import { EmailOffer } from "@/components/EmailOffer";
 import { EmojiBadge } from "@/components/EmojiBadge";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { CITIES_SEED } from "@/data/cities-seed";
@@ -647,19 +649,11 @@ export default async function EnComparePair({ params }: Props) {
         </div>
       </section>
 
-      <section className="band band-bold py-10 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 text-center space-y-4">
-          <p className="text-lg sm:text-xl font-semibold">Read the full profile of each city before you decide.</p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link href={`/cities/${a.slug}`} className="inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#4338CA] shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all">{a.name} profile</Link>
-            <Link href={`/cities/${b.slug}`} className="inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#BE185D] shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all">{b.name} profile</Link>
-            <Link href="/compare" className="inline-flex items-center rounded-full bg-white/15 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/50 hover:bg-white/25 hover:-translate-y-0.5 transition-all">More comparisons</Link>
-          </div>
-        </div>
-      </section>
+      <PairNextStep cities={[a, b]} locale="en" />
 
       <section className="band band-white py-10 sm:py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 space-y-8">
+          <EmailOffer kind="letter" locale="en" />
           <FeedbackWidget locale="en" />
         </div>
       </section>

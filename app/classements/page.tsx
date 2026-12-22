@@ -19,11 +19,22 @@ import { RANKINGS_COUNT } from "@/lib/site-stats";
 import { getRankedCities, type RankingSlug } from "@/lib/rankings";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1, joinFr, tieSafeHead } from "@/lib/serp-lead";
+
+const BY_SCORE = [...CITIES_SEED].sort((a, b) => b.scores.global - a.scores.global);
+const LEAD = tieSafeHead(BY_SCORE, (c) => c.scores.global, 4);
+const LEAD_BIG = tieSafeHead(
+  BY_SCORE.filter((c) => (c.population ?? 0) >= 100_000),
+  (c) => c.scores.global,
+  3,
+);
 
 export const metadata: Metadata = {
-  title: "Classement des villes de France où il fait bon vivre 2027",
-  description:
-    clampMeta("Classements des meilleures villes françaises par style de vie : télétravail, famille, retraite, étudiant, nature, budget, soleil, sécurité. Données 2026."),
+  title: `Villes où il fait bon vivre : classement 2027 de ${CITIES_SEED.length} villes`,
+  description: clampMeta(
+    `${joinFr(LEAD.map((c) => `${c.name} (${fr1(c.scores.global)})`))} en tête ; ${joinFr(LEAD_BIG.map((c) => c.name))} pour les grandes villes. ${RANKINGS_COUNT} classements thématiques.`,
+    165,
+  ),
   openGraph: {
     title: "Classements des meilleures villes françaises 2027",
     description: `${RANKINGS_COUNT} classements thématiques : télétravail, famille, budget, soleil, sécurité, culture, gastronomie, investissement, logement, jeunes actifs et plus.`,
@@ -80,6 +91,16 @@ const CATEGORIES = [
   { slug: "bord-de-mer", label: "Bord de mer", icon: Waves, desc: "Villes côtières où vivre à l'année — trait de côte SHOM, ensoleillement, patrimoine maritime", scoreKey: "nature" },
 ] as const;
 
+// Pages déjà en page 1-2 de Google, liées avec l'ancre que les gens tapent (2026-12-22).
+const DATA_LINKS = [
+  { href: "/guides/villes-taux-de-pauvrete-niveau-de-vie-409-villes-2026", label: "Taux de pauvreté par ville", text: "Insee, 409 villes : de 6 % à 46 %." },
+  { href: "/guides/villes-chomage-le-plus-bas-et-le-plus-haut-414-villes-2026", label: "Taux de chômage par ville", text: "Insee, recensement 2023, 414 villes." },
+  { href: "/guides/villes-salaires-les-plus-eleves-et-les-plus-bas-358-villes-2026", label: "Salaire moyen par ville", text: "Insee, 358 villes d'emploi, croisé avec le loyer." },
+  { href: "/guides/villes-les-plus-agees-de-france-part-des-75-ans-et-plus-2026", label: "Villes les plus âgées de France", text: "Part des 75 ans et plus dans 413 villes." },
+  { href: "/qualite-de-l-air", label: "Villes les plus polluées de France", text: "Air mesuré en station : NO₂, particules fines, ozone." },
+  { href: "/vivre-avec/1500-euros", label: "Vivre avec 1 500 € par mois", text: "Les villes où un T2 tient dans ce budget." },
+] as const;
+
 export default function ClassementsPage() {
   const allCities = CITIES_SEED.map(seedToCity);
   const breadcrumb = breadcrumbJsonLd([
@@ -100,16 +121,29 @@ export default function ClassementsPage() {
             Édition 2027 · {CATEGORIES.length} classements
           </p>
           <h1 className="text-4xl sm:text-6xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-[1.05]">
-            Les <span className="font-display gradient-text-anim italic">classements</span>{" "}<br className="hidden sm:block" />
-            des villes françaises
+            Villes où il fait bon vivre :{" "}<br className="hidden sm:block" />
+            les <span className="font-display gradient-text-anim italic">classements</span> 2027
           </h1>
           <p className="text-[var(--text-secondary)] text-lg max-w-2xl mx-auto">
-            Avis d&apos;habitants + données officielles, agrégés par style de vie.
-            Mis à jour chaque semaine — sans bullshit. Sans filtre de style de vie,{" "}
-            <Link href="/avis" className="text-[var(--accent)] hover:underline">
-              toutes les notes sont réunies au même endroit
+            {LEAD.map((c, i) => (
+              <span key={c.slug}>
+                {i > 0 ? (i === LEAD.length - 1 ? " et " : ", ") : ""}
+                <Link href={`/villes/${c.slug}`} className="font-semibold text-[var(--accent)] hover:underline">
+                  {c.name}
+                </Link>{" "}
+                ({fr1(c.scores.global)}/10)
+              </span>
+            ))}{" "}
+            ont les meilleures notes de nos {CITIES_SEED.length} villes. Parmi les grandes villes :{" "}
+            {joinFr(LEAD_BIG.map((c) => `${c.name} (${fr1(c.scores.global)})`))}. Voir{" "}
+            <Link href="/leaderboard" className="text-[var(--accent)] hover:underline">
+              le classement général
             </Link>
-            .
+            ,{" "}
+            <Link href="/avis" className="text-[var(--accent)] hover:underline">
+              les notes et avis par ville
+            </Link>
+            , ou choisissez un thème ci-dessous.
           </p>
         </div>
       </section>
@@ -197,6 +231,25 @@ export default function ClassementsPage() {
           );
         })}
       </div>
+
+      <section className="band band-white py-10">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <h2 className="text-2xl font-bold text-[var(--text-primary)]">Pauvreté, chômage, salaires, air, loyers : les chiffres par ville</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {DATA_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="block h-full rounded-2xl bg-[var(--bg-canvas)] px-4 py-3 ring-1 ring-[var(--accent)]/15 hover:ring-[var(--accent)]/50"
+                >
+                  <span className="block font-semibold text-[var(--accent)]">{l.label}</span>
+                  <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">{l.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <div className="mx-auto max-w-3xl px-4 sm:px-6 py-10">
 

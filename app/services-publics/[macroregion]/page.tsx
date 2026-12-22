@@ -116,7 +116,7 @@ export default async function MacroRegionServicesPage({ params }: Props) {
           Index composite restreint aux {cities.length} villes de la
           macro-région {macro.label} référencées de plus de 10 000 habitants.
           Quatre dimensions : écoles, médiathèque, La Poste, mairie. Les quatre niveaux
-          sont <strong>estimés</strong> par strate de population et par département, pas
+          sont <strong>estimés</strong>{" "}par strate de population et par département, pas
           relevés dans un annuaire d&apos;équipements.
         </p>
 

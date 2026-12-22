@@ -119,7 +119,7 @@ export default async function EauPage({ params }: Props) {
           </h1>
         </div>
         <p className="mt-3 text-base text-[var(--text-secondary)]">
-          Profil <strong>structurel</strong> des quatre facteurs qui déterminent
+          Profil <strong>structurel</strong>{" "}des quatre facteurs qui déterminent
           l&apos;exposition d&apos;une commune à la sécheresse et aux restrictions d&apos;eau :
           ce que le climat, la géographie et la ressource de {city.name} impliquent en tension
           moyenne. Les niveaux ci-dessous sont <strong>estimés</strong>, pas relevés — ils

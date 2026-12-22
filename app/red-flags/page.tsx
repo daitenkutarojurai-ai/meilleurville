@@ -172,7 +172,7 @@ export default function RedFlagsPage() {
               </h2>
               <p className="text-sm text-[var(--text-secondary)]">
                 Neuf catégories de risques croisées avec Géorisques, SSMSI, ATMO et BRGM. Une fiche
-                disponible pour chacune des {CITIES_SEED.length} villes — les plus exposées d&apos;abord.
+                disponible pour chacune des {CITIES_SEED.length}{" "}villes — les plus exposées d&apos;abord.
               </p>
             </div>
             <Link
@@ -321,7 +321,7 @@ export default function RedFlagsPage() {
             Pour aller plus loin
           </h2>
             <p className="text-sm text-[var(--text-secondary)]">
-              {RED_FLAG_THEMES.length} angles de lecture data-driven : regrets d&apos;achat, vivre
+              {RED_FLAG_THEMES.length}{" "}angles de lecture data-driven : regrets d&apos;achat, vivre
               sans voiture difficile, villes belles mais invivables l&apos;été, air irrespirable
               l&apos;hiver, risques naturels (Géorisques), bruit cauchemar, manque d&apos;eau l&apos;été
               (Propluvia / BRGM), désert médical (APL DREES), chômage élevé, cadre
@@ -398,7 +398,7 @@ export default function RedFlagsPage() {
                 villes qui tiennent en parent solo
               </Link>{" "}
               re-priorise coût, transports, écoles et sécurité (mêmes poids que le
-              profil City Match dédié) sur les {PARENT_SOLO_RANKED} villes du site
+              profil City Match dédié) sur les {PARENT_SOLO_RANKED}{" "}villes du site
               qui dépassent 20 000 habitants, avec le
               loyer T3 moyen et le revenu net minimum estimé par ville — les
               red flags budget-énergie et crèche s&apos;y lisent en creux.

@@ -35,10 +35,11 @@ export function RedFlagThemePage({ theme }: { theme: RedFlagTheme }) {
   return (
     <main id="main-content" className="min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumb)} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+      {/* Un thème sans ville au-dessus du seuil ne déclare pas de liste vide. */}
+      {rows.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={jsonLdScript({
             "@context": "https://schema.org",
             "@type": "ItemList",
             name: theme.title,
@@ -49,9 +50,9 @@ export function RedFlagThemePage({ theme }: { theme: RedFlagTheme }) {
               name: row.city.name,
               url: `${BASE_URL}/villes/${row.city.slug}`,
             })),
-          }),
-        }}
-      />
+          })}
+        />
+      )}
       <Navbar />
 
       {/* Header — aurore colorée, même grammaire que le hub /red-flags (« Couleurs », 2026-10-26). */}

@@ -24,6 +24,7 @@ import { GuidePoiCard } from "@/components/GuidePoiCard";
 import { guidePois } from "@/lib/guide-pois";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { decodeParam } from "@/lib/route-params";
+import { articleModifiedDate, cityPhotoJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { VersusScoreboard, versusCities } from "@/components/VersusScoreboard";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
@@ -57,12 +58,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
+      // Visuel du site, pas la photo de ville : une carte sociale ne peut pas porter
+      // le crédit que les licences CC exigent (cf. lib/city-images.ts).
       images: ["/opengraph-image"],
       title: guide.metaTitle,
       description: metaDesc,
       type: "article",
       publishedTime: guide.publishedAt,
-      modifiedTime: guide.updatedAt,
+      modifiedTime: articleModifiedDate(guide.publishedAt, guide.updatedAt),
     },
     twitter: { card: "summary_large_image" },
   };
@@ -117,9 +120,13 @@ export default async function GuidePage({ params }: Props) {
     headline: guide.title,
     description: stripMd(guide.intro),
     url: `${baseUrl}/guides/${guide.slug}`,
-    image: [`${baseUrl}/guides/${guide.slug}/opengraph-image`],
+    // La photo affichée en tête du guide quand il y en a une, sinon le visuel du
+    // site. `/guides/<slug>/opengraph-image` n'existe plus depuis l'export statique.
+    image: hero && heroCityName
+      ? cityPhotoJsonLd(hero.photo, heroCityName, baseUrl)
+      : `${baseUrl}/opengraph-image`,
     datePublished: guide.publishedAt,
-    dateModified: guide.updatedAt,
+    dateModified: articleModifiedDate(guide.publishedAt, guide.updatedAt),
     inLanguage: "fr-FR",
     keywords: guide.tags?.join(", "),
     wordCount: articleWordCount,
@@ -131,14 +138,17 @@ export default async function GuidePage({ params }: Props) {
       url: baseUrl,
       logo: { "@type": "ImageObject", url: `${baseUrl}/icon-512.png`, width: 512, height: 512 },
     },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "MaVilleIdéale", item: baseUrl },
-        { "@type": "ListItem", position: 2, name: "Guides", item: `${baseUrl}/guides` },
-        { "@type": "ListItem", position: 3, name: guide.title, item: `${baseUrl}/guides/${guide.slug}` },
-      ],
-    },
+  };
+
+  // Bloc à part : `breadcrumb` est une propriété de WebPage, pas d'Article.
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "MaVilleIdéale", item: baseUrl },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${baseUrl}/guides` },
+      { "@type": "ListItem", position: 3, name: guide.title, item: `${baseUrl}/guides/${guide.slug}` },
+    ],
   };
 
   const faqJsonLd = {
@@ -154,8 +164,9 @@ export default async function GuidePage({ params }: Props) {
   return (
     <main id="main-content" className="min-h-screen">
       <ReadingProgress />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(articleJsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd)} />
       <Navbar />
 
       {/* Article header */}

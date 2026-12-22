@@ -13,10 +13,11 @@ interface Props {
 
 // R9.3 — "Suivre cette ville". For logged-in users this creates a score+comments
 // alerte (the working D1 alertes pipeline, keyed to the account email). Anonymous
-// visitors are sent to /connexion. Replaces the old dead Supabase `alerts` path.
+// visitors go to the email form on the same page (#alerte, AlerteForm): it needs no
+// account, and the old detour through /connexion lost them.
 export function FollowCityButton({ citySlug, cityName, locale = "fr" }: Props) {
   const t = (fr: string, en: string) => (locale === "en" ? en : fr);
-  const loginHref = locale === "en" ? `/sign-in?next=/cities/${citySlug}` : `/connexion?next=/villes/${citySlug}`;
+  const formHref = "#alerte";
   const [following, setFollowing] = useState(false);
   // Démarre à `false`, pas à `true` : un visiteur anonyme est le cas normal, et
   // la bonne réponse pour lui est « Suivre ». Partir de `loading` affichait un
@@ -57,7 +58,7 @@ export function FollowCityButton({ citySlug, cityName, locale = "fr" }: Props) {
 
   async function toggle() {
     if (!email) {
-      window.location.href = loginHref;
+      window.location.href = formHref;
       return;
     }
     setLoading(true);
@@ -66,12 +67,13 @@ export function FollowCityButton({ citySlug, cityName, locale = "fr" }: Props) {
       setFollowing(false);
       setUnsubToken(null);
     } else {
-      await authFetch("/api/alertes/subscribe", {
+      const res = await authFetch("/api/alertes/subscribe", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email, citySlug, types: ["score", "comments"] }),
-      }).catch(() => {});
-      setFollowing(true);
+      }).catch(() => null);
+      // Only claim « Suivi actif » when the alert really exists.
+      setFollowing(!!res?.ok);
     }
     setLoading(false);
   }
@@ -91,7 +93,7 @@ export function FollowCityButton({ citySlug, cityName, locale = "fr" }: Props) {
   if (!getToken()) {
     return (
       <a
-        href={loginHref}
+        href={formHref}
         className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-2 text-xs text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
         title={t(`Suivre ${cityName}`, `Follow ${cityName}`)}
       >

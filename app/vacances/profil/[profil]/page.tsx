@@ -214,7 +214,7 @@ export default async function ProfilPage({ params }: Props) {
         </h2>
         <p className="text-sm text-[var(--text-secondary)] mb-4 max-w-2xl">
           Ce classement vaut toute l&apos;année. Une fois la date posée, la saison
-          rebat les cartes : chaque page croise le profil {def.label.toLowerCase()} avec
+          rebat les cartes : chaque page croise le profil {def.label.toLowerCase()}{" "}avec
           le climat et l&apos;affluence du mois.
         </p>
         <div className="flex flex-wrap gap-2">

@@ -209,7 +209,7 @@ export default function DemographyHubPage() {
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
               <strong className="text-[var(--text-primary)]">Vieillissement (30 %)</strong> —
-              part des 60 ans et plus, <strong>mesurée</strong> commune par commune au
+              part des 60 ans et plus, <strong>mesurée</strong>{" "}commune par commune au
               recensement Insee. Médiane nationale ~28 %.
               Très âgé : Limousin, Massif Central, Manche, Orne, Vosges (35-40 %).
               Très jeune : DROM hors Antilles (&lt; 20 %).
@@ -223,13 +223,13 @@ export default function DemographyHubPage() {
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Jeunes actifs 25-35 (25 %)</strong> —
-              <strong>estimé</strong> depuis le département et le profil de la commune,
+              <strong>estimé</strong>{" "}depuis le département et le profil de la commune,
               pas relevé. Indicateur d&apos;attractivité long-terme. Métropoles
               étudiantes en tête (&gt; 18 %), bourgs ruraux en queue.
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Renouvellement (15 %)</strong> —
-              <strong>estimé</strong> depuis le département et les tags, calé sur les
+              <strong>estimé</strong>{" "}depuis le département et les tags, calé sur les
               ordres de grandeur du taux brut de natalité (France ~10,5 ‰, DROM au-delà de
               14 ‰, rural âgé sous 8 ‰). Aucun taux communal n&apos;est relevé.
             </li>

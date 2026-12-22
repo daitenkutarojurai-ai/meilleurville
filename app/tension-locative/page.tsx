@@ -211,7 +211,7 @@ export default function RentalTensionHubPage() {
               et une offre rare.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Tension de marché</strong> —
+              <strong className="text-[var(--text-primary)]">Tension de marché</strong>{" "}—
               correctif par commune calé sur les indicateurs publiés (tension Clameur,
               taux de vacance FNAIM, zonage DGALN « zones tendues »). Paris et la petite
               couronne, la Côte d&apos;Azur et le Pays basque cumulent les signaux.

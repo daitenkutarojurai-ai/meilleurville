@@ -11,15 +11,30 @@ import { CITIES_CORE, RENT_T2_BY_SLUG } from "@/lib/cities-light";
 import { scoreColor as scoreClass } from "@/lib/utils";
 import { pathAlternates } from "@/lib/i18n";
 import { competitionRanks, hasTieInTop } from "@/lib/tie-rank";
+import { clampMeta } from "@/lib/brand";
+import { fr1, joinFr, tieSafeHead } from "@/lib/serp-lead";
+
+const MEDAL = ["🥇", "🥈", "🥉"];
+const sorted = [...CITIES_SEED].sort((a, b) => b.scores.global - a.scores.global);
+// Meilleures notes à énoncer : jamais un palier d'ex æquo coupé en son milieu.
+const LEAD = tieSafeHead(sorted, (c) => c.scores.global, 4);
+const LEAD_BIG = tieSafeHead(
+  sorted.filter((c) => (c.population ?? 0) >= 100_000),
+  (c) => c.scores.global,
+  3,
+);
+const named = (c: (typeof sorted)[number]) => `${c.name} (${fr1(c.scores.global)})`;
 
 export const metadata: Metadata = {
-  title: "Leaderboard · Top villes France par qualité de vie",
-  description:
-    "Le classement global des meilleures villes françaises par qualité de vie, agrégé sur 9 critères : nature, transport, coût, sécurité, culture, écoles.",
+  title: `Meilleures villes de France : ${sorted.length} villes notées (2027)`,
+  description: clampMeta(
+    `Les mieux notées sur 10 : ${joinFr(LEAD.map(named))}. Grandes villes : ${joinFr(LEAD_BIG.map(named))}. Trouvez la note et le rang de la vôtre.`,
+    165,
+  ),
   alternates: pathAlternates("/leaderboard", "/leaderboard"),
   openGraph: {
-    title: "Leaderboard · Top villes France par qualité de vie",
-    description: "Score global agrégé sur 9 critères de qualité de vie. Classement des meilleures villes françaises.",
+    title: "Les meilleures villes de France, notées et classées",
+    description: "Score global agrégé sur 8 critères de qualité de vie. Classement des meilleures villes françaises.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
@@ -27,8 +42,6 @@ export const metadata: Metadata = {
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.mavilleideale.fr";
 
-const MEDAL = ["🥇", "🥈", "🥉"];
-const sorted = [...CITIES_SEED].sort((a, b) => b.scores.global - a.scores.global);
 // Les ex æquo partagent le rang (1, 2, 2, 4…) : une note à une décimale ne départage pas.
 const RANKS = competitionRanks(sorted.map((c) => c.scores.global));
 const TOP_TIED = hasTieInTop(sorted.map((c) => c.scores.global), 20);
@@ -48,7 +61,7 @@ export default function LeaderboardPage() {
       },
       {
     "@type": "ItemList",
-    name: "Classement des meilleures villes françaises par qualité de vie 2026",
+    name: "Classement des meilleures villes françaises par qualité de vie 2027",
     description: "Score global agrégé sur 8 critères : nature, transport, coût de la vie, sécurité, culture, écoles, qualité de vie, télétravail.",
     url: `${BASE_URL}/leaderboard`,
     numberOfItems: sorted.length,
@@ -85,12 +98,13 @@ export default function LeaderboardPage() {
             </span>
           </div>
           <h1 className="text-4xl sm:text-6xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-[1.05]">
-            Le grand{" "}
-            <span className="font-display gradient-text-anim italic pr-1">leaderboard</span>
+            Les meilleures villes{" "}
+            <span className="font-display gradient-text-anim italic pr-1">de France</span>
           </h1>
           <p className="text-[var(--text-secondary)] text-lg max-w-2xl mx-auto">
-            Score global pondéré sur 8 axes (vie, sécurité, coût, nature, transport, culture, écoles, télétravail).
-            Calibré sur Insee + Ministère Intérieur. Ce que chacun de ces axes mesure, et ce
+            {joinFr(LEAD.map(named))} ont les meilleures notes sur 10 de nos {sorted.length} villes. Parmi les villes
+            de 100 000 habitants et plus : {joinFr(LEAD_BIG.map(named))}. Note globale sur 8 axes (vie, sécurité, coût, nature, transport, culture, écoles, télétravail).
+            Ce que chacun de ces axes mesure, et ce
             qu&apos;en disent les habitants, est détaillé sur la page{" "}
             <Link href="/avis" className="font-medium text-[#4338CA] underline underline-offset-2 hover:text-[#BE185D]">
               notes et avis des villes
@@ -106,7 +120,7 @@ export default function LeaderboardPage() {
           <div className="flex items-center gap-3 mb-6">
             <EmojiBadge emoji="🥇" tone="pink" size="sm" />
             <h2 className="text-2xl sm:text-3xl font-bold">
-              <span className="gradient-text">Podium 2026</span>
+              <span className="gradient-text">Podium 2027</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -185,7 +199,7 @@ export default function LeaderboardPage() {
               { label: "Villes classées", value: sorted.length.toString() },
               { label: "Score moyen", value: avg.toFixed(1) },
               { label: "Score max", value: max.toFixed(1) },
-              { label: "Critères évalués", value: "9" },
+              { label: "Critères évalués", value: "8" },
             ].map(({ label, value }) => (
               <div key={label} className="rounded-2xl bg-white p-4 text-center shadow-[0_10px_28px_-20px_rgba(109,63,216,0.55)] ring-1 ring-[#DDD6FE]">
                 <div className="text-2xl font-black font-mono-data text-[#4338CA]">{value}</div>
@@ -200,6 +214,12 @@ export default function LeaderboardPage() {
               className="inline-flex items-center rounded-full grad-head-0 px-5 py-3 text-sm font-semibold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
             >
               Classements thématiques →
+            </Link>
+            <Link
+              href="/guides/grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux"
+              className="inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE] hover:ring-[#4F46E5] hover:-translate-y-0.5 transition-all"
+            >
+              Grande ville ou ville moyenne ? →
             </Link>
             <Link
               href="/comparer"

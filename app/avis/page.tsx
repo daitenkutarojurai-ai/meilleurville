@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { EmojiBadge, toneFor } from "@/components/EmojiBadge";
 import { CITIES_LIGHT } from "@/lib/cities-light";
 import { CITIES_COUNT } from "@/lib/site-stats";
+import { cityIndexHtml } from "@/lib/city-index-html";
 import { scoreColor, scoreHex, scoreLabel } from "@/lib/utils";
 import { hubTitle } from "@/lib/brand";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
@@ -93,7 +94,6 @@ export default function AvisHubPage() {
   const eligible = CITIES_LIGHT.filter((c) => c.population >= MIN_POP);
   const best = [...eligible].sort((a, b) => b.scores.global - a.scores.global).slice(0, 20);
   const worst = [...eligible].sort((a, b) => a.scores.global - b.scores.global).slice(0, 10);
-  const alphabetical = [...CITIES_LIGHT].sort((a, b) => a.name.localeCompare(b.name, "fr"));
 
   const breadcrumb = breadcrumbJsonLd([
     { name: "Accueil", path: "/" },
@@ -145,9 +145,9 @@ export default function AvisHubPage() {
           Avis et notes des villes de France
         </h1>
         <p className="mt-3 text-base text-[var(--text-secondary)] max-w-3xl">
-          Deux choses différentes, sur la même page. La <strong>note</strong> : {CITIES_COUNT} villes
+          Deux choses différentes, sur la même page. La <strong>note</strong> : {CITIES_COUNT}{" "}villes
           évaluées sur 10, à partir de huit critères mesurés sur des données publiques. L&apos;
-          <strong>avis</strong> : ce que disent les gens qui y vivent, en discussion ouverte sur
+          <strong>avis</strong>{" "}: ce que disent les gens qui y vivent, en discussion ouverte sur
           chaque fiche. La note vous dit où regarder, l&apos;avis vous dit ce que la donnée ne
           capte pas.
         </p>
@@ -331,18 +331,10 @@ export default function AvisHubPage() {
           <p className="px-5 pt-4 text-sm text-[var(--text-secondary)]">
             Par ordre alphabétique. La note globale suit le nom.
           </p>
-          <ul className="columns-1 gap-4 p-5 text-sm sm:columns-2 lg:columns-3">
-            {alphabetical.map((c) => (
-              <li key={c.slug} className="break-inside-avoid py-0.5">
-                <Link href={`/villes/${c.slug}`} className="text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline">
-                  {c.name}
-                </Link>{" "}
-                <span className={`tabular-nums text-xs font-semibold ${scoreColor(c.scores.global)}`}>
-                  {c.scores.global.toFixed(1).replace(".", ",")}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ul
+            className="columns-1 gap-4 p-5 text-sm sm:columns-2 lg:columns-3 [&_li]:break-inside-avoid [&_a]:inline-block [&_a]:py-1.5 [&_a]:text-[var(--text-secondary)] [&_a:hover]:text-[var(--accent)] [&_a:hover]:underline [&_b]:text-xs [&_b]:font-semibold [&_b]:tabular-nums"
+            dangerouslySetInnerHTML={{ __html: cityIndexHtml("fr") }}
+          />
         </details>
         </div>
       </section>

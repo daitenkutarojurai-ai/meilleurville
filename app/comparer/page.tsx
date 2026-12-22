@@ -132,7 +132,7 @@ export default function ComparerPage() {
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
-              Les <span className="font-display gradient-text-anim italic pr-1">duels</span> qu&apos;on lit le plus
+              Les <span className="font-display gradient-text-anim italic pr-1">duels</span>{" "}qu&apos;on lit le plus
             </h2>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">Note globale rendue de chaque ville (10 = meilleur). Cliquez pour le détail critère par critère.</p>
           </div>

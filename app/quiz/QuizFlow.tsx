@@ -145,7 +145,9 @@ const INITIAL_ANSWERS: Partial<QuizAnswers> = {
 
 // cities + citiesCount come from the server page (lib/cities-light) — importing
 // the seed here would ship it in the client bundle.
-export function QuizFlow({ cities, citiesCount }: { cities: CityLight[]; citiesCount: number }) {
+// Même raison pour `pairSlugs` : les paires qui ont une page /comparer, seules
+// liables (`dynamicParams = false`, toute autre paire est un 404).
+export function QuizFlow({ cities, citiesCount, pairSlugs }: { cities: CityLight[]; citiesCount: number; pairSlugs: string[] }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>(INITIAL_ANSWERS);
   const [loading, setLoading] = useState(false);
@@ -342,15 +344,19 @@ export function QuizFlow({ cities, citiesCount }: { cities: CityLight[]; citiesC
         {results.length >= 2 && (
           <div className="mt-6 flex flex-wrap gap-2 justify-center">
             {results.slice(0, 3).flatMap((r, i) =>
-              results.slice(i + 1, 3).map((r2) => (
-                <Link
-                  key={`${r.city.slug}-${r2.city.slug}`}
-                  href={`/comparer/${[r.city.slug, r2.city.slug].sort().join("-vs-")}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] hover:border-[var(--accent)]/40 px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all"
-                >
-                  Comparer {r.city.name} vs {r2.city.name} →
-                </Link>
-              ))
+              results.slice(i + 1, 3).flatMap((r2) => {
+                const pair = [`${r.city.slug}-vs-${r2.city.slug}`, `${r2.city.slug}-vs-${r.city.slug}`].find((p) => pairSlugs.includes(p));
+                if (!pair) return [];
+                return [
+                  <Link
+                    key={`${r.city.slug}-${r2.city.slug}`}
+                    href={`/comparer/${pair}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] hover:border-[var(--accent)]/40 px-4 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all"
+                  >
+                    Comparer {r.city.name} vs {r2.city.name} →
+                  </Link>,
+                ];
+              })
             )}
           </div>
         )}

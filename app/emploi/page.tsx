@@ -82,7 +82,7 @@ export default function EmploymentHubPage() {
           Index composite agrégeant quatre dimensions clés du marché du travail local :
           chômage, dynamisme, mix sectoriel (résilience) et salaires. Score 0-10, 10 = marché
           du travail dynamique. Le chômage, l&apos;évolution de l&apos;emploi et les salaires
-          sont <strong>mesurés</strong> commune par commune par l&apos;Insee ; le mix sectoriel
+          sont <strong>mesurés</strong>{" "}commune par commune par l&apos;Insee ; le mix sectoriel
           est <strong>estimé</strong>. Filtre 15 000 habitants minimum.
         </p>
 
@@ -209,7 +209,7 @@ export default function EmploymentHubPage() {
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
               <strong className="text-[var(--text-primary)]">Chômage (35 %)</strong> —
-              <strong className="text-[var(--text-primary)]">mesuré</strong> : part des
+              <strong className="text-[var(--text-primary)]">mesuré</strong>{" "}: part des
               chômeurs parmi les actifs de 15 à 64 ans qui habitent la commune, au recensement
               Insee 2023. C&apos;est le chômage déclaré, plus haut que le taux trimestriel du
               BIT : la référence est la France sur la même mesure, 11,4 %.
@@ -223,7 +223,7 @@ export default function EmploymentHubPage() {
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Dynamisme (20 %)</strong> —
-              <strong className="text-[var(--text-primary)]">mesuré</strong> : évolution des
+              <strong className="text-[var(--text-primary)]">mesuré</strong>{" "}: évolution des
               emplois situés dans la commune entre 2017 et 2023 (France : +6,6 %). Le taux de
               création d&apos;entreprises a été écarté, gonflé par l&apos;auto-entreprenariat
               contraint (livraison, VTC).

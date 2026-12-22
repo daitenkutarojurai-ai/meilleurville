@@ -83,7 +83,7 @@ export default function SafetyHubPage() {
           Index composite agrégeant quatre dimensions, suivant le découpage du SSMSI :
           atteintes aux biens, atteintes aux personnes, sécurité nocturne, violences faites
           aux femmes. Score 0-10, 10 = ville la plus sûre. Les quatre niveaux sont
-          <strong>estimés</strong> depuis le score sécurité de chaque ville, sa taille et son
+          <strong>estimés</strong>{" "}depuis le score sécurité de chaque ville, sa taille et son
           profil — ce ne sont pas les faits enregistrés, et aucun taux pour 1 000 habitants
           n&apos;est repris. Filtre 15 000 habitants minimum.
         </p>
@@ -225,7 +225,7 @@ export default function SafetyHubPage() {
               villes étudiantes, métropoles avec vie nocturne dense.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">VFFS (15 %)</strong> —
+              <strong className="text-[var(--text-primary)]">VFFS (15 %)</strong>{" "}—
               dimension calée sur le suivi SSMSI des signalements, estimée ici. À
               interpréter avec
               prudence : un taux plus élevé peut refléter un meilleur dispositif de
@@ -233,7 +233,7 @@ export default function SafetyHubPage() {
             </li>
           </ul>
           <p className="text-xs text-[var(--text-tertiary)] mt-4">
-            Ce classement trie des <strong>estimations</strong> communales, pas des faits
+            Ce classement trie des <strong>estimations</strong>{" "}communales, pas des faits
             enregistrés : aucun taux pour 1 000 habitants n&apos;est ingéré ici. Au sein
             d&apos;une même ville, le ressenti varie d&apos;ailleurs fortement entre un
             quartier de gare et un quartier résidentiel apaisé. Pour les chiffres réels,

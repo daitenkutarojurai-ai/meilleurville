@@ -2,6 +2,7 @@ import Link from "@/components/AppLink";
 import { MessageCircle, ChevronRight } from "lucide-react";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { ReportCTA } from "@/components/ReportCTA";
+import { RecordCityView } from "@/components/RecordCityView";
 
 interface Props {
   citySlug: string;
@@ -27,6 +28,7 @@ export function DiscussionCTA({ citySlug, cityName, locale = "fr" }: Props) {
   // les guides et les fiches ville, ce bloc le porte sur toutes les sous-pages.
   return (
     <div className="space-y-3">
+    <RecordCityView slug={citySlug} name={cityName} />
     <FeedbackWidget locale={locale} />
     <Link
       href={href}

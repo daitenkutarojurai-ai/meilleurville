@@ -207,10 +207,10 @@ export default async function OuVontLesGensPage({ params }: Props) {
             Comment lire ces chiffres
           </h2>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Ce ne sont <strong>pas</strong> des trajectoires de personnes réelles : nous n&apos;avons
+            Ce ne sont <strong>pas</strong>{" "}des trajectoires de personnes réelles : nous n&apos;avons
             pas encore le volume de comptes nécessaire. C&apos;est un <strong>modèle estimatif</strong>{" "}
             — pour chaque profil, on note les villes sur les axes qui comptent vraiment (scores
-            officiels Insee, SSMSI, DEPP…), et on garde celles qui dépassent {origin.name} d&apos;au
+            officiels Insee, SSMSI, DEPP…), et on garde celles qui dépassent {origin.name}{" "}d&apos;au
             moins un demi-point. Le « +X » est ce gain de score profil. Pour explorer librement les
             17 profils et toutes les villes de départ, utilisez l&apos;
             <Link href="/people-like-you" className="underline">outil interactif</Link>. Voir aussi

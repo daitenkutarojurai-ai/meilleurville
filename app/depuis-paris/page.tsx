@@ -7,10 +7,22 @@ import { Badge } from "@/components/ui/Badge";
 import { parisCommuteAll } from "@/lib/paris-commute-rankings";
 import { scoreColor, formatScore } from "@/lib/utils";
 import { pathAlternates } from "@/lib/i18n";
+import { clampMeta } from "@/lib/brand";
+
+// Seules les gares reliées directement à Paris ont une durée publiée ; les autres villes sont
+// estimées (gare la plus proche + accès), donc le titre et la première phrase n'en citent aucune.
+const DIRECT = parisCommuteAll()
+  .filter((x) => x.commute.source === "direct-station")
+  .sort((a, b) => a.commute.minutes - b.commute.minutes);
+const DIRECT_2H = DIRECT.filter((x) => x.commute.minutes <= 120);
+const timeOf = (slug: string) => DIRECT.find((x) => x.city.slug === slug)?.commute.display.replace(/^(\d+)min$/, "$1 min");
+const EXAMPLES = ["reims", "lille", "tours", "rennes", "strasbourg"]
+  .map((slug) => ({ slug, name: DIRECT.find((x) => x.city.slug === slug)?.city.name, time: timeOf(slug) }))
+  .filter((x): x is { slug: string; name: string; time: string } => Boolean(x.name && x.time));
 
 export const metadata: Metadata = {
-  title: "Villes accessibles en train depuis Paris · Classement 2027",
-  description: "Temps de trajet ferroviaire Paris ↔ chaque ville française. Top villes < 1 h, < 2 h, < 3 h depuis Paris-gares. Idéal télétravailleurs et week-end commuters.",
+  title: `${DIRECT_2H.length} villes à 2 h ou moins de Paris en train direct`,
+  description: clampMeta(`${EXAMPLES.map((x) => `${x.name} ${x.time}`).join(", ")} : les villes à 1 h, 2 h ou 3 h de Paris en train, avec leur note sur 10.`, 165),
   alternates: pathAlternates("/depuis-paris", "/from-paris"),
   openGraph: {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -52,12 +64,19 @@ export default function DepuisParisPage() {
         </nav>
 
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-          Depuis Paris en train — classement par temps de trajet
+          Villes à 1 h, 2 h ou 3 h de Paris en train
         </h1>
         <p className="mt-3 text-base text-[var(--text-secondary)] max-w-3xl">
-          {all.length} villes triées par durée ferroviaire estimée jusqu&apos;à Paris (horaires
-          SNCF jun 2025 pour les villes gares + estimation TER/accès pour les autres).
-          Outil clé pour télétravailleurs et navetteurs week-end.
+          {DIRECT_2H.length} villes de notre base sont à 2 h ou moins de Paris en train direct :{" "}
+          {EXAMPLES.map((x, i) => (
+            <span key={x.slug}>
+              {i > 0 ? ", " : ""}
+              <Link href={`/villes/${x.slug}`} className="font-semibold text-[var(--accent)] hover:underline">{x.name}</Link>{" "}
+              {x.time}
+            </span>
+          ))}
+          . Pour les autres des {all.length} villes, la durée est estimée depuis la gare la plus proche.
+          Horaires relevés en juin 2025 : vérifiez-les avant de partir.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2 text-xs">

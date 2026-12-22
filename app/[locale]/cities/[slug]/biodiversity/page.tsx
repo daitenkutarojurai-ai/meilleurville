@@ -580,7 +580,7 @@ export default async function BiodiversityPage({ params }: Props) {
                 <strong>{raw.occurrences.toLocaleString("en-GB")} observations</strong> from{" "}
                 <strong>{observersPhrase}</strong> recorders, and{" "}
                 <strong>{raw.rarefied?.toLocaleString("en-GB")} species</strong> expected per{" "}
-                {raw.rarefiedN} observations. But our mark out of 10 is a rank — it says
+                {raw.rarefiedN}{" "}observations. But our mark out of 10 is a rank — it says
                 &ldquo;better than N% of other cities&rdquo; — and only{" "}
                 {BIODIVERSITY_MEASURABLE_COUNT} cities have been surveyed so far. Publishing one now
                 would mean scoring a city by how far our crawl has got. The figures below are true
@@ -782,7 +782,7 @@ export default async function BiodiversityPage({ params }: Props) {
             )}
             {measuredAreas.areas.some((a) => areaWithinDisc(a).belowGrid) && (
               <p className="text-[11px] text-[var(--text-tertiary)] mt-2">
-                &ldquo;less than {nb(PROTECTION_GRID_CELL_HA)} ha&rdquo; is not zero. The clip is
+                &ldquo;less than {nb(PROTECTION_GRID_CELL_HA)}{" "}ha&rdquo; is not zero. The clip is
                 measured on a {PROTECTION_GRID_STEP_M} m grid, so one cell weighs{" "}
                 {nb(PROTECTION_GRID_CELL_HA)} ha and nothing finer can be measured: below that
                 floor the calculation returns 0, and the site would look empty when it is in fact
@@ -790,7 +790,7 @@ export default async function BiodiversityPage({ params }: Props) {
                 tells them apart — a genuinely tiny site (a bat roost in a church, a quarry), or
                 the edge of a very large one that the disc merely grazes. Of the{" "}
                 {nb(PROTECTION_AREA_BELOW_GRID_COUNT)} sites concerned across the corpus,{" "}
-                {nb(PROTECTION_AREA_BELOW_GRID_CLIPPED)} weigh more than 100 ha inside another
+                {nb(PROTECTION_AREA_BELOW_GRID_CLIPPED)}{" "}weigh more than 100 ha inside another
                 city&apos;s disc: those are large sites cut by the edge, not scraps. None of them
                 adds anything to the coverage figure above.
               </p>
@@ -822,7 +822,7 @@ export default async function BiodiversityPage({ params }: Props) {
                 calculation does not tell water from ground: the water sits in the denominator as
                 though it were ground that could have been designated, and any marine site
                 covering it sits in the numerator like any other designation. The percentage
-                above is therefore not the share of <em>land</em> under protection, and it does
+                above is therefore not the share of <em>land</em>{" "}under protection, and it does
                 not compare with an inland city&apos;s: the median is{" "}
                 {PROTECTION_SEA_MEDIAN.toFixed(1)}% across the {nb(PROTECTION_SEA_COUNT)} cities
                 whose disc reaches the sea, {PROTECTION_INLAND_MEDIAN.toFixed(1)}% across the
@@ -1049,7 +1049,7 @@ export default async function BiodiversityPage({ params }: Props) {
                   </strong>{" "}
                   Collection now covers all {CITIES_SEED.length} cities on this site, so the
                   population is no longer a work in progress. The rank is read among the{" "}
-                  {BIODIVERSITY_MEASURABLE_COUNT} of them that are surveyed well enough to be
+                  {BIODIVERSITY_MEASURABLE_COUNT}{" "}of them that are surveyed well enough to be
                   compared; the rest are held back by the survey-effort and precision thresholds set
                   out above, not by any gap in our crawl. So it reads &ldquo;better than N% of the
                   French cities we can measure&rdquo; rather than &ldquo;better than N% of French

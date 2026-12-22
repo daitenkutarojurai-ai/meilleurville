@@ -18,6 +18,8 @@ import { AmbientBackground } from "@/components/AmbientBackground";
 import { CityMarquee } from "@/components/CityMarquee";
 import { ScrollReveal } from "@/components/effects/ScrollReveal";
 import { SectionNav } from "@/components/SectionNav";
+import { ResumeCities } from "@/components/ResumeCities";
+import { PAIR_INDEX } from "@/lib/pair-index";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { ORIGIN_BY_LOCALE } from "@/lib/i18n";
 import { CITIES_COUNT, RANKINGS_COUNT } from "@/lib/site-stats";
@@ -66,6 +68,7 @@ export default function EnHomePage() {
       <AmbientBackground />
       <Navbar />
       <HeroSection locale="en" cities={HOMEPAGE_CITIES} citiesCount={CITIES_COUNT} rankingsCount={RANKINGS_COUNT} />
+      <ResumeCities pairs={PAIR_INDEX} locale="en" />
       <SectionNav locale="en" />
       <ScrollReveal><TopFiveCities locale="en" /></ScrollReveal>
       <CityMarquee locale="en" />

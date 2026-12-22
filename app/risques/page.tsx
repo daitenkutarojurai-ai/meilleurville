@@ -109,7 +109,7 @@ export default function RisquesHubPage() {
           argile et feu de forêt — et où l&apos;on dort tranquille. Score 0-10
           (10 = exposition maximale) : c&apos;est une <strong>estimation
           communale</strong>, calée sur le zonage sismique réglementaire (BCSF)
-          et l&apos;aléa argile BRGM pris au <strong>département</strong> — là où
+          et l&apos;aléa argile BRGM pris au <strong>département</strong>{" "}— là où
           l&apos;un et l&apos;autre sont arrêtés commune par commune —, sur la
           classification feux ONF / ECASC, et sur un proxy inondation dérivé du
           fleuve et de l&apos;altitude. Ce n&apos;est pas le zonage parcellaire.

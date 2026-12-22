@@ -117,7 +117,7 @@ export default async function VeloPage({ params }: Props) {
         <p className="mt-3 text-base text-[var(--text-secondary)]">
           Profil <strong>structurel</strong> des quatre dimensions qui déterminent la
           praticabilité du vélo au quotidien : réseau cyclable, topographie, sécurité et
-          climat. Les quatre niveaux sont <strong>estimés</strong> depuis la taille de la
+          climat. Les quatre niveaux sont <strong>estimés</strong>{" "}depuis la taille de la
           commune, son relief, son climat et ses tags — ils s&apos;appuient sur les repères
           du Baromètre FUB, des palmarès Vélo &amp; Territoires et du tracé des EuroVelo,{" "}
           <strong>sans reprendre aucune note d&apos;enquête ni aucun kilomètre
@@ -175,7 +175,7 @@ export default async function VeloPage({ params }: Props) {
         <Card className="mt-3">
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
-              <strong className="text-[var(--text-primary)]">Réseau (35 %) :</strong> proxy
+              <strong className="text-[var(--text-primary)]">Réseau (35 %) :</strong>{" "}proxy
               estimé depuis la réputation cyclable de la commune telle que les palmarès
               FUB / Vélo &amp; Territoires l&apos;ont établie, son statut métropolitain et sa
               présence sur un itinéraire EuroVelo structurant (EV1, EV3, EV6, EV8, EV17).
@@ -201,7 +201,7 @@ export default async function VeloPage({ params }: Props) {
             </li>
           </ul>
           <p className="text-xs text-[var(--text-tertiary)] mt-4">
-            Ces quatre scores sont des <strong>estimations</strong> à l&apos;échelle
+            Ces quatre scores sont des <strong>estimations</strong>{" "}à l&apos;échelle
             communale : aucune note du Baromètre FUB, aucun kilomètre de piste et aucune
             donnée d&apos;accidentologie ne sont ingérés ici. À l&apos;adresse,
             l&apos;expérience varie d&apos;ailleurs fortement selon le quartier (centre vs.

@@ -37,7 +37,7 @@ export default function PourQuiIndex() {
             Pour qui est faite chaque ville ?
           </h1>
           <p className="text-[var(--text-secondary)] text-base max-w-2xl mx-auto">
-            {PROFILE_PAGES.length} profils de vie, {PROFILE_PAGES.length} classements top 20 calibrés sur les axes qui
+            {PROFILE_PAGES.length} profils de vie, {PROFILE_PAGES.length}{" "}classements top 20 calibrés sur les axes qui
             comptent pour chacun. Plus précis qu&apos;un score global générique.
           </p>
         </div>

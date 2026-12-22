@@ -10,6 +10,7 @@ import { MapPin, Ticket, ExternalLink } from "lucide-react";
 import type { CityEvent } from "@/data/city-events";
 import { eventDateBadge, eventDateLabel } from "@/lib/city-events";
 import { ReportCTA } from "@/components/ReportCTA";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 // Tuiles de date en rotation. Seuls les dégradés dont les deux extrémités
 // tiennent le contraste sur du texte blanc (≥ 4,5:1) entrent ici.
@@ -99,7 +100,7 @@ export function CityEvents({
 
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-tertiary)]">
                   {e.url && (
-                    <a
+                    <ExternalAnchor
                       href={e.url}
                       target="_blank"
                       rel="noopener"
@@ -107,14 +108,14 @@ export function CityEvents({
                     >
                       {t("Infos et billets", "Info & tickets")}
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
+                    </ExternalAnchor>
                   )}
                   <span>
                     {t("Organisé par", "Organised by")} {e.organizer} · {t("Source :", "Source:")}{" "}
                     {e.sourceUrl ? (
-                      <a href={e.sourceUrl} target="_blank" rel="noopener" className="underline">
+                      <ExternalAnchor href={e.sourceUrl} target="_blank" rel="noopener" className="underline">
                         {e.source}
-                      </a>
+                      </ExternalAnchor>
                     ) : (
                       e.source
                     )}

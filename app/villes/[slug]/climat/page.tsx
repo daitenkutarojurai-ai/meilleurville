@@ -331,7 +331,7 @@ export default async function ClimatPage({ params }: Props) {
                     </p>
                     <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
                       Avec {city.avgTempJuly ?? "un"} °C de moyenne en juillet{climate.id === "mediterranean" ? " et un régime méditerranéen" : ""},
-                      {" "}{city.name} entre dans la zone où l&apos;été bascule vite du charme
+                      {" "}{city.name}{" "}entre dans la zone où l&apos;été bascule vite du charme
                       (photos de mai) au calvaire (canicule, climatisation absente en
                       location, tourisme saturé) — voir le classement des villes
                       séduisantes en moyenne annuelle mais étouffantes en juillet-août.
@@ -371,7 +371,7 @@ export default async function ClimatPage({ params }: Props) {
                   </p>
                   <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
                     Avec {city.avgTempJanuary ?? "un"} °C de moyenne en janvier{city.elevation && city.elevation >= 400 ? ` et ${city.elevation} m d'altitude` : ""},
-                    {" "}{city.name} entre dans la zone où la facture ADEME d&apos;un T2 peut peser
+                    {" "}{city.name}{" "}entre dans la zone où la facture ADEME d&apos;un T2 peut peser
                     lourd sur le salaire net médian départemental — voir le classement des
                     villes les plus exposées à la précarité énergétique hivernale.
                   </p>
@@ -389,7 +389,7 @@ export default async function ClimatPage({ params }: Props) {
                 </div>
               </div>
               <p className="text-sm text-[var(--text-secondary)] mt-2">
-                {city.name} se classe {sunRank.rank}<sup>e</sup> sur {sunRank.total} villes pour les jours d&apos;ensoleillement annuel —
+                {city.name} se classe {sunRank.rank}<sup>e</sup> sur {sunRank.total}{" "}villes pour les jours d&apos;ensoleillement annuel —
                 {sunRank.rank <= 30 ? " parmi les plus ensoleillées de France." :
                  sunRank.rank <= 100 ? " au-dessus de la moyenne nationale." :
                  sunRank.rank >= sunRank.total - 30 ? " parmi les villes les moins ensoleillées." :

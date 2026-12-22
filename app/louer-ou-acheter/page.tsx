@@ -43,7 +43,7 @@ export default function LouerOuAcheterIndexPage() {
           </h1>
         </div>
         <p className="mt-3 text-base text-[var(--text-secondary)] max-w-3xl">
-          {all.length} villes classées par ratio prix/loyer (PER immobilier). Plus le ratio est bas,
+          {all.length}{" "}villes classées par ratio prix/loyer (PER immobilier). Plus le ratio est bas,
           plus l&apos;achat s&apos;amortit vite vs location. Le verdict combine le ratio + une simulation
           de prêt 25 ans à 3,4 % TAEG (médian jan 2026). T3 ≈ 65 m² médian Insee.
         </p>
@@ -101,7 +101,7 @@ export default function LouerOuAcheterIndexPage() {
           </div>
         </div>
         <p className="mt-3 text-xs text-[var(--text-secondary)] leading-relaxed">
-          <strong className="text-[var(--text-secondary)]">Lecture du ratio</strong> = années de loyer
+          <strong className="text-[var(--text-secondary)]">Lecture du ratio</strong>{" "}= années de loyer
           pour égaler le prix d&apos;achat. &lt; 13 : achat fortement gagnant · 13-18 : achat favorable ·
           18-24 : équilibre · 24-30 : louer plus malin · &gt; 30 : marché tendu.
         </p>
@@ -157,7 +157,7 @@ export default function LouerOuAcheterIndexPage() {
           </div>
         </div>
         <p className="mt-3 text-xs text-[var(--text-secondary)] leading-relaxed">
-          <strong className="text-[var(--text-secondary)]">Lecture du ratio</strong> = années de loyer
+          <strong className="text-[var(--text-secondary)]">Lecture du ratio</strong>{" "}= années de loyer
           pour égaler le prix d&apos;achat. &lt; 13 : achat fortement gagnant · 13-18 : achat favorable ·
           18-24 : équilibre · 24-30 : louer plus malin · &gt; 30 : marché tendu.
         </p>

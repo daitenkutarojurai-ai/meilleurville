@@ -217,14 +217,14 @@ export default function EnCyclingPage() {
         <Card className="mt-3">
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
-              <strong className="text-[var(--text-primary)]">Cycle network (35%)</strong> —
+              <strong className="text-[var(--text-primary)]">Cycle network (35%)</strong>{" "}—
               estimated from the cycling reputation established by the FUB Barometer / Vélo &amp; Territoires rankings (Strasbourg,
               Grenoble, Rennes, Nantes, Bordeaux, La Rochelle, Chambéry, Annecy, Caen,
               Lorient…) + metropolitan status + presence on a major EuroVelo route (EV1
               Vélodyssée, EV3 Scandibérique, EV6 Loire, EV8 Mediterranean, EV17 ViaRhôna).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Topography (25%)</strong> —
+              <strong className="text-[var(--text-primary)]">Topography (25%)</strong>{" "}—
               penalty for hilly departments (Massif Central, Alps, Pyrenees, Vosges, Jura,
               Corsica) and altitude &gt; 500 m. Bonus for plains (Beauce, Aquitaine, Loire,
               Picardie-Flandre). Above a 4% average gradient, muscle-powered cycling becomes

@@ -11,6 +11,7 @@ import {
   type PoliticalNews,
 } from "@/data/political-news";
 import { ReportCTA } from "@/components/ReportCTA";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 function dateLabel(iso: string): string {
   return new Date(iso + "T12:00:00Z").toLocaleDateString("fr-FR", {
@@ -73,7 +74,7 @@ export function PoliticalNewsFeed({
                 </div>
                 <h3 className="text-sm font-bold text-[var(--text-primary)]">{n.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">{n.summary}</p>
-                <a
+                <ExternalAnchor
                   href={n.sourceUrl}
                   target="_blank"
                   rel="noopener"
@@ -81,7 +82,7 @@ export function PoliticalNewsFeed({
                 >
                   Source : {n.source}
                   <ExternalLink className="h-3 w-3" aria-hidden />
-                </a>
+                </ExternalAnchor>
               </div>
             </li>
           );

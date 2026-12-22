@@ -227,7 +227,7 @@ export default async function EnDeptTaxPage({ params }: Props) {
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#DB2777] shrink-0" />
                 <span>
-                  <strong className="text-[var(--text-primary)]">THRS</strong> — the second-home
+                  <strong className="text-[var(--text-primary)]">THRS</strong>{" "}— the second-home
                   tax. Abolished on main residences in 2023, kept on second homes, and surchargeable
                   by up to 60% in communes classified as &quot;zone tendue&quot;.
                 </span>

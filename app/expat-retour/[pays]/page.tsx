@@ -17,6 +17,7 @@ import { pathAlternates } from "@/lib/i18n";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -225,14 +226,14 @@ export default async function ExpatRetourCountryPage({ params }: Props) {
                     <p className="font-semibold text-[var(--text-primary)]">{step.step}</p>
                     <p className="text-xs text-[var(--text-secondary)] mt-0.5">{step.detail}</p>
                     {step.officialUrl && (
-                      <a
+                      <ExternalAnchor
                         href={step.officialUrl}
                         rel="noopener noreferrer"
                         target="_blank"
                         className="text-xs text-[var(--accent)] underline mt-1 inline-block"
                       >
                         Source officielle →
-                      </a>
+                      </ExternalAnchor>
                     )}
                   </div>
                 </li>

@@ -758,6 +758,31 @@ export function comparePairSlug(a: string, b: string): string | null {
   return null;
 }
 
+/**
+ * Duels traités par un guide FR sans page `/comparer` : le guide répond à la
+ * même question, donc le Worker y envoie l'URL de paire (301), dans les deux
+ * ordres. Rien d'autre n'est redirigé : une paire sans page ni guide reste en
+ * 404, la renvoyer vers le hub /comparer serait un « soft 404 » pour Google.
+ */
+const GUIDE_DUELS: Record<string, string> = {
+  "reims-vs-amiens": "reims-vs-amiens-comparatif-2026",
+  "la-rochelle-vs-bayonne": "la-rochelle-vs-bayonne-comparatif-2026",
+  "aix-en-provence-vs-marseille": "aix-en-provence-vs-marseille-comparatif-2026",
+  "pau-vs-tarbes": "pau-vs-tarbes-comparatif-2027",
+  "vannes-vs-la-rochelle": "vannes-vs-la-rochelle-comparatif-2027",
+  "carcassonne-vs-narbonne": "carcassonne-vs-narbonne-comparatif-2027",
+  "laon-vs-saint-quentin": "laon-vs-saint-quentin-comparatif-2027",
+  "granville-vs-saint-lo": "granville-vs-saint-lo-comparatif-2027",
+  "senlis-vs-chantilly": "senlis-vs-chantilly-comparatif-2027",
+  "agde-vs-beziers": "agde-vs-beziers-comparatif-2027",
+  "montlucon-vs-gueret": "montlucon-vs-gueret-comparatif-2027",
+};
+
+/** Slug du guide FR qui traite la paire, quel que soit l'ordre, ou null. */
+export function guideDuelSlug(a: string, b: string): string | null {
+  return GUIDE_DUELS[`${a}-vs-${b}`] ?? GUIDE_DUELS[`${b}-vs-${a}`] ?? null;
+}
+
 const KNOWN_CITY_SLUGS = new Set(CITIES_SEED.map((c) => c.slug));
 assertKnownSlugs({
   contextLabel: "SEO_PAIRS",

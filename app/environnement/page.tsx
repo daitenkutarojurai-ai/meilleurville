@@ -245,7 +245,7 @@ export default function EnvironmentHubPage() {
               pour le détail. Cadres de référence : ATMO, CITEPA, RNSA.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Bruit (25 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Bruit (25 %)</strong>{" "}—
               routier, aérien, ferroviaire, nocturne. Cadres de référence : Cartes de Bruit
               Stratégiques (CBS), plans d&apos;exposition au bruit (PEB) DGAC, Bruitparif IDF.
             </li>

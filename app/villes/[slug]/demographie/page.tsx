@@ -149,13 +149,13 @@ export default async function DemographiePage({ params }: Props) {
             </>
           ) : (
             <>
-              {city.name} est l&apos;une des deux communes du site que le fichier Insee ne
+              {city.name}{" "}est l&apos;une des deux communes du site que le fichier Insee ne
               couvre pas : ici, le vieillissement et la trajectoire sont eux aussi{" "}
               <strong>estimés</strong> depuis le département, faute de mesure communale.
             </>
           )}{" "}
           L&apos;attractivité des jeunes actifs et le renouvellement sont dans tous les cas{" "}
-          <strong>estimés</strong> depuis le département et le profil de la commune : ce ne
+          <strong>estimés</strong>{" "}depuis le département et le profil de la commune : ce ne
           sont ni une part d&apos;âge relevée ici, ni un taux de natalité communal. Et rien
           n&apos;est projeté — les chiffres mesurés viennent du{" "}
           <a
@@ -319,7 +319,7 @@ export default async function DemographiePage({ params }: Props) {
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Jeunes actifs 25-35 (25 %) :</strong>{" "}
-              <strong>estimé</strong> depuis le département et le profil de la commune,
+              <strong>estimé</strong>{" "}depuis le département et le profil de la commune,
               pas relevé : métropoles étudiantes et IDF dense en tête, bourgs ruraux en
               queue. Indicateur d&apos;attractivité économique long-terme.
             </li>
@@ -332,7 +332,7 @@ export default async function DemographiePage({ params }: Props) {
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Renouvellement (15 %) :</strong>{" "}
-              <strong>estimé</strong> depuis le département et les tags de la commune,
+              <strong>estimé</strong>{" "}depuis le département et les tags de la commune,
               calé sur les ordres de grandeur du taux brut de natalité (France ~10,5 ‰,
               DROM au-delà de 14 ‰, rural âgé sous 8 ‰). Aucun taux communal n&apos;est
               relevé.
@@ -342,7 +342,7 @@ export default async function DemographiePage({ params }: Props) {
             Deux dimensions sur quatre — vieillissement et trajectoire, soit 60 % du
             composite — sont <strong>mesurées</strong> au recensement Insee, commune par
             commune, pour {POPULATION_MEASURED_COUNT} des {CITIES_COUNT} villes du site (Mamoudzou et
-            Pierrefitte-sur-Seine sont hors fichier et retombent sur le département). Les deux autres sont des <strong>estimations</strong> par département
+            Pierrefitte-sur-Seine sont hors fichier et retombent sur le département). Les deux autres sont des <strong>estimations</strong>{" "}par département
             et profil. Et rien ici n&apos;est une projection : pour un horizon 2050,
             OMPHALE (INSEE) modélise par zone d&apos;emploi, et la CNAV publie ses
             projections seniors par EPCI — ni l&apos;un ni l&apos;autre n&apos;est repris.

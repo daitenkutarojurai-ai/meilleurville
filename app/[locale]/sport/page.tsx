@@ -250,7 +250,7 @@ export default function EnSportPage() {
         <div className="mt-3 rounded-2xl bg-white p-5 sm:p-6 shadow-[0_10px_28px_-18px_rgba(8,145,178,0.5)]">
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
-              <strong className="text-[var(--text-primary)]">Facilities (35%)</strong> — proxy
+              <strong className="text-[var(--text-primary)]">Facilities (35%)</strong>{" "}— proxy
               derived from the INJEP Sport Equipment Register (pools, stadiums, indoor halls,
               multi-purpose courts) correlated with population and metropolitan status. Bonus for
               elite hubs (CREPS network — Vichy, Talence, Strasbourg, Châtenay-Malabry, Nantes,
@@ -258,7 +258,7 @@ export default function EnSportPage() {
               Tignes / Val d&apos;Isère).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Outdoor playground (30%)</strong> —
+              <strong className="text-[var(--text-primary)]">Outdoor playground (30%)</strong>{" "}—
               the sum of natural training grounds within easy reach: mountains (Alps, Pyrenees,
               Massif Central, Vosges, Jura, Corsica), coastline (Channel, Atlantic, Mediterranean,
               overseas), a major forest, an alpine lake or a navigable river. At least two assets
@@ -272,7 +272,7 @@ export default function EnSportPage() {
               the most stretched DROM (Mayotte, French Guiana).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Climate (15%)</strong> — annual
+              <strong className="text-[var(--text-primary)]">Climate (15%)</strong>{" "}— annual
               sunshine + winter temperature + summer temperature. Bonus for the Mediterranean arc
               and the southern Atlantic coast (a near year-round sport season). Penalty for heatwave
               summers (July mean &gt; 27 °C) and very cold winters.

@@ -102,7 +102,7 @@ export default function SalaireEquivalentPage() {
             </Link>
             , qui traitent le change, la couverture santé et l&apos;année fiscale coupée en
             deux avant que le reste à vivre ait un sens. Être payé en francs suisses ou en
-            euros luxembourgeois <em>sans</em> avoir quitté la France est encore un autre
+            euros luxembourgeois <em>sans</em>{" "}avoir quitté la France est encore un autre
             cas : le salaire est étranger, le loyer est français, et c&apos;est celui-là que
             traite{" "}
             <Link href="/pour-qui/travailleurs-frontaliers" className="underline">

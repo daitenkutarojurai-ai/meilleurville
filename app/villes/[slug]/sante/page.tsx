@@ -150,7 +150,7 @@ export default async function SantePage({ params }: Props) {
           <p className="mt-3 text-base text-[var(--text-secondary)]">
             Quatre dimensions de l&apos;accès aux soins : médecins généralistes (porte
             d&apos;entrée du système), spécialistes, urgences et pharmacies. Trois sont{" "}
-            <strong>mesurées</strong> pour {city.name} : l&apos;accès aux généralistes par
+            <strong>mesurées</strong> pour {city.name}{" "}: l&apos;accès aux généralistes par
             l&apos;indicateur APL de la DREES, les services d&apos;urgences et les pharmacies
             par la base des équipements de l&apos;Insee. Les spécialistes restent{" "}
             <strong>estimés</strong>, à partir de la distance au CHU et de la taille de la
@@ -167,11 +167,11 @@ export default async function SantePage({ params }: Props) {
           </p>
         ) : (
         <p className="mt-3 text-base text-[var(--text-secondary)]">
-          Profil <strong>structurel</strong> des quatre dimensions clés de l&apos;accès aux
+          Profil <strong>structurel</strong>{" "}des quatre dimensions clés de l&apos;accès aux
           soins : médecins généralistes (porte d&apos;entrée du système), spécialistes,
-          urgences/SAU, et maillage pharmacies. {city.name} n&apos;est pas couverte par
+          urgences/SAU, et maillage pharmacies. {city.name}{" "}n&apos;est pas couverte par
           l&apos;indicateur APL de la DREES : les niveaux ci-dessous sont{" "}
-          <strong>estimés</strong> à partir du département, de la taille de la commune et de
+          <strong>estimés</strong>{" "}à partir du département, de la taille de la commune et de
           la présence d&apos;un établissement hospitalier — ils suivent les paliers de
           sous-équipement de la DREES, l&apos;atlas démographique du CNOM et la logique du
           zonage ZIP/ZAC de l&apos;ARS, <strong>sans reprendre leurs relevés</strong>. Ce
@@ -288,7 +288,7 @@ export default async function SantePage({ params }: Props) {
             {m?.apl !== undefined ? (
               <li>
                 <strong className="text-[var(--text-primary)]">Médecins généralistes (35 %) :</strong>{" "}
-                <strong className="text-[var(--text-primary)]">mesuré</strong> par l&apos;APL de la
+                <strong className="text-[var(--text-primary)]">mesuré</strong>{" "}par l&apos;APL de la
                 DREES : le nombre de consultations de médecine générale accessibles par an et par
                 habitant, médecins des communes voisines compris (pondérés par la distance et par leur
                 activité), rapporté à une population standardisée par âge. Barème continu : sous 1,5,
@@ -298,7 +298,7 @@ export default async function SantePage({ params }: Props) {
             ) : (
               <li>
                 <strong className="text-[var(--text-primary)]">Médecins généralistes (35 %) :</strong>{" "}
-                {city.name} est hors du champ de l&apos;APL : le département est rangé dans l&apos;un
+                {city.name}{" "}est hors du champ de l&apos;APL : le département est rangé dans l&apos;un
                 de quatre paliers — désert / sous-doté / correct / bien doté — définis d&apos;après les
                 repères DREES. Le palier est attribué au département, aucune densité n&apos;est relevée
                 pour la commune.
@@ -306,7 +306,7 @@ export default async function SantePage({ params }: Props) {
             )}
             <li>
               <strong className="text-[var(--text-primary)]">Spécialistes (25 %) :</strong>{" "}
-              distance au site de CHU le plus proche ({CHU_SITE_COUNT} communes
+              distance au site de CHU le plus proche ({CHU_SITE_COUNT}{" "}communes
               d&apos;implantation recensées), puis, au-delà de 30 km, la taille de
               l&apos;agglomération. La distance est <strong className="text-[var(--text-primary)]">mesurée</strong>{" "}
               entre centroïdes de communes, au grain du centroïde et pas du porche de

@@ -216,7 +216,7 @@ export default async function EcolesPage({ params }: Props) {
           {tags.length === 0 && (
             <div className="rounded-2xl bg-white/60 p-5">
               <div className="text-sm text-[var(--text-secondary)]">
-                Pas de filière post-bac sélective recensée à {city.name} dans notre base. Les lycéens orientés CPGE / écoles s&apos;orientent vers la métropole régionale la plus proche.
+                Pas de filière post-bac sélective recensée à {city.name}{" "}dans notre base. Les lycéens orientés CPGE / écoles s&apos;orientent vers la métropole régionale la plus proche.
               </div>
             </div>
           )}

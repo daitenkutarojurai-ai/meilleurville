@@ -13,6 +13,7 @@ import {
   NEWS_REFRESH_INTERVAL_DAYS,
   type CityNewsEntry,
 } from "@/lib/city-news";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 /**
  * F64 — "Signaux publics récents".
@@ -230,14 +231,14 @@ export function CityNewsSection({
                     </span>
                   ) : null}
                 </span>
-                <a
+                <ExternalAnchor
                   href={e.sourceUrl}
                   rel="nofollow noopener noreferrer"
                   target="_blank"
                   className="text-xs text-[var(--text-tertiary)] underline hover:text-[var(--accent)] shrink-0"
                 >
                   {e.source}
-                </a>
+                </ExternalAnchor>
               </li>
             );
           })}

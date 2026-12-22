@@ -12,6 +12,8 @@ import { CityCard } from "@/components/CityCard";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { getHousing } from "@/data/housing";
 import { comparePairSlug } from "@/lib/comparer-pairs";
+import { PairNextStep } from "@/components/PairNextStep";
+import { EmailOffer } from "@/components/EmailOffer";
 import { SEO_TRIPLETS } from "@/lib/comparer-triplets";
 import { scoreColor } from "@/lib/utils";
 import type { City } from "@/lib/types";
@@ -474,28 +476,7 @@ export function TripletView({ cities, slug }: { cities: SeedCity[]; slug: string
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="band band-bold py-10 sm:py-12">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center space-y-4">
-          <p className="text-lg font-semibold text-white">
-            Vous hésitez encore ? Notre quiz peut affiner par profil personnel.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link
-              href="/city-match"
-              className="inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#4338CA] shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
-            >
-              ✨ Quiz de matching
-            </Link>
-            <Link
-              href="/comparer"
-              className="inline-flex items-center rounded-full bg-white/15 px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/60 hover:bg-white/25 transition-all"
-            >
-              Comparateur libre
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PairNextStep cities={[a, b, c]} />
 
       {/* Renvois */}
       <section className="band band-lilac py-10 sm:py-14">
@@ -566,6 +547,7 @@ export function TripletView({ cities, slug }: { cities: SeedCity[]; slug: string
       {/* Commentaires + feedback */}
       <section className="band band-white py-10 sm:py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 space-y-8">
+          <EmailOffer kind="letter" />
           <CommentSection
             topic={`compare:${[a.slug, b.slug, c.slug].sort().join("-")}`}
             title={`${a.name} vs ${b.name} vs ${c.name} — votre verdict`}

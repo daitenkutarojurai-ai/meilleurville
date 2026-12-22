@@ -316,15 +316,15 @@ export function CommentSection({
           {showSubscribe && subscribeContext && subscribeStatus !== "ok" && (
             <div className="mt-4 border border-dashed border-[var(--accent)]/40 bg-[var(--bg-canvas)] p-4">
               <p className="mb-1 font-mono-data text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-pink)]">
-                {L("Lettre mensuelle", "Monthly letter")}
+                {L("Lettre du dimanche", "Sunday letter")}
               </p>
               <p className="text-sm font-semibold text-[var(--accent)] mb-1">
-                {L(`Suivre ${subscribeContext} ?`, `Follow ${subscribeContext}?`)}
+                {L("Recevoir notre lettre ?", "Get our letter?")}
               </p>
               <p className="text-xs text-[var(--text-secondary)] mb-3">
                 {L(
-                  `Recevez les nouveaux classements et avis sur ${subscribeContext} (1 mail/mois max, désinscription en 1 clic).`,
-                  `Get the latest rankings and reviews for ${subscribeContext} (1 email/month max, unsubscribe in one click).`,
+                  "Une ville, un classement et un guide chaque dimanche. Désinscription en un clic.",
+                  "Two cities worth a look every Sunday. Unsubscribe in one click.",
                 )}
               </p>
               <div className="flex gap-2">
@@ -360,7 +360,7 @@ export function CommentSection({
           {subscribeStatus === "ok" && (
             <div className="mt-4 flex items-center gap-2 border-l-2 border-[var(--accent)] bg-[var(--bg-canvas)] p-3 text-xs text-[var(--text-primary)]">
               <CheckCircle className="h-4 w-4 text-[var(--accent)]" aria-hidden />
-              {L("Merci ! On vous tient au courant.", "Thanks! We'll keep you posted.")}
+              {L("Presque fini : cliquez sur le lien de confirmation reçu par e-mail.", "Almost done: click the confirmation link in your inbox.")}
             </div>
           )}
         </div>

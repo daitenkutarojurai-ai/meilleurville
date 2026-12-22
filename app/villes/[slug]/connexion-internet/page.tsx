@@ -203,7 +203,7 @@ export default async function ConnexionInternetPage({ params }: Props) {
               <li className="flex items-start gap-2">
                 <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0" />
                 <span>
-                  <strong className="text-[var(--text-primary)]">Score télétravail de la ville</strong> —
+                  <strong className="text-[var(--text-primary)]">Score télétravail de la ville</strong>{" "}—
                   proxy de l&apos;attractivité pour les profils télétravailleur, corrélé à la qualité
                   perçue de la connexion.
                 </span>
@@ -211,7 +211,7 @@ export default async function ConnexionInternetPage({ params }: Props) {
               <li className="flex items-start gap-2">
                 <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0" />
                 <span>
-                  <strong className="text-[var(--text-primary)]">Densité urbaine</strong> —
+                  <strong className="text-[var(--text-primary)]">Densité urbaine</strong>{" "}—
                   les grandes agglomérations bénéficient d&apos;un déploiement fibre plus dense
                   et d&apos;une concurrence accrue entre opérateurs.
                 </span>
@@ -219,7 +219,7 @@ export default async function ConnexionInternetPage({ params }: Props) {
               <li className="flex items-start gap-2">
                 <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0" />
                 <span>
-                  <strong className="text-[var(--text-primary)]">Département</strong> —
+                  <strong className="text-[var(--text-primary)]">Département</strong>{" "}—
                   certains départements ruraux (Creuse, Ariège, Lozère…) sont classés en zones
                   "peu denses non rentables" par l&apos;ARCEP et font l&apos;objet de RIP (Réseaux d&apos;Initiative
                   Publique) en cours de déploiement.

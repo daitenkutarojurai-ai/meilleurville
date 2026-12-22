@@ -8,11 +8,14 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { computeEmploymentMarket, type EmploymentMarket } from "@/lib/employment-market";
-import { EMPLOYMENT_CREDIT, RP_YEAR, SALARY_NATIONAL, UNEMPLOYMENT_NATIONAL } from "@/lib/city-employment";
+import { EMPLOYMENT_CREDIT, RP_YEAR, SALARY_NATIONAL, UNEMPLOYMENT_NATIONAL, cityEmploymentMeasure } from "@/lib/city-employment";
 import { computeDemography } from "@/lib/demography";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { formatNumber } from "@/lib/utils";
 import { cityAlternates } from "@/lib/i18n";
+import { clampMeta } from "@/lib/brand";
+import { firstFitting } from "@/lib/serp-lead";
+import { ofCity } from "@/lib/place-prep";
 import {
   cityIncome,
   incomeRank,
@@ -154,10 +157,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // un chiffre que la page contredit trois lignes plus bas.
   const measured = cityPopulation(slug)?.pop2022 ?? city.population;
   const bucket = popBucket(measured);
-  const pop = measured ? `${formatNumber(measured)} hab.` : "population indicative";
+  // Le titre et l'extrait portent les chiffres mesurés de la commune ; ce qui n'est pas publié est omis.
+  const income = cityIncome(slug);
+  const jobs = cityEmploymentMeasure(slug);
+  const popText = measured ? `${formatNumber(measured)} habitants` : null;
+  const poverty = income?.povertyRate !== undefined ? `pauvreté ${String(income.povertyRate).replace(".", ",")} %` : null;
+  const unemployment = jobs?.unemployment !== undefined ? `chômage ${frPct(jobs.unemployment)} %` : null;
+  const facts = [popText, poverty, unemployment].filter((x): x is string => x !== null);
+  const bits = [
+    popText,
+    income ? `niveau de vie médian ${formatNumber(income.medianIncome)} €/an` : null,
+    poverty,
+    unemployment,
+    jobs?.salary !== undefined ? `salaire net moyen ${formatNumber(jobs.salary)} €` : null,
+  ].filter((x): x is string => x !== null);
   return {
-    title: `Statistiques de ${city.name} : population, salaire, chômage`.slice(0, 60),
-    description: `Chiffres-clés de ${city.name} (${city.department}) : ${pop}, niveau de vie médian, taux de pauvreté, chômage et structure d'âge. Sources INSEE.`.slice(0, 160),
+    title: firstFitting([
+      ...(facts.length > 1 ? [`${city.name} : ${facts.join(", ")}`, `${city.name} : ${facts.slice(0, 2).join(", ")}`] : []),
+      `Statistiques ${ofCity(city.name)} : population, salaire, chômage`,
+      `${city.name} : population et chiffres clés`,
+      `${city.name} en chiffres`,
+    ]),
+    description: clampMeta(
+      bits.length > 1
+        ? `Statistiques Insee ${ofCity(city.name)} : ${bits.join(", ")}.`
+        : `Chiffres clés de ${city.name} (${city.department}) : ${bits.join(", ") || "population"}, emploi et structure d'âge.`,
+      165,
+    ),
     alternates: cityAlternates("statistiques", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -199,8 +225,10 @@ export default async function StatistiquesPage({ params }: Props) {
     { name: "Statistiques", path: `/villes/${city.slug}/statistiques` },
   ]);
 
-  const popLine = city.population
-    ? `${formatNumber(city.population)} habitants — ${bucket.label} (${bucket.hint})`
+  // Même chiffre que la page et la meta : la population Insee d'abord, celle du seed en repli.
+  const popValue = pop?.pop2022 ?? city.population;
+  const popLine = popValue
+    ? `${formatNumber(popValue)} habitants — ${bucket.label} (${bucket.hint})`
     : `${bucket.label} — population indicative`;
 
   const faq = faqJsonLd([
@@ -250,10 +278,44 @@ export default async function StatistiquesPage({ params }: Props) {
         </nav>
 
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-          Statistiques de {city.name}
+          Statistiques {ofCity(city.name)}
         </h1>
+        {popValue && (
+          <p className="mt-3 text-lg text-[var(--text-primary)]">
+            {city.name} compte <strong>{formatNumber(popValue)} habitants</strong>
+            {pop ? ` (${INSEE_POP_YEAR})` : ""}.
+            {income && (
+              <>
+                {" "}Le niveau de vie médian y est de <strong>{formatNumber(income.medianIncome)} € par an</strong>
+                {income.povertyRate !== undefined && (
+                  <>
+                    {" "}et le{" "}
+                    <Link href="/guides/villes-taux-de-pauvrete-niveau-de-vie-409-villes-2026" className="text-[var(--accent)] underline">
+                      taux de pauvreté
+                    </Link>{" "}
+                    de <strong>{String(income.povertyRate).replace(".", ",")} %</strong>
+                  </>
+                )}
+                .
+              </>
+            )}
+            {unemp.measured && salary.measured && (
+              <>
+                {" "}Le{" "}
+                <Link href="/guides/villes-chomage-le-plus-bas-et-le-plus-haut-414-villes-2026" className="text-[var(--accent)] underline">
+                  taux de chômage
+                </Link>{" "}
+                est de <strong>{unemp.range}</strong> au recensement, et le{" "}
+                <Link href="/guides/villes-salaires-les-plus-eleves-et-les-plus-bas-358-villes-2026" className="text-[var(--accent)] underline">
+                  salaire moyen
+                </Link>{" "}
+                des emplois de la commune de <strong>{salary.range}</strong>.
+              </>
+            )}
+          </p>
+        )}
         <p className="mt-3 text-base text-[var(--text-secondary)]">
-          Synthèse des chiffres-clés utiles pour situer {city.name} : population,
+          Synthèse des chiffres-clés utiles pour situer {city.name}{" "}: population,
           salaire net médian, taux de chômage, structure d&apos;âge et trajectoire
           démographique. Population, niveau de vie et part des 60 ans et plus sont{" "}
           <strong>mesurés</strong> sur la commune
@@ -358,15 +420,16 @@ export default async function StatistiquesPage({ params }: Props) {
           </p>
         </Card>
 
-        {/* Niveau de vie — seule donnée de cette page publiée à la commune. */}
+        {/* Niveau de vie — publié à la commune. */}
         {income && (
           <>
             <h2 className="mt-10 text-xl font-semibold text-[var(--text-primary)]">
               Niveau de vie
             </h2>
             <p className="text-xs text-[var(--text-tertiary)] mt-1">
-              Contrairement aux indicateurs suivants, celui-ci est publié pour la
-              commune elle-même, pas pour le département.
+              {emp.measured
+                ? "Chiffre publié par l'Insee pour la commune elle-même."
+                : "Contrairement aux indicateurs suivants, celui-ci est publié pour la commune elle-même, pas pour le département."}
             </p>
             <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="rounded-2xl border border-[var(--border)] p-4">
@@ -551,8 +614,9 @@ export default async function StatistiquesPage({ params }: Props) {
           </p>
         </Card>
 
-        {/* Bloc « ce qu'on ne mesure pas au niveau communal » — transparence */}
-        <Card className="mt-6 border-dashed">
+        {/* Bloc « ce qu'on ne mesure pas au niveau communal » — transparence. Seulement en repli :
+            quand le chômage et le salaire communaux sont affichés plus haut, il les contredirait. */}
+        {!emp.measured && <Card className="mt-6 border-dashed">
           <div className="text-sm font-semibold text-[var(--text-primary)] mb-2">
             Ce que l&apos;INSEE ne publie pas à l&apos;échelle communale
           </div>
@@ -574,7 +638,7 @@ export default async function StatistiquesPage({ params }: Props) {
               départementale.
             </li>
           </ul>
-        </Card>
+        </Card>}
 
         {/* Cross-links */}
         <h2 className="mt-10 text-xl font-semibold text-[var(--text-primary)]">
@@ -650,8 +714,10 @@ export default async function StatistiquesPage({ params }: Props) {
         </div>
 
         <p className="mt-6 text-xs text-[var(--text-tertiary)]">
-          Fourchettes départementales dérivées des séries INSEE publiques (RP, DADS,
-          chômage trimestriel). Pour une valeur exacte à un millésime précis,
+          {emp.measured
+            ? "Chiffres communaux de l'Insee, aux millésimes indiqués plus haut."
+            : "Fourchettes départementales dérivées des séries INSEE publiques (RP, DADS, chômage trimestriel)."}{" "}
+          Pour une valeur exacte à un millésime précis,
           consulter{" "}
           <a
             href={`https://www.insee.fr/fr/recherche/recherche-statistiques?q=${encodeURIComponent(city.name)}`}

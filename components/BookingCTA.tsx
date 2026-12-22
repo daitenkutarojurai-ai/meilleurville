@@ -10,13 +10,9 @@ interface Props {
 }
 
 /**
- * Lien affilié Booking.com (programme Partners). Pour activer le suivi,
- * définir `NEXT_PUBLIC_BOOKING_AID` (Affiliate ID) dans l'environnement.
- * Sans cet ID, le lien fonctionne en mode standard (pas de commission, mais
- * pas de casse non plus).
- *
- * Note : on déclare clairement le caractère affilié au-dessus du lien
- * (« lien partenaire ») — cohérence avec le ton « sans bullshit » du site.
+ * Lien de recherche d'hôtel sur Booking.com, affilié seulement si
+ * `NEXT_PUBLIC_BOOKING_AID` est défini. Sinon c'est un lien ordinaire : pas de
+ * commission, donc ni mention « partenaire » ni `rel="sponsored"`.
  */
 export function BookingCTA({ cityName, variant = "compact", month, locale = "fr" }: Props) {
   const t = (fr: string, en: string) => (locale === "en" ? en : fr);
@@ -39,7 +35,9 @@ export function BookingCTA({ cityName, variant = "compact", month, locale = "fr"
     url.searchParams.set("checkout", checkout.toISOString().slice(0, 10));
   }
 
+  const affiliated = Boolean(aid);
   const href = url.toString();
+  const rel = affiliated ? "sponsored noopener" : "nofollow noopener";
   const label = t(`Trouver un hôtel à ${cityName}`, `Find a hotel in ${cityName}`);
 
   if (variant === "compact") {
@@ -47,11 +45,12 @@ export function BookingCTA({ cityName, variant = "compact", month, locale = "fr"
       <a
         href={href}
         target="_blank"
-        rel="sponsored noopener"
+        rel={rel}
         className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/5 px-3 py-1.5 text-xs font-medium text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors"
       >
         <Hotel className="h-3.5 w-3.5" />
         {label}
+        {affiliated && <span className="font-normal opacity-80">{t("· lien partenaire", "· partner link")}</span>}
         <ExternalLink className="h-3 w-3 opacity-60" />
       </a>
     );
@@ -61,7 +60,7 @@ export function BookingCTA({ cityName, variant = "compact", month, locale = "fr"
     <a
       href={href}
       target="_blank"
-      rel="sponsored noopener"
+      rel={rel}
       className="group block rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent)]/40 hover:shadow-md transition-all"
     >
       <div className="flex items-start gap-3">
@@ -77,7 +76,9 @@ export function BookingCTA({ cityName, variant = "compact", month, locale = "fr"
           </div>
           <p className="text-xs text-[var(--text-secondary)] mt-1 leading-snug">
             {t("Comparer les disponibilités et les prix sur Booking.", "Compare availability and prices on Booking.")}
-            <span className="text-[var(--text-tertiary)]">{t(" Lien partenaire — on touche une petite commission si vous réservez via ce lien, sans surcoût pour vous.", " Partner link — we earn a small commission if you book through it, at no extra cost to you.")}</span>
+            {affiliated && (
+              <span className="text-[var(--text-tertiary)]">{t(" Lien partenaire — on touche une petite commission si vous réservez via ce lien, sans surcoût pour vous.", " Partner link — we earn a small commission if you book through it, at no extra cost to you.")}</span>
+            )}
           </p>
         </div>
       </div>

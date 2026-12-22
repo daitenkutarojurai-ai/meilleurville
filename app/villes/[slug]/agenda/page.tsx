@@ -167,7 +167,7 @@ export default async function AgendaPage({ params }: Props) {
                 ville dessus — c'est l'objet du profil culture, qui n'était lié
                 depuis aucune page du site avant le 2026-09-20. */}
             <p className="mt-4 text-xs text-[var(--text-tertiary)] leading-relaxed">
-              Un agenda répond à « quand venir à {city.name} ». Si la question est
+              Un agenda répond à « quand venir à {city.name}{" "}». Si la question est
               plutôt « où s&apos;installer pour avoir quelque chose à voir toute
               l&apos;année », le profil{" "}
               <Link

@@ -12,9 +12,9 @@ import { pathAlternates } from "@/lib/i18n";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Week-end en train depuis votre ville · Destinations 2026",
+  title: "Où partir en week-end depuis votre ville ? 26 départs (2027)",
   description:
-    "Choisissez votre ville de départ et découvrez toutes les destinations françaises classées par temps de trajet. Idéal pour planifier un week-end ou une escapade.",
+    "Choisissez votre ville de départ et voyez les villes les mieux notées à moins de 200 km, puis toutes les destinations par durée de trajet estimée.",
   alternates: pathAlternates("/depuis", "/weekend-getaways"),
   openGraph: {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "Week-end depuis votre ville · Destinations France 2027",
     description:
-      "26 grandes villes françaises, toutes leurs destinations à moins de 5h. Estimations SNCF + accès local.",
+      "26 grandes villes françaises, les villes bien notées à proximité et leurs destinations par durée estimée.",
   },
 };
 
@@ -60,7 +60,7 @@ export default function DepuisIndexPage() {
         <div className="mt-4 flex flex-wrap gap-2">
           <Badge>26 villes de départ</Badge>
           <Badge>{CITIES_SEED.length} destinations</Badge>
-          <Badge>Estimations SNCF + accès local</Badge>
+          <Badge>Durées théoriques, à vérifier</Badge>
         </div>
 
         <div className="mt-8">
@@ -100,9 +100,9 @@ export default function DepuisIndexPage() {
         </div>
 
         <p className="mt-8 text-xs text-[var(--text-tertiary)]">
-          Les temps de trajet sont des estimations basées sur les horaires SNCF publiés (oui.sncf, juin 2025)
-          pour les gares principales, et sur une heuristique d'accès local (0,5 min/km) pour les villes
-          intermédiaires. Modes retenus : TGV direct, via Paris ou voiture — selon ce qui est le plus rapide.
+          Les temps de trajet sont des estimations calculées à partir de la distance, pas des horaires : une
+          ligne directe n&apos;existe pas toujours. Mode retenu : le plus rapide entre un train direct théorique,
+          un trajet via Paris et la route.
         </p>
 
         <h2 className="mt-12 text-xl font-semibold text-[var(--text-primary)]">

@@ -29,7 +29,7 @@ Le site n'emploie ni délégué à la protection des données (DPO), ni co-respo
 • Contenu des avis et commentaires que vous publiez volontairement (texte, scores, tags).
 • Note rapide d'une ville (étoiles, lien avec la ville) : enregistrée sans nom ni e-mail. Pour éviter les votes multiples, un compteur technique associé à votre adresse IP est conservé 30 jours au plus, puis effacé ; l'adresse IP n'est pas stockée avec la note.
 • Données techniques de connexion gérées par notre hébergeur Cloudflare : adresse IP (anonymisée dans les 30 jours), user-agent, URL visitée. Ces logs servent à détecter les abus et à dimensionner l'infrastructure.
-• Préférences du quiz et favoris — stockés uniquement dans votre navigateur via localStorage. Ces données ne sont pas envoyées au serveur.
+• Préférences du quiz, favoris, dernières villes consultées et choix de masquer une proposition d'e-mail — stockés uniquement dans votre navigateur via localStorage. Ces données ne sont pas envoyées au serveur.
 
 Nous ne collectons jamais : géolocalisation précise, données bancaires, données de santé, opinions politiques, religieuses ou syndicales, ni aucune donnée sensible au sens de l'article 9 du RGPD.`,
   },
@@ -56,15 +56,11 @@ Vidéos YouTube : une page qui montre une vidéo affiche une simple image héber
 
 Le site est référencé dans Google Search Console pour suivre son indexation : il s'agit d'un outil pour webmasters qui ne dépose aucun cookie sur votre navigateur et ne collecte aucune donnée d'usage individuelle.
 
-Booking.com peut déposer ses propres cookies si vous cliquez sur un lien partenaire et arrivez sur leur site — ces cookies relèvent alors de la politique de confidentialité de Booking.com, et non de la nôtre. De même, un clic sur un lien partenaire Awin passe par le domaine awin1.com, qui dépose son cookie de suivi avant de vous rediriger vers le partenaire ; aucun script Awin n'est chargé sur nos pages.`,
+Les pages vacances proposent des liens ordinaires vers Booking.com, sans rémunération pour nous : si vous arrivez sur leur site, ses cookies relèvent de la politique de confidentialité de Booking.com, et non de la nôtre. Un clic sur un lien partenaire Awin passe par le domaine awin1.com, qui dépose son cookie de suivi avant de vous rediriger vers le partenaire ; aucun script Awin n'est chargé sur nos pages.`,
   },
   {
-    title: "5. Liens d'affiliation (Booking.com, Awin)",
-    content: `MaVilleIdéale participe au programme Booking.com Partners. Certains liens sortants vers Booking.com (boutons « Trouver un hôtel », barre flottante, fiches vacances) sont des liens partenaires.
-
-Concrètement : si vous cliquez sur un de ces liens et réservez un hébergement sur Booking, nous touchons une petite commission de Booking. Cela ne change rien au prix que vous payez. Cela ne nous donne pas accès à vos données de réservation : Booking ne nous communique que des statistiques agrégées et anonymes (nombre de clics, nombre de réservations, montant total commissionné).
-
-MaVilleIdéale est aussi inscrite au réseau d'affiliation Awin. Les encadrés « Préparer l'emménagement » (pages « S'installer à… ») et « Organiser le séjour » (pages vacances) renvoient vers des partenaires de ce réseau. Le principe est le même : une commission si vous souscrivez ou réservez, sans surcoût, et aucune donnée personnelle en retour : Awin nous indique seulement les clics et les ventes (date, montant, commission, emplacement du lien).
+    title: "5. Liens d'affiliation (Awin)",
+    content: `MaVilleIdéale est inscrite au réseau d'affiliation Awin. Les encadrés « Préparer l'emménagement » (pages « S'installer à… ») et « Organiser le séjour » (pages vacances) renvoient vers des partenaires de ce réseau. Si vous souscrivez ou réservez après un clic, nous pouvons toucher une commission, sans surcoût pour vous et sans recevoir de donnée personnelle : Awin nous indique seulement les clics et les ventes (date, montant, commission, emplacement du lien).
 
 Tous les liens d'affiliation sont identifiés visuellement par la mention « lien partenaire » et portent l'attribut HTML rel="sponsored". Notre traitement éditorial (scores, classements, avis) est totalement indépendant de cette relation commerciale.`,
   },
@@ -73,7 +69,7 @@ Tous les liens d'affiliation sont identifiés visuellement par la mention « lie
     content: `• Adresse e-mail newsletter : jusqu'à votre désinscription.
 • Avis et commentaires publics : conservés tant que le site existe, sauf demande de suppression de votre part.
 • Logs techniques d'accès (Cloudflare) : 30 jours, puis anonymisation automatique.
-• Préférences locales (favoris, quiz) : tant que vous ne les effacez pas dans votre navigateur — nous n'en avons jamais copie.
+• Préférences locales (favoris, quiz, dernières villes consultées) : tant que vous ne les effacez pas dans votre navigateur — nous n'en avons jamais copie.
 
 Vous pouvez demander la suppression de vos données à tout moment.`,
   },
@@ -98,7 +94,6 @@ Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire un
     content: `Vos données peuvent être traitées par les prestataires techniques suivants, exclusivement pour les finalités décrites ci-dessus :
 
 • Cloudflare, Inc. (États-Unis) — hébergement, CDN, journaux techniques, base de données D1 (région WEUR — Paris). Cloudflare adhère au Data Privacy Framework UE-USA, qui encadre les transferts de données vers les États-Unis (décision d'adéquation de la Commission européenne du 10 juillet 2023).
-• Booking.com B.V. (Pays-Bas) — uniquement si vous cliquez sur un lien partenaire ; aucune donnée n'est partagée en amont.
 • AWIN Ltd (Royaume-Uni) et l'annonceur concerné — uniquement si vous cliquez sur un lien partenaire Awin ; aucune donnée n'est partagée en amont.
 
 Nous ne vendons jamais vos données. Nous ne les partageons jamais avec des courtiers de données, des régies publicitaires ou des plateformes de profilage.`,
@@ -111,7 +106,7 @@ Nous ne vendons jamais vos données. Nous ne les partageons jamais avec des cour
     title: "10. Mise à jour de la politique",
     content: `Nous pouvons mettre à jour cette politique pour refléter des évolutions techniques, légales ou éditoriales. Toute modification substantielle (nouvelle catégorie de donnée, nouveau sous-traitant, nouvelle finalité) sera signalée en haut de cette page pendant au moins 30 jours.
 
-Dernière mise à jour : 4 novembre 2026.`,
+Dernière mise à jour : 22 décembre 2026.`,
   },
 ];
 

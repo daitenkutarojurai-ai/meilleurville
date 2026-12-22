@@ -323,7 +323,7 @@ export default async function LogementPage({ params }: Props) {
               {tension >= 7 ? (
                 <>
                   <p>
-                    <strong className="text-[var(--text-primary)]">Marché tendu :</strong> les bons appartements partent en quelques heures.
+                    <strong className="text-[var(--text-primary)]">Marché tendu :</strong>{" "}les bons appartements partent en quelques heures.
                     Activez les alertes sur Leboncoin et Se Loger, et répondez dans l&apos;heure qui suit.
                   </p>
                   <p>
@@ -350,7 +350,7 @@ export default async function LogementPage({ params }: Props) {
               ) : (
                 <>
                   <p>
-                    <strong className="text-[var(--text-primary)]">Marché détendu :</strong> vous avez le choix.
+                    <strong className="text-[var(--text-primary)]">Marché détendu :</strong>{" "}vous avez le choix.
                     Prenez le temps de visiter plusieurs biens et de négocier le loyer — c&apos;est
                     possible dans ce type de marché.
                   </p>

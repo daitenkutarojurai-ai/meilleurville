@@ -324,11 +324,11 @@ export default async function ParentSoloPage({ params }: Props) {
                   isolés élevant seul·e·s au moins un enfant (CAF).
                 </li>
                 <li>
-                  <strong>Cantine à quotient familial</strong> — barème municipal, jusqu&apos;à ~10
-                  tranches selon la ville, à demander à la mairie de {city.name} dès l&apos;inscription.
+                  <strong>Cantine à quotient familial</strong>{" "}— barème municipal, jusqu&apos;à ~10
+                  tranches selon la ville, à demander à la mairie de {city.name}{" "}dès l&apos;inscription.
                 </li>
                 <li>
-                  <strong>Complément mode de garde (CMG)</strong> — allège fortement la crèche ou
+                  <strong>Complément mode de garde (CMG)</strong>{" "}— allège fortement la crèche ou
                   l&apos;assistant·e maternel·le pour un parent isolé.
                 </li>
                 <li>

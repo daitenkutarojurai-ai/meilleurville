@@ -360,7 +360,7 @@ export default async function CityPresidentielle2027Page({ params }: Props) {
             <h2 id="calendrier" className="mb-3 text-xl font-bold text-[var(--text-primary)]">Les dates à retenir</h2>
             <ElectionCountdown builtAt={Date.now()} />
             <p className="mt-2 text-xs text-[var(--text-secondary)]">
-              Vous venez d&apos;emménager à {city.name} ? L&apos;inscription se fait dans votre nouvelle commune, en mairie ou sur service-public.fr.
+              Vous venez d&apos;emménager à {city.name}{" "}? L&apos;inscription se fait dans votre nouvelle commune, en mairie ou sur service-public.fr.
             </p>
           </section>
 

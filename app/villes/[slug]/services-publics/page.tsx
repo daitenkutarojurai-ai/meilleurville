@@ -116,13 +116,13 @@ export default async function ServicesPubliquesPage({ params }: Props) {
           Services publics à {city.name}
         </h1>
         <p className="mt-3 text-base text-[var(--text-secondary)]">
-          Profil <strong>structurel</strong> des quatre piliers du quotidien
+          Profil <strong>structurel</strong>{" "}des quatre piliers du quotidien
           administratif : écoles &amp; petite enfance, médiathèque, La Poste &amp; France
           Services, mairie &amp; démarches en présence. Les quatre niveaux sont{" "}
-          <strong>estimés</strong> par strate de population et par département — ils suivent
+          <strong>estimés</strong>{" "}par strate de population et par département — ils suivent
           le découpage de l&apos;annuaire DEPP, du réseau France Services, des relais de
           La Poste et de l&apos;observatoire BNF de la lecture publique,{" "}
-          <strong>sans consulter aucun de ces annuaires</strong> : ce n&apos;est donc pas la
+          <strong>sans consulter aucun de ces annuaires</strong>{" "}: ce n&apos;est donc pas la
           liste des équipements réellement ouverts à {city.name}. Les annuaires officiels,
           eux, sont ceux de{" "}
           <a href="https://www.education.gouv.fr/annuaire" target="_blank" rel="noreferrer" className="text-[var(--accent)] hover:underline">
@@ -200,7 +200,7 @@ export default async function ServicesPubliquesPage({ params }: Props) {
             </li>
           </ul>
           <p className="text-xs text-[var(--text-tertiary)] mt-4">
-            Ces quatre scores sont des <strong>estimations</strong> par strate de
+            Ces quatre scores sont des <strong>estimations</strong>{" "}par strate de
             population × département : aucun annuaire d&apos;équipements n&apos;est ingéré
             ici, donc un bureau fermé l&apos;an dernier ou une Maison France Services
             ouverte le mois dernier n&apos;y figurent pas. Pour le détail point par point,

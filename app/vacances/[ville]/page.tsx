@@ -7,7 +7,6 @@ import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { BookingCTA } from "@/components/BookingCTA";
-import { StickyBookingBar } from "@/components/StickyBookingBar";
 import { PartnerOffers } from "@/components/PartnerOffers";
 import { CITIES_SEED } from "@/data/cities-seed";
 import {
@@ -371,7 +370,6 @@ export default async function VilleVacancesPage({ params }: Props) {
       </div>
 
       <Footer />
-      <StickyBookingBar cityName={city.name} />
     </main>
   );
 }

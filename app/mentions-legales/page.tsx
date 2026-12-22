@@ -25,7 +25,7 @@ export default function MentionsLegalesPage() {
             dans l&apos;Économie Numérique (LCEN), articles 6-III-1 et 6-III-2.
           </p>
           <p className="text-xs text-[var(--text-tertiary)] mt-1">
-            Dernière mise à jour : 31 mai 2026.
+            Dernière mise à jour : 22 décembre 2026.
           </p>
         </div>
 
@@ -99,15 +99,7 @@ export default function MentionsLegalesPage() {
               Liens d&apos;affiliation
             </h2>
             <p>
-              MaVilleIdéale participe au programme Booking.com Partners.
-              Certains liens sortants vers Booking.com sont des liens
-              partenaires. Si vous réservez un hébergement après avoir cliqué
-              sur l&apos;un de ces liens, l&apos;éditeur peut percevoir une
-              commission de la part de Booking — sans aucun surcoût pour vous,
-              et sans aucun effet sur les prix affichés.
-            </p>
-            <p className="mt-2">
-              MaVilleIdéale est aussi inscrite au réseau d&apos;affiliation Awin
+              MaVilleIdéale est inscrite au réseau d&apos;affiliation Awin
               (AWIN Ltd). Les encadrés « Préparer l&apos;emménagement » et
               « Organiser le séjour » renvoient vers des partenaires de ce réseau
               (déménagement, location d&apos;utilitaires, énergie, assurance

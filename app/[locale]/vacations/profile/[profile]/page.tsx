@@ -240,7 +240,7 @@ export default async function ProfilePage({ params }: Props) {
         </h2>
         <p className="text-sm text-[var(--text-secondary)] mb-4 max-w-2xl">
           This ranking holds all year. Once you fix a date, the season reshuffles it: each
-          page crosses the {enLabel.toLowerCase()} profile with that month&apos;s climate
+          page crosses the {enLabel.toLowerCase()}{" "}profile with that month&apos;s climate
           and crowd levels.
         </p>
         <div className="flex flex-wrap gap-2">

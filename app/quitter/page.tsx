@@ -48,7 +48,7 @@ export default function QuitterIndexPage() {
           Quitter une ville pour une autre
         </h1>
         <p className="mt-3 text-base text-[var(--text-secondary)] max-w-3xl">
-          {QUITTER_PAIRS.length} comparatifs origine → destination. Chaque page chiffre l&apos;écart de
+          {QUITTER_PAIRS.length}{" "}comparatifs origine → destination. Chaque page chiffre l&apos;écart de
           charges fixes (loyer, chauffage, mobilité, taxes), compare les 10 owner scores et tranche
           pour qui le move a du sens. Données dérivées des {CITIES_COUNT} villes du site — aucun chiffre inventé.
         </p>

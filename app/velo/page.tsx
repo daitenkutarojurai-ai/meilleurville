@@ -209,7 +209,7 @@ export default function CyclingHubPage() {
         <Card className="mt-3">
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
-              <strong className="text-[var(--text-primary)]">Réseau cyclable (35 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Réseau cyclable (35 %)</strong>{" "}—
               estimé depuis la réputation cyclable établie par les palmarès FUB / Vélo &amp; Territoires
               (Strasbourg, Grenoble, Rennes, Nantes, Bordeaux, La Rochelle, Chambéry,
               Annecy, Caen, Lorient…) + statut métropolitain + présence sur EuroVelo
@@ -217,14 +217,14 @@ export default function CyclingHubPage() {
               EV17 ViaRhôna).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Topographie (25 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Topographie (25 %)</strong>{" "}—
               malus département vallonné (Massif Central, Alpes, Pyrénées, Vosges, Jura,
               Corse) et altitude &gt; 500 m. Bonus plaine (Beauce, Aquitaine, Loire,
               Picardie-Flandre). Au-delà de 4 % de pente moyenne, le vélo musculaire
               devient dissuasif au quotidien.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Sécurité (25 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Sécurité (25 %)</strong>{" "}—
               combine densité urbaine (proxy trafic) et niveau d&apos;aménagement séparé.
               Les villes cyclables connues compensent la densité par des pistes séparées et
               des zones 30 généralisées ; les grandes métropoles non-cyclables cumulent

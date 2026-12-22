@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Bell, BellOff, Loader2 } from "lucide-react";
 
 interface Props {
@@ -20,6 +20,17 @@ export function AlerteForm({ citySlug, cityName, locale = "fr" }: Props) {
   const [threshold, setThreshold] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+
+  // « Suivre » (FollowCityButton) et la note rapide pointent sur #alerte : arriver par ce lien
+  // ouvre le formulaire, sinon le visiteur atterrit devant un panneau replié.
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === "#alerte") setOpen(true);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
 
   const errorMsg = L("Une erreur est survenue. Réessayez.", "Something went wrong. Please try again.");
 
@@ -69,10 +80,8 @@ export function AlerteForm({ citySlug, cityName, locale = "fr" }: Props) {
         <Bell className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
         <div>
           <p className="text-sm text-emerald-700">{message}</p>
-          <p className="text-[11px] text-emerald-600 mt-1">
-            <a href={locale === "en" ? "/my-alerts" : "/mes-alertes"} className="underline hover:no-underline">
-              {L("Gérer mes alertes", "Manage my alerts")}
-            </a>
+          <p className="text-[11px] text-emerald-700 mt-1">
+            {L("Chaque e-mail contient un lien pour arrêter l'alerte.", "Every email has a link to stop the alert.")}
           </p>
         </div>
       </div>
@@ -80,8 +89,9 @@ export function AlerteForm({ citySlug, cityName, locale = "fr" }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-canvas)] overflow-hidden">
+    <div id="alerte" className="scroll-mt-32 rounded-2xl border border-[var(--border)] bg-[var(--bg-canvas)] overflow-hidden">
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="alerte-form-panel"

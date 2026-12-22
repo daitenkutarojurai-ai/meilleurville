@@ -16,6 +16,7 @@ import {
 } from "@/lib/sport-spots";
 import { upcomingSportEvents, eventDateLabel } from "@/lib/city-events";
 import { mapsDirectionsUrl, mapsPlaceUrl } from "@/lib/maps-link";
+import { externalUrl } from "@/lib/external-url";
 
 const VISIBLE = 6;
 
@@ -23,6 +24,8 @@ function SpotRow({ s, cityName, locale }: { s: SportSpot; cityName: string; loca
   const t = (fr: string, en: string) => (locale === "fr" ? fr : en);
   const name = sportSpotName(s, locale);
   const maps = s.n ? mapsPlaceUrl(s.n, cityName) : mapsDirectionsUrl(s.lat, s.lng);
+  // OSM accepte un site sans schéma (`hueco.fr`) : brut, il devenait un lien relatif.
+  const site = externalUrl(s.w);
   const km = s.km.toFixed(1).replace(".", locale === "fr" ? "," : ".");
   return (
     <li className="flex items-start justify-between gap-3 py-2.5 border-b border-[var(--border)] last:border-0">
@@ -38,8 +41,8 @@ function SpotRow({ s, cityName, locale }: { s: SportSpot; cityName: string; loca
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
           {t("Y aller", "Directions")}
         </a>
-        {s.w && (
-          <a href={s.w} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:underline">
+        {site && (
+          <a href={site} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:underline">
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             {t("Site", "Website")}
           </a>

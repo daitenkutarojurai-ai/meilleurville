@@ -219,20 +219,20 @@ export default function HealthcareHubPage() {
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
               <strong className="text-[var(--text-primary)]">Médecins généralistes (35 %)</strong> —
-              <strong className="text-[var(--text-primary)]">mesuré</strong> par l&apos;accessibilité
+              <strong className="text-[var(--text-primary)]">mesuré</strong>{" "}par l&apos;accessibilité
               potentielle localisée (APL) de la DREES, 2024 : consultations de médecine générale
               accessibles par an et par habitant, médecins des communes voisines compris. Sous 1,5,
               accès très faible ; sous 2,5, zone sous-dense ; moyenne nationale 3,72.
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Spécialistes (25 %)</strong> —
-              distance au site de CHU le plus proche, sur les {CHU_SITE_COUNT} communes
+              distance au site de CHU le plus proche, sur les {CHU_SITE_COUNT}{" "}communes
               d&apos;implantation recensées : plein accès sous 10 km, accès dégradé jusqu&apos;à
               30 km, puis grande agglo &gt; ville moyenne &gt; rural. La distance est mesurée
               entre centroïdes de communes ; les délais de rendez-vous ne le sont pas.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Urgences/SAU (25 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Urgences/SAU (25 %)</strong>{" "}—
               présence d&apos;un service d&apos;urgences dans la commune, relevée par l&apos;Insee
               (base permanente des équipements, 2025) ; sans service sur place, distance mesurée à
               vol d&apos;oiseau jusqu&apos;à la commune la plus proche qui en compte un, avec un malus
@@ -240,7 +240,7 @@ export default function HealthcareHubPage() {
               ne peut qu&apos;améliorer la note, jamais la dégrader.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Pharmacies (15 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Pharmacies (15 %)</strong>{" "}—
               pharmacies recensées dans la commune par l&apos;Insee, rapportées à la population.
               Moyenne française : environ une pour 3 300 habitants.
             </li>

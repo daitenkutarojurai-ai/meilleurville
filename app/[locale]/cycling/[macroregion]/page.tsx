@@ -293,7 +293,7 @@ export default async function MacroRegionCyclingEnPage({ params }: Props) {
             Composite of 4 dimensions: cycle network (35%), topography (25%, altitude and
             gradient), safety (25%, urban density × segregated infrastructure), climate (15%,
             temperature, sunshine and prevailing wind). Score 0–10, 10 = ideal cycling
-            conditions. All four are <strong>estimated</strong> from town size, terrain and
+            conditions. All four are <strong>estimated</strong>{" "}from town size, terrain and
             climate, calibrated against the FUB barometer and Vélo &amp; Territoires
             rankings: no survey score, no measured cycle network and no accident data is
             ingested. Only cities with 10,000+ inhabitants appear in this index.

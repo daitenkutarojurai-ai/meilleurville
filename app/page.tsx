@@ -19,6 +19,8 @@ import { AmbientBackground } from "@/components/AmbientBackground";
 import { CityMarquee } from "@/components/CityMarquee";
 import { ScrollReveal } from "@/components/effects/ScrollReveal";
 import { SectionNav } from "@/components/SectionNav";
+import { ResumeCities } from "@/components/ResumeCities";
+import { PAIR_INDEX } from "@/lib/pair-index";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { CITIES_COUNT, RANKINGS_COUNT } from "@/lib/site-stats";
 import { HOMEPAGE_CITIES } from "@/lib/home-data";
@@ -41,6 +43,7 @@ export default function HomePage() {
       <AmbientBackground />
       <Navbar />
       <HeroSection cities={HOMEPAGE_CITIES} citiesCount={CITIES_COUNT} rankingsCount={RANKINGS_COUNT} />
+      <ResumeCities pairs={PAIR_INDEX} />
       <SectionNav />
       {/* Présidentielle 2027 : le sujet le plus cherché jusqu'en mai 2027 —
           porte d'entrée vers le hub et les 593 projections par ville. */}

@@ -259,7 +259,7 @@ export default async function EnCitySports({ params }: Props) {
             and the most stretched DROM (Mayotte, French Guiana).
           </li>
           <li>
-            <strong className="text-[var(--text-primary)]">Climate (15%):</strong> annual
+            <strong className="text-[var(--text-primary)]">Climate (15%):</strong>{" "}annual
             sunshine, winter and summer temperature. Bonus for the Mediterranean arc and the
             southern Atlantic coast (near year-round outdoor season). Malus for heatwave
             summers (July mean &gt; 27 °C) and very cold winters (ice, snow).

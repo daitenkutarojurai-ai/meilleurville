@@ -228,35 +228,33 @@ export const GUIDES: Guide[] = [
   {
     slug: "soleil-france-guide",
     title: "Les villes les plus ensoleillées de France : classement et guide de vie",
-    metaTitle: "Villes les plus ensoleillées de France — Top 10 chiffré",
-    metaDesc:
-      "Nombre de jours de soleil, températures, qualité de vie : classement des villes françaises les plus ensoleillées avec données météo officielles et avis habitants.",
+    metaTitle: "Ville la plus ensoleillée de France : le classement 2027",
+    metaDesc: "Porto-Vecchio 3 100 h de soleil par an, Collioure et Calvi 3 000 h, Marseille 2 850 h, Paris 1 630 h, Lille 1 480 h : les villes les plus ensoleillées de France.",
     category: "lifestyle",
     emoji: "☀️",
     readMinutes: 6,
     publishedAt: "2025-01-10",
-    updatedAt: "2026-02-10",
-    intro:
-      "Moral, sommeil, vitamine D, envie de bouger dehors : peu de variables environnementales sont aussi documentées que l'ensoleillement. Ce guide classe les villes françaises par heures de soleil réelles — chiffres météo officiels à l'appui — et croise le podium avec ce qu'en disent les habitants, parce qu'il y a un monde entre un total annuel imprimé sur une carte et le vécu d'un mois d'août sur place.",
+    updatedAt: "2026-12-22",
+    intro: "Porto-Vecchio est la ville la plus ensoleillée de notre base, avec environ 3 100 heures de soleil par an, devant Collioure et Calvi (3 000 h), puis Menton et Sartène (2 950 h). Parmi les villes de 100 000 habitants et plus, Aix-en-Provence (2 900 h) et Marseille (2 850 h) sont en tête. La ville médiane est à 1 820 h, Paris à 1 630 h et Lille à 1 480 h. Ces durées sont les repères arrondis de nos fiches ville, sur 573 villes de métropole et de Corse.",
     sections: [
       {
-        heading: "Le podium soleil : Méditerranée domine",
-        body: "Sur le papier, la Méditerranée écrase tout. Perpignan mène le classement avec 2 800 heures/an et hérite du titre de ville la plus ensoleillée de France ; suivent Montpellier à 2 740 heures, Nice à 2 700, Aix-en-Provence à 2 900 jours clairs et Marseille à 2 858 heures. Pour situer l'écart, Paris totalise 1 630 heures et Brest 1 580. La différence n'a rien de symbolique : elle se ressent viscéralement au quotidien.",
+        heading: "Quelles sont les villes les plus ensoleillées de France ?",
+        body: "Porto-Vecchio (3 100 heures par an), Collioure et Calvi (3 000 h), Menton et Sartène (2 950 h). Seize villes suivent à égalité à 2 900 h, dont Aix-en-Provence, Fréjus, Hyères, Narbonne, La Ciotat, Cassis, Saint-Tropez et La Seyne-sur-Mer, puis Ajaccio à 2 890 h. Marseille, Béziers, Martigues, Saint-Raphaël, Cagnes-sur-Mer et Valbonne sont à 2 850 h. Sur les 573 villes, 69 atteignent 2 500 h ou plus, et la tête de liste est presque entièrement méditerranéenne.\n\nCes chiffres sont arrondis : un écart de 50 heures entre deux villes ne veut rien dire.",
       },
       {
-        heading: "Ensoleillement ≠ chaleur agréable",
-        body: "Le total annuel dit combien il fait beau, pas combien on est bien dehors. Nice en juillet, c'est 26 °C en moyenne pour 2 700 heures de soleil sur l'année : le combo est confortable. Les Pyrénées-Orientales, elles, encaissent la Tramontane — un vent soutenu qui transforme une belle journée sur le papier en après-midi difficilement tenable en terrasse. Aix-en-Provence et La Rochelle offrent un compromis soleil/vent nettement plus vivable.",
+        heading: "Beaucoup de soleil veut-il dire trop chaud ?",
+        body: "Souvent, mais pas partout pareil. La température moyenne de juillet est de 27,5 °C à Marseille, 27,3 °C à Aix-en-Provence, 27,2 °C à Perpignan et 27,0 °C à Montpellier, contre 26,5 °C à Nice et à Toulon. À Perpignan, la tramontane compte autant que le thermomètre : un vent soutenu peut rendre une belle journée difficile à vivre en terrasse. Avant de choisir, regardez la page climat de la ville, pas seulement son total d'heures.",
       },
       {
-        heading: "La grande oubliée : La Rochelle",
-        body: "La Rochelle capte 2 190 heures d'ensoleillement par an, soit davantage que Lyon (1 972 h), Bordeaux (2 065 h) ou Nantes (1 940 h). Le tout à des latitudes atlantiques où l'été reste doux plutôt que caniculaire. Pour qui veut la lumière sans les 40 °C d'un mois d'août méditerranéen, c'est un des choix les plus remarquables du pays.",
+        heading: "Où trouver du soleil sans la chaleur ? La Rochelle",
+        body: "La Rochelle reçoit 2 190 heures de soleil par an, plus que Bordeaux (2 065 h), Lyon (1 972 h) ou Nantes (1 940 h), avec une moyenne de 22,8 °C en juillet, soit près de 5 °C de moins qu'à Marseille. Pour qui veut de la lumière sans les étés méditerranéens, c'est un bon compromis.",
       },
       {
-        heading: "Ce que disent les habitants",
-        body: "Dans les avis remontés sur MaVilleIdéale, le soleil revient à intervalles réguliers comme premier facteur de bonheur cité. Les habitants de Montpellier et Nice parlent des « terrasses en mars » et du « café dehors jusqu'en novembre » comme de vrais marqueurs de qualité de vie. À l'inverse, ces mêmes voix pointent désormais des étés plus lourds, année après année — signe que le changement climatique s'invite dans l'équation.",
+        heading: "Et dans les grandes villes ?",
+        body: "Parmi les villes de métropole de 100 000 habitants et plus, sept dépassent 2 500 heures : Aix-en-Provence (2 900 h), Marseille (2 850 h), Perpignan et Toulon (2 750 h), Montpellier (2 740 h), Nîmes (2 700 h) et Nice (2 694 h). Ensuite, la marche est haute : Annecy est à 2 100 h, Bordeaux à 2 065 h, Toulouse à 2 044 h et Lyon à 1 972 h. En bas de liste, Paris est à 1 630 h, Brest à 1 600 h, Le Havre à 1 590 h, Amiens à 1 570 h et Lille à 1 480 h, presque deux fois moins que Marseille.",
       },
     ],
-    relatedCities: ["montpellier", "nice", "aix-en-provence", "la-rochelle", "biarritz"],
+    relatedCities: ["porto-vecchio", "collioure", "calvi", "menton", "aix-en-provence", "marseille", "nice", "montpellier", "la-rochelle"],
     relatedGuides: [
       "retraite-france-guide",
       "meilleure-ville-famille-france",
@@ -959,6 +957,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["lille", "arras", "amiens", "dunkerque", "boulogne-sur-mer"],
     relatedGuides: [
+      "10-choses-a-faire-a-arras-2026",
       "budget-vivre-en-france-comparatif",
       "vivre-sans-voiture-france-guide-2025",
       "quitter-paris-guide-2025",
@@ -2350,19 +2349,19 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "meilleures-villes-qualite-air-nature-france-2025",
-    title: "Meilleures villes françaises pour la qualité de l'air et la nature en 2025",
+    title: "Qualité de l'air : les villes les plus polluées et les plus pures de France",
     emoji: "🌿",
     category: "lifestyle",
-    metaTitle: "Villes France qualité de l'air et nature 2025 — classement",
-    metaDesc: "Quelles villes françaises ont le meilleur air, le plus d'espaces verts et la meilleure nature accessible ? Notre classement 2025 pour les amateurs de plein air et de qualité environnementale.",
-    intro: "La qualité de l'air et l'accès à la nature sont devenus des critères déterminants pour choisir une ville. Après des années de smog parisien et de canicules urbaines, les Français s'informent sur la pollution atmosphérique et la verdure avant de s'installer. Ce guide classe les meilleures villes sur ces critères.",
+    metaTitle: "Qualité de l'air : villes les plus polluées et les plus pures",
+    metaDesc: "Sallanches est la ville la plus polluée aux particules fines (13,1 µg/m³), Aubervilliers et Pantin au dioxyde d'azote. Les plus pures : Aurillac, Biarritz…",
+    intro: "La ville la plus polluée de France dépend du polluant. Aux particules fines PM2.5, sur les 308 villes que nous classons, c'est Sallanches, dans la vallée de l'Arve (13,1 µg/m³ en moyenne en 2025), devant Béthune et Bruay-la-Buissière (12). Au dioxyde d'azote, émis surtout par le trafic, ce sont Aubervilliers et Pantin (23,4 µg/m³). À l'inverse, l'air le moins chargé en particules fines se respire à La Réunion, à Aurillac et sur la côte basque. Ces chiffres sont des moyennes annuelles mesurées par les stations officielles (AASQA, LCSQA, Agence européenne pour l'environnement) les plus proches de chaque ville, à 10 km au plus.",
     readMinutes: 8,
     publishedAt: "2026-04-27",
-    updatedAt: "2026-05-01",
+    updatedAt: "2026-12-22",
     sections: [
       {
-        heading: "Où est-il le plus facile de respirer en France ?",
-        body: "Les données ATMO France (réseau national de surveillance de la qualité de l'air) montrent sans surprise que les zones avec la meilleure qualité de l'air sont les villes de montagne et du littoral atlantique ou breton. En tête, on trouve Brest (qualité de l'air médiocre seulement 4% des jours selon ATMO Bretagne), Cherbourg, Biarritz, Vannes et Quimper. Côté montagne, Grenoble a longtemps souffert de pollutions encaissées dans sa cuvette, mais les jours de dépassement ont diminué de 40% depuis 2015.",
+        heading: "Où l'air est-il le plus pur en France ?",
+        body: "Aux particules fines PM2.5, sur 308 villes classées, les plus basses moyennes de 2025 sont à Saint-Denis et Sainte-Marie de La Réunion (4 µg/m³), puis à Aurillac (5,4), Anglet, Bayonne et Biarritz (6,3), Bastia (6,6) et Rodez (6,7). Limoges (6,9), Dijon (7,3), Aix-en-Provence (7,4) et Clermont-Ferrand (7,5) sont les mieux placées des grandes villes de métropole.\n\nLe repère de l'OMS est de 5 µg/m³ : 306 des 308 villes le dépassent, y compris les plus propres de l'Hexagone. La médiane est à 10.",
       },
       {
         heading: "Les villes avec le plus d'espaces verts par habitant",
@@ -2373,16 +2372,16 @@ export const GUIDES: Guide[] = [
         body: "Annecy est le cas d'école de la ville où nature et urbanité coexistent parfaitement. Entre le lac d'Annecy (deuxième lac le plus propre d'Europe selon l'OMS), les montagnes environnantes et le Vieux-Annecy avec ses canaux, aucune autre ville française ne propose ce niveau d'intégration nature/ville à cette échelle. Les habitants rejoignent le lac en 10 min depuis le centre. La contrepartie tient aux prix immobiliers, parmi les plus élevés hors IDF et PACA (4 500-6 000€/m²).",
       },
       {
-        heading: "Les villes du littoral atlantique",
-        body: "La côte atlantique française offre une qualité de l'air exceptionnelle, portée par les iodes et les vents d'Ouest nets. La Rochelle (2e ville de France pour le vélo), Vannes (golfe du Morbihan), Quimper (Finistère) et Brest affichent des indices de qualité de l'air parmi les meilleurs de France. L'Atlantique apporte une régulation thermique naturelle et une humidité qui limite les particules fines. Le Pays Basque (Biarritz, Bayonne) combine quant à lui Atlantique, Pyrénées et vent océanique pour un air exceptionnel.",
+        heading: "L'air est-il vraiment meilleur sur le littoral atlantique ?",
+        body: "Plutôt oui, avec des nuances. En particules fines, Biarritz est à 6,3 µg/m³, La Rochelle à 7,7, Quimper à 7,9 et Brest à 8,6, sous la médiane de 10 ; Vannes est à 9,0. En dioxyde d'azote, Quimper (6,8), Vannes (7,2) et Biarritz (7,3) sont loin sous la médiane de 14,2, alors que La Rochelle est à 11,8. Le vent d'ouest disperse la pollution, il ne supprime ni le trafic ni le chauffage au bois.",
       },
       {
-        heading: "Les villes les plus polluées : ce qu'il faut savoir",
-        body: "Plusieurs zones sont à éviter si la qualité de l'air est prioritaire. La vallée de l'Arve (Sallanches, Cluses) est encaissée et polluée par le trafic des camions alpins. L'étang de Berre (Martigues, Fos-sur-Mer) souffre d'une pétro-chimie intensive, et le couloir rhodanien reste très industriel. Le bassin parisien dans son ensemble demeure au-dessus des normes OMS malgré les progrès. Attention aussi aux villes alpines en inversion thermique hivernale (Grenoble, Chambéry, Albertville).",
+        heading: "Quelles sont les villes les plus polluées de France ?",
+        body: "Particules fines (PM2.5), moyenne 2025 : Sallanches (13,1 µg/m³), Béthune et Bruay-la-Buissière (12,0), puis à égalité à 11,8 des communes de l'ouest parisien rattachées à la station de La Défense (Nanterre, Courbevoie, Boulogne-Billancourt) et l'agglomération de Roubaix et Tourcoing. Parmi les villes de 100 000 habitants et plus : Boulogne-Billancourt (11,8), Paris (11,5), Grenoble et Lille (11,1), Strasbourg et Rouen (10,9), Lyon (10,8).\n\nDioxyde d'azote (NO₂) : Aubervilliers et Pantin (23,4 µg/m³), puis Saint-Denis, Stains, Pierrefitte-sur-Seine, La Courneuve et Montmorency (22,2). Parmi les grandes villes hors Île-de-France : Nice (20,0), Strasbourg (19,9), Marseille (18,0) et Lyon (16,3).\n\nPlusieurs villes voisines partagent la même station, donc la même valeur. Une ville sans station urbaine ou périurbaine à moins de 10 km n'est pas classée.",
       },
       {
         heading: "Tableau de bord : meilleures villes air + nature",
-        body: "Voici notre top 10 des villes avec le meilleur équilibre qualité de l'air, nature accessible et taille raisonnable : 1. Annecy 2. Vannes 3. Biarritz/Bayonne 4. La Rochelle 5. Quimper 6. Strasbourg (espaces verts) 7. Chambéry 8. Grenoble (montagne, malgré pollutions ponctuelles) 9. Rennes (parcs, rivières) 10. Aix-en-Provence (nature provençale, calanques proches). Ces villes combinent air de qualité, forêts ou mer à proximité et cadre de vie urbain agréable.",
+        body: "Voici notre sélection éditoriale de 10 villes pour la nature accessible et la taille raisonnable (ce n'est pas un classement de l'air mesuré) : 1. Annecy 2. Vannes 3. Biarritz/Bayonne 4. La Rochelle 5. Quimper 6. Strasbourg (espaces verts) 7. Chambéry 8. Grenoble (montagne, malgré pollutions ponctuelles) 9. Rennes (parcs, rivières) 10. Aix-en-Provence (nature provençale, calanques proches). Toutes ont la montagne, la forêt ou la mer à portée, mais l'air n'y est pas toujours bon : Strasbourg (10,9 µg/m³ de PM2.5), Grenoble (11,1) et Annecy (10,1) sont au-dessus de la médiane des villes mesurées.",
       },
     ],
     relatedCities: ["annecy", "vannes", "biarritz", "la-rochelle", "quimper", "brest", "rennes", "strasbourg"],
@@ -5738,16 +5737,14 @@ export const GUIDES: Guide[] = [
   {
     slug: "quitter-lyon-guide-2026",
     title: "Quitter Lyon en 2027 : où aller, pourquoi, et combien on récupère",
-    metaTitle: "Quitter Lyon 2027 — Annecy, Grenoble, Saint-Étienne, ailleurs",
-    metaDesc:
-      "Pollution, prix au m², circulation, A7 saturée : pourquoi de plus en plus de Lyonnais s'exilent. Les vraies destinations, le vrai calcul, et les pièges à éviter.",
+    metaTitle: "Quitter Lyon en 2027 : où aller ? Loyers de 6 villes comparés",
+    metaDesc: "Un T3 se loue 1 380 € à Lyon, 770 € à Saint-Étienne, 900 € à Valence, 1 020 € à Grenoble et 1 450 € à Annecy : où partir, ce qu'on gagne, ce qu'on perd.",
     category: "comparaison",
     emoji: "🦁",
     readMinutes: 9,
     publishedAt: "2026-05-05",
-    updatedAt: "2026-01-23",
-    intro:
-      "Lyon, deuxième ville de France, a longtemps vendu un contrat simple : la qualité de vie sans le prix parisien, la montagne à deux heures, un centre à taille humaine. Ce contrat s'effrite. Le m² au centre dépasse désormais 5 500 €, l'écart avec Paris se réduit d'année en année. L'hiver, les inversions thermiques piègent des PM2,5 à des niveaux qui dépassent ceux de la capitale. Et entre 7h30 et 9h30, la rocade Est cesse d'en être une pour devenir une file d'attente. Rien de tragique isolément, mais cumulés, ces trois signaux poussent une part croissante de Lyonnais à regarder ailleurs. Ce guide passe les alternatives au crible — sans pathos, avec les chiffres.",
+    updatedAt: "2026-12-22",
+    intro: "Pour quitter Lyon et payer moins, Saint-Étienne, Valence et Grenoble sont les trois sorties les plus nettes : un T3 y coûte 770 €, 900 € et 1 020 € par mois dans notre estimation, contre 1 380 € à Lyon. Chambéry (1 100 €) et Aix-les-Bains (1 150 €) ajoutent la montagne et le lac. Annecy (1 450 €) coûte plus cher que Lyon : on y va pour le cadre, pas pour le budget. Ce guide compare ces six villes, puis calcule ce qu'on récupère vraiment une fois les trajets payés.",
     sections: [
       {
         heading: "Les vraies raisons pour lesquelles on part",
@@ -10253,14 +10250,14 @@ export const GUIDES: Guide[] = [
   {
     slug: "villes-france-ecoles-alternatives-montessori-2026",
     title: "Écoles alternatives en France : quelles villes ont la meilleure offre en 2027 ?",
-    metaTitle: "Écoles Montessori, Steiner, démocratiques 2027 : villes, tarifs",
-    metaDesc: "Montessori, Waldorf-Steiner, écoles démocratiques, unschooling : quelles villes françaises ont la densité d\'écoles alternatives la plus forte ? Guide pour familles.",
+    metaTitle: "Écoles Montessori et alternatives 2027 : tarifs et villes",
+    metaDesc: "Montessori : 450 à 900 € par mois en maternelle, 500 à 1 100 € en élémentaire. Steiner : 350 à 800 €. Paris, Lyon et Nantes ont l'offre la plus fournie.",
     category: "famille",
     emoji: "🎨",
     readMinutes: 10,
     publishedAt: "2026-05-12",
-    updatedAt: "2026-02-04",
-    intro: "L'instruction alternative connaît une croissance forte en France depuis 2015. Le nombre d'écoles hors-contrat (dont la grande majorité des écoles alternatives) a doublé entre 2012 et 2024, passant d'environ 800 à plus de 1 600 établissements selon le ministère de l'Éducation nationale. Cette dynamique est tirée par des familles insatisfaites du système traditionnel et renforcée par le confinement de 2020, qui a normalisé l'apprentissage à domicile.\n\nLes écoles alternatives évoluent dans un cadre légal particulier : elles sont hors contrat avec l'État (donc sans financement public), ce qui explique le ticket d'entrée. La plupart fonctionnent sous le régime des associations loi 1901 ou des SARL/SAS. Les enfants qui y sont scolarisés sont soumis aux mêmes obligations de contrôle que les enfants instruits en famille.\n\nCe guide ne prend pas position pour ou contre l'éducation alternative : il documente la répartition géographique de l'offre et les tarifs réels, pour aider les familles qui ont déjà fait ce choix à trouver leur ville.",
+    updatedAt: "2026-12-22",
+    intro: "Paris a le plus d'écoles alternatives en nombre ; en province, Lyon et Nantes ont l'offre la plus solide. Comptez 450 à 900 € par mois pour une maternelle Montessori en ville moyenne, et 350 à 800 € pour une école Steiner-Waldorf.\n\nL'instruction alternative connaît une croissance forte en France depuis 2015. Le nombre d'écoles hors-contrat (dont la grande majorité des écoles alternatives) a doublé entre 2012 et 2024, passant d'environ 800 à plus de 1 600 établissements selon le ministère de l'Éducation nationale. Cette dynamique est tirée par des familles insatisfaites du système traditionnel et renforcée par le confinement de 2020, qui a normalisé l'apprentissage à domicile.\n\nLes écoles alternatives évoluent dans un cadre légal particulier : elles sont hors contrat avec l'État (donc sans financement public), ce qui explique le ticket d'entrée. La plupart fonctionnent sous le régime des associations loi 1901 ou des SARL/SAS. Les enfants qui y sont scolarisés sont soumis aux mêmes obligations de contrôle que les enfants instruits en famille.\n\nCe guide ne prend pas position pour ou contre l'éducation alternative : il documente la répartition géographique de l'offre et les tarifs réels, pour aider les familles qui ont déjà fait ce choix à trouver leur ville.",
     sections: [
       {
         heading: "Le cadre légal en France : ce que 'hors contrat' signifie",
@@ -25975,6 +25972,8 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["lyon"],
     relatedGuides: [
+      "quitter-lyon-guide-2026",
+      "10-choses-a-faire-a-villefranche-sur-saone-2026",
       "teletravail-rythme-hybride-quelle-ville-choisir-2025",
       "budget-mensuel-realiste-lyon-2026",
     ],
@@ -26155,6 +26154,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["marseille"],
     relatedGuides: [
+      "10-choses-a-faire-a-aubagne-2026",
       "teletravailler-depuis-provence-guide-2026",
       "quitter-marseille-guide-2026",
     ],
@@ -26514,6 +26514,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["lille"],
     relatedGuides: [
+      "10-choses-a-faire-a-arras-2026",
       "hauts-de-france-lille-arras-amiens-guide-2025",
       "quitter-lille-guide-2026",
     ],
@@ -29824,53 +29825,53 @@ export const GUIDES: Guide[] = [
   {
     slug: "10-choses-a-faire-a-arras-2026",
     title: "10 choses à faire à Arras (les places flamandes et les champs de bataille)",
-    metaTitle: "10 choses à faire à Arras 2027 — activités et sorties locales",
-    metaDesc: "Grand-Place flamande, Boves souterrains, mémoriaux de la Grande Guerre et beffroi : 10 activités à Arras pour découvrir la capitale de l'Artois.",
+    metaTitle: "Que faire à Arras ? 10 visites, du beffroi aux Boves (2027)",
+    metaDesc: "Grand-Place et place des Héros, montée au beffroi, Boves, carrière Wellington, citadelle Vauban, le mémorial de Vimy à 10 km : 10 choses à faire à Arras.",
     category: "tourisme",
     emoji: "🏟️",
     readMinutes: 6,
     publishedAt: "2026-05-26",
-    updatedAt: "2026-05-26",
-    intro: "Arras est la capitale de l'Artois, dans le Pas-de-Calais. Elle possède deux places baroques flamandes uniques, un beffroi classé UNESCO et les carrières souterraines de la Première Guerre. Sous-estimée, elle est magnifique. Voici 10 choses concrètes à faire.",
+    updatedAt: "2026-12-22",
+    intro: "Que faire à Arras ? Commencez par la Grand-Place et la place des Héros, montez au beffroi, puis descendez dans les Boves, les galeries creusées sous la ville. Ajoutez la carrière Wellington (1h15 de visite) pour la bataille de 1917, et le mémorial canadien de Vimy, à 10 km, si vous avez une voiture. Arras est à environ 50 min de Paris en TGV. Voici les 10 visites, avec ce qu'il faut savoir pour chacune.",
     sections: [
       {
         heading: "1. Grand-Place et place des Héros — les façades flamandes baroques",
         body: "La Grand-Place et la Place des Héros forment deux places baroques flamandes exceptionnelles, avec leurs 155 façades à arcades des XVIIe-XVIIIe siècles. Uniques en France, elles ont été reconstruites à l'identique après 1918. Les cafés y installent leurs terrasses. C'est le cœur d'Arras, et c'est gratuit.",
       },
       {
-        heading: "2. Les Boves — les souterrains médiévaux",
+        heading: "2. Le beffroi — le panorama sur la ville",
         body: "Le beffroi de l'hôtel de ville, haut de 75 m et de style gothique flamboyant, est classé UNESCO. La montée est possible, par ascenseur puis à pied, pour découvrir le panorama. L'entrée coûte environ 3 à 4 €, carillon compris. C'est le symbole de la ville.",
       },
       {
-        heading: "3. Mémorial de Vimy — le sacrifice canadien",
+        heading: "3. La carrière Wellington — la bataille d'Arras sous terre",
         body: "La Carrière Wellington, mémorial de 1917, occupe des carrières souterraines creusées par les Néo-Zélandais pendant la Première Guerre, à 20 m sous terre. La visite guidée, émouvante, raconte la bataille d'Arras de 1917. L'entrée coûte environ 7 €, casque fourni. Comptez 1h15.",
       },
       {
-        heading: "4. L'Anneau de la Mémoire de Notre-Dame-de-Lorette",
+        heading: "4. La citadelle de Vauban et le Mur des Fusillés",
         body: "La citadelle de Vauban, du XVIIe siècle, est classée UNESCO. On s'y promène dans les remparts et le parc. Le Mur des Fusillés, mémorial de la Résistance, se trouve à proximité. La visite en extérieur est gratuite, et la balade agréable.",
       },
       {
-        heading: "5. Beffroi d'Arras — vue sur les toits flamands",
+        heading: "5. L'abbaye Saint-Vaast et le musée des Beaux-Arts",
         body: "L'ancienne abbaye bénédictine Saint-Vaast, du XVIIIe siècle et de style classique, jouxte la cathédrale. Elle abrite le musée des Beaux-Arts. Son architecture est imposante, et l'entrée du musée reste modérée.",
       },
       {
-        heading: "6. Lens et le Louvre-Lens",
+        heading: "6. Le grand marché du mercredi et du samedi",
         body: "Le grand marché d'Arras se déploie sur les places le mercredi et le samedi matin : c'est l'un des plus grands du Nord. Produits locaux et ambiance s'y mêlent. C'est gratuit, et c'est une tradition bien vivante.",
       },
       {
-        heading: "7. Vallée de la Scarpe — la nature à 10 min",
+        heading: "7. Les Boves — les galeries médiévales sous la ville",
         body: "Les boves forment un réseau de galeries souterraines médiévales creusées dans la craie sous la ville. Des visites guidées vous y emmènent, sur les traces de l'histoire d'Arras sous terre. L'entrée reste modérée. C'est frais et insolite.",
       },
       {
-        heading: "8. Le musée des Beaux-Arts — la collection flamande",
+        heading: "8. Le mémorial canadien de Vimy, à 10 km",
         body: "Le mémorial canadien de Vimy, à 10 km, conserve des tranchées préservées autour d'un monument blanc imposant, dédié à la Première Guerre. L'accès est gratuit. C'est un lieu de mémoire majeur, pour lequel la voiture est conseillée.",
       },
       {
-        heading: "9. Hénin-Beaumont et le bassin minier UNESCO",
+        heading: "9. La table : andouillette, cœur d'Arras et estaminets",
         body: "Côté gastronomie de l'Artois, on trouve l'andouillette d'Arras, le cœur d'Arras qui est un fromage, la bière du Nord et les estaminets. La cuisine ch'ti est généreuse, et les restos restent abordables autour des places.",
       },
       {
-        heading: "10. Gastronomie du Pas-de-Calais — maroilles et carbonnade",
+        heading: "10. Venir à Arras : Paris en 50 min, Lille en 40 min",
         body: "Arras est bien connectée : le TGV rejoint Paris en environ 50 min, et Lille est proche, à environ 40 min de train. C'est une bonne base pour explorer le Nord, depuis la gare centrale.",
       },
     ],
@@ -29936,6 +29937,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["lens"],
     relatedGuides: [
+      "10-choses-a-faire-a-arras-2026",
       "hauts-de-france-lille-arras-amiens-guide-2025",
       "cote-opale-nord-pas-de-calais-vivre-guide-2025",
     ],
@@ -30116,6 +30118,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["macon"],
     relatedGuides: [
+      "10-choses-a-faire-a-villefranche-sur-saone-2026",
       "vivre-en-bourgogne-franche-comte-guide-2025",
       "teletravailler-depuis-bourgogne-guide-2026",
     ],
@@ -36007,14 +36010,14 @@ export const GUIDES: Guide[] = [
   {
     slug: "10-choses-a-faire-a-aubagne-2026",
     title: "10 choses à faire à Aubagne (le pays de Marcel Pagnol)",
-    metaTitle: "10 choses à faire à Aubagne 2027 — activités et sorties locales",
-    metaDesc: "Collines de Pagnol, Garlaban, santons, Sainte-Baume, Cassis à 20 km : 10 activités à Aubagne pour découvrir le seuil est de la Provence marseillaise.",
+    metaTitle: "Que faire à Aubagne ? 10 idées sur les pas de Pagnol (2027)",
+    metaDesc: "Le circuit du Garlaban, le Petit Monde de Marcel Pagnol, les ateliers de santons, le musée de la Légion étrangère, Cassis à 20 km : 10 choses à faire à Aubagne.",
     category: "tourisme",
     emoji: "🎭",
     readMinutes: 6,
     publishedAt: "2026-07-29",
-    updatedAt: "2026-07-29",
-    intro: "Aubagne est une commune des Bouches-du-Rhône de 46 000 habitants, blottie au pied du massif du Garlaban à 15 km à l'est de Marseille. Ville natale de Marcel Pagnol (1895), elle est indissociable des collines qui ont nourri La Gloire de mon père et Le Château de ma mère. Capitale mondiale du santon provençal (plus d'une dizaine d'ateliers en activité, dont Scaturro et Di Landro), elle abrite depuis 1962 la Maison mère de la Légion étrangère à la caserne Viénot. Aubagne est aussi la porte est de la Provence marseillaise : Cassis à 20 km, Cassidaigne et les Calanques à moins d'une heure, la Sainte-Baume à 25 min.",
+    updatedAt: "2026-12-22",
+    intro: "Que faire à Aubagne ? Marcher dans les collines de Pagnol, au Garlaban, voir les santons du Petit Monde de Marcel Pagnol et les ateliers de santonniers, puis le musée de la Légion étrangère. Aubagne est une commune des Bouches-du-Rhône de 47 724 habitants (2022), blottie au pied du massif du Garlaban à 15 km à l'est de Marseille. Ville natale de Marcel Pagnol (1895), elle est indissociable des collines qui ont nourri La Gloire de mon père et Le Château de ma mère. Capitale mondiale du santon provençal (plus d'une dizaine d'ateliers en activité, dont Scaturro et Di Landro), elle abrite depuis 1962 la Maison mère de la Légion étrangère à la caserne Viénot. Aubagne est aussi la porte est de la Provence marseillaise : Cassis à 20 km, Cassidaigne et les Calanques à moins d'une heure, la Sainte-Baume à 25 min.",
     sections: [
       {
         heading: "1. Les Collines de Pagnol — le circuit du Garlaban",
@@ -55514,6 +55517,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["saint-pierre-reunion", "le-tampon", "saint-joseph-reunion", "saint-louis-reunion-974", "saint-paul-reunion"],
     relatedGuides: [
+      "10-choses-a-faire-au-tampon-2026",
       "vivre-en-outre-mer-guide-2026",
       "10-choses-a-faire-a-saint-denis-reunion-2026",
       "10-choses-a-faire-a-saint-paul-reunion-2026",
@@ -56079,14 +56083,14 @@ export const GUIDES: Guide[] = [
   {
     slug: "10-choses-a-faire-au-tampon-2026",
     title: "10 choses à faire au Tampon (La Réunion) : le volcan, les Hauts et le froid tropical",
-    metaTitle: "10 choses à faire au Tampon 2027 — Plaine des Cafres et volcan",
-    metaDesc: "Piton de la Fournaise, Plaine des Sables, Cité du Volcan, Grand Bassin, Bois-Court, Miel Vert : 10 activités au Tampon, dans les Hauts de La Réunion.",
+    metaTitle: "Que faire au Tampon ? Volcan, Grand Bassin et Hauts (2027)",
+    metaDesc: "Piton de la Fournaise, Plaine des Sables, Cité du Volcan, Grand Bassin, belvédère de Bois-Court : 10 choses à faire au Tampon et quoi prévoir si le volcan est fermé.",
     category: "tourisme",
     emoji: "🌋",
     readMinutes: 7,
     publishedAt: "2026-08-04",
-    updatedAt: "2026-08-04",
-    intro: "Le Tampon est une commune de La Réunion d'environ 81 000 habitants, la troisième de l'île, et la seule de cette taille à n'avoir aucune façade maritime. Elle s'étire sur le flanc sud du massif volcanique depuis les faubourgs de Saint-Pierre jusqu'aux abords du Piton de la Fournaise, ce qui lui donne une amplitude d'altitude rare : le bourg central est vers 530 mètres, la Plaine des Cafres approche les 1 600, et la route qui monte au volcan dépasse les 2 200. On s'y adresse par kilomètres — le 12e, le 14e, le 23e — plutôt que par noms de quartier. C'est la base logistique naturelle pour le volcan et les Hauts, et l'endroit où l'on comprend que La Réunion peut être froide : à la Plaine des Cafres, il gèle certains matins d'hiver austral.",
+    updatedAt: "2026-12-22",
+    intro: "Que faire au Tampon ? Monter au Piton de la Fournaise par la Plaine des Sables, visiter la Cité du Volcan à Bourg-Murat, puis voir Grand Bassin depuis le belvédère de Bois-Court. Le Tampon est une commune de La Réunion d'environ 81 000 habitants, la troisième de l'île, et la seule de cette taille à n'avoir aucune façade maritime. Elle s'étire sur le flanc sud du massif volcanique depuis les faubourgs de Saint-Pierre jusqu'aux abords du Piton de la Fournaise, ce qui lui donne une amplitude d'altitude rare : le bourg central est vers 530 mètres, la Plaine des Cafres approche les 1 600, et la route qui monte au volcan dépasse les 2 200. On s'y adresse par kilomètres — le 12e, le 14e, le 23e — plutôt que par noms de quartier. C'est la base logistique naturelle pour le volcan et les Hauts, et l'endroit où l'on comprend que La Réunion peut être froide : à la Plaine des Cafres, il gèle certains matins d'hiver austral.",
     sections: [
       {
         heading: "1. La Plaine des Cafres et Bourg-Murat",
@@ -64187,6 +64191,7 @@ export const GUIDES: Guide[] = [
     ],
     relatedCities: ["vincennes", "paris", "saint-mande", "montreuil"],
     relatedGuides: [
+      "10-choses-a-faire-a-nogent-sur-marne-2026",
       "10-choses-a-faire-a-paris-2026",
       "10-choses-a-faire-a-montreuil-2026",
       "10-choses-a-faire-a-versailles-2026",
@@ -75202,16 +75207,15 @@ export const GUIDES: Guide[] = [
   {
     slug: "10-choses-a-faire-a-villefranche-sur-saone-2026",
     title: "10 choses à faire à Villefranche-sur-Saône",
-    metaTitle: "10 choses à faire à Villefranche-sur-Saône",
-    metaDesc:
-      "Des cours Renaissance cachées derrière une rue commerçante, une flèche de 72 mètres, la fête des Conscrits : 10 activités à Villefranche-sur-Saône.",
+    metaTitle: "Que faire à Villefranche-sur-Saône ? 10 idées en une journée",
+    metaDesc: "Les cours Renaissance de la rue Nationale, la collégiale et sa flèche de 72 mètres, le musée Paul-Dini, le Beaujolais : 10 choses à faire à Villefranche-sur-Saône.",
     category: "tourisme",
     emoji: "🍷",
     readMinutes: 7,
     publishedAt: "2026-09-05",
-    updatedAt: "2026-09-05",
+    updatedAt: "2026-12-22",
     intro:
-      "Villefranche-sur-Saône comptait 36 224 habitants au recensement de 2022, contre 37 266 en 2016 et 35 640 en 2011. Capitale du Beaujolais, la ville est le plus souvent visitée pour ce qui l'entoure : les crus, les villages de pierres dorées, les caves. C'est une erreur de méthode, parce que son patrimoine est presque entièrement invisible depuis la rue. Villefranche se visite en poussant des portes : derrière les vitrines de son artère commerçante s'ouvrent des dizaines de cours Renaissance, et c'est le vrai sujet de la journée.",
+      "Que faire à Villefranche-sur-Saône ? Pousser les portes de la rue Nationale pour voir ses cours Renaissance, entrer dans la collégiale Notre-Dame-des-Marais, puis passer au musée Paul-Dini : le tout tient en une journée, à moins d'une demi-heure de train de Lyon. Villefranche-sur-Saône comptait 36 224 habitants au recensement de 2022, contre 37 266 en 2016 et 35 640 en 2011. Capitale du Beaujolais, la ville est le plus souvent visitée pour ce qui l'entoure : les crus, les villages de pierres dorées, les caves. C'est une erreur de méthode, parce que son patrimoine est presque entièrement invisible depuis la rue. Villefranche se visite en poussant des portes : derrière les vitrines de son artère commerçante s'ouvrent des dizaines de cours Renaissance, et c'est le vrai sujet de la journée.",
     sections: [
       {
         heading: "1. La rue Nationale",
@@ -82364,16 +82368,14 @@ export const GUIDES: Guide[] = [
   {
     slug: "10-choses-a-faire-a-nogent-sur-marne-2026",
     title: "10 choses à faire à Nogent-sur-Marne",
-    metaTitle: "10 choses à faire à Nogent-sur-Marne",
-    metaDesc:
-      "Pavillon Baltard, bords de Marne, île des Loups et parc Watteau : 10 choses à faire à Nogent-sur-Marne, dans le Val-de-Marne.",
+    metaTitle: "Que faire à Nogent-sur-Marne ? 10 idées en bord de Marne",
+    metaDesc: "Le pavillon Baltard, dernier rescapé des Halles, les berges de la Marne, l'île des Loups, le parc Watteau : que faire à Nogent-sur-Marne en une demi-journée.",
     category: "tourisme",
     emoji: "🎻",
     readMinutes: 5,
     publishedAt: "2026-10-25",
-    updatedAt: "2026-10-25",
-    intro:
-      "Nogent-sur-Marne comptait 32 998 habitants en 2022, contre 31 795 en 2011. C'est une ville de bord de rivière à l'est de Paris, où les Parisiens venaient danser en guinguette. Ce guide dit ce qu'on y voit, de la halle Baltard aux berges de la Marne.",
+    updatedAt: "2026-12-22",
+    intro: "Que faire à Nogent-sur-Marne ? Voir le pavillon Baltard, le dernier conservé des anciennes Halles de Paris, puis longer les berges de la Marne et s'arrêter au parc Watteau : une demi-journée suffit, et on y vient en RER A. La ville comptait 32 998 habitants en 2022, contre 31 795 en 2011. Les Parisiens venaient y danser en guinguette ; ce guide dit ce qu'on y voit aujourd'hui.",
     sections: [
       {
         heading: "1. Le pavillon Baltard",
@@ -85743,13 +85745,13 @@ export const GUIDES: Guide[] = [
   {
     slug: "villes-les-plus-agees-de-france-part-des-75-ans-et-plus-2026",
     title: "Les villes les plus âgées de France : la part des 75 ans et plus dans 413 villes",
-    metaTitle: "Villes les plus âgées de France : part des 75 ans et plus",
-    metaDesc: "Saint-Raphaël 22,6 %, Biarritz 21,2 %, Les Sables-d'Olonne 20,2 % : 413 villes de 20 000 habitants et plus classées par part des 75 ans et plus (Insee 2022).",
+    metaTitle: "Villes les plus âgées de France : Saint-Raphaël devant Biarritz",
+    metaDesc: "22,6 % des habitants de Saint-Raphaël ont 75 ans ou plus. Biarritz 21,2 %, Les Sables-d'Olonne 20,2 %, Vichy 20,0 % : le classement de 413 villes (Insee 2022).",
     category: "lifestyle",
     emoji: "🧓",
     readMinutes: 7,
     publishedAt: "2026-10-31",
-    updatedAt: "2026-10-31",
+    updatedAt: "2026-12-22",
     intro: "Saint-Raphaël est la ville la plus âgée de France parmi les 413 communes de 20 000 habitants et plus : 22,6 % de ses habitants ont 75 ans ou plus, contre 8,8 % dans la ville médiane. Biarritz (21,2 %), Les Sables-d'Olonne (20,2 %), Vichy (20,0 %) et Mandelieu-la-Napoule (18,1 %) suivent ; Saint-Laurent-du-Maroni ferme la marche à 1,0 %. Ce guide mesure l'âge d'une ville par un chiffre précis, la part des 75 ans et plus au recensement 2022 de l'Insee, et montre où l'on s'installe dans un environnement de retraités, où l'on n'en croisera presque pas, et ce que cela change au logement.",
     sections: [
       {
@@ -85949,14 +85951,14 @@ export const GUIDES: Guide[] = [
   {
     slug: "villes-chomage-le-plus-bas-et-le-plus-haut-414-villes-2026",
     title: "Chômage par ville : où le taux est le plus bas, où il est le plus haut (414 villes)",
-    metaTitle: "Chômage par ville : les taux les plus bas et les plus hauts",
-    metaDesc: "Le Plessis-Robinson 6,8 %, Vertou 6,9 %, Maubeuge 26,7 % : le chômage au sens du recensement 2023 dans 414 villes de 20 000 habitants et plus, avec salaires.",
+    metaTitle: "Taux de chômage par ville : Maubeuge 26,7 %, Vertou 6,9 %",
+    metaDesc: "Lyon 11,1 %, Nantes 13,1 %, Marseille 13,5 %, Lille 15,7 %, Montpellier 18,3 % : le taux de chômage de 414 villes (Insee, recensement 2023), avec les salaires.",
     category: "budget",
     emoji: "💼",
     readMinutes: 8,
     publishedAt: "2026-11-04",
-    updatedAt: "2026-11-04",
-    intro: "Dans les 414 communes de 20 000 habitants et plus, le taux de chômage au sens du recensement 2023 (15-64 ans) est de 13,1 % en médiane, contre 11,4 % pour la France entière. Il va de 6,8 % au Plessis-Robinson, 6,9 % à Vertou et 7,0 % à Ajaccio et Vélizy-Villacoublay, jusqu'à 26,7 % à Maubeuge, 25,2 % à Roubaix et 23,5 % à Creil sur le continent, et plus de 30 % dans plusieurs villes de La Réunion et de Guyane. Ce guide classe les villes sur ce chiffre de l'Insee, le met en face des salaires et de l'évolution de l'emploi local, et explique pourquoi il ne se compare jamais au taux trimestriel du BIT.",
+    updatedAt: "2026-12-22",
+    intro: "Dans ce classement, le chômage le plus bas est au Plessis-Robinson (6,8 %) et à Vertou (6,9 %), le plus haut hors outre-mer à Maubeuge (26,7 %) et à Roubaix (25,2 %). Dans les 414 communes de 20 000 habitants et plus, le taux de chômage au sens du recensement 2023 (15-64 ans) est de 13,1 % en médiane, contre 11,4 % pour la France entière. Il dépasse 30 % dans plusieurs villes de La Réunion et de Guyane. Ce guide classe les villes sur ce chiffre de l'Insee, le met en face des salaires et de l'évolution de l'emploi local, et explique pourquoi il ne se compare jamais au taux trimestriel du BIT.",
     sections: [
       {
         heading: "Quel chômage mesure-t-on ici ?",
@@ -85968,7 +85970,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Où le chômage est-il le plus haut ?",
-        body: "Hors outre-mer, Maubeuge (26,7 %), Roubaix (25,2 %), Agde (23,7 %) et Creil (23,5 %) ferment la marche. Outre-mer, Saint-Laurent-du-Maroni atteint 40,4 %, Saint-Joseph 35,6 %, Saint-Benoît 32,0 %, Saint-Louis 31,8 %, Saint-André 30,7 %, Le Tampon 29,7 %, Cayenne 29,0 %, Saint-Pierre 27,4 %, Sainte-Suzanne 26,8 %, Les Abymes 25,3 % et Saint-Denis de La Réunion 25,3 %. 278 des 414 villes sont au-dessus de la moyenne nationale de 11,4 %, 145 à 15 % ou plus et 75 à 18 % ou plus. Un taux élevé décrit les habitants, pas le nombre d'emplois de la ville : croisez-le avec les emplois situés sur place avant d'en tirer une conclusion."
+        body: "Hors outre-mer, Maubeuge (26,7 %), Roubaix (25,2 %), Agde (23,7 %) et Creil (23,5 %) ferment la marche. Denain (20 622 habitants en 2022), qui n'est pas dans les 414, est encore plus haut : 30,3 %. Outre-mer, Saint-Laurent-du-Maroni atteint 40,4 %, Saint-Joseph 35,6 %, Saint-Benoît 32,0 %, Saint-Louis 31,8 %, Saint-André 30,7 %, Le Tampon 29,7 %, Cayenne 29,0 %, Saint-Pierre 27,4 %, Sainte-Suzanne 26,8 %, Les Abymes 25,3 % et Saint-Denis de La Réunion 25,3 %. 278 des 414 villes sont au-dessus de la moyenne nationale de 11,4 %, 145 à 15 % ou plus et 75 à 18 % ou plus. Un taux élevé décrit les habitants, pas le nombre d'emplois de la ville : croisez-le avec les emplois situés sur place avant d'en tirer une conclusion."
       },
       {
         heading: "Et dans les 42 plus grandes villes ?",
@@ -86055,14 +86057,14 @@ export const GUIDES: Guide[] = [
   {
     slug: "villes-taux-de-pauvrete-niveau-de-vie-409-villes-2026",
     title: "Taux de pauvreté et niveau de vie : le classement de 409 villes (2027)",
-    metaTitle: "Taux de pauvreté par ville : classement de 409 villes",
-    metaDesc: "Maisons-Laffitte 6 %, Roubaix 46 % : taux de pauvreté et niveau de vie médian (Insee, Filosofi 2021) dans 409 villes, par région et par taille.",
+    metaTitle: "Taux de pauvreté par ville : les plus pauvres et les plus aisées",
+    metaDesc: "Roubaix 46 %, Denain 43 %, La Courneuve 42 %, mais 6 % à Maisons-Laffitte : le taux de pauvreté et le niveau de vie de 409 villes de 20 000 habitants et plus.",
     category: "lifestyle",
     emoji: "💶",
     readMinutes: 9,
     publishedAt: "2026-11-07",
-    updatedAt: "2026-11-07",
-    intro: "Dans les 409 communes de 20 000 habitants et plus pour lesquelles l'Insee publie le taux de pauvreté (Filosofi 2021), la médiane est de 19 % de ménages sous le seuil de 60 % du niveau de vie médian national, pour un niveau de vie médian de 21 650 € par an et par unité de consommation. Le taux va de 6 % à Maisons-Laffitte, au Chesnay-Rocquencourt, au Plessis-Robinson, à Carquefou et à Vertou jusqu'à 46 % à Roubaix et à Saint-Benoît (La Réunion). 56 villes sont à 10 % ou moins, 201 à 20 % ou plus et 47 à 30 % ou plus. Ce guide classe les villes sur ces deux mesures, les compare par région et par taille, et les croise avec le prix du m² pour montrer où un revenu local modeste ne rend pas la vie moins chère.",
+    updatedAt: "2026-12-22",
+    intro: "Roubaix et Saint-Benoît (La Réunion) ont le taux de pauvreté le plus élevé de ce classement : 46 %. La Guadeloupe, la Guyane et Mayotte n'y figurent pas, faute de chiffre dans notre source. Denain (43 %), La Courneuve, Clichy-sous-Bois et Aubervilliers (42 %) suivent en métropole. Dans les 409 communes de 20 000 habitants et plus pour lesquelles l'Insee publie le taux de pauvreté (Filosofi 2021), la médiane est de 19 % de ménages sous le seuil de 60 % du niveau de vie médian national, pour un niveau de vie médian de 21 650 € par an et par unité de consommation. Le taux va de 6 % à Maisons-Laffitte, au Chesnay-Rocquencourt, au Plessis-Robinson, à Carquefou et à Vertou jusqu'à ces 46 %. 56 villes sont à 10 % ou moins, 201 à 20 % ou plus et 47 à 30 % ou plus. Ce guide classe les villes sur ces deux mesures, les compare par région et par taille, et les croise avec le prix du m² pour montrer où un revenu local modeste ne rend pas la vie moins chère.",
     sections: [
       {
         heading: "Que mesurent le taux de pauvreté et le niveau de vie ?",
@@ -86104,14 +86106,14 @@ export const GUIDES: Guide[] = [
   {
     slug: "villes-salaires-les-plus-eleves-et-les-plus-bas-358-villes-2026",
     title: "Salaire net moyen par ville : le classement de 358 villes d'emploi (2027)",
-    metaTitle: "Salaire net par ville : classement de 358 villes (2027)",
-    metaDesc: "Saint-Germain-en-Laye 5 422 €, Le Tampon 1 931 € : salaire net moyen par ville d'emploi (Insee, 2024), par région et taille, croisé avec le loyer d'un T3.",
+    metaTitle: "Salaire moyen par ville : Paris 3 836 €, Lyon 3 014 € net",
+    metaDesc: "Toulouse 2 909 €, Grenoble 3 020 €, Saint-Germain-en-Laye 5 422 €, Agde 2 045 € : le salaire net moyen par mois dans 358 villes (Insee 2024), face au loyer.",
     category: "budget",
     emoji: "💼",
     readMinutes: 9,
     publishedAt: "2026-11-09",
-    updatedAt: "2026-11-09",
-    intro: "Dans les 358 villes de notre base qui offrent au moins 10 000 emplois sur place, le salaire net mensuel moyen en équivalent temps plein (Insee, base tous salariés 2024) a pour médiane environ 2 480 €, contre 2 733 € pour la France entière. Il va de 5 422 € à Saint-Germain-en-Laye à 1 931 € au Tampon, soit un rapport de 1 à 2,8. 89 villes seulement atteignent la moyenne nationale, 56 dépassent 3 000 € et 96 restent sous 2 300 €. Attention à ce que ce chiffre mesure : le salaire des emplois situés dans la ville, pas celui de ses habitants. Ce guide classe les villes, les compare par région et par taille, puis rapporte le salaire au loyer d'un T3 pour dire où il reste le plus de marge.",
+    updatedAt: "2026-12-22",
+    intro: "Le salaire net moyen est de 3 836 € par mois à Paris, 3 014 € à Lyon et 2 909 € à Toulouse ; dans ce classement, le plus élevé est à Saint-Germain-en-Laye (5 422 €), le plus bas au Tampon (1 931 €). Dans les 358 villes de notre base qui offrent au moins 10 000 emplois sur place, le salaire net mensuel moyen en équivalent temps plein (Insee, base tous salariés 2024) a pour médiane environ 2 480 €, contre 2 733 € pour la France entière. Le rapport entre le plus haut et le plus bas est de 2,8. 89 villes seulement atteignent la moyenne nationale, 56 dépassent 3 000 € et 96 restent sous 2 300 €. Attention à ce que ce chiffre mesure : le salaire des emplois situés dans la ville, pas celui de ses habitants. Ce guide classe les villes, les compare par région et par taille, puis rapporte le salaire au loyer d'un T3 pour dire où il reste le plus de marge.",
     sections: [
       {
         heading: "Que mesure le salaire net moyen par ville ?",
@@ -86459,7 +86461,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedCities: ["obernai", "fontainebleau", "amboise", "autun", "strasbourg", "rennes", "annecy", "biarritz"],
-    relatedGuides: ["villes-moyennes-ou-il-fait-bon-vivre-2027", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2", "tresors-caches-villes-sous-estimees-france-2025"],
+    relatedGuides: ["grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux", "villes-moyennes-ou-il-fait-bon-vivre-2027", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2", "tresors-caches-villes-sous-estimees-france-2025"],
     tags: ["où vivre", "classement 2027", "qualité de vie", "meilleures villes", "grandes villes"],
   },
   {
@@ -86506,7 +86508,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedCities: ["fontainebleau", "beaune", "anglet", "les-sables-d-olonne", "lannion", "saint-die-des-vosges", "la-roche-sur-yon", "albi"],
-    relatedGuides: ["ou-vivre-en-france-2027-villes-les-mieux-notees", "petites-villes-50000-habitants-tout-france-2026", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2"],
+    relatedGuides: ["grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux", "ou-vivre-en-france-2027-villes-les-mieux-notees", "petites-villes-50000-habitants-tout-france-2026", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2"],
     tags: ["villes moyennes", "classement 2027", "qualité de vie", "loyers", "où vivre"],
   },
   {
@@ -87029,14 +87031,13 @@ export const GUIDES: Guide[] = [
   {
     slug: "grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux",
     title: "Grande ville, ville moyenne ou petite ville : où vit-on le mieux ?",
-    metaTitle: "Grande ville ou ville moyenne : où vit-on le mieux ?",
-    metaDesc:
-      "Hors Île-de-France, les petites villes obtiennent 6,2/10 en moyenne, les grandes 6,1, les villes moyennes 5,4. Sécurité, transport, loyers : le détail.",
+    metaTitle: "Grande ville ou ville moyenne : où vit-on mieux ? 410 comparées",
+    metaDesc: "Petites villes 6,2/10, grandes 6,1, villes moyennes 5,4 : sécurité, transports et loyers de 410 villes comparés, et les 13 villes moyennes qui font exception.",
     category: "comparaison",
     emoji: "⚖️",
     readMinutes: 3,
     publishedAt: "2026-11-16",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-22",
     intro:
       "Hors Île-de-France, les petites villes obtiennent la meilleure note moyenne (6,2/10), juste devant les grandes villes (6,1). Les villes moyennes, de 20 000 à 100 000 habitants, sont dernières à 5,4 : elles n'ont ni la sécurité des petites (5,3 contre 7,3), ni les transports des grandes (5,9 contre 7,0).",
     sections: [

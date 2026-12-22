@@ -86,7 +86,7 @@ export default function BadgePage() {
         <p className="mt-3 text-base text-[var(--text-secondary)]">
           Chaque ville du classement MaVilleIdéale dispose d&apos;un badge SVG
           gratuit, sans compte, sans tracker, prêt à coller. Il affiche le rang
-          national de la ville sur {total} et son score global sur 10. Un lien
+          national de la ville sur {total}{" "}et son score global sur 10. Un lien
           retour vers la fiche complète est inclus — c&apos;est ce qui nous
           permet de garder l&apos;outil ouvert.
         </p>
@@ -220,7 +220,7 @@ export default function BadgePage() {
             Toutes les villes du seed ({CITIES_SEED.length}) ont leur badge. Cherchez la vôtre
             depuis <Link href="/villes" className="text-[var(--accent)] hover:underline">/villes</Link>
             {" "}puis remplacez <code className="text-[10px] bg-[var(--bg-elevated)] px-1 py-0.5 rounded">/villes</code>{" "}
-            par <code className="text-[10px] bg-[var(--bg-elevated)] px-1 py-0.5 rounded">/badge</code> dans l&apos;URL.
+            par <code className="text-[10px] bg-[var(--bg-elevated)] px-1 py-0.5 rounded">/badge</code>{" "}dans l&apos;URL.
           </p>
         </div>
 

@@ -340,7 +340,7 @@ export default async function EnCityOverviewPage({ params }: Props) {
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-3">
             The overview aggregates 8 data-cluster composites.{" "}
             <strong className="text-[var(--text-primary)]">Unified convention:</strong> all axes
-            normalised to <strong>10 = excellent</strong> for direct comparison and arithmetic mean.
+            normalised to <strong>10 = excellent</strong>{" "}for direct comparison and arithmetic mean.
             Clusters originally on a &ldquo;10 = worse&rdquo; scale (environment, healthcare, employment,
             safety, demographics, public services) are flipped via{" "}
             <code className="px-1 mx-1 rounded bg-[var(--bg-elevated)] text-xs">10 − composite</code>.

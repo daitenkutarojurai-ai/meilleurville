@@ -402,7 +402,7 @@ export default async function ProfilePage({ params }: Props) {
                       Couronne, Riviera ou DROM, croisez le top ci-dessus avec le
                       classement des{" "}
                       <span className="underline">bassins où l&apos;offre publique
-                      Onape est structurellement sous-dimensionnée</span> — listes
+                      Onape est structurellement sous-dimensionnée</span>{" "}— listes
                       fermées en janvier pour la rentrée suivante, délai 6 à 18 mois,
                       report sur crèche privée non conventionnée à 1 200-1 700 €
                       nets. Un critère qui n&apos;apparaît ni sur l&apos;annonce ni

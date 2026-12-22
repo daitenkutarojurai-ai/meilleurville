@@ -1,4 +1,5 @@
 import Link from "@/components/AppLink";
+import { jsonLdScript } from "@/lib/jsonld";
 
 type Crumb = { label: string; href?: string };
 
@@ -36,7 +37,7 @@ export function Breadcrumbs({ items }: Props) {
     <nav aria-label={IS_EN ? "Breadcrumb" : "Fil d'Ariane"} className="mb-4">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={jsonLdScript(jsonLd)}
       />
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-[var(--text-tertiary)]">
         {items.map((c, i) => {

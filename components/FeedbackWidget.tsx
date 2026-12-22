@@ -5,6 +5,24 @@ import { ThumbsUp, ThumbsDown, Loader2, CheckCircle2 } from "lucide-react";
 
 const IS_EN = (process.env.NEXT_PUBLIC_DEFAULT_LOCALE ?? "fr") === "en";
 
+/**
+ * La suite logique après un vote, sur les deux gabarits lus jusqu'au bout. Un classement laisse
+ * hésiter entre deux villes ; un guide donne envie de vérifier une ville. Ailleurs, rien : la page
+ * porte déjà sa propre suite.
+ */
+function nextStep(isEn: boolean): { href: string; label: string } | null {
+  const path = window.location.pathname;
+  if (/^\/(classements|rankings)\/./.test(path))
+    return isEn
+      ? { href: "/compare", label: "Torn between two of these cities? Compare them" }
+      : { href: "/comparer", label: "Vous hésitez entre deux de ces villes ? Comparez-les" };
+  if (/^\/guides\/./.test(path))
+    return isEn
+      ? { href: "/cities", label: "Look up your city's scores" }
+      : { href: "/villes", label: "Voir la fiche et les notes de votre ville" };
+  return null;
+}
+
 export function FeedbackWidget({ locale }: { locale?: "fr" | "en" }) {
   const isEn = locale ? locale === "en" : IS_EN;
   const t = (fr: string, en: string) => (isEn ? en : fr);
@@ -37,10 +55,17 @@ export function FeedbackWidget({ locale }: { locale?: "fr" | "en" }) {
   }
 
   if (status === "done") {
+    // Seulement après un clic, donc jamais pendant le rendu statique.
+    const next = nextStep(isEn);
     return (
-      <div className="flex items-center gap-2 rounded-2xl bg-white p-5 text-sm text-[var(--text-secondary)] shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-white p-5 text-sm text-[var(--text-secondary)] shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
         <CheckCircle2 className="h-4 w-4 text-[var(--accent)]" aria-hidden />
         {t("Merci pour votre retour !", "Thanks for your feedback!")}
+        {next && (
+          <a href={next.href} className="inline-flex min-h-11 items-center font-semibold text-[var(--accent)] underline underline-offset-2">
+            {next.label}
+          </a>
+        )}
       </div>
     );
   }

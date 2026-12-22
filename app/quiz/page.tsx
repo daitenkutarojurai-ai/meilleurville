@@ -6,6 +6,7 @@ import { AmbientBackground } from "@/components/AmbientBackground";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { CITIES_LIGHT } from "@/lib/cities-light";
+import { SEO_PAIRS } from "@/lib/comparer-pairs";
 
 export const metadata: Metadata = {
   title: "Quiz · Trouvez votre ville idéale en France",
@@ -31,7 +32,7 @@ export default function QuizPage() {
       <AmbientBackground />
       <Navbar />
       <h1 className="sr-only">Quiz · Trouvez votre ville idéale en France</h1>
-      <QuizFlow cities={CITIES_LIGHT} citiesCount={CITIES_COUNT} />
+      <QuizFlow cities={CITIES_LIGHT} citiesCount={CITIES_COUNT} pairSlugs={SEO_PAIRS.map(([a, b]) => `${a}-vs-${b}`)} />
       <Footer />
     </main>
   );

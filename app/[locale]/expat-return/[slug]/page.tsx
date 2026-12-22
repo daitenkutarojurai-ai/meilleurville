@@ -10,6 +10,7 @@ import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternatesEn } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -649,14 +650,14 @@ export default async function EnExpatReturnCountryPage({ params }: Props) {
                     {item.officialUrl && (
                       <>
                         {" "}
-                        <a
+                        <ExternalAnchor
                           href={item.officialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-[var(--accent)] underline hover:opacity-80"
                         >
                           Official reference →
-                        </a>
+                        </ExternalAnchor>
                       </>
                     )}
                   </div>

@@ -20,6 +20,7 @@ import { ReadingProgress } from "@/components/ReadingProgress";
 import { GrainOverlay } from "@/components/effects/GrainOverlay";
 import { Clock, ListOrdered, MapPin, CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { articleModifiedDate, cityPhotoJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { GUIDE_CATEGORIES } from "@/lib/guide-categories";
 import type { EnGuide } from "@/data/guides-en";
 
@@ -73,6 +74,7 @@ export default async function EnGuidePage({ params }: Props) {
     .map((s) => CITIES_SEED.find((c) => c.slug === s))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const otherGuides = suggestNextEnGuides(g, 3);
+  const heroCityName = hero ? CITIES_SEED.find((c) => c.slug === hero.slug)?.name ?? hero.slug : null;
   const catMeta = EN_CATEGORY_STYLE[g.category];
   const versus = versusCities(g.slug, relatedCities);
 
@@ -82,7 +84,11 @@ export default async function EnGuidePage({ params }: Props) {
     headline: g.title,
     description: g.metaDesc,
     datePublished: g.publishedAt,
-    dateModified: g.updatedAt,
+    dateModified: articleModifiedDate(g.publishedAt, g.updatedAt),
+    // The photo shown at the top of the guide when there is one, else the site card.
+    image: hero && heroCityName
+      ? cityPhotoJsonLd(hero.photo, heroCityName, EN_BASE)
+      : `${EN_BASE}/opengraph-image`,
     inLanguage: "en",
     url: `${EN_BASE}/guides/${g.slug}`,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${EN_BASE}/guides/${g.slug}` },
@@ -119,9 +125,9 @@ export default async function EnGuidePage({ params }: Props) {
     <main id="main-content" className="min-h-screen">
       <ReadingProgress />
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(articleJsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd)} />
 
       {/* Header — same treatment as the FR guide page: ambient wash tinted by the
           category, glass facts strip. The EN page was a bare column of text. */}

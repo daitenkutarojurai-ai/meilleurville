@@ -201,7 +201,7 @@ export default async function SecuritePage({ params }: Props) {
             </li>
           </ul>
           <p className="text-xs text-[var(--text-tertiary)] mt-4">
-            Ces quatre sous-scores sont des <strong>estimations</strong> à l&apos;échelle
+            Ces quatre sous-scores sont des <strong>estimations</strong>{" "}à l&apos;échelle
             communale, dérivées du score sécurité de la ville plus des ajustements de
             département et de tags : aucun fait enregistré, aucun taux pour 1 000 habitants
             n&apos;est ingéré ici. À l&apos;adresse, l&apos;expérience varie d&apos;ailleurs

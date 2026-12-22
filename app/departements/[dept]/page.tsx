@@ -14,8 +14,9 @@ import type { City } from "@/lib/types";
 
 import { deptToSlug, slugToDept, getAllDepartments } from "@/lib/dept-slug";
 import { hreflangLanguages } from "@/lib/i18n";
-import { clampMeta, fitTitle } from "@/lib/brand";
+import { clampMeta } from "@/lib/brand";
 import { departementPrefix, inDepartement } from "@/lib/place-prep";
+import { firstFitting, fr1, joinFr, tieSafeHead } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -33,13 +34,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dept = slugToDept(deptSlug);
   if (!dept) return {};
   const cities = CITIES_SEED.filter((c) => c.department === dept);
-  const topCity = [...cities].sort((a, b) => b.scores.global - a.scores.global)[0];
+  const byScore = [...cities].sort((a, b) => b.scores.global - a.scores.global);
+  const topCity = byScore[0];
+  const head = tieSafeHead(byScore, (c) => c.scores.global, 3);
+  const named = (head.length > 0 ? head : byScore.slice(0, 1)).map((c) => `${c.name} (${fr1(c.scores.global)}/10)`);
+  const where = inDepartement(dept);
   return {
     // Requêtes « où vivre en loire-atlantique » / « où fait-il bon vivre en … » (cibles.md § 6, pos. 33-37
     // le 2026-11-23) : le titre reprend la question. Les 5 DROM restent distincts de /regions/* (« Où vivre … ? · Qualité de vie »).
-    title: fitTitle(`Où vivre ${inDepartement(dept)} ? Meilleures villes 2027 · Classement & avis`),
+    title:
+      cities.length > 1
+        ? firstFitting([
+            `Où vivre ${where} ? Les ${cities.length} villes notées et classées (2027)`,
+            `Où vivre ${where} ? ${cities.length} villes classées (2027)`,
+            `Où vivre ${where} ? ${cities.length} villes classées`,
+            `Où vivre ${where} ? ${cities.length} villes`,
+          ])
+        : firstFitting([`Où vivre ${where} ? ${topCity?.name}, note et avis (2027)`, `Où vivre ${where} ? Notes et avis (2027)`, `Où vivre ${where} ?`]),
     description: clampMeta(
-      `Où fait-il bon vivre ${inDepartement(dept)} ? Nos ${cities.length} villes classées sur 8 critères, loyers et avis d'habitants. N° 1 : ${topCity?.name} (${topCity?.scores.global.toFixed(1).replace(".", ",")}/10).`,
+      cities.length > 1
+        ? firstFitting(
+            [
+              `Où fait-il bon vivre ${where} ? En tête : ${joinFr(named)}. Les ${cities.length} villes comparées : sécurité, loyers, transports, écoles.`,
+              `Où fait-il bon vivre ${where} ? En tête : ${joinFr(named)}. Sécurité, loyers, transports.`,
+              `En tête ${where} : ${joinFr(named)}. Sécurité, loyers, transports et écoles comparés.`,
+            ],
+            165,
+          )
+        : `Où fait-il bon vivre ${where} ? ${joinFr(named)} : sécurité, loyers, transports, écoles, points forts et points faibles.`,
+      165,
     ),
     alternates: { canonical: `/departements/${deptSlug}`, languages: hreflangLanguages(`/departements/${deptSlug}`) },
     openGraph: {
@@ -119,10 +142,11 @@ export default async function DeptPage({ params }: Props) {
   };
 
   const topCity = cities[0];
+  const head = tieSafeHead(cities, (c) => c.scores.global, 3);
   const bestCriteria = Object.entries(avgCriteria).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
   const criteriaLabels: Record<string, string> = {
-    nature: "la qualité de la nature",
-    cost: "l'accessibilité des prix",
+    nature: "la nature",
+    cost: "le coût de la vie",
     safety: "la sécurité",
     transport: "les transports",
     culture: "la vie culturelle",
@@ -182,7 +206,7 @@ export default async function DeptPage({ params }: Props) {
             "name": `Quelle est la meilleure ville du département ${deptName} ?`,
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": `D'après notre algorithme, la meilleure ville de ${deptName} est ${topCity.name} avec un score de ${topCity.scores.global}/10. Elle est reconnue pour ${topCity.characterTags.slice(0, 2).join(" et ")}.`,
+              "text": `D'après notre algorithme, la ville la mieux notée ${inDepartement(deptName)} est ${topCity.name} avec un score de ${fr1(topCity.scores.global)}/10. Elle est reconnue pour ${topCity.characterTags.slice(0, 2).join(" et ")}.`,
             },
           },
         ],
@@ -230,11 +254,15 @@ export default async function DeptPage({ params }: Props) {
             <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Données 2026</span>
           </div>
           <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-            Le département {deptName}, situé en {region}, se distingue particulièrement pour {bestCriteria.map((k) => criteriaLabels[k]).join(" et ")}
-            {topCity ? ` — la ville la mieux notée est ${topCity.name} avec ${topCity.scores.global.toFixed(1)}/10` : ""}.
-            {cities.length > 1
-              ? ` Les ${cities.length} villes analysées offrent un éventail de choix pour tous les profils.`
-              : " C'est la principale ville analysée dans ce département."}
+            {cities.length > 1 && head.length > 1
+              ? `${joinFr(head.map((c) => `${c.name} (${fr1(c.scores.global)}/10)`))} sont les villes les mieux notées ${inDepartement(deptName)}, sur ${cities.length} comparées.`
+              : cities.length > 1 && head.length === 0
+                ? `Plusieurs villes sont à égalité en tête ${inDepartement(deptName)}, à ${fr1(topCity.scores.global)}/10, sur ${cities.length} comparées.`
+                : cities.length > 1
+                  ? `${topCity.name} (${fr1(topCity.scores.global)}/10) est la ville la mieux notée ${inDepartement(deptName)}, sur ${cities.length} comparées.`
+                  : `${topCity.name} (${fr1(topCity.scores.global)}/10) est la seule ville que nous notons ${inDepartement(deptName)}.`}{" "}
+            {cities.length > 1 ? "En moyenne, leurs deux meilleurs critères sont " : "Ses deux meilleurs critères sont "}
+            {bestCriteria.map((k) => `${criteriaLabels[k]} (${fr1(avgCriteria[k as keyof typeof avgCriteria])}/10)`).join(" et ")}.
           </p>
         </div>
       </section>

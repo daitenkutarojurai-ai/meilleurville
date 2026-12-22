@@ -5,6 +5,10 @@ import { Footer } from "@/components/Footer";
 import { EmojiBadge } from "@/components/EmojiBadge";
 import { scoreHex } from "@/lib/utils";
 import { VillesSearch } from "@/components/VillesSearch";
+import { ResumeCities } from "@/components/ResumeCities";
+import { cityIndexHtml } from "@/lib/city-index-html";
+import { SEARCH_HUB_CITIES } from "@/lib/villes-search-data";
+import { PAIR_INDEX } from "@/lib/pair-index";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { CITIES_LIGHT, LEAN_META } from "@/lib/cities-light";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
@@ -74,10 +78,12 @@ export default function VillesPage() {
         </div>
       </section>
 
+      <ResumeCities pairs={PAIR_INDEX} />
+
       {/* Recherche + grille en bande ciel */}
       <section className="band band-sky">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
-          <VillesSearch cities={CITIES_LIGHT} leanMeta={LEAN_META} />
+          <VillesSearch cities={SEARCH_HUB_CITIES} leanMeta={LEAN_META} />
         </div>
       </section>
 
@@ -92,15 +98,10 @@ export default function VillesPage() {
               <span className="flex-1">Index A → Z des {CITIES_LIGHT.length} villes</span>
               <span aria-hidden className="text-lg leading-none transition-transform group-open:rotate-45">+</span>
             </summary>
-            <ul className="columns-2 gap-x-6 p-5 text-sm sm:columns-3 lg:columns-4 [&_a]:inline-block [&_a]:py-1.5 [&_a]:text-[var(--text-secondary)] [&_a:hover]:text-[var(--accent)]">
-              {[...CITIES_LIGHT]
-                .sort((a, b) => a.name.localeCompare(b.name, "fr"))
-                .map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/villes/${c.slug}`}>{c.name}</Link>
-                  </li>
-                ))}
-            </ul>
+            <ul
+              className="columns-2 gap-x-6 p-5 text-sm sm:columns-3 lg:columns-4 [&_a]:inline-block [&_a]:py-1.5 [&_a]:text-[var(--text-secondary)] [&_a:hover]:text-[var(--accent)]"
+              dangerouslySetInnerHTML={{ __html: cityIndexHtml("fr", false) }}
+            />
           </details>
         </div>
       </section>

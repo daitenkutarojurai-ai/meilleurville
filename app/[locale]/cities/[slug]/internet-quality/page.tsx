@@ -220,7 +220,7 @@ export default async function EnCityInternetQuality({ params }: Props) {
               <li className="flex items-start gap-2">
                 <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0" />
                 <span>
-                  <strong className="text-[var(--text-primary)]">Department</strong> —
+                  <strong className="text-[var(--text-primary)]">Department</strong>{" "}—
                   some rural departments (Creuse, Ariège, Lozère...) are classified as
                   &quot;low-density unprofitable zones&quot; by ARCEP and are covered by public
                   deployment plans currently under way.

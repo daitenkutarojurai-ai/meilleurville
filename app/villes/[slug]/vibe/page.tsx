@@ -252,7 +252,7 @@ export default async function CityVibePage({ params }: Props) {
 
         {/* Methodology note */}
         <div className="rounded-xl border border-dashed border-[var(--border)] p-4 text-xs text-[var(--text-tertiary)] leading-relaxed">
-          <strong className="text-[var(--text-secondary)]">Méthodologie.</strong> Le vibe est
+          <strong className="text-[var(--text-secondary)]">Méthodologie.</strong>{" "}Le vibe est
           calculé de façon déterministe depuis les scores statiques du seed — pas de signal
           réseaux sociaux ni d&apos;événementiel en direct. Le ton (Calme / Animé / Festif / Chargé
           / Ressourcant) découle des axes nature, culture, qualité de vie et sécurité. Le score

@@ -210,18 +210,18 @@ export default async function BruitPage({ params }: Props) {
         <div className="mt-3 rounded-2xl bg-white p-5 sm:p-6 shadow-[0_10px_28px_-18px_rgba(8,145,178,0.5)]">
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
-              <strong className="text-[var(--text-primary)]">Routier :</strong> identification
+              <strong className="text-[var(--text-primary)]">Routier :</strong>{" "}identification
               des communes traversées par un périphérique ou rocade saturée (&gt; 100 000
               véh/jour) + couloirs autoroutiers majeurs au département. Seuil OMS jour :
               Lden 53 dB(A).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Aérien :</strong> classement
+              <strong className="text-[var(--text-primary)]">Aérien :</strong>{" "}classement
               par zone PEB (A à D) autour des 10 plus grands aéroports français. Les zones
               A et B sont incompatibles avec l&apos;habitat neuf.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Ferroviaire :</strong> présence
+              <strong className="text-[var(--text-primary)]">Ferroviaire :</strong>{" "}présence
               d&apos;une LGV ou ligne classique &gt; 100 trains/jour dans le département.
               Bandeau Lden &gt; 65 dB(A) sur 100-200 m de part et d&apos;autre des voies.
             </li>

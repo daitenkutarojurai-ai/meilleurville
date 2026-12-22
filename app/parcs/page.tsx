@@ -234,7 +234,7 @@ export default function ParcsHubPage() {
             {PARKS_CITY_WITHOUT_PARKS_COUNT > 0 && (
               <>
                 {" "}
-                {PARKS_CITY_WITHOUT_PARKS_COUNT} communes n&apos;ont pour l&apos;instant aucun parc
+                {PARKS_CITY_WITHOUT_PARKS_COUNT}{" "}communes n&apos;ont pour l&apos;instant aucun parc
                 nommé référencé : une contribution sur OSM et elles apparaîtront à la prochaine mise
                 à jour de nos données.
               </>

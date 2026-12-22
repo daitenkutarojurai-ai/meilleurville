@@ -132,7 +132,7 @@ export default async function LouerOuAcheterPage({ params }: Props) {
               </p>
               {/* Légende du ratio — sinon le « 18 » est lu sans contexte. */}
               <div className="mt-3 rounded-xl bg-[var(--band-indigo)] p-3 text-[11px] text-[var(--text-secondary)] leading-relaxed">
-                <strong className="text-[var(--text-primary)]">Comment lire ce ratio :</strong> il indique combien d&apos;années de loyer
+                <strong className="text-[var(--text-primary)]">Comment lire ce ratio :</strong>{" "}il indique combien d&apos;années de loyer
                 il faudrait pour égaler le prix d&apos;achat. <strong>&lt; 15 ans : achat très favorable</strong>,
                 15-20 : équilibre standard, 20-25 : louer reste souvent plus malin,
                 <strong> &gt; 25 ans : marché tendu où l&apos;achat est rarement gagnant</strong>.

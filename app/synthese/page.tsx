@@ -345,19 +345,19 @@ export default function SyntheseHubPage() {
               démographie, services publics).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Score global</strong> :
+              <strong className="text-[var(--text-primary)]">Score global</strong>{" "}:
               moyenne arithmétique simple des 8 axes par ville. À l&apos;échelle
               dept/région, on calcule la moyenne sur les villes du seed appartenant
               au territoire, puis on moyenne les 8 axes.
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Cohérence ±</strong> :
+              <strong className="text-[var(--text-primary)]">Cohérence ±</strong>{" "}:
               écart-type entre les 8 axes — proxy de l&apos;uniformité du profil.
               Score global 7/10 avec cohérence ±0,5 (profil régulier) ≠ 7/10 avec
               cohérence ±2,5 (forces et tensions marquées).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Verdict comparatif</strong> :
+              <strong className="text-[var(--text-primary)]">Verdict comparatif</strong>{" "}:
               écart significatif fixé à ±0,3 pt par axe. Sous ce seuil, l&apos;axe est
               considéré équivalent.
             </li>

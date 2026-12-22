@@ -9,7 +9,7 @@ import { FavoriteButton } from "@/components/effects/FavoriteButton";
 import { tagLabelEn } from "@/lib/tag-labels-en";
 
 interface CityCardProps {
-  city: City;
+  city: Pick<City, "slug" | "name" | "region" | "population" | "characterTags" | "scores">;
   rank?: number;
   className?: string;
   locale?: "fr" | "en";

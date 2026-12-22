@@ -9,6 +9,7 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { ReportCTA } from "@/components/ReportCTA";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -481,7 +482,7 @@ export default async function CityRedFlagsPage({ params }: Props) {
                     <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-3">
                       {f.summary}
                     </p>
-                    <a
+                    <ExternalAnchor
                       href={f.source.url}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
@@ -489,7 +490,7 @@ export default async function CityRedFlagsPage({ params }: Props) {
                     >
                       Source : {f.source.name}{" "}
                       <span aria-hidden>↗</span>
-                    </a>
+                    </ExternalAnchor>
                   </div>
                 </article>
               );

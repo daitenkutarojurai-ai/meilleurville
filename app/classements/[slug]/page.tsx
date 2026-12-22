@@ -16,6 +16,7 @@ import { GUIDES } from "@/data/guides";
 import { scoreColor } from "@/lib/utils";
 import { clampMeta } from "@/lib/brand";
 import { RankingVerdict } from "@/components/RankingVerdict";
+import { joinFr, tieSafeHead } from "@/lib/serp-lead";
 
 // Titres de résultat Google quand le H1 (`headline`) dépasse ~60 caractères.
 // Description de résultat propre à un classement dont le texte éditorial ouvre mal un extrait
@@ -27,10 +28,18 @@ const SERP_DESC: Record<string, string> = {
 const SERP_TITLE: Record<string, string> = {
   ecologie: "Villes les plus écologiques de France : nature, air, vélo",
   // 2026-11-23 : titres alignés sur les requêtes (docs/seo/cibles.md § 4 et § 7).
-  budget: "Villes les moins chères de France où bien vivre (2027)",
+  budget: "Villes les moins chères où bien vivre : top 2027 et loyers",
   gastronomie: "Villes de France où l'on mange le mieux : classement 2027",
   "bord-de-mer": "Meilleures villes en bord de mer où vivre : classement 2027",
 };
+/** Classement « moins chères » : les premières villes (ex æquo jamais coupés) avec leur loyer T2. */
+function budgetLead(): { name: string; slug: string; rent: number }[] {
+  const ranked = getRankedCities("budget");
+  return tieSafeHead(ranked, (r) => Number(r.score.toFixed(1)), 5).flatMap((r) => {
+    const rent = HOUSING[r.city.slug]?.avgRentT2;
+    return rent ? [{ name: r.city.name, slug: r.city.slug, rent }] : [];
+  });
+}
 import { hreflangLanguages } from "@/lib/i18n";
 import { RankingTableTail, type RankingTailRow } from "./RankingTableTail";
 
@@ -51,7 +60,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = RANKING_META[slug as RankingSlug];
   // meta.description doubles as the on-page intro, so it runs 250–515 chars —
   // fine as body copy, three times what a SERP renders. Clamp the tag only.
-  const metaDesc = clampMeta(SERP_DESC[slug] ?? meta.description);
+  const metaDesc =
+    slug === "budget"
+      ? clampMeta(`Loyer d'un T2 : ${joinFr(budgetLead().map((c) => `${c.rent} € à ${c.name}`))}. Prix bas et qualité de vie croisés.`, 165)
+      : clampMeta(SERP_DESC[slug] ?? meta.description);
   return {
     // `headline` est aussi le H1 : un titre de résultat plus court se déclare ici.
     title: SERP_TITLE[slug] ?? meta.headline,
@@ -123,8 +135,11 @@ export default async function RankingPage({ params }: Props) {
       "vivre-ile-de-france-alternatives-pas-cheres-2025",
     ],
     investissement: ["vivre-en-zrr-aides-fiscales-zones-rurales-france-2026"],
+    climat: ["soleil-france-guide"],
+    ecologie: ["meilleures-villes-qualite-air-nature-france-2025"],
+    retraite: ["villes-les-plus-agees-de-france-part-des-75-ans-et-plus-2026"],
     "bord-de-mer": ["meilleures-villes-bord-de-mer-france-2025"],
-    soleil: ["vivre-en-var-guide-2026", "meilleures-villes-bord-de-mer-france-2025"],
+    soleil: ["soleil-france-guide", "vivre-en-var-guide-2026", "meilleures-villes-bord-de-mer-france-2025"],
     famille: ["villes-france-ecoles-alternatives-montessori-2026"],
     "jeunes-actifs": [
       "grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux",
@@ -249,7 +264,9 @@ export default async function RankingPage({ params }: Props) {
             <span className="font-display gradient-text-anim italic">{meta.headline}</span>
           </h1>
           <p className="max-w-2xl mx-auto text-[var(--text-secondary)] text-lg">
-            {meta.description}
+            {slug === "budget"
+              ? `Un T2 se loue ${joinFr(budgetLead().map((c) => `${c.rent} € à ${c.name}`))} : ce sont les villes en tête quand on croise prix bas, qualité de vie et sécurité.`
+              : meta.description}
           </p>
           <RankingVerdict top={ranked.slice(0, 3)} total={ranked.length} />
         </div>

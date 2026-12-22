@@ -1,6 +1,7 @@
 import { MapPin, ExternalLink } from "lucide-react";
 import type { GuidePoi } from "@/lib/guide-pois";
 import { mapsUrl } from "@/lib/guide-pois";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 /**
  * The landmark a guide section is about: photo, name, and the two links a reader
@@ -37,7 +38,7 @@ export function GuidePoiCard({ poi, cityName }: { poi: GuidePoi; cityName: strin
         </a>
 
         {poi.wiki && (
-          <a
+          <ExternalAnchor
             href={poi.wiki}
             target="_blank"
             rel="noopener nofollow"
@@ -45,30 +46,30 @@ export function GuidePoiCard({ poi, cityName }: { poi: GuidePoi; cityName: strin
           >
             Wikipédia
             <ExternalLink className="h-3 w-3" aria-hidden />
-          </a>
+          </ExternalAnchor>
         )}
 
         <span className="ml-auto text-[10px] text-[var(--text-tertiary)]">
           Photo :{" "}
           {poi.authorUrl ? (
-            <a href={poi.authorUrl} target="_blank" rel="noopener nofollow" className="hover:underline">
+            <ExternalAnchor href={poi.authorUrl} target="_blank" rel="noopener nofollow" className="hover:underline">
               {poi.author ?? "auteur inconnu"}
-            </a>
+            </ExternalAnchor>
           ) : (
             poi.author ?? "auteur inconnu"
           )}{" "}
           ·{" "}
           {poi.licenseUrl ? (
-            <a href={poi.licenseUrl} target="_blank" rel="noopener nofollow license" className="hover:underline">
+            <ExternalAnchor href={poi.licenseUrl} target="_blank" rel="noopener nofollow license" className="hover:underline">
               {poi.license}
-            </a>
+            </ExternalAnchor>
           ) : (
             poi.license
           )}{" "}
           ·{" "}
-          <a href={poi.commonsUrl} target="_blank" rel="noopener nofollow" className="hover:underline">
+          <ExternalAnchor href={poi.commonsUrl} target="_blank" rel="noopener nofollow" className="hover:underline">
             Commons
-          </a>
+          </ExternalAnchor>
         </span>
       </figcaption>
     </figure>

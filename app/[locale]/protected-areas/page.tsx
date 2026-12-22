@@ -422,7 +422,7 @@ export default function EnProtectedAreasPage() {
               </strong>{" "}
               The disc is rasterised without telling water from ground. For a coastal commune
               the water therefore sits in the denominator as though it were ground that could
-              have been designated — and the <em>marine</em> sites covering it sit in the
+              have been designated — and the <em>marine</em>{" "}sites covering it sit in the
               numerator like any other designation. In metropolitan France those are Natura 2000
               sites: the largest one at Les Sables
               d&apos;Olonne is the &laquo;&nbsp;Secteur Marin de l&apos;Île d&apos;Yeu
@@ -441,7 +441,7 @@ export default function EnProtectedAreasPage() {
               to the one layer where it changes nothing.
             </p>
             <p>
-              <strong>Protected does not mean accessible.</strong> A designation says what cannot
+              <strong>Protected does not mean accessible.</strong>{" "}A designation says what cannot
               be done on the land, not what you can go and see: many Natura 2000 sites cover
               farmland or private property with no footpath. For parks you can actually walk in,
               each city&apos;s biodiversity page also lists mapped green space.

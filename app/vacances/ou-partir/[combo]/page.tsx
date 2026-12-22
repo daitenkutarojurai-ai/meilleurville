@@ -504,7 +504,7 @@ export default async function MoisProfilPage({ params }: Props) {
             href={`/vacances/profil/${slug}`}
             className="rounded-full border border-[var(--accent)]/40 px-3 py-1 text-xs font-medium text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors"
           >
-            Profil {def.label.toLowerCase()} toute l&apos;année
+            Profil {def.label.toLowerCase()}{" "}toute l&apos;année
           </Link>
         </div>
       </section>

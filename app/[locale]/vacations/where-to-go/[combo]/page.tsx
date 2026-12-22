@@ -519,7 +519,7 @@ export default async function WhereToGoPage({ params }: Props) {
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
             Composite score = seasonal fit (~45%) + traveller profile (~25%) + the town&apos;s
             overall quality (~30%). The{" "}
-            <strong>{profileLabel.toLowerCase()}</strong> profile recombines the site&apos;s
+            <strong>{profileLabel.toLowerCase()}</strong>{" "}profile recombines the site&apos;s
             scores differently ({PROFILE_PIVOT[slug]}). Monthly climate comes from
             Météo-France 1991-2020 normals at the nearest weather station, filled in by
             interpolation where a station doesn&apos;t publish the variable; crowd levels are
@@ -527,7 +527,7 @@ export default async function WhereToGoPage({ params }: Props) {
             filter ≥ 8,000, the same one the profile ranking uses — that is what makes the
             two comparable.
             <br /><br />
-            <strong>Read it the right way round:</strong> the season weighs more than the
+            <strong>Read it the right way round:</strong>{" "}the season weighs more than the
             profile in the composite. This page answers &ldquo;among what holds up in{" "}
             {label}, what suits this profile best&rdquo;, not &ldquo;what is the best
             destination for this profile&rdquo;. For that second question, the{" "}

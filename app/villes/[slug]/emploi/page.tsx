@@ -146,14 +146,14 @@ export default async function EmploiPage({ params }: Props) {
             (résilience) et salaires. Trois sont <strong>mesurées</strong> pour {city.name}{" "}
             par l&apos;Insee : le chômage des habitants au recensement, l&apos;évolution des
             emplois situés dans la commune et le salaire moyen de ces emplois dans le
-            secteur privé. Le mix sectoriel reste <strong>estimé</strong> d&apos;après le
+            secteur privé. Le mix sectoriel reste <strong>estimé</strong>{" "}d&apos;après le
             département et le profil de la ville.
           </p>
         ) : (
         <p className="mt-3 text-base text-[var(--text-secondary)]">
           Synthèse pédagogique des quatre dimensions clés du marché du travail local :
           chômage, dynamisme entrepreneurial, mix sectoriel (résilience), salaire net
-          médian. Les quatre niveaux sont <strong>estimés</strong> à partir du département,
+          médian. Les quatre niveaux sont <strong>estimés</strong>{" "}à partir du département,
           de la taille de la commune et de ses tags d&apos;activité — ils rangent le
           département dans des paliers calés sur les ordres de grandeur du chômage
           trimestriel INSEE, des flux SIRENE, des séries DARES et des salaires DADS,{" "}
@@ -345,7 +345,7 @@ export default async function EmploiPage({ params }: Props) {
           </p>
           {border && (
             <p className="text-[var(--text-secondary)]">
-              Ce bassin s&apos;arrête à la frontière, et {city.name} en est proche : de tous
+              Ce bassin s&apos;arrête à la frontière, et {city.name}{" "}en est proche : de tous
               les pôles d&apos;emploi transfrontaliers suivis par le site, le plus proche
               d&apos;ici est {border.hub} ({border.country}). Quand on est payé de
               l&apos;autre côté, ni le salaire ni la caisse maladie ne dépendent plus du

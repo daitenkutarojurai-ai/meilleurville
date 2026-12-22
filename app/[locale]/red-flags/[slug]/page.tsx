@@ -11,6 +11,7 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { ORIGIN_BY_LOCALE } from "@/lib/i18n";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { ReportCTA } from "@/components/ReportCTA";
+import { ExternalAnchor } from "@/components/ExternalAnchor";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -463,7 +464,7 @@ export default async function EnCityRedFlagsPage({ params }: Props) {
                     <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-3">
                       {f.summary}
                     </p>
-                    <a
+                    <ExternalAnchor
                       href={f.source.url}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
@@ -471,7 +472,7 @@ export default async function EnCityRedFlagsPage({ params }: Props) {
                     >
                       Source: {f.source.name}{" "}
                       <span aria-hidden>↗</span>
-                    </a>
+                    </ExternalAnchor>
                   </div>
                 </article>
               );

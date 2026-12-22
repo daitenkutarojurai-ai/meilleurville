@@ -220,15 +220,15 @@ export default async function SynthesePage({ params }: Props) {
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-3">
             La synthèse agrège les 8 composites des clusters data du site.
             <strong className="text-[var(--text-primary)]"> Convention unifiée :</strong> tous
-            les axes sont normalisés vers <strong>10 = excellent</strong> pour permettre
+            les axes sont normalisés vers <strong>10 = excellent</strong>{" "}pour permettre
             comparaison directe et calcul moyenne arithmétique. Les clusters d&apos;origine
             « 10 = pire » (env, santé, emploi, sécurité, démo, services) sont inversés via
             <code className="px-1 mx-1 rounded bg-[var(--bg-elevated)] text-xs">10 − composite</code>.
             Vélo (F57) et Cadre de vie (F52) sont déjà orientés positif.
           </p>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-3">
-            <strong className="text-[var(--text-primary)]">Cohérence :</strong> l&apos;écart-type
-            entre les 8 axes mesure si le profil est uniforme ({s.spread} ≤ 1,2 = cohérent)
+            <strong className="text-[var(--text-primary)]">Cohérence :</strong>{" "}l&apos;écart-type
+            entre les 8 axes mesure si le profil est uniforme ({s.spread}{" "}≤ 1,2 = cohérent)
             ou contrasté (≥ 2 = forces et tensions très marquées). Une ville moyenne
             partout est différente d&apos;une ville excellente sur 4 dimensions et tendue
             sur 4 autres — la moyenne ne dit pas tout.

@@ -131,7 +131,7 @@ export default async function MacroRegionEnvironmentPage({ params }: Props) {
         </div>
         <p className="mt-3 text-base text-[var(--text-secondary)] max-w-3xl">
           Classement environnemental composite restreint aux {cities.length} villes de la
-          macro-région {macro.label} référencées de plus de 10 000 habitants. Index agrégeant
+          macro-région {macro.label}{" "}référencées de plus de 10 000 habitants. Index agrégeant
           qualité de l&apos;air, bruit, stress hydrique et risques naturels.
         </p>
 

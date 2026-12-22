@@ -98,7 +98,7 @@ export default function BestValueCitiesPage() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 py-6 space-y-6">
         <Card>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-            <strong className="text-[var(--text-primary)]">How to read this:</strong> the
+            <strong className="text-[var(--text-primary)]">How to read this:</strong>{" "}the
             value score is the city&apos;s overall quality-of-life rating (0–10) divided
             by its median buy price per m². Cities like Limoges, Saint-Étienne, and Le
             Mans consistently rank here — not because they&apos;re glamorous, but because

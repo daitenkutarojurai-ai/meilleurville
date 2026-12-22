@@ -506,7 +506,7 @@ export default async function BiodiversitePage({ params }: Props) {
                 {speciesPhraseCap} espèces ont été recensées dans un rayon de{" "}
                 {raw.radiusKm} km depuis {raw.yearFrom}, sur{" "}
                 {raw.occurrences.toLocaleString("fr-FR")} observations déposées par{" "}
-                {observersPhrase} naturalistes. Le score ci-dessous ramène
+                {observersPhrase}{" "}naturalistes. Le score ci-dessous ramène
                 cette richesse à effort d&apos;observation égal — sans quoi on classerait les villes
                 par nombre de naturalistes, pas par nature.
               </>
@@ -516,7 +516,7 @@ export default async function BiodiversitePage({ params }: Props) {
                 {raw.radiusKm} km depuis {raw.yearFrom}, sur{" "}
                 {raw.occurrences.toLocaleString("fr-FR")} observations déposées par{" "}
                 {observersPhrase} naturalistes. Ces chiffres sont ce qui a été{" "}
-                <strong>observé et saisi</strong> ici. Nous n&apos;en tirons plus de note sur 10 :
+                <strong>observé et saisi</strong>{" "}ici. Nous n&apos;en tirons plus de note sur 10 :
                 le classement que nous en faisions mesurait le type de programme de saisie qui
                 opère autour de la ville, pas ce qui y vit. Le détail est en bas de page.
               </>
@@ -531,7 +531,7 @@ export default async function BiodiversitePage({ params }: Props) {
               <>
                 {raw.occurrences.toLocaleString("fr-FR")} observations ont été déposées ici par{" "}
                 {observersPhrase} naturalistes — largement de quoi mesurer. Ce
-                qui manque vient de <strong>notre</strong> côté : la liste d&apos;espèces renvoyée
+                qui manque vient de <strong>notre</strong>{" "}côté : la liste d&apos;espèces renvoyée
                 par GBIF a été coupée avant la fin, si bien que la richesse n&apos;est
                 qu&apos;encadrée. Nous préférons ne pas classer la ville sur un intervalle aussi
                 large. Les effectifs bruts sont affichés plus bas, chacun avec son plafond quand
@@ -540,7 +540,7 @@ export default async function BiodiversitePage({ params }: Props) {
             ) : (
               <>
                 Trop peu d&apos;observations naturalistes ont été déposées ici pour publier un score
-                de richesse. Ce n&apos;est <strong>pas</strong> un constat de pauvreté écologique :
+                de richesse. Ce n&apos;est <strong>pas</strong>{" "}un constat de pauvreté écologique :
                 c&apos;est un constat sur la donnée. Ce qui est mesuré est affiché tel quel, plus bas.
               </>
             )}
@@ -573,7 +573,7 @@ export default async function BiodiversitePage({ params }: Props) {
                     {raw.rarefiedExact ? "" : "au moins "}
                     {richness.value.toLocaleString("fr-FR")} espèces
                   </strong>{" "}
-                  ici dans un échantillon de {raw.rarefiedN} observations tirées au hasard —
+                  ici dans un échantillon de {raw.rarefiedN}{" "}observations tirées au hasard —
                   c&apos;est ce nombre-là, identique pour toutes les villes, qui est comparable.
                   {!raw.rarefiedExact && (
                     <>
@@ -623,7 +623,7 @@ export default async function BiodiversitePage({ params }: Props) {
                 <p>
                   Le résultat se voyait à l&apos;écran : la Guadeloupe et la Guyane, de loin les
                   territoires français les plus riches en espèces, sortaient derniers, et le
-                  département expliquait à lui seul <strong>56 %</strong> de la note. Nous
+                  département expliquait à lui seul <strong>56 %</strong>{" "}de la note. Nous
                   préférons afficher les effectifs bruts, qui sont exacts, et ne rien en conclure,
                   plutôt que de garder un classement faux parce qu&apos;il était joli. Réparer
                   demande de repasser par GBIF en pondérant par jeu de données — c&apos;est du
@@ -641,9 +641,9 @@ export default async function BiodiversitePage({ params }: Props) {
                 <strong>{raw.occurrences.toLocaleString("fr-FR")} observations</strong> par{" "}
                 <strong>{observersPhrase}</strong> naturalistes, et{" "}
                 <strong>{raw.rarefied?.toLocaleString("fr-FR")} espèces</strong> attendues pour{" "}
-                {raw.rarefiedN} observations. Mais notre note sur 10 est un rang : elle dit « mieux
+                {raw.rarefiedN}{" "}observations. Mais notre note sur 10 est un rang : elle dit « mieux
                 que N&nbsp;% des autres villes », et seules{" "}
-                {BIODIVERSITY_MEASURABLE_COUNT} villes sont relevées à ce jour. En publier une
+                {BIODIVERSITY_MEASURABLE_COUNT}{" "}villes sont relevées à ce jour. En publier une
                 maintenant reviendrait à noter une ville d&apos;après l&apos;avancement de notre
                 crawl. Les chiffres ci-dessous, eux, sont vrais dès aujourd&apos;hui.
               </p>
@@ -674,10 +674,10 @@ export default async function BiodiversitePage({ params }: Props) {
                 Effort d&apos;observation insuffisant — aucun score publié
               </div>
               <p className="text-sm text-amber-900/80 leading-relaxed">
-                Il faut au moins {MIN_OCCURRENCES} observations et {MIN_OBSERVERS} observateurs
+                Il faut au moins {MIN_OCCURRENCES} observations et {MIN_OBSERVERS}{" "}observateurs
                 distincts pour qu&apos;un chiffre de richesse veuille dire quelque chose. Ici :{" "}
                 <strong>{raw.occurrences.toLocaleString("fr-FR")} observations</strong> déposées par{" "}
-                <strong>{observersPhrase}</strong> personnes. En dessous, le nombre d&apos;espèces
+                <strong>{observersPhrase}</strong>{" "}personnes. En dessous, le nombre d&apos;espèces
                 mesure surtout combien de naturalistes sont passés, et ce que ces personnes-là
                 regardent. Nous préférons le dire plutôt que de combler avec une moyenne
                 départementale.
@@ -855,15 +855,15 @@ export default async function BiodiversitePage({ params }: Props) {
             )}
             {measuredAreas.areas.some((a) => areaWithinDisc(a).belowGrid) && (
               <p className="text-[11px] text-[var(--text-tertiary)] mt-2">
-                « moins de {nb(PROTECTION_GRID_CELL_HA)} ha » n&apos;est pas zéro. Le découpage se
+                « moins de {nb(PROTECTION_GRID_CELL_HA)}{" "}ha » n&apos;est pas zéro. Le découpage se
                 fait sur une grille de {PROTECTION_GRID_STEP_M} m, donc une cellule pèse{" "}
-                {nb(PROTECTION_GRID_CELL_HA)} ha et rien de plus fin ne se mesure : sous ce
+                {nb(PROTECTION_GRID_CELL_HA)}{" "}ha et rien de plus fin ne se mesure : sous ce
                 plancher, le calcul rend 0 et le périmètre semblerait vide alors qu&apos;il est
                 bien là. Deux situations très différentes tombent dans ce cas, et c&apos;est la
                 distance ci-dessus qui les sépare — un site réellement minuscule (un gîte à
                 chiroptères dans une église, une carrière), ou le bord d&apos;un très grand site
                 que le disque effleure. Sur les {nb(PROTECTION_AREA_BELOW_GRID_COUNT)} périmètres
-                concernés dans le corpus, {nb(PROTECTION_AREA_BELOW_GRID_CLIPPED)} pèsent plus de
+                concernés dans le corpus, {nb(PROTECTION_AREA_BELOW_GRID_CLIPPED)}{" "}pèsent plus de
                 100 ha dans le disque d&apos;une autre ville : ce sont des grands sites rognés par
                 le bord, pas des confettis. Aucun n&apos;ajoute quoi que ce soit à la couverture
                 affichée plus haut.
@@ -872,7 +872,7 @@ export default async function BiodiversitePage({ params }: Props) {
             {protectionBelowGridOnly(slug) && (
               <p className="text-[11px] text-[var(--text-tertiary)] mt-2">
                 D&apos;où la contradiction apparente de cette page : la couverture annoncée plus
-                haut est de <strong>0 %</strong> alors que cette liste n&apos;est pas vide. Les
+                haut est de <strong>0 %</strong>{" "}alors que cette liste n&apos;est pas vide. Les
                 deux chiffres sortent de la même grille et sont exacts — aucun des périmètres
                 recensés ici ne couvre une cellule entière.{" "}
                 {nb(PROTECTION_ZERO_COVERAGE_WITH_AREAS)} villes du corpus sont dans ce cas.
@@ -880,7 +880,7 @@ export default async function BiodiversitePage({ params }: Props) {
             )}
             {measuredAreas.areas.some(isBufferPerimeter) && (
               <p className="text-[11px] text-[var(--text-tertiary)] mt-2">
-                Un <strong>périmètre de protection</strong> n&apos;est pas la réserve : c&apos;est
+                Un <strong>périmètre de protection</strong>{" "}n&apos;est pas la réserve : c&apos;est
                 la zone tampon instituée autour d&apos;elle pour que les activités voisines ne lui
                 nuisent pas. La source publie les deux dans la même couche, donc la couverture
                 ci-dessus les compte au même niveau — le plus fort du barème. Là où le tampon est
@@ -892,15 +892,15 @@ export default async function BiodiversitePage({ params }: Props) {
                 {seaKm < 0.5
                   ? "La mer ouverte borde le centre-ville"
                   : `La mer ouverte est à ${nb(seaKm)} km du centre`}{" "}
-                : une part du disque de {measuredAreas.radiusKm} km est donc de l&apos;
+                : une part du disque de {measuredAreas.radiusKm}{" "}km est donc de l&apos;
                 <strong>eau</strong>. Le calcul ne distingue pas l&apos;eau du sol. Elle compte au
                 dénominateur comme du sol qui aurait pu être protégé, et un périmètre marin qui la
                 couvre compte au numérateur comme n&apos;importe quel zonage. Le pourcentage
-                ci-dessus n&apos;est donc pas la part du <em>sol</em> sous protection,
+                ci-dessus n&apos;est donc pas la part du <em>sol</em>{" "}sous protection,
                 et il ne se compare pas à celui d&apos;une ville de l&apos;intérieur : médiane{" "}
                 {nb(PROTECTION_SEA_MEDIAN)} % sur les {nb(PROTECTION_SEA_COUNT)} villes dont le
                 disque touche la mer, {nb(PROTECTION_INLAND_MEDIAN)} % sur les{" "}
-                {nb(PROTECTION_RANKED_COUNT - PROTECTION_SEA_COUNT)} autres. Nous ne savons pas
+                {nb(PROTECTION_RANKED_COUNT - PROTECTION_SEA_COUNT)}{" "}autres. Nous ne savons pas
                 partager l&apos;écart : un littoral est aussi réellement plus protégé qu&apos;un
                 intérieur de terres, et séparer les deux demanderait un masque terre/mer que notre
                 source n&apos;a pas.
@@ -1036,7 +1036,7 @@ export default async function BiodiversitePage({ params }: Props) {
                   maximumFractionDigits: 1,
                 })}{" "}
                 %) ne sont identifiées qu&apos;à un rang supérieur, et GBIF les range dans un
-                casier de rang espèce nommé « {unidentified.names.join(" », « ")} ». Ce
+                casier de rang espèce nommé « {unidentified.names.join(" », « ")}{" "}». Ce
                 n&apos;est pas un organisme, donc il ne figure pas dans la liste ci-dessus — mais
                 c&apos;est une mesure de l&apos;enquête, et l&apos;effectif d&apos;espèces
                 distinctes plus bas le compte comme une espèce.
@@ -1057,7 +1057,7 @@ export default async function BiodiversitePage({ params }: Props) {
               </div>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 Classées vulnérable, en danger ou en danger critique sur la liste rouge{" "}
-                <strong>mondiale</strong> de l&apos;UICN. Attention à la lecture : c&apos;est le
+                <strong>mondiale</strong>{" "}de l&apos;UICN. Attention à la lecture : c&apos;est le
                 statut mondial de l&apos;espèce, pas la liste rouge nationale française — une espèce
                 commune ici peut être menacée ailleurs, et l&apos;inverse. Les statuts nationaux
                 demanderaient la liste rouge du MNHN, dont la publication n&apos;est pas revenue
@@ -1116,15 +1116,15 @@ export default async function BiodiversitePage({ params }: Props) {
                   cherchez dix fois plus longtemps, vous trouverez plus d&apos;espèces.
                 </p>
                 <p>
-                  <strong className="text-[var(--text-primary)]">La correction.</strong> On calcule
+                  <strong className="text-[var(--text-primary)]">La correction.</strong>{" "}On calcule
                   le nombre d&apos;espèces attendu dans un échantillon de {raw.rarefiedN}{" "}
                   observations tirées au hasard (raréfaction de Hurlbert, 1971). Toutes les villes
                   sont donc comparées au même effort. En dessous de {MIN_OCCURRENCES} observations
-                  ou {MIN_OBSERVERS} observateurs, on ne publie pas de score : on ne
+                  ou {MIN_OBSERVERS}{" "}observateurs, on ne publie pas de score : on ne
                   sous-échantillonne pas plus que ce qu&apos;on a.
                 </p>
                 <p>
-                  <strong className="text-[var(--text-primary)]">La limite du calcul.</strong> La
+                  <strong className="text-[var(--text-primary)]">La limite du calcul.</strong>{" "}La
                   raréfaction a besoin de la liste complète des espèces et de leurs effectifs. Quand
                   cette liste dépasse ce que la collecte ramène en une passe — le cas des villes les
                   mieux relevées — le chiffre exact n&apos;est pas connaissable&nbsp;; on
@@ -1136,9 +1136,9 @@ export default async function BiodiversitePage({ params }: Props) {
                   <strong className="text-[var(--text-primary)]">
                     À quoi la ville est comparée.
                   </strong>{" "}
-                  La collecte couvre désormais les {CITIES_SEED.length} villes du site : la
+                  La collecte couvre désormais les {CITIES_SEED.length}{" "}villes du site : la
                   population de comparaison n&apos;est plus un chantier en cours. Le rang se lit
-                  parmi les {BIODIVERSITY_MEASURABLE_COUNT} d&apos;entre elles assez relevées pour
+                  parmi les {BIODIVERSITY_MEASURABLE_COUNT}{" "}d&apos;entre elles assez relevées pour
                   être comparées&nbsp;; les autres sont écartées par les seuils d&apos;effort et de
                   précision énoncés plus haut, pas par un trou dans notre crawl. Cela se lit donc
                   « mieux que N&nbsp;% des villes françaises que nous savons mesurer », pas « mieux
@@ -1152,7 +1152,7 @@ export default async function BiodiversitePage({ params }: Props) {
                   <strong className="text-[var(--text-primary)]">
                     Ce que ces chiffres disent, et ce qu&apos;ils ne disent pas.
                   </strong>{" "}
-                  Les effectifs ci-dessus sont ceux {deVilleStr(city.name)} : espèces, observations,
+                  Les effectifs ci-dessus sont ceux {deVilleStr(city.name)}{" "}: espèces, observations,
                   observateurs, groupes représentés. Ils ne se comparent pas d&apos;une ville à
                   l&apos;autre. Le nombre brut d&apos;observations mesure d&apos;abord combien de
                   naturalistes saisissent des données ici, et le nombre d&apos;espèces hérite du
@@ -1186,7 +1186,7 @@ export default async function BiodiversitePage({ params }: Props) {
                   {protection ? (
                     <>
                       C&apos;est donc la mesure à lire ici : elle est relevée sur les{" "}
-                      {CITIES_SEED.length} villes du site, à partir des mêmes tracés pour toutes,
+                      {CITIES_SEED.length}{" "}villes du site, à partir des mêmes tracés pour toutes,
                       et c&apos;est la composante qui pèserait le plus lourd dans l&apos;agrégat le
                       jour où les deux autres redeviendraient comparables.
                     </>
@@ -1211,7 +1211,7 @@ export default async function BiodiversitePage({ params }: Props) {
               <strong className="text-[var(--text-primary)]">Le périmètre.</strong> Cercle de{" "}
               {raw.radiusKm} km autour du centre-ville, observations géolocalisées depuis{" "}
               {raw.yearFrom}, enregistrements sous licence libre uniquement (CC0 et CC BY). Un
-              rayon de {raw.radiusKm} km déborde volontairement la commune : la nature ne
+              rayon de {raw.radiusKm}{" "}km déborde volontairement la commune : la nature ne
               s&apos;arrête pas aux limites administratives.
             </p>
           </div>
@@ -1222,7 +1222,7 @@ export default async function BiodiversitePage({ params }: Props) {
       <section className="relative pb-8">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-4 text-xs text-[var(--text-tertiary)] leading-relaxed">
-            <strong className="text-[var(--text-secondary)]">Sources :</strong> données
+            <strong className="text-[var(--text-secondary)]">Sources :</strong>{" "}données
             d&apos;occurrence{" "}
             <a href={GBIF_URL} target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">
               {GBIF_CREDIT}
@@ -1240,7 +1240,7 @@ export default async function BiodiversitePage({ params }: Props) {
                   {PROTECTED_AREAS_CREDIT}
                 </a>
                 , périmètres du {measuredAreas.crawledAt}, croisés sur une grille de{" "}
-                {measuredAreas.gridStepM} m. Seules les protections
+                {measuredAreas.gridStepM}{" "}m. Seules les protections
                 réglementaires sont comptées — réserves naturelles, parcs nationaux et
                 régionaux, arrêtés de protection, Natura 2000. Une ZNIEFF est un
                 inventaire sans portée juridique : elle n&apos;entre pas dans le calcul.{" "}

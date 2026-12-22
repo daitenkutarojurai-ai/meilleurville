@@ -2,6 +2,7 @@
 import { useState, useMemo } from "react";
 import { Calculator, ArrowRight, TrendingDown, TrendingUp, AlertCircle } from "lucide-react";
 import type { HomeCity } from "@/lib/home-data";
+import { unpackCities, type PackedCities } from "@/lib/home-cities-codec";
 import { cn } from "@/lib/utils";
 import Link from "@/components/AppLink";
 
@@ -46,7 +47,7 @@ function foodIndex(costScore: number): number {
 // seed + housing here would ship them in the homepage client bundle.
 // Shares the homepage's single HomeCity array (flight dedup) — cities without
 // rent data are filtered out below.
-export function CostCalculator({ locale = "fr", cities: source }: { locale?: "fr" | "en"; cities: HomeCity[] }) {
+export function CostCalculator({ locale = "fr", cities: packed }: { locale?: "fr" | "en"; cities: PackedCities }) {
   const L = (fr: string, en: string) => (locale === "en" ? en : fr);
   const PRIORITIES = locale === "en" ? PRIORITIES_EN : PRIORITIES_FR;
   const [parisRent, setParisRent] = useState(1400);
@@ -57,7 +58,7 @@ export function CostCalculator({ locale = "fr", cities: source }: { locale?: "fr
   const rentBudget = Math.round(Math.max(parisRent, salary * RENT_BUDGET_RATIO));
 
   const cities = useMemo(() => {
-    return source
+    return unpackCities(packed)
       .filter((c): c is HomeCity & { avgRentT2: number } => c.avgRentT2 != null)
       .map((c) => {
         const rentSavings = parisRent - c.avgRentT2;
@@ -90,7 +91,7 @@ export function CostCalculator({ locale = "fr", cities: source }: { locale?: "fr
       })
       .sort((a, b) => b.rank - a.rank)
       .slice(0, 8);
-  }, [parisRent, salary, rentBudget, priority, source]);
+  }, [parisRent, salary, rentBudget, priority, packed]);
 
   const overBudgetCount = cities.filter((c) => !c.affordable).length;
 

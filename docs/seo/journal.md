@@ -1,4 +1,9 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-22 · session manuelle (propriétaire + Claude) · audit SEO + fidélisation
+  - Titres/descriptions/chapôs refaits (ne pas y revenir avant le 2027-01-19) : 14 guides, /classements, budget, /depuis, /depuis-paris, /departements, /leaderboard, /vivre-avec, /statistiques. 404 et données structurées corrigées ; accueil, /avis et /villes allégés.
+  - Fidélisation : « Reprendre où vous en étiez », « Suivre » sans compte, suite proposée après un duel, offre e-mail. Awin : HomeServe actif, Tiqets, Camping and Co et Viator en attente.
+  - Bug corrigé (197 endroits, 81 fichiers) : espace perdue après {variable} ou une balise quand le texte JSX tient sur plusieurs lignes et contient une entité (&apos;) → écrire {" "}.
+  - Mesure : comparer le CTR à position égale à l'export de janvier.
 - 2026-12-05 · routine 4/4 Rotation (samedi, design au service du clic)
   - Livré : hub `/comparer` + EN `/compare` : `components/DuelCard.tsx` (notes rendues des deux villes, « devant », légende 10 = meilleur) sur les 50 duels populaires FR / 120 EN.
   - Cible : hub /comparer (1 088 impr., CTR 3,4 %, pos. 9,9) ; clic vers les paires (CTR 3,4 %).

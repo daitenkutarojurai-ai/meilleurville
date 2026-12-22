@@ -1,33 +1,14 @@
 "use client";
 import { useState, useMemo } from "react";
 import { Search, SlidersHorizontal, X, ArrowUpDown, Tag, Users, Mountain, MapPin, Vote } from "lucide-react";
-import type { CityLight, LeanMeta } from "@/lib/cities-light";
+import type { LeanMeta } from "@/lib/cities-light";
+import type { SearchCity } from "@/lib/villes-search-data";
 import { CityCard } from "@/components/CityCard";
 import { Badge } from "@/components/ui/Badge";
 import { EmojiBadge } from "@/components/EmojiBadge";
 import { cn } from "@/lib/utils";
-import type { City } from "@/lib/types";
-import { computeNicheScores, TERRAIN_LABELS, type Terrain } from "@/lib/niche-scores";
+import { computeNicheScores, TERRAIN_LABELS, type NicheCityInput, type Terrain } from "@/lib/niche-scores";
 import POSTAL_BY_SLUG from "@/data/city-postal-codes.json";
-
-function seedToCity(s: CityLight): City {
-  return {
-    id: s.slug,
-    slug: s.slug,
-    name: s.name,
-    region: s.region,
-    department: s.department,
-    population: s.population,
-    latitude: s.latitude,
-    longitude: s.longitude,
-    scores: s.scores,
-    characterTags: s.characterTags,
-    reviewCount: 180 + Math.floor(s.scores.global * 30),
-    sunshinedays: s.sunshinedays,
-    avgTempJuly: s.avgTempJuly,
-    avgTempJanuary: s.avgTempJanuary,
-  };
-}
 
 const SORT_OPTIONS = [
   { id: "global", label: "Score global", labelEn: "Overall score", emoji: "⭐" },
@@ -108,7 +89,7 @@ function postalPrefix(q: string): string | null {
   return /^\d{2,5}$/.test(q) ? q : null;
 }
 
-export function VillesSearch({ cities, leanMeta, locale = "fr" }: { cities: CityLight[]; leanMeta: LeanMeta; locale?: "fr" | "en" }) {
+export function VillesSearch({ cities, leanMeta, locale = "fr" }: { cities: SearchCity[]; leanMeta: LeanMeta; locale?: "fr" | "en" }) {
   const L = (fr: string, en: string) => (locale === "en" ? en : fr);
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<string>("global");
@@ -125,9 +106,10 @@ export function VillesSearch({ cities, leanMeta, locale = "fr" }: { cities: City
   const REGIONS = useMemo(() => [...new Set(cities.map((c) => c.region))].sort(), [cities]);
   const DEPARTMENTS = useMemo(() => [...new Set(cities.map((c) => c.department))].sort(), [cities]);
 
-  // Precompute niche scores once per city — cheap, pure
+  // Precompute niche scores once per city — cheap, pure. SearchCity carries every field
+  // computeNicheScores reads (population, elevation, avgTempJanuary, tags, scores).
   const NICHE_BY_SLUG = useMemo<Record<string, ReturnType<typeof computeNicheScores>>>(
-    () => Object.fromEntries(cities.map((c) => [c.slug, computeNicheScores(c)])),
+    () => Object.fromEntries(cities.map((c) => [c.slug, computeNicheScores(c as NicheCityInput)])),
     [cities]
   );
 
@@ -209,8 +191,7 @@ export function VillesSearch({ cities, leanMeta, locale = "fr" }: { cities: City
         const av = a.scores[sortBy as keyof typeof a.scores] ?? 0;
         const bv = b.scores[sortBy as keyof typeof b.scores] ?? 0;
         return bv - av;
-      })
-      .map(seedToCity);
+      });
   }, [cities, leanMeta, query, sortBy, region, dept, tag, lean, niches, nicheMin, terrains, NICHE_BY_SLUG]);
 
   function clearFilters() {

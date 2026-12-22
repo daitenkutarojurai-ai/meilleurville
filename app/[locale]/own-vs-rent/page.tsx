@@ -135,7 +135,7 @@ export default function OwnVsRentIndexPage() {
           </div>
         </div>
         <p className="mt-3 text-xs text-[var(--text-secondary)] leading-relaxed">
-          <strong className="text-[var(--text-secondary)]">Ratio reading</strong> = years of rent to
+          <strong className="text-[var(--text-secondary)]">Ratio reading</strong>{" "}= years of rent to
           equal purchase price. &lt; 13: buying strongly wins · 13-18: buying favourable · 18-24:
           balanced · 24-30: renting smarter · &gt; 30: tight market.
         </p>
@@ -203,7 +203,7 @@ export default function OwnVsRentIndexPage() {
           </div>
         </div>
         <p className="mt-3 text-xs text-[var(--text-secondary)] leading-relaxed">
-          <strong className="text-[var(--text-secondary)]">Ratio reading</strong> = years of rent to
+          <strong className="text-[var(--text-secondary)]">Ratio reading</strong>{" "}= years of rent to
           equal purchase price. &lt; 13: buying strongly wins · 13-18: buying favourable · 18-24:
           balanced · 24-30: renting smarter · &gt; 30: tight market.
         </p>

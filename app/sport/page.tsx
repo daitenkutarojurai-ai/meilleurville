@@ -233,7 +233,7 @@ export default function SportHubPage() {
         <div className="mt-3 rounded-2xl bg-white p-5 sm:p-6 shadow-[0_10px_28px_-18px_rgba(8,145,178,0.5)]">
           <ul className="space-y-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             <li>
-              <strong className="text-[var(--text-primary)]">Équipements (35 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Équipements (35 %)</strong>{" "}—
               proxy dérivé du Recensement des Équipements Sportifs INJEP (piscines,
               stades, salles couvertes, terrains polyvalents) corrélé à la population et
               au statut métropolitain. Bonus pôle d&apos;excellence (CREPS Vichy / Talence
@@ -241,7 +241,7 @@ export default function SportHubPage() {
               Saint-Pierre-Quiberon, stations élite Tignes / Val d&apos;Isère, etc.).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Cadre outdoor (30 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Cadre outdoor (30 %)</strong>{" "}—
               cumul des terrains de jeu naturels accessibles : montagne (Alpes, Pyrénées,
               Massif Central, Vosges, Jura, Corse), façade côtière (Manche, Atlantique,
               Méditerranée, DROM), massif forestier majeur, lac alpin ou fleuve navigable.
@@ -255,7 +255,7 @@ export default function SportHubPage() {
               DROM les plus tendus (Mayotte, Guyane).
             </li>
             <li>
-              <strong className="text-[var(--text-primary)]">Climat (15 %)</strong> —
+              <strong className="text-[var(--text-primary)]">Climat (15 %)</strong>{" "}—
               ensoleillement annuel + température hivernale + température estivale. Bonus
               arc méditerranéen et façade atlantique sud (saison sportive quasi-annuelle).
               Malus canicule (juillet &gt; 27 °C en moyenne) et hivers très froids.

@@ -27,7 +27,7 @@ export default function LegalNoticePage() {
             6-III-2).
           </p>
           <p className="text-xs text-[var(--text-tertiary)] mt-1">
-            Last updated: 31 May 2026.
+            Last updated: 22 December 2026.
           </p>
         </div>
 
@@ -104,16 +104,13 @@ export default function LegalNoticePage() {
               Affiliate disclosure
             </h2>
             <p>
-              BestCitiesInFrance is a member of the Booking.com Partners
-              programme. Some outbound links to Booking.com on this website
-              are affiliate links. If you book accommodation after clicking
-              such a link, the publisher may receive a commission from
-              Booking — at no additional cost to you, and with no impact on
-              the rates displayed.
+              BestCitiesInFrance currently has no affiliate links. The hotel
+              links to Booking.com are ordinary links and earn the publisher
+              no commission.
             </p>
             <p className="mt-2">
-              All affiliate links are clearly labelled as &ldquo;partner
-              link&rdquo; and carry the HTML{" "}
+              Any future affiliate link will be clearly labelled as &ldquo;partner
+              link&rdquo; and will carry the HTML{" "}
               <code className="font-mono text-xs">rel=&quot;sponsored&quot;</code>{" "}
               attribute, in line with the FTC&apos;s endorsement guides, the
               EU Unfair Commercial Practices Directive and the recommendations

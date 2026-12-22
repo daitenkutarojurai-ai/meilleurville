@@ -245,7 +245,7 @@ export default async function FiscalitePage({ params }: Props) {
                   : `${city.department} n'a pas de commune classée en zone tendue à date — la THRS est appliquée au taux standard.`}
               </p>
               <p className="text-xs text-[var(--text-tertiary)]">
-                Vérifier le statut zone tendue de la commune exacte sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F42" target="_blank" rel="noopener" className="text-[var(--accent)] hover:underline">service-public.fr</a> avant achat d&apos;une résidence secondaire.
+                Vérifier le statut zone tendue de la commune exacte sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F42" target="_blank" rel="noopener" className="text-[var(--accent)] hover:underline">service-public.fr</a>{" "}avant achat d&apos;une résidence secondaire.
               </p>
             </div>
 

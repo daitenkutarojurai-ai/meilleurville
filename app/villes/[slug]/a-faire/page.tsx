@@ -298,7 +298,7 @@ export default async function AFairePage({ params }: Props) {
               lui : cette page dit ce qu'on peut faire ici, elle ne dit pas où la
               programmation est assez dense pour organiser une semaine autour. */}
           <p className="mt-3 text-xs text-[var(--text-tertiary)] leading-relaxed">
-            L&apos;axe culture ci-dessus vaut pour {city.name} seule. Si c&apos;est lui qui
+            L&apos;axe culture ci-dessus vaut pour {city.name}{" "}seule. Si c&apos;est lui qui
             décide de votre ville plutôt que le travail ou l&apos;école, le profil{" "}
             <Link
               href="/pour-qui/amateurs-de-culture"

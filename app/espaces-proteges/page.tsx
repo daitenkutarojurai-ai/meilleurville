@@ -250,7 +250,7 @@ export default function EspacesProtegesPage() {
           Les villes les plus entourées d&apos;espaces naturels protégés
         </h1>
         <p className="mt-3 text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-          Combien de nature <em>réglementairement protégée</em> une ville a-t-elle autour
+          Combien de nature <em>réglementairement protégée</em>{" "}une ville a-t-elle autour
           d&apos;elle ? On découpe un disque de {PROTECTED_RADIUS_KM} km autour du centre de
           chaque commune en cellules de 250 m, on regarde ce que chaque cellule porte comme
           protection, et on publie la part du disque couverte. Médiane des{" "}
@@ -280,7 +280,7 @@ export default function EspacesProtegesPage() {
         </h2>
         <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
           Sans filtre de population : le haut du tableau est donc dominé par des communes
-          moyennes de montagne et de Méditerranée, dont le rayon de {PROTECTED_RADIUS_KM} km
+          moyennes de montagne et de Méditerranée, dont le rayon de {PROTECTED_RADIUS_KM}{" "}km
           est presque entièrement rural. Les villes à égalité partagent le même rang — la
           couverture n&apos;a qu&apos;une décimale.
         </p>
@@ -306,7 +306,7 @@ export default function EspacesProtegesPage() {
         {national.nextTier && (
           <p className="mt-3 text-xs text-[var(--text-tertiary)] leading-relaxed">
             Le classement s&apos;arrête ici : {national.nextTier.count === 1 ? "la ville suivante est" : `les ${national.nextTier.count} villes suivantes sont`}{" "}
-            à {fmt(national.nextTier.coverage)} % et publier une partie d&apos;un palier
+            à {fmt(national.nextTier.coverage)}{" "}% et publier une partie d&apos;un palier
             reviendrait à choisir au hasard.
           </p>
         )}
@@ -354,7 +354,7 @@ export default function EspacesProtegesPage() {
           Là où il n&apos;y a rien
         </h2>
         <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
-          {PROTECTION_ZERO_COUNT} villes affichent une couverture qui s&apos;arrondit à
+          {PROTECTION_ZERO_COUNT}{" "}villes affichent une couverture qui s&apos;arrondit à
           0,0 % — un périmètre trop petit ou trop excentré pour peser sur le disque. Parmi
           elles, {PROTECTION_NO_PERIMETER.length} n&apos;ont <strong>aucun</strong> périmètre
           réglementaire à moins de {PROTECTED_RADIUS_KM} km :
@@ -386,14 +386,14 @@ export default function EspacesProtegesPage() {
           </h2>
           <div className="space-y-3 text-sm text-[var(--text-secondary)] leading-relaxed">
             <p>
-              <strong>Une grille, pas une somme de surfaces.</strong> Les zonages français
+              <strong>Une grille, pas une somme de surfaces.</strong>{" "}Les zonages français
               s&apos;emboîtent : un site Natura 2000 chevauche couramment une réserve et un
               parc régional. Additionner leurs surfaces compterait le même sol plusieurs fois
               et pourrait annoncer plus de 100 % du disque protégé. Chaque cellule de 250 m
               retient donc le niveau le plus fort qui la couvre, une seule fois.
             </p>
             <p>
-              <strong>Pondérée par le niveau de protection.</strong> Réserve naturelle et
+              <strong>Pondérée par le niveau de protection.</strong>{" "}Réserve naturelle et
               parc national comptent 1, arrêté de protection de biotope 0,8, Natura 2000 0,6,
               parc naturel régional 0,5. Les deux niveaux de ZNIEFF sont hors calcul : c&apos;est
               un inventaire scientifique, sans portée juridique, et le compter reviendrait à
@@ -403,7 +403,7 @@ export default function EspacesProtegesPage() {
               <strong>Cœur de parc et aire d&apos;adhésion comptent pareil, faute de mieux.</strong>{" "}
               La source publie les deux comme des polygones de même type ; le cœur porte une
               réglementation propre, l&apos;aire d&apos;adhésion est une zone de charte sans
-              interdiction générale. Sur {PROTECTION_ADHESION_ONLY.length} villes, le seul
+              interdiction générale. Sur {PROTECTION_ADHESION_ONLY.length}{" "}villes, le seul
               périmètre de parc national relevé est une aire d&apos;adhésion — {PROTECTION_ADHESION_ONLY
                 .slice(0, 4)
                 .map((c) => c.name)
@@ -415,7 +415,7 @@ export default function EspacesProtegesPage() {
                 porte la tête de ce classement.
               </strong>{" "}
               Autour d&apos;une réserve, le préfet peut instituer un{" "}
-              <em>périmètre de protection</em> pour que les activités alentour ne lui nuisent
+              <em>périmètre de protection</em>{" "}pour que les activités alentour ne lui nuisent
               pas. La source publie ce tampon dans la même couche que la réserve, donc au même
               poids (1), alors que l&apos;écart d&apos;échelle est considérable :{" "}
               {PROTECTION_BUFFER_EXAMPLE && PROTECTION_BUFFER_EXAMPLE.reserveHa != null
@@ -437,7 +437,7 @@ export default function EspacesProtegesPage() {
               </strong>{" "}
               Le disque est rastérisé sans distinguer l&apos;eau du sol. Pour une commune
               littorale, l&apos;eau compte donc au dénominateur comme du sol qui aurait pu être
-              protégé — et les périmètres <em>marins</em> qui la couvrent comptent au numérateur
+              protégé — et les périmètres <em>marins</em>{" "}qui la couvrent comptent au numérateur
               comme n&apos;importe quel zonage. En métropole ce sont des sites Natura 2000 : le
               plus grand périmètre des Sables
               d&apos;Olonne est le « Secteur Marin de l&apos;Île d&apos;Yeu Jusqu&apos;au
@@ -447,7 +447,7 @@ export default function EspacesProtegesPage() {
               {seaExposedInRanking(NATIONAL_LIMIT).published} des {NATIONAL_LIMIT} lignes
               ci-dessus ; leur couverture médiane est de {fmt(PROTECTION_SEA_MEDIAN)} % contre{" "}
               {fmt(PROTECTION_INLAND_MEDIAN)} % pour les villes de l&apos;intérieur.{" "}
-              <strong>Cet écart n&apos;est pas « la part d&apos;eau »</strong> : un littoral est
+              <strong>Cet écart n&apos;est pas « la part d&apos;eau »</strong>{" "}: un littoral est
               aussi réellement plus protégé, et nos données ne savent pas partager les deux —
               il faudrait un masque terre/mer à la collecte. L&apos;ingest connaît pourtant la
               règle, il refuse les ZNIEFF marines « pour ne pas récompenser une ville côtière
@@ -455,14 +455,14 @@ export default function EspacesProtegesPage() {
               l&apos;exclusion porte sur la seule couche où elle ne change rien.
             </p>
             <p>
-              <strong>Protégé ne veut pas dire accessible.</strong> Un périmètre dit ce
+              <strong>Protégé ne veut pas dire accessible.</strong>{" "}Un périmètre dit ce
               qu&apos;on ne peut pas y faire, pas ce qu&apos;on peut y voir : beaucoup de
               sites Natura 2000 recouvrent des terres agricoles ou privées, sans sentier. Pour
               les parcs où l&apos;on se promène vraiment, la sous-page biodiversité de chaque
               ville liste aussi les espaces verts cartographiés.
             </p>
             <p>
-              <strong>Un disque, pas une commune.</strong> Le rayon de {PROTECTED_RADIUS_KM} km
+              <strong>Un disque, pas une commune.</strong> Le rayon de {PROTECTED_RADIUS_KM}{" "}km
               déborde largement les limites communales, volontairement : un massif protégé à
               12 km fait partie du cadre de vie, on y va le dimanche. En revanche il ne dit
               rien de ce qu&apos;on a au pied de son immeuble.

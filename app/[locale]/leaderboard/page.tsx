@@ -66,7 +66,7 @@ export default function EnLeaderboardPage() {
       },
       {
         "@type": "ItemList",
-        name: "French cities ranked by quality of life — 2026",
+        name: "French cities ranked by quality of life — 2027",
         description:
           "Global score weighted across eight quality-of-life axes: life, transport, nature, cost, safety, culture, schools and remote work.",
         url: `${EN_BASE}/leaderboard`,
@@ -123,7 +123,7 @@ export default function EnLeaderboardPage() {
           <div className="flex items-center gap-3 mb-6">
             <EmojiBadge emoji="🥇" tone="pink" size="sm" />
             <h2 className="text-2xl sm:text-3xl font-bold">
-              <span className="gradient-text">Podium 2026</span>
+              <span className="gradient-text">Podium 2027</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

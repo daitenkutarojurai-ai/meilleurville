@@ -1,3 +1,5 @@
+import type { CityPhoto } from "@/lib/city-images";
+
 // L'origine se déduit de la locale du build, comme dans `app/layout.tsx`,
 // `app/sitemap.ts`, `app/robots.ts` et les deux flux RSS. Ce module était le
 // **seul** à retomber en dur sur le domaine FR : `npm run build:en` ne diffère
@@ -19,6 +21,15 @@ const EN_URL = process.env.NEXT_PUBLIC_BASE_URL_EN ?? "https://bestcitiesinfranc
 export const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL ?? (DEFAULT_LOCALE === "en" ? EN_URL : FR_URL);
 
+/** Chemin → URL absolue ; une URL déjà absolue est rendue telle quelle. */
+function absoluteUrl(pathOrUrl: string): string {
+  return /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl}`;
+}
+
+// `path` peut être déjà absolu : 12 gabarits EN (`/vacations/*`, `/safety`,
+// `/employment`…) passent `${EN_BASE}/…`, et le préfixe systématique publiait
+// `https://bestcitiesinfrance.comhttps://bestcitiesinfrance.com/safety`,
+// une URL invalide dans chaque fil d'Ariane (trouvé le 2026-12-22).
 export function breadcrumbJsonLd(
   parts: Array<{ name: string; path: string }>
 ) {
@@ -29,7 +40,7 @@ export function breadcrumbJsonLd(
       "@type": "ListItem",
       position: i + 1,
       name: p.name,
-      item: `${SITE_URL}${p.path}`,
+      item: absoluteUrl(p.path),
     })),
   };
 }
@@ -55,4 +66,36 @@ export function faqJsonLd(items: Array<{ q: string; a: string }>) {
       },
     })),
   };
+}
+
+/**
+ * Photo de ville en `ImageObject`, crédit compris. L'attribution est une
+ * condition des licences CC : une photo ne sort jamais en données structurées
+ * sous forme d'URL nue. Les mêmes champs (license, acquireLicensePage,
+ * creditText) la rendent éligible au badge « Sous licence » de Google Images.
+ */
+export function cityPhotoJsonLd(photo: CityPhoto, caption: string, origin: string) {
+  const src = `${origin}${photo.hero.src}`;
+  return {
+    "@type": "ImageObject",
+    contentUrl: src,
+    url: src,
+    width: photo.hero.width,
+    height: photo.hero.height,
+    caption,
+    creditText: `${photo.author ?? "Wikimedia Commons"} / ${photo.license}`,
+    copyrightNotice: photo.author ?? undefined,
+    creator: photo.author ? { "@type": "Person", name: photo.author } : undefined,
+    license: photo.licenseUrl ?? undefined,
+    acquireLicensePage: photo.commonsUrl,
+  };
+}
+
+/**
+ * `dateModified` d'un article, ou `undefined` quand la donnée se contredit.
+ * 236 guides FR portent un `updatedAt` antérieur à leur `publishedAt` :
+ * mieux vaut ne rien déclarer qu'une modification d'avant la publication.
+ */
+export function articleModifiedDate(publishedAt: string, updatedAt: string): string | undefined {
+  return new Date(updatedAt) < new Date(publishedAt) ? undefined : updatedAt;
 }

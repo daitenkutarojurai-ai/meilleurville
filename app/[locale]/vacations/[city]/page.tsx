@@ -6,7 +6,6 @@ import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { BookingCTA } from "@/components/BookingCTA";
-import { StickyBookingBar } from "@/components/StickyBookingBar";
 import { CITIES_SEED } from "@/data/cities-seed";
 import {
   monthSignal,
@@ -416,7 +415,6 @@ export default async function CityVacationsPage({ params }: Props) {
       </section>
 
       <Footer />
-      <StickyBookingBar cityName={city.name} locale="en" />
     </main>
   );
 }

@@ -69004,7 +69004,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 8,
     publishedAt: "2026-11-05",
     updatedAt: "2026-11-05",
-    intro: "Across the 414 French communes of 20,000 residents or more, the census-based unemployment rate for 2023 (ages 15-64) is 13.1% at the median, against 11.4% for France as a whole. It runs from 6.8% in Le Plessis-Robinson, 6.9% in Vertou and 7.0% in Ajaccio and Vélizy-Villacoublay up to 26.7% in Maubeuge, 25.2% in Roubaix and 23.5% in Creil on the mainland, and above 30% in several cities on Réunion and in French Guiana. This guide ranks cities on that INSEE figure, sets it against local salaries and job growth, and explains why it can never be compared with the quarterly ILO rate.",
+    intro: "Across the 414 French communes of 20,000 residents or more, the census-based unemployment rate for 2023 (ages 15-64) is 13.1% at the median, against 11.4% for France as a whole. It runs from 6.8% in Le Plessis-Robinson, 6.9% in Vertou and 7.0% in Ajaccio and Vélizy-Villacoublay up to 26.7% in Maubeuge, 25.2% in Roubaix and 23.5% in Creil among the mainland cities ranked here, and above 30% in several cities on Réunion and in French Guiana. This guide ranks cities on that INSEE figure, sets it against local salaries and job growth, and explains why it can never be compared with the quarterly ILO rate.",
     sections: [
       {
         heading: "Which unemployment rate is this?",
@@ -69016,7 +69016,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Where is unemployment highest?",
-        body: "Outside the overseas departments, Maubeuge (26.7%), Roubaix (25.2%), Agde (23.7%) and Creil (23.5%) close the table. Overseas, Saint-Laurent-du-Maroni reaches 40.4%, Saint-Joseph 35.6%, Saint-Benoît 32.0%, Saint-Louis 31.8%, Saint-André 30.7%, Le Tampon 29.7%, Cayenne 29.0%, Saint-Pierre 27.4%, Sainte-Suzanne 26.8%, Les Abymes 25.3% and Saint-Denis on Réunion 25.3%. 278 of the 414 cities are above the 11.4% national rate, 145 are at 15% or more and 75 at 18% or more. A high rate describes the residents, not the number of jobs in the city: cross it with local jobs before drawing a conclusion."
+        body: "Outside the overseas departments, Maubeuge (26.7%), Roubaix (25.2%), Agde (23.7%) and Creil (23.5%) close the table. Denain (20,622 residents in 2022), which is not among the 414, is higher still at 30.3%. Overseas, Saint-Laurent-du-Maroni reaches 40.4%, Saint-Joseph 35.6%, Saint-Benoît 32.0%, Saint-Louis 31.8%, Saint-André 30.7%, Le Tampon 29.7%, Cayenne 29.0%, Saint-Pierre 27.4%, Sainte-Suzanne 26.8%, Les Abymes 25.3% and Saint-Denis on Réunion 25.3%. 278 of the 414 cities are above the 11.4% national rate, 145 are at 15% or more and 75 at 18% or more. A high rate describes the residents, not the number of jobs in the city: cross it with local jobs before drawing a conclusion."
       },
       {
         heading: "And in the 42 largest cities?",

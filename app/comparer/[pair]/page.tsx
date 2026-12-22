@@ -14,6 +14,8 @@ import React from "react";
 import { TripletView } from "./TripletView";
 import { VsBattle } from "@/components/VsBattle";
 import { PairVerdict } from "@/components/PairVerdict";
+import { PairNextStep } from "@/components/PairNextStep";
+import { EmailOffer } from "@/components/EmailOffer";
 import { fitTitle } from "@/lib/brand";
 import { VideoSection } from "@/components/VideoSection";
 
@@ -399,28 +401,7 @@ export default async function PairPage({ params }: Props) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="band band-bold py-10 sm:py-12">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 text-center space-y-4">
-          <p className="text-lg sm:text-xl font-semibold">
-            Vous hésitez encore ? Notre IA peut analyser votre profil exact.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link
-              href="/city-match"
-              className="inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#4338CA] shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
-            >
-              ✨ Quiz de matching IA
-            </Link>
-            <Link
-              href="/comparer"
-              className="inline-flex items-center rounded-full bg-white/15 px-5 py-3 text-sm font-semibold text-white ring-1 ring-white/50 hover:bg-white/25 hover:-translate-y-0.5 transition-all"
-            >
-              Comparateur libre
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PairNextStep cities={[seedA, seedB]} />
 
       {/* Related comparisons */}
       <section className="band band-lilac py-10 sm:py-14">
@@ -455,6 +436,7 @@ export default async function PairPage({ params }: Props) {
 
       <section className="band band-white py-10 sm:py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 space-y-8">
+          <EmailOffer kind="letter" />
           <CommentSection
             topic={`compare:${[slugA, slugB].sort().join("-")}`}
             title={`${seedA.name} vs ${seedB.name} — votre verdict`}

@@ -593,7 +593,9 @@ export default async function EnRedFlagThemePage({ params }: Props) {
 
   return (
     <main id="main-content" className="min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {rows.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      )}
       <Navbar />
 
       {/* Header — colour aurora, same grammar as the FR twin and the hub (« Couleurs »). */}

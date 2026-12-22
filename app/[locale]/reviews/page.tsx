@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { EmojiBadge, toneFor } from "@/components/EmojiBadge";
 import { CITIES_LIGHT } from "@/lib/cities-light";
 import { CITIES_COUNT } from "@/lib/site-stats";
+import { cityIndexHtml } from "@/lib/city-index-html";
 import { formatScore, scoreColor, scoreHex, scoreLabel } from "@/lib/utils";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternatesEn } from "@/lib/i18n";
@@ -96,7 +97,6 @@ export default function ReviewsHubPage() {
   const eligible = CITIES_LIGHT.filter((c) => c.population >= MIN_POP);
   const best = [...eligible].sort((a, b) => b.scores.global - a.scores.global).slice(0, 20);
   const worst = [...eligible].sort((a, b) => a.scores.global - b.scores.global).slice(0, 10);
-  const alphabetical = [...CITIES_LIGHT].sort((a, b) => a.name.localeCompare(b.name, "fr"));
 
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -334,18 +334,10 @@ export default function ReviewsHubPage() {
           <p className="px-5 pt-4 text-sm text-[var(--text-secondary)]">
             Alphabetical. The overall rating follows the name.
           </p>
-          <ul className="columns-1 gap-4 p-5 text-sm sm:columns-2 lg:columns-3">
-            {alphabetical.map((c) => (
-              <li key={c.slug} className="break-inside-avoid py-0.5">
-                <Link href={`/cities/${c.slug}`} className="text-[var(--text-secondary)] hover:text-[var(--accent)] hover:underline">
-                  {c.name}
-                </Link>{" "}
-                <span className={`tabular-nums text-xs font-semibold ${scoreColor(c.scores.global)}`}>
-                  {formatScore(c.scores.global)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ul
+            className="columns-1 gap-4 p-5 text-sm sm:columns-2 lg:columns-3 [&_li]:break-inside-avoid [&_a]:inline-block [&_a]:py-1.5 [&_a]:text-[var(--text-secondary)] [&_a:hover]:text-[var(--accent)] [&_a:hover]:underline [&_b]:text-xs [&_b]:font-semibold [&_b]:tabular-nums"
+            dangerouslySetInnerHTML={{ __html: cityIndexHtml("en") }}
+          />
         </details>
         </div>
       </section>

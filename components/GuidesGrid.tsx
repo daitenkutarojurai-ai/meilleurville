@@ -207,7 +207,7 @@ export function GuidesGrid({ initial, total, categoryCounts, now }: Props) {
         </h2>
         {loadFailed && (
           <p className="mb-4 text-xs text-[var(--text-tertiary)]">
-            La liste complète n&apos;a pas pu être chargée : résultats limités aux {initial.length} premiers
+            La liste complète n&apos;a pas pu être chargée : résultats limités aux {initial.length}{" "}premiers
             guides. L&apos;index complet est plus bas dans la page.
           </p>
         )}
