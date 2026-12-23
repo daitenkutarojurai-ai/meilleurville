@@ -1055,7 +1055,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                       {L("🎯 Que faire ici ?", "🎯 Things to do here")}
                     </div>
                     <div className="text-xs text-[var(--text-tertiary)] mt-0.5 truncate">
-                      {L("Activités, sorties, bons plans 2026", "Activities, days out, local tips 2026")}
+                      {L("Activités, sorties, bons plans 2027", "Activities, days out, local tips 2027")}
                     </div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
@@ -1226,7 +1226,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                       {L("❓ Questions fréquentes", "❓ Frequent questions")}
                     </div>
                     <div className="text-xs text-[var(--text-tertiary)] mt-0.5 truncate">
-                      {L("13 réponses chiffrées 2026", "13 data-backed answers, 2026")}
+                      {L("13 réponses chiffrées 2027", "13 data-backed answers, 2027")}
                     </div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
@@ -1240,7 +1240,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                       {L("📅 Agenda mois par mois", "📅 Month-by-month calendar")}
                     </div>
                     <div className="text-xs text-[var(--text-tertiary)] mt-0.5 truncate">
-                      {L("Festivals, marchés, saisons 2026", "Festivals, markets, seasons 2026")}
+                      {L("Festivals, marchés, saisons 2027", "Festivals, markets, seasons 2027")}
                     </div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors shrink-0" />

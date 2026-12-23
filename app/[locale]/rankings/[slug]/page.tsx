@@ -104,7 +104,7 @@ export default async function EnRankingDetailPage({ params }: Props) {
           {sheetNo}
         </div>
         <p className="mb-3 inline-flex items-center rounded-full bg-white/80 px-3 py-1 font-mono-data text-[11px] uppercase tracking-[0.14em] text-[var(--accent-hover)] font-semibold ring-1 ring-[var(--accent)]/20 shadow-sm">
-          Ranking {sheetNo} / {sheetTotal} · 2026 edition · {ranked.length} cities
+          Ranking {sheetNo} / {sheetTotal} · 2027 edition · {ranked.length} cities
         </p>
         <h1 className="mb-4 text-3xl sm:text-5xl font-bold text-[var(--text-primary)] tracking-tight leading-tight">
           {en.headline}

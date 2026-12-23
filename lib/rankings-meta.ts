@@ -327,7 +327,7 @@ export const RANKING_META = {
     emoji: "🚀",
     headline: "Meilleures villes françaises pour les jeunes actifs en 2027",
     description:
-      "Classement des villes françaises où démarrer ou relancer une carrière en 2026 : scène culturelle, mobilité, aptitude au télétravail et coût de la vie compatible avec un premier salaire. Score estimé depuis nos axes éditoriaux, calé sur les cadres de référence publics (Insee, Dares, Arcep, Observatoires Locaux des Loyers) sans reprendre leurs relevés.",
+      "Classement des villes françaises où démarrer ou relancer une carrière en 2027 : scène culturelle, mobilité, aptitude au télétravail et coût de la vie compatible avec un premier salaire. Score estimé depuis nos axes éditoriaux, calé sur les cadres de référence publics (Insee, Dares, Arcep, Observatoires Locaux des Loyers) sans reprendre leurs relevés.",
     methodology:
       "Score composite pondéré : Culture (×2.5 — réseau, rencontres, sortir), Transport (×2 — TGV, mobilité), Télétravail (×1.5 — fibre et coworkings), Qualité de vie (×1.5 — équilibre pro/perso), Coût (×1.5 — premier salaire). Ni le taux de cadres, ni la démographie des 25-39 ans, ni les créations d'entreprises, ni la couverture fibre ne sont ingérés commune par commune : ce sont les cinq axes ci-dessus qui trient. Les très petites villes sont défavorisées indirectement via la faible note culture/transport.",
     weights: { culture: 2.5, transport: 2, remoteWork: 1.5, life: 1.5, cost: 1.5 },

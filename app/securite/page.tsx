@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
-    title: "Sécurité en France · palmarès 2026",
+    title: "Sécurité en France · palmarès 2027",
     description:
       "Top 30 villes les plus calmes vs. top 20 les plus tendues, 4 sous-axes estimés.",
   },

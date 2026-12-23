@@ -20,7 +20,7 @@ import { clampMeta } from "@/lib/brand";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Couverture commerciale · palmarès villes 2026",
+  title: "Couverture commerciale · palmarès villes 2027",
   description:
     clampMeta("Où l'offre commerciale est la plus dense et où la dévitalisation gagne. Top 30 villes les mieux couvertes vs top 20 en tension. Proxy honnête, pas un décompte terrain."),
   alternates: pathAlternates("/commerces", "/retail-coverage"),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
-    title: "Couverture commerciale · palmarès villes 2026",
+    title: "Couverture commerciale · palmarès villes 2027",
     description:
       "Top 30 villes les mieux fournies en commerces vs top 20 où l'offre reste limitée. Couverture, proximité, grandes surfaces, vitalité du centre-ville.",
   },

@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const [a, b, c] = cities as NonNullable<(typeof cities)[number]>[];
     return {
       title: fitTitle(
-        `${a.name} vs ${b.name} vs ${c.name} · synthèse 8 axes 3 villes 2026`,
+        `${a.name} vs ${b.name} vs ${c.name} · synthèse 8 axes 3 villes 2027`,
         `${a.name} vs ${b.name} vs ${c.name} · synthèse 8 axes`,
       ),
       description: `Comparatif à 3 entre ${a.name}, ${b.name} et ${c.name} : environnement, santé, emploi, cadre de vie, sécurité, démographie. Verdict axe par axe.`,
@@ -86,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cityA || !cityB) return {};
   return {
     title: fitTitle(
-      `${cityA.name} vs ${cityB.name} · synthèse 8 axes comparée 2026`,
+      `${cityA.name} vs ${cityB.name} · synthèse 8 axes comparée 2027`,
       `${cityA.name} vs ${cityB.name} · synthèse 8 axes`,
     ),
     description: `Comparatif ${cityA.name} vs ${cityB.name} : environnement, santé, emploi, cadre de vie, sécurité, démographie. Verdict axe par axe.`,

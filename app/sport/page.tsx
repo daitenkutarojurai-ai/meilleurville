@@ -15,7 +15,7 @@ import { clampMeta } from "@/lib/brand";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Villes sportives en France · palmarès 2026",
+  title: "Villes sportives en France · palmarès 2027",
   description:
     clampMeta("Classement national des villes françaises selon la pratique sportive quotidienne : équipements, cadre outdoor, vie associative, climat. Top 30 villes les plus sportives vs. top 20 les moins propices."),
   alternates: pathAlternates("/sport", "/sport"),

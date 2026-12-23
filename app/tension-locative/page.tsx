@@ -14,7 +14,7 @@ import { pathAlternates } from "@/lib/i18n";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Tension locative en France · palmarès 2026 par ville",
+  title: "Tension locative en France · palmarès 2027 par ville",
   description:
     "Où est-il difficile ou facile de se loger en France ? Top 30 villes au marché locatif le plus tendu vs. top 20 détendues, avec loyers T2 de référence.",
   alternates: pathAlternates("/tension-locative", "/rental-tension"),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
-    title: "Tension locative en France · palmarès 2026",
+    title: "Tension locative en France · palmarès 2027",
     description:
       "Top 30 villes où trouver un logement est le plus difficile vs. top 20 où le marché reste accessible.",
   },

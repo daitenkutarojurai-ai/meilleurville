@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { RANKING_META } from "@/lib/rankings";
 
-export const alt = "Classements villes françaises 2026 — MaVilleIdéale";
+export const alt = "Classements villes françaises 2027 — MaVilleIdéale";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
@@ -41,7 +41,7 @@ export default function Image() {
               fontSize: "14px",
             }}
           >
-            {`${rankings.length} classements · 2026`}
+            {`${rankings.length} classements · 2027`}
           </div>
         </div>
 
@@ -51,7 +51,7 @@ export default function Image() {
             Villes françaises
           </div>
           <div style={{ color: "#f0f6fc", fontSize: "64px", fontWeight: 900, lineHeight: 1 }}>
-            Classements 2026
+            Classements 2027
           </div>
           <div style={{ color: "#8b949e", fontSize: "17px" }}>
             {`Par style de vie · Données officielles · ${rankings.length} thématiques`}

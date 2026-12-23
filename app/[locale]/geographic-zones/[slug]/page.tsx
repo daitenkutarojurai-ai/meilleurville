@@ -96,7 +96,7 @@ export default async function EnGeographicZoneSlugPage({ params }: Props) {
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `${zoneName} — top cities 2026`,
+    name: `${zoneName} — top cities 2027`,
     description: zoneDesc,
     itemListElement: top.slice(0, 10).map((city, i) => ({
       "@type": "ListItem",

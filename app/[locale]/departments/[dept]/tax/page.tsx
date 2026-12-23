@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const en = FISC_EN[fiscStateEn({ department: dept, region: sampleCity.region })];
   const cityCount = CITIES_SEED.filter((c) => c.department === dept).length;
   return {
-    title: fitTitle(`Property tax in ${dept} — 2026 estimate`),
+    title: fitTitle(`Property tax in ${dept} — 2027 guide`),
     description: clampMeta(
       `2026 property-tax estimate for the ${dept} department: taxe foncière (${en.taxeFonciere}), second-home tax, transfer duties. ${cityCount} cit${cityCount > 1 ? "ies" : "y"} covered. DGFiP data.`,
     ),

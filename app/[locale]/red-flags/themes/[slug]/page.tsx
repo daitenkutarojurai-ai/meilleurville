@@ -91,7 +91,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities with chronically bad air in winter",
     metaTitle: "Air pollution 2027 · French cities with the highest PM2.5",
     metaDescription:
-      "2026 ranking of French cities chronically above WHO air quality limits: Alpine valleys, Paris basin, Rhône corridor, industrial ports. Source: ATMO France.",
+      "2027 ranking of French cities chronically above WHO air quality limits: Alpine valleys, Paris basin, Rhône corridor, industrial ports. Source: ATMO France.",
     intro:
       "The estate agent highlights the Alpine views or the Haussmann boulevards. Nobody mentions the thick January–February fog when thermal inversion traps fine particles in the valley, or the chronic NO₂ alerts along the Paris ring road.",
     reality:
@@ -106,7 +106,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities most exposed to natural hazards",
     metaTitle: "Natural hazards 2027 · Most exposed French cities",
     metaDescription:
-      "2026 ranking of French cities with the highest composite across 4 hazards: flooding, clay shrink-swell (BRGM), wildfire (ONF/ECASC), seismics (2011 zoning). Open data: Géorisques.",
+      "2027 ranking of French cities with the highest composite across 4 hazards: flooding, clay shrink-swell (BRGM), wildfire (ONF/ECASC), seismics (2011 zoning). Open data: Géorisques.",
     intro:
       "The listing touts the river view, the hillside proximity, the gentle slope. Nobody mentions the flooded cellar three times in fifteen years, the wall cracks from expanding clay, or the wildfire risk zone two streets away. Natural risks don't show up in property photos — they appear in the mandatory ERP risk statement.",
     reality:
@@ -121,7 +121,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where noise is a daily nightmare",
     metaTitle: "Noisiest cities in France · 2027 ranking",
     metaDescription:
-      "2026 ranking of French cities where noise compounds saturated road traffic, airport overflights (PEB zones), high-speed rail and nightlife. Aggregate composite from CBS / DGAC / Bruitparif.",
+      "2027 ranking of French cities where noise compounds saturated road traffic, airport overflights (PEB zones), high-speed rail and nightlife. Aggregate composite from CBS / DGAC / Bruitparif.",
     intro:
       "The agency promises a quiet neighbourhood. On the ground: the ring road 200m away, background motorway noise, A380s every 90 seconds overhead, or a student city centre where terraces close at 2am.",
     reality:
@@ -136,7 +136,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities facing water shortages every summer",
     metaTitle: "Water stress 2027 · French cities most at risk of drought",
     metaDescription:
-      "2026 ranking of French cities with recurring drought: near-annual Propluvia crisis orders, low BRGM groundwater levels, drinking water supply under pressure. Aggregate composite.",
+      "2027 ranking of French cities with recurring drought: near-annual Propluvia crisis orders, low BRGM groundwater levels, drinking water supply under pressure. Aggregate composite.",
     intro:
       "The listing boasts sunny climate, swimming pool, Mediterranean garden. Nobody mentions that watering is banned five months a year, the pool drains in mid-July, the local water table has been low for three years, and the municipality is considering water rationing.",
     reality:
@@ -181,7 +181,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where quality of life is stretched across every dimension",
     metaTitle: "Lowest quality of life in France · 2027 city ranking",
     metaDescription:
-      "2026 ranking of French cities over 15,000 with the lowest quality-of-life index: degraded environment, difficult healthcare access, weak labour market.",
+      "2027 ranking of French cities over 15,000 with the lowest quality-of-life index: degraded environment, difficult healthcare access, weak labour market.",
     intro:
       "On paper: affordable housing, reasonable taxes, neighbourhood life. On the ground: poor air, medical desert, distressed job market. When three pillars collapse together, every life project becomes a series of losing trade-offs.",
     reality:
@@ -196,7 +196,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where living costs exceed the local salary",
     metaTitle: "Cost of living 2027 · French cities too dear for families",
     metaDescription:
-      "2026 ranking of French cities over 20,000 where monthly family household cost exceeds 60% of the departmental median net salary. Rent, heating, mobility, property tax.",
+      "2027 ranking of French cities over 20,000 where monthly family household cost exceeds 60% of the departmental median net salary. Rent, heating, mobility, property tax.",
     intro:
       "Nobody does the maths: T3 family rent + heating + car + property tax + school meals = €X/month; departmental median net salary = €Y/month. When the ratio exceeds 60%, nothing is left for emergencies, holidays or savings.",
     reality:
@@ -211,7 +211,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities in a public services desert",
     metaTitle: "Public services 2027 · The worst-served French cities",
     metaDescription:
-      "2026 ranking of cities over 10,000 with a public services composite ≥ 6.5/10: schools, post offices & France Services centres, town halls, libraries. A commune-level estimate, not a directory of facilities.",
+      "2027 ranking of cities over 10,000 with a public services composite ≥ 6.5/10: schools, post offices & France Services centres, town halls, libraries. A commune-level estimate, not a directory of facilities.",
     intro:
       "The social security card changes address, the post office closed, the local secondary school is 15km away, the town hall opens two half-days a week. None of these signals appear in a property brochure, but together they define what living in a 'service desert' means day-to-day.",
     reality:
@@ -226,7 +226,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where daily cycling is out of reach",
     metaTitle: "Anti-cycling cities 2027 · Where daily cycling fails",
     metaDescription:
-      "2026 ranking of cities over 15,000 with a cyclability composite ≤ 4.5/10: sparse network, terrain, danger, hostile climate. A commune-level estimate, not the FUB barometer score.",
+      "2027 ranking of cities over 15,000 with a cyclability composite ≤ 4.5/10: sparse network, terrain, danger, hostile climate. A commune-level estimate, not the FUB barometer score.",
     intro:
       "Every town hall promises its cycling plan. In practice, some cities remain structurally hostile: no continuous cycle lanes, hilly terrain discouraging daily commutes, saturated road users, windy or rainy climate 200 days a year.",
     reality:
@@ -241,7 +241,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where regular sport is a logistical struggle",
     metaTitle: "Sports-poor French cities 2027 · Where practice is hard",
     metaDescription:
-      "2026 ranking of cities over 15,000 with a sport & leisure composite ≤ 4.5/10: thin municipal facilities, fragile club network, limited outdoor playground. Sources: INJEP RES + DRAJES + Météo-France.",
+      "2027 ranking of cities over 15,000 with a sport & leisure composite ≤ 4.5/10: thin municipal facilities, fragile club network, limited outdoor playground. Sources: INJEP RES + DRAJES + Météo-France.",
     intro:
       "Town halls advertise the renovated pool, the brand-new sports hall, the photo of a packed stadium. Daily life looks different: one school gym opened to the public, the next indoor pool 18 km away in the next district, a tennis club that stopped taking new members, and the Tuesday-evening cardio slot booked six months out. Sport stops being a habit and becomes a permanent logistics problem — most visibly for families wanting two children in two disciplines, car-free young workers, and retirees needing medically supervised classes.",
     reality:
@@ -256,7 +256,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities in critical demographic decline",
     metaTitle: "Critical ageing 2027 — French cities in demographic decline",
     metaDescription:
-      "2026 ranking of cities over 10,000 with a demographic composite ≥ 7/10: 60+ share, working-age deficit, negative natural + migratory balance. Source: INSEE RP + demographic reports.",
+      "2027 ranking of cities over 10,000 with a demographic composite ≥ 7/10: 60+ share, working-age deficit, negative natural + migratory balance. Source: INSEE RP + demographic reports.",
     intro:
       "The €80k house is tempting. Nobody mentions the municipality has been losing 1% of its population per year for 30 years, the median age is over 50, a school class closes every 3 years, and the pharmacy is looking for a buyer who never comes. Negative demographics = retracting services = depreciating property.",
     reality:
@@ -271,7 +271,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities with tense night safety in party districts",
     metaTitle: "Night safety 2027 · French cities under the most pressure",
     metaDescription:
-      "2026 ranking of cities over 15,000 with a night safety sub-score exceeding 6.5/10: fights, nocturnal assaults concentrated on festive/student/tourist centres. A commune-level estimate, not recorded crime.",
+      "2027 ranking of cities over 15,000 with a night safety sub-score exceeding 6.5/10: fights, nocturnal assaults concentrated on festive/student/tourist centres. A commune-level estimate, not recorded crime.",
     intro:
       "The overall safety score says 'average', but the nocturnal experience in some hyper-festive, student or tourist city centres is very different: fights outside clubs, assaults on the way home from an evening out, incidents concentrated on 4 streets in the centre.",
     reality:
@@ -286,7 +286,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities with the harshest winters",
     metaTitle: "Harsh winters 2027 — French cities most brutal in January",
     metaDescription:
-      "2026 ranking of French cities with the worst winters: freezing January temperatures and persistent grey skies combined. Météo-France 1991-2020 temperature and sunshine data.",
+      "2027 ranking of French cities with the worst winters: freezing January temperatures and persistent grey skies combined. Météo-France 1991-2020 temperature and sunshine data.",
     intro:
       "Property photos are always taken in May: sunny terraces, green gardens, flowering streets. Nobody shows January — frost on every windscreen, low sky that doesn't lift before noon, whole weeks without an hour of sunshine.",
     reality:
@@ -301,7 +301,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities that 25-35s are quietly leaving",
     metaTitle: "Young workers leaving 2027 — Cities losing their 25-35s",
     metaDescription:
-      "2026 ranking of French cities losing their 25-35s: demographic deficit, negative balance, unemployment and local jobs measured by INSEE. Every city in our dataset.",
+      "2027 ranking of French cities losing their 25-35s: demographic deficit, negative balance, unemployment and local jobs measured by INSEE. Every city in our dataset.",
     intro:
       "The scenario doesn't show up in the town's attractiveness brochure. The 18-22s leave to study in Lyon, Bordeaux or Toulouse, some vaguely think they'll come back 'later, when it's time to start a family' — and never do. By 30, the whole cohort has moved to the metropolitan hubs, and the city is left with a lid-shaped demography: seniors who stayed, teens who'll leave, and a gaping hole at the top of the working-age pyramid. It's the exact opposite of the town-centre revitalisation pitch.",
     reality:
@@ -316,7 +316,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities weighed down by burglary and vehicle theft",
     metaTitle: "Theft & burglary 2027 — France's most affected cities",
     metaDescription:
-      "2026 ranking of French cities over 30,000 where the property-crime sub-score exceeds 6.5/10: burglary, vehicle theft, wilful damage. A commune-level estimate, not recorded crime.",
+      "2027 ranking of French cities over 30,000 where the property-crime sub-score exceeds 6.5/10: burglary, vehicle theft, wilful damage. A commune-level estimate, not recorded crime.",
     intro:
       "The headline safety score reads 'average' and the listing brochure sells you the quiet residential street, the gated parking, the alarm system included. On the ground: car found broken into on Tuesday morning, the block's cellar picked over, the neighbour's scooter stolen twice in six months, and the same tired conversation at the auto-glass shop the third time you replace the rear windscreen. Property offences — burglary, vehicle theft, wilful damage — don't kill anyone, but they wear down daily life and the wallet with a regularity that never appears in a brochure.",
     reality:
@@ -331,7 +331,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where the cultural offer stays thin",
     metaTitle: "Cultural desert 2027 — Cities with a thin cultural offer",
     metaDescription:
-      "2026 ranking of French cities over 15,000 with a culture score at or below 4.5/10: few label venues, sparse arthouse cinemas, stretched municipal libraries. Source: DEPS-MC, BNF.",
+      "2027 ranking of French cities over 15,000 with a culture score at or below 4.5/10: few label venues, sparse arthouse cinemas, stretched municipal libraries. Source: DEPS-MC, BNF.",
     intro:
       "The brochure talks up a 'lively town centre' and drops in a photo of the one summer festival. Day-to-day reality: one multiplex screening the same national line-up, no state-labelled venue, a public library open four days a week, and the summer programme boils down to two free concerts on the market square. For the urban profile who wants to see an exhibition on a rainy Sunday, culture becomes a mandatory 80-kilometre round trip.",
     reality:
@@ -346,7 +346,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities gridlocked every rush hour",
     metaTitle: "Daily traffic jams 2027 — French cities stuck at peak hours",
     metaDescription:
-      "2026 ranking of French cities over 40,000 caught in structural congestion: A86, A7, A8, Grenoble basin. Weak transit + documented saturated corridors.",
+      "2027 ranking of French cities over 40,000 caught in structural congestion: A86, A7, A8, Grenoble basin. Weak transit + documented saturated corridors.",
     intro:
       "The estate agent times '15 minutes from the station' at 11am on a Sunday in September. Reality from November to March, Monday to Friday, 7.30–9.15am and 5–7.30pm: the pipe saturates. The Bordeaux ring road stretches from 20 to 55 minutes, the A7 south of Lyon becomes a 12-km car park, the Fourvière tunnel absorbs its daily jam, the A86 west of Paris seizes up at Rueil by 7.40am. Commuters lose an extra hour to ninety minutes per day — around 300 hours a year, the equivalent of six working weeks spent behind a wheel, engine idling, waiting for the convoy to move. The cognitive tax (fatigue, short sleep, irritability) and the financial one (fuel, wear, tolls, faster depreciation) never appear on the listing.",
     reality:
@@ -361,7 +361,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities that depend on a single tourism season",
     metaTitle: "Mono-tourism 2027 — French cities that empty out off-season",
     metaDescription:
-      "2026 ranking of French cities whose economy hinges on one tourist season: shops shuttered six months a year, thin private employment outside hospitality. INSEE sector mix.",
+      "2027 ranking of French cities whose economy hinges on one tourist season: shops shuttered six months a year, thin private employment outside hospitality. INSEE sector mix.",
     intro:
       "The brochure shows August: postcard streets, packed terraces, beach 800 metres away. Nobody shows the same street in February — shutters down, restaurants closed six months out of twelve, half-empty schools, and the last GP left for the next town 60 km away. When a season accounts for 80% of local revenue, life isn't organised around a lifestyle — it's organised around a shared partial-unemployment calendar that runs the whole basin.",
     reality:
@@ -374,9 +374,9 @@ const EN_THEMES: EnTheme[] = [
     frSlug: "villes-fiscalite-lourde",
     emoji: "🧾",
     title: "Cities with the heaviest property tax burden",
-    metaTitle: "Heavy property tax 2026 — France's costliest cities to own",
+    metaTitle: "Heavy property tax 2027 — France's costliest cities to own",
     metaDescription:
-      "2026 ranking of French cities where property tax and cadastral base compound: high DGFiP rates, tight-zone THRS surcharge, high €/m². Source DGFiP/OFL.",
+      "2027 ranking of French cities where property tax and cadastral base compound: high DGFiP rates, tight-zone THRS surcharge, high €/m². Source DGFiP/OFL.",
     intro:
       "The brochure highlights the up-and-coming neighbourhood, the rare listing, the €/m² 'still reasonable'. Nobody produces the seller's latest property tax notice, mentions the town sits in a tight-supply zone (THRS surcharge up to +60% since 2023), or that transfer duties will add nearly 6% to the purchase price on signing day. Property taxation doesn't show up in a brochure — you discover it when the first tax bill arrives, six months after moving in.",
     reality:
@@ -391,7 +391,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where finding a rental has become a battle",
     metaTitle: "Unfindable rentals 2027 — France's tightest rental markets",
     metaDescription:
-      "2026 ranking of French cities where signing a lease is a contest: strained rental market, T2 rent well above the national median. DGALN-aligned proxy.",
+      "2027 ranking of French cities where signing a lease is a contest: strained rental market, T2 rent well above the national median. DGALN-aligned proxy.",
     intro:
       "The attractive listing stays online eight minutes. Viewings are collective — twelve applicants queuing at the door, dossier already printed in triplicate. The agency doesn't call back, or asks for two guarantors and three payslips for a €950 one-bedroom. On paper the market is 'dynamic'; for the tenant, that same reality is simply called unfindable. This pressure shows up on no price map and in no city brochure — you discover it when you have two weeks to sign a lease and haven't seen a decent flat.",
     reality:
@@ -406,9 +406,9 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where a daycare place is a full-blown ordeal",
     metaTitle: "Childcare shortage 2027 · Cities with no nursery places",
     metaDescription:
-      "2026 ranking of French cities over 25,000 in the Paris region, coastal PACA and overseas departments where nursery places saturate. Sources: Onape, CAF, CNAF.",
+      "2027 ranking of French cities over 25,000 in the Paris region, coastal PACA and overseas departments where nursery places saturate. Sources: Onape, CAF, CNAF.",
     intro:
-      "The listing sells you 'schools nearby' and 'family-friendly neighbourhood' — photos of children on scooters, a shared garden, a crèche pinned on the same street on Google Maps. Nobody mentions that the same crèche closed its 2026 waiting list back in January, that the municipal collective isn't taking new files for another twelve to eighteen months, and that unsubsidised private nurseries start at €1,200 net a month at full rate in the inner Paris ring, €1,500 to €1,700 inside Paris proper. The CAF's 'free choice of childcare' subsidy assumes a place is secured in time — which is anything but guaranteed across the dense half of Île-de-France, on the Riviera and Marseille bay, or anywhere in the overseas departments. The practical fallout: the second parent slides into a six-to-twelve-month parental leave, which crimps both the career and the family budget just as the rent on a two-bedroom has gone up again.",
+      "The listing sells you 'schools nearby' and 'family-friendly neighbourhood' — photos of children on scooters, a shared garden, a crèche pinned on the same street on Google Maps. Nobody mentions that the same crèche closed its 2027 waiting list back in January, that the municipal collective isn't taking new files for another twelve to eighteen months, and that unsubsidised private nurseries start at €1,200 net a month at full rate in the inner Paris ring, €1,500 to €1,700 inside Paris proper. The CAF's 'free choice of childcare' subsidy assumes a place is secured in time — which is anything but guaranteed across the dense half of Île-de-France, on the Riviera and Marseille bay, or anywhere in the overseas departments. The practical fallout: the second parent slides into a six-to-twelve-month parental leave, which crimps both the career and the family budget just as the rent on a two-bedroom has gone up again.",
     reality:
       "We rank cities over 25,000 located in the departments where the Onape 2024 coverage rate (crèche places per 100 children under three) sits below the national median of roughly 60. Paris posts ≈ 55 on paper but hits 100% saturation by mid-January; the inner ring (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) hovers around 42; the outer ring (Val-d'Oise, Essonne, Yvelines, Seine-et-Marne) around 45; Bouches-du-Rhône, Var and Alpes-Maritimes around 35-40 along the dense coast; Guadeloupe, Martinique, Guyane, La Réunion and Mayotte between 25 and 40 depending on territory, with a young structural demography inflating the denominator. Severity is amplified when the municipality concentrates a dual-earner CSP+ profile (price per m² above €5,000, or character tags like 'young / trendy / tech / start-up / student') — that's where childcare demand is most inelastic and the queue longest. The central metros (Paris, Marseille, Nice, Cannes, Aix-en-Provence, Boulogne-Billancourt, Saint-Denis 93) concentrate the heaviest cases: waiting lists closed before the campaign even opens, strict prioritisation of vulnerable households (single parent, RSA recipient, AAH beneficiary), structural fallback onto independent childminders or unsubsidised private nurseries.",
     methodology:
@@ -421,7 +421,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Coastal cities in the front line of erosion",
     metaTitle: "Coastal erosion 2027 — Most exposed French cities",
     metaDescription:
-      "2026 ranking of French coastal cities most exposed to shoreline retreat: erosion, cliff collapse, marine flooding. Sources: BRGM TRAIT + IPCC AR6.",
+      "2027 ranking of French coastal cities most exposed to shoreline retreat: erosion, cliff collapse, marine flooding. Sources: BRGM TRAIT + IPCC AR6.",
     intro:
       "The brochure sells the sea view, the beach 200 metres away, the dune that shelters the plot from the wind. Nobody digs out the 1950 aerial photograph — the row of villas standing where the water now reaches, 80 metres inland from the current shoreline. Second-World-War blockhouses swallowed by every high tide. The Étretat cliffs losing 20 cm a year. Shoreline retreat doesn't show up in a summer photo taken at low tide; you find it in the Notice of Risks attached to the deed — or worse, one winter morning, the first time the sea reaches the garden.",
     reality:
@@ -436,7 +436,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where parking is a daily nightmare",
     metaTitle: "Parking nightmare 2027 — French cities hardest to park in",
     metaDescription:
-      "2026 ranking of French cities over 40,000 with saturated historic centres, no hyper-centre kerbside supply, 15-25 minutes of circling to find a spot. Cerema, INDIGO, FNMS.",
+      "2027 ranking of French cities over 40,000 with saturated historic centres, no hyper-centre kerbside supply, 15-25 minutes of circling to find a spot. Cerema, INDIGO, FNMS.",
     intro:
       "The listing sells you the \"charm of the old town\", the \"cobbled lanes\", the \"restaurant 300 metres away\". Nobody mentions that the nearest public car park reads FULL from 10am to 8pm, that the €250/year resident permit guarantees nothing when the streets are jammed with long-term parkers, and that unloading the Sunday-evening groceries from the park-and-ride becomes a weekly workout. Kerbside saturation in the hyper-centre doesn't show up in a property brochure shot at midday on a Tuesday in March — you discover it on the first Friday evening in July, circling for 25 minutes to get back into your own neighbourhood.",
     reality:
@@ -451,7 +451,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where fast broadband is still a compromise",
     metaTitle: "Patchy internet 2027 · French cities still without fibre",
     metaDescription:
-      "2026 ranking of French cities where fibre still hasn't arrived: capped ADSL, saturated fixed 4G, thinly covered départements (Creuse, Cantal, Lozère).",
+      "2027 ranking of French cities where fibre still hasn't arrived: capped ADSL, saturated fixed 4G, thinly covered départements (Creuse, Cantal, Lozère).",
     intro:
       "The listing sells the quiet, the view, the affordable price per m². Nobody mentions that fibre stops at the next hamlet, that ADSL tops out near 12 Mbps down and 1 Mbps up, and that fixed 4G buckles two evenings a week once the neighbours start streaming. On paper France is \"almost fully fibred\". If you work remotely and owe your employer a daily video call, the same reality has a plainer name: a permanent compromise. It bites hardest if you are arriving from somewhere a symmetric gigabit line is the baseline — the gap doesn't show in the national headline figure, it shows in which side of a département boundary you buy on.",
     reality:
@@ -479,9 +479,9 @@ const EN_THEMES: EnTheme[] = [
     frSlug: "villes-qui-se-vident",
     emoji: "🏚️",
     title: "Cities that are emptying out: population falling since 2011",
-    metaTitle: "Shrinking French cities 2026 · INSEE population loss",
+    metaTitle: "Shrinking French cities 2027 · INSEE population loss",
     metaDescription:
-      "2026 ranking of French cities losing residents: decline confirmed by the 2011, 2016 and 2022 INSEE censuses, in a slack housing market.",
+      "2027 ranking of French cities losing residents: decline confirmed by the 2011, 2016 and 2022 INSEE censuses, in a slack housing market.",
     intro:
       "The listing boasts an unbeatable price per m², a townhouse with a garden for the price of a studio elsewhere, a human-sized town where \"you have everything on the spot\". What it leaves out is that the town had 38,000 residents in 2011 and has 33,000 today. You will not see it on a Saturday-morning visit: the streets are the same, the market is on, the school is open. The decline shows up elsewhere, and later. In the classes closed at the next school year, the bus line cut from six runs to three, the shopfront re-let then given back, the maternity ward merged into one forty minutes away. And on the day you put the property up for sale, in how many months it takes to find a buyer at the price you paid.",
     reality:
@@ -494,9 +494,9 @@ const EN_THEMES: EnTheme[] = [
     frSlug: "villes-sans-enfants",
     emoji: "🧸",
     title: "Cities where children have become rare",
-    metaTitle: "Cities with few children · France 2026 (INSEE)",
+    metaTitle: "Cities with few children · France 2027 (INSEE)",
     metaDescription:
-      "2026 ranking of French cities with the most over-60s per child under 15 (INSEE 2022 census): up to 9.1 residents aged 60+ for every child.",
+      "2027 ranking of French cities with the most over-60s per child under 15 (INSEE 2022 census): up to 9.1 residents aged 60+ for every child.",
     intro:
       "You first go in August, and in August the case looks airtight: the beach is full of children, the carousel is turning, there is a queue at the ice-cream stand and the sailing club is fully booked. You come home thinking it is a good place to raise your own. What August does not show is who lives there the rest of the year. The children on the beach belong to holidaymakers, and they leave on the 31st. In November the same town can have nine residents aged sixty and over for every child under fifteen. A visit will not show that either: the streets are handsome, the shops are open, the town is quiet and well kept, often better kept than the one you are leaving. You find out later, when you need a friend for a birthday party, a place in a football club that no longer has enough players to field a team in your child's age group, or a replacement for the paediatrician who is retiring.",
     reality:
@@ -511,7 +511,7 @@ const EN_THEMES: EnTheme[] = [
     title: "Cities where people are arriving in numbers and rents are already high",
     metaTitle: "Fast-growing French cities with high rents · 2027",
     metaDescription:
-      "2026 ranking of the French cities gaining the most residents (INSEE 2011-2022) with a 3-room rent at least 15% above the median of the cities compared.",
+      "2027 ranking of the French cities gaining the most residents (INSEE 2011-2022) with a 3-room rent at least 15% above the median of the cities compared.",
     intro:
       "The listing sells a town on the move: the metro line under construction, the new housing programmes, the new shops, the district \"you have watched change in ten years\". All of it is true, and you can see it on a visit. What you cannot see from the pavement is that those ten years brought thousands of households looking for the same thing as you, and that the rent quoted to you is the one that flow of applicants has set. A fast-growing town is not a flaw. A fast-growing town in an already expensive market is paid for when you sign the lease, then again every year when it is renewed.",
     reality:

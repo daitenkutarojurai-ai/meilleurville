@@ -220,7 +220,7 @@ export default async function EnCompareRegionsPair({ params }: Props) {
             {" · "}
             <Link href="/compare-regions" className="hover:text-[var(--accent)]">Compare regions</Link>
           </nav>
-          <Badge variant="accent" className="mb-3">Regions compared · 2026</Badge>
+          <Badge variant="accent" className="mb-3">Regions compared · 2027</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] mb-2">
             <span aria-hidden className="mr-2">{REGION_EMOJIS[a] ?? "📍"}</span>
             {a} <span className="text-[var(--text-secondary)]">vs</span>{" "}

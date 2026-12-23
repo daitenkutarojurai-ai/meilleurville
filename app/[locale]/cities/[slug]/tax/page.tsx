@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
   const en = FISC_EN[stateFor(city)];
   return {
-    title: fitTitle(`Property tax in ${city.name} — taxe foncière, second-home tax, transfer duties (2026)`),
+    title: fitTitle(`Property tax in ${city.name} — taxe foncière, second-home tax, transfer duties (2027)`),
     description: clampMeta(`Department-level 2026 estimate for ${city.name} (${city.department}): annual property tax (${en.taxeFonciere}), second-home tax, transfer duties. Based on DGFiP data.`),
     alternates: cityAlternatesEn("tax", slug),
   };

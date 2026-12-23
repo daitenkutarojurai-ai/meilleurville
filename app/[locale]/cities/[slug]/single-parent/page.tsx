@@ -106,7 +106,7 @@ export default async function SingleParentPage({ params }: Props) {
 
   const faq = faqJsonLd([
     {
-      q: `Is it viable to be a single parent in ${city.name} in 2026?`,
+      q: `Is it viable to be a single parent in ${city.name} in 2027?`,
       a: `Composite single-parent score: ${fit.score.toFixed(1)}/10 (${meta.label.toLowerCase()}). ${meta.hint}. Breakdown: cost ${s.cost.toFixed(1)}, transit ${s.transport.toFixed(1)}, schools ${s.schools.toFixed(1)}, safety ${s.safety.toFixed(1)} — all on a 10 scale.`,
     },
     {

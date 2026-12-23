@@ -42,7 +42,7 @@ export default function EnvironmentHubPage() {
 
   const faq = faqJsonLd([
     {
-      q: "Quelles sont les villes les plus saines de France en 2026 ?",
+      q: "Quelles sont les villes les plus saines de France en 2027 ?",
       a: `Selon notre index environnemental composite (qualité de l'air, bruit, stress hydrique, risques naturels), les communes les plus saines parmi celles de plus de 15 000 habitants sont : ${healthiest
         .slice(0, 5)
         .map((c) => `${c.name} (${c.index.healthScore}/10)`)

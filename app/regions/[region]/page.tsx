@@ -255,7 +255,7 @@ export default async function RegionPage({ params }: Props) {
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">{cities.length} villes analysées</span>
             <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Score moyen {avgScore.toFixed(1)}/10</span>
-            <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Données 2026</span>
+            <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Édition 2027</span>
           </div>
           {regionDesc && (
             <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">

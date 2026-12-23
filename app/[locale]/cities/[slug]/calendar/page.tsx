@@ -90,7 +90,7 @@ export default async function EnCalendarPage({ params }: Props) {
                   Annual calendar — {city.name}
                 </h1>
                 <p className="text-sm text-[var(--text-secondary)] mt-1">
-                  Indicative 2026 calendar. Always confirm exact dates with the town hall or local tourist office.
+                  Indicative 2027 calendar. Always confirm exact dates with the town hall or local tourist office.
                 </p>
               </div>
             </div>

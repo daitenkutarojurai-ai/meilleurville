@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
     title: "Copilote Déménagement IA",
-    description: `${CITIES_COUNT} villes · données 2026 · recommandations personnalisées`,
+    description: `${CITIES_COUNT} villes · édition 2027 · recommandations personnalisées`,
   },
 };
 

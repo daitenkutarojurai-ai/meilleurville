@@ -126,7 +126,7 @@ export function renderBadgeSvg(spec: BadgeSpec): string {
   <rect width="${w}" height="${h}" rx="14" fill="#0d1117"/>
   <rect x="0" y="0" width="6" height="${h}" fill="${color}"/>
   <text x="24" y="34" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" fill="#8b949e" letter-spacing="1.5">${esc(
-    "MAVILLEIDÉALE — Classement 2026",
+    "MAVILLEIDÉALE — Classement 2027",
   )}</text>
   <text x="24" y="66" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" font-weight="800" fill="#f0f6fc">${esc(
     city.name,
@@ -149,7 +149,7 @@ export function renderBadgeSvg(spec: BadgeSpec): string {
     )}">
   <rect width="${s}" height="${s}" rx="18" fill="#0d1117"/>
   <text x="${s / 2}" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#8b949e" letter-spacing="2">${esc(
-    "MAVILLEIDÉALE 2026",
+    "MAVILLEIDÉALE 2027",
   )}</text>
   <text x="${s / 2}" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="900" fill="${color}">${scoreText}</text>
   <text x="${s / 2}" y="86" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#8b949e">/ 10 · ${esc(label)}</text>

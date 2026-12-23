@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
     title: "AI Relocation Copilot · BestCitiesInFrance",
-    description: `${CITIES_COUNT} cities · 2026 data · personalised recommendations`,
+    description: `${CITIES_COUNT} cities · 2027 edition · personalised recommendations`,
   },
 };
 

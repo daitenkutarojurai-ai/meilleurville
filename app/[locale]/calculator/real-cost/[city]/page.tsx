@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = CITIES_SEED.find((x) => x.slug === city);
   if (!c) return {};
   return {
-    title: fitTitle(`Real monthly cost of living in ${c.name} 2026 · Calculator (rent, car, taxes)`),
+    title: fitTitle(`Real monthly cost of living in ${c.name} 2027 · Calculator (rent, car, taxes)`),
     description: `Honest breakdown of monthly fixed costs in ${c.name}: median 1-bed rent, heating by climate zone, transit, property and waste tax.`,
     alternates: pathAlternatesEn(`/calculateur-cout-reel/${city}`, `/calculator/real-cost/${city}`),
   };

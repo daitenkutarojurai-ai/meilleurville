@@ -101,7 +101,7 @@ export default function PressePage() {
         </div>
 
         <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
-          Le top 10 national 2026
+          Le top 10 national 2027
         </h2>
         <Card className="p-5 mb-6 overflow-x-auto">
           <table className="w-full text-sm">

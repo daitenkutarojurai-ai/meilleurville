@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const macro = getMacroRegion(macroregion);
   if (!macro) return {};
   return {
-    title: fitTitle(`Palmarès · ${macro.label} 2026 | meilleur cadre de vie toutes dimensions`),
+    title: fitTitle(`Palmarès · ${macro.label} 2027 | meilleur cadre de vie toutes dimensions`),
     description: `Classement universel synthèse 8 axes (env, santé, emploi, cadre, vélo, sécurité, démo, services) restreint aux villes de la macro-région ${macro.label}. Top profils favorables vs. tendus.`,
     alternates: pathAlternates(`/palmares/${macro.slug}`, `/overall-ranking/${macro.slug}`),
     openGraph: {

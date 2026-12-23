@@ -14,7 +14,7 @@ import { pathAlternates } from "@/lib/i18n";
 export const metadata: Metadata = {
   title: "Simulateur achat immobilier · Où acheter avec votre budget",
   description:
-    "Simulateur d'achat immobilier 2026 : entrez votre budget + surface souhaitée → top 15 villes accessibles + mensualité prêt 20/25 ans + frais de notaire estimés.",
+    "Simulateur d'achat immobilier 2027 : entrez votre budget + surface souhaitée → top 15 villes accessibles + mensualité prêt 20/25 ans + frais de notaire estimés.",
   alternates: pathAlternates("/simulateur-achat", "/simulator/purchase"),
 };
 

@@ -42,7 +42,7 @@ const ACTION_TINT = [
 
 const COPY = {
   fr: {
-    badge: "Calendrier 2026",
+    badge: "Calendrier 2027",
     legend: "Légende des notes",
     overview: "Vue d'ensemble",
     overviewTitle: "L'année en un coup d'œil",
@@ -55,7 +55,7 @@ const COPY = {
     more: "Pour aller plus loin",
   },
   en: {
-    badge: "Calendar 2026",
+    badge: "Calendar 2027",
     legend: "Score legend",
     overview: "Overview",
     overviewTitle: "The year at a glance",

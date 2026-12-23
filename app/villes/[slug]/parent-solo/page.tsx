@@ -105,7 +105,7 @@ export default async function ParentSoloPage({ params }: Props) {
 
   const faq = faqJsonLd([
     {
-      q: `Est-ce viable d'être parent solo à ${city.name} en 2026 ?`,
+      q: `Est-ce viable d'être parent solo à ${city.name} en 2027 ?`,
       a: `Score composite parent solo : ${fit.score.toFixed(1)}/10 (${meta.label.toLowerCase()}). ${meta.hint}. Détail : coût ${s.cost.toFixed(1)}, transports ${s.transport.toFixed(1)}, écoles ${s.schools.toFixed(1)}, sécurité ${s.safety.toFixed(1)} — tout sur 10.`,
     },
     {

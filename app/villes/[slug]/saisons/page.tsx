@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = CITIES_SEED.find((c) => c.slug === slug);
   if (!city) return {};
   return {
-    title: fitTitle(`Vivre à ${city.name} selon la saison · Climat, tourisme, prix 2026`),
+    title: fitTitle(`Vivre à ${city.name} selon la saison · Climat, tourisme, prix 2027`),
     description: clampMeta(`Tout savoir sur les saisons à ${city.name} : températures par saison, ensoleillement, pression touristique. Quel mois est le meilleur pour s'installer ou visiter ?`),
     alternates: cityAlternates("saisons", slug),
     openGraph: {

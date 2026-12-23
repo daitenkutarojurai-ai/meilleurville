@@ -327,7 +327,7 @@ export function HeroSection({
           <div className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[var(--text-tertiary)]">
             <span className="inline-flex items-center gap-1.5">
               <Star className="h-3.5 w-3.5 fill-[var(--accent-warm)] text-[var(--accent-warm)]" />
-              <span>{L("Données ouvertes · 2026", "Open data · 2026")}</span>
+              <span>{L("Données ouvertes · édition 2027", "Open data · 2027 edition")}</span>
             </span>
             <span className="hidden sm:inline">·</span>
             <span>{L("Sources : Insee, Min. Intérieur, observatoires loyers", "Sources: Insee, French Interior Ministry, rent observatories")}</span>

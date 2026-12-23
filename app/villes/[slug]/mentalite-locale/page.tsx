@@ -93,7 +93,7 @@ export default async function MentalitePage({ params }: Props) {
                   Mentalité locale — {city.name}
                 </h1>
                 <p className="text-sm text-[var(--text-tertiary)] mt-1">
-                  Synthèse 2026 dérivée du seed + tags + archetype régional. Indicatif — toute personne ressent une ville différemment.
+                  Synthèse 2027 dérivée du seed + tags + archetype régional. Indicatif — toute personne ressent une ville différemment.
                 </p>
               </div>
             </div>

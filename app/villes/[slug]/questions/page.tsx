@@ -96,7 +96,7 @@ export default async function QuestionsPage({ params }: Props) {
                   Questions fréquentes — {city.name}
                 </h1>
                 <p className="text-sm text-[var(--text-tertiary)] mt-1">
-                  Données 2026 indicatives. Croisez toujours avec une visite sur place.
+                  Données indicatives, édition 2027. Croisez toujours avec une visite sur place.
                 </p>
               </div>
             </div>

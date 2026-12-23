@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "Badge Nᵉ ville de France — à embarquer",
     description:
-      `Badge SVG libre pour mairies, offices de tourisme et agences immobilières. Classement 2026 · ${CITIES_SEED.length} villes.`,
+      `Badge SVG libre pour mairies, offices de tourisme et agences immobilières. Classement 2027 · ${CITIES_SEED.length} villes.`,
   },
 };
 
@@ -94,7 +94,7 @@ export default function BadgePage() {
         <div className="mt-4 flex flex-wrap gap-2 text-xs">
           <Badge>SVG · sans dépendance</Badge>
           <Badge>Libre à l&apos;embarquement</Badge>
-          <Badge>Classement 2026</Badge>
+          <Badge>Classement 2027</Badge>
         </div>
 
         {showcaseSvg && (

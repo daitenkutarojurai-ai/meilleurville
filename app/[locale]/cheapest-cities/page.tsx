@@ -19,7 +19,7 @@ export const revalidate = false;
 export const metadata: Metadata = {
   title: "Cheapest cities to live in France 2027 · Rent & buy prices",
   description:
-    "Top 50 cheapest French cities by median 2-bed rent in 2026, from national rent observatories (ANIL/OLL) and DVF property transactions.",
+    "Top 50 cheapest French cities by median 2-bed rent, 2027 edition, from national rent observatories (ANIL/OLL) and DVF property transactions.",
   alternates: pathAlternatesEn("/classements/villes-moins-cheres", "/cheapest-cities"),
   openGraph: {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -64,7 +64,7 @@ export default function CheapestCitiesPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Cheapest cities to live in France 2026",
+            name: "Cheapest cities to live in France 2027",
             itemListElement: rows.slice(0, 10).map((row, i) => ({
               "@type": "ListItem",
               position: i + 1,
@@ -88,7 +88,7 @@ export default function CheapestCitiesPage() {
             Cheapest cities to live in France
           </h1>
           <p className="text-[var(--text-secondary)] text-base max-w-2xl mx-auto">
-            The 50 French cities with the lowest housing costs in 2026. Sorted by median
+            The 50 French cities with the lowest housing costs, 2027 edition. Sorted by median
             2-bed rent — no marketing gloss, just the numbers.
           </p>
         </div>

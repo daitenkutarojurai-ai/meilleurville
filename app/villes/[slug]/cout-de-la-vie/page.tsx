@@ -79,13 +79,13 @@ export default async function CoutDeLaViePage({ params }: Props) {
 
   const faq = faqJsonLd([
     {
-      q: `Quel budget mensuel prévoir pour vivre à ${city.name} en 2026 ?`,
+      q: `Quel budget mensuel prévoir pour vivre à ${city.name} en 2027 ?`,
       a: housing
         ? `Pour un actif célibataire en T2 à ${city.name}, comptez environ ${housing.avgRentT2} €/mois de loyer, 120-180 € de charges (électricité, eau, internet, mobile), 280-420 € d'alimentation, 50-80 € de transports en commun (ou 150-250 € avec une voiture), et 150-400 € pour les loisirs. Soit un budget total réaliste entre ${housing.avgRentT2 + 600} et ${housing.avgRentT2 + 1230} €/mois selon le mode de vie.`
         : `Le budget mensuel à ${city.name} dépend essentiellement du loyer. Le score coût de la vie est ${score.toFixed(1)}/10 (${label}). Pour un actif célibataire en T2, comptez 120-180 € de charges, 280-420 € d'alimentation, 50-150 € de transports et 150-400 € de loisirs en plus du loyer médian local.`,
     },
     {
-      q: `Combien coûte un loyer T2 à ${city.name} en 2026 ?`,
+      q: `Combien coûte un loyer T2 à ${city.name} en 2027 ?`,
       a: housing
         ? `Le loyer médian d'un T2 à ${city.name} est d'environ ${housing.avgRentT2} €/mois (T1 ${housing.avgRentT1} €, T3 ${housing.avgRentT3} €). Source : observatoires locaux des loyers (Clameur 2024, ANIL).`
         : `Les loyers à ${city.name} ne sont pas individualisés dans notre base. Consultez les annonces récentes (PAP, Leboncoin, Se Loger) pour le prix du marché.`,

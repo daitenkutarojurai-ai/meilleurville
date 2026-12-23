@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tInfo = tensionInfo(tension);
   return {
     title: fitTitle(`Tension locative à ${city.name} 2027 — délais, concurrence, dossier`),
-    description: `Marché locatif ${tInfo.shortLabel.toLowerCase()} à ${city.name} : délai moyen pour trouver, candidats par annonce, revenus exigés. Données 2026 dérivées des observatoires Clameur.`,
+    description: `Marché locatif ${tInfo.shortLabel.toLowerCase()} à ${city.name} : délai moyen pour trouver, candidats par annonce, revenus exigés. Données dérivées des observatoires Clameur, édition 2027.`,
     alternates: cityAlternates("tension-locative", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -220,7 +220,7 @@ export default async function TensionLocativePage({ params }: Props) {
               <div className="text-3xl font-black font-mono-data text-[var(--text-primary)]">
                 ~{candidatsDossiers}<span className="text-base font-normal text-[var(--text-tertiary)]"> dossiers</span>
               </div>
-              <div className="text-[11px] mt-1 text-[var(--text-tertiary)]">estimation 2026</div>
+              <div className="text-[11px] mt-1 text-[var(--text-tertiary)]">édition 2027</div>
             </div>
             <div className="rounded-2xl bg-white p-4 shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#4338CA] mb-2">

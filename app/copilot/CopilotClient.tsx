@@ -164,7 +164,7 @@ export function CopilotClient({
             {t("Copilote Déménagement", "Relocation Copilot")}
           </h1>
           <p className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-widest">
-            {t(`${citiesCount} villes · données 2026`, `${citiesCount} cities · 2026 data`)}
+            {t(`${citiesCount} villes · édition 2027`, `${citiesCount} cities · 2027 edition`)}
           </p>
         </div>
         <div className="ml-auto flex gap-2">

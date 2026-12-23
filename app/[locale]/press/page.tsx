@@ -121,7 +121,7 @@ export default function PressPage() {
         </div>
 
         <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
-          The national top 10, 2026
+          The national top 10, 2027
         </h2>
         <Card className="p-5 mb-6 overflow-x-auto">
           <table className="w-full text-sm">

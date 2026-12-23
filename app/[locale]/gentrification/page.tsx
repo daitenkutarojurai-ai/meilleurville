@@ -79,7 +79,7 @@ export default function EnGentrificationPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "French cities rising in 2026 — gentrification index",
+            name: "French cities rising in 2027 — gentrification index",
             itemListElement: top30.slice(0, 10).map((row, i) => ({
               "@type": "ListItem",
               position: i + 1,
@@ -95,7 +95,7 @@ export default function EnGentrificationPage() {
       <section className="pt-20 pb-10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
           <Badge variant="accent" className="mb-3">
-            📈 Gentrification index 2026
+            📈 Gentrification index 2027
           </Badge>
           <h1 className="text-4xl sm:text-5xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-[1.1]">
             French cities on the rise

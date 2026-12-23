@@ -182,7 +182,7 @@ export function TripletView({ cities, slug }: { cities: SeedCity[]; slug: string
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <EmojiBadge emoji="🥊" tone="indigo" />
             <span className="inline-flex items-center rounded-full grad-head-0 px-3 py-1 text-xs font-semibold uppercase tracking-widest">
-              Comparaison 3 villes · 2026
+              Comparaison 3 villes · 2027
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight leading-[1.1] mb-3">

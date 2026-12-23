@@ -78,7 +78,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Cost of living in France, city by city",
     metaTitle: "Cost of Living in France by City (2027)",
     metaDesc:
-      "What it really costs to live in a French city in 2026 — rent, utilities, groceries, transport — and how to find the places where your income goes furthest.",
+      "What it really costs to live in a French city in 2027 — rent, utilities, groceries, transport — and how to find the places where your income goes furthest.",
     category: "budget",
     emoji: "💶",
     readMinutes: 7,
@@ -372,7 +372,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Buying property in France: an honest guide for 2027",
     metaTitle: "Buying Property in France — Honest Guide 2027",
     metaDesc:
-      "The real costs, the traps and the honest maths of buying property in France in 2026. From notaire fees to negotiation room and which cities are worth buying in.",
+      "The real costs, the traps and the honest maths of buying property in France in 2027. From notaire fees to negotiation room and which cities are worth buying in.",
     category: "budget",
     emoji: "🏡",
     readMinutes: 10,
@@ -1010,7 +1010,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Moving to France from the UK: what changed after Brexit",
     metaTitle: "Moving to France from the UK (2027) — Post-Brexit Guide",
     metaDesc:
-      "Visas, healthcare, driving licences, pensions, banking: a direct post-Brexit guide to relocating from the UK to France in 2026.",
+      "Visas, healthcare, driving licences, pensions, banking: a direct post-Brexit guide to relocating from the UK to France in 2027.",
     category: "moving",
     emoji: "🇫🇷",
     readMinutes: 9,
@@ -1208,7 +1208,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Buying property in France in 2027: the honest buyer's guide",
     metaTitle: "Buying Property in France 2027 — Honest Buyer's Guide",
     metaDesc:
-      "Notaires, frais de notaire, DPE, mortgage access for non-residents: what foreign buyers need to understand about France's property market in 2026.",
+      "Notaires, frais de notaire, DPE, mortgage access for non-residents: what foreign buyers need to understand about France's property market in 2027.",
     category: "budget",
     emoji: "🏡",
     readMinutes: 9,
@@ -1246,7 +1246,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "France: what salary do you actually need to live well?",
     metaTitle: "France Cost of Living vs Salary (2027) — What You Need",
     metaDesc:
-      "Realistic salary benchmarks for living comfortably in Paris, Lyon, Bordeaux, Rennes and smaller French cities in 2026. Rent, food, transport and what's left over.",
+      "Realistic salary benchmarks for living comfortably in Paris, Lyon, Bordeaux, Rennes and smaller French cities in 2027. Rent, food, transport and what's left over.",
     category: "budget",
     emoji: "💶",
     readMinutes: 7,
@@ -1284,7 +1284,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in Bordeaux: the honest guide",
     metaTitle: "Living in Bordeaux France 2027 — Honest Resident's Guide",
     metaDesc:
-      "What living in Bordeaux is really like in 2026: cost of living, best neighbourhoods, the wine country, and who it suits (and who it doesn't).",
+      "What living in Bordeaux is really like in 2027: cost of living, best neighbourhoods, the wine country, and who it suits (and who it doesn't).",
     category: "lifestyle",
     emoji: "🍷",
     readMinutes: 7,
@@ -1320,7 +1320,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "france-digital-nomad-visa-guide-2026",
     title: "Working remotely from France: visa options, taxes and the practical truth",
-    metaTitle: "France Digital Nomad & Remote Work Visa Guide (2026)",
+    metaTitle: "France Digital Nomad & Remote Work Visa Guide (2027)",
     metaDesc:
       "Which visa lets you work remotely from France legally, how French taxes apply, and the cities that make the most practical sense for non-EU remote workers.",
     category: "remote-work",
@@ -2790,7 +2790,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "french-income-tax-expats-2026",
     title: "French income tax for expats: what you actually need to know",
-    metaTitle: "French Income Tax for Expats 2026 — Complete Guide",
+    metaTitle: "French Income Tax for Expats 2027 — Complete Guide",
     metaDesc:
       "French tax residency rules, the income tax scale, how to file if you arrived mid-year, social charges, double taxation treaties, and what surprises new arrivals most.",
     category: "moving",
@@ -3523,7 +3523,7 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
-      "The classic answer to 'where should an artist live in France?' is Paris. The classic counter-argument is that Paris is where artists used to live before they couldn't afford it. This guide looks at where French creative infrastructure (institutions, studios, residencies, audiences, peer communities) actually exists in 2026, and what it costs to access it.",
+      "The classic answer to 'where should an artist live in France?' is Paris. The classic counter-argument is that Paris is where artists used to live before they couldn't afford it. This guide looks at where French creative infrastructure (institutions, studios, residencies, audiences, peer communities) actually exists in 2027, and what it costs to access it.",
     sections: [
       {
         heading: "Paris: still essential, but differently",
@@ -3621,7 +3621,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["dijon", "beaune", "chalon-sur-saone", "besancon", "macon"],
-    tags: ["dijon guide", "living in dijon", "burgundy expat", "dijon housing", "france city guide 2026"],
+    tags: ["dijon guide", "living in dijon", "burgundy expat", "dijon housing", "france city guide 2027"],
   },
   {
     slug: "leaving-lyon-best-alternatives-2026",
@@ -3657,7 +3657,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "grenoble", "annecy", "bordeaux", "valence"],
-    tags: ["leaving lyon", "where to move from lyon", "lyon alternative cities france", "expat lyon 2026"],
+    tags: ["leaving lyon", "where to move from lyon", "lyon alternative cities france", "expat lyon 2027"],
   },
   {
     slug: "france-healthcare-guide-expats-2026",
@@ -3693,7 +3693,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "rennes"],
-    tags: ["french healthcare expats", "PUMA france", "mutuelle france", "médecin traitant", "french health system 2026"],
+    tags: ["french healthcare expats", "PUMA france", "mutuelle france", "médecin traitant", "french health system 2027"],
   },
   {
     slug: "grenoble-relocation-guide-2026",
@@ -3729,7 +3729,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["grenoble", "annecy", "lyon", "chambery", "valence"],
-    tags: ["grenoble guide", "living in grenoble", "grenoble expat", "grenoble tech jobs", "france alpine city 2026"],
+    tags: ["grenoble guide", "living in grenoble", "grenoble expat", "grenoble tech jobs", "france alpine city 2027"],
   },
   {
     slug: "french-school-system-expat-guide-2026",
@@ -3765,7 +3765,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "grenoble", "strasbourg"],
-    tags: ["french school system expats", "maternelle france", "baccalauréat guide", "international school france", "expat children france 2026"],
+    tags: ["french school system expats", "maternelle france", "baccalauréat guide", "international school france", "expat children france 2027"],
   },
   {
     slug: "best-french-cities-seniors-retirees-2026",
@@ -3801,7 +3801,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["montpellier", "pau", "la-rochelle", "bayonne", "perpignan", "aix-en-provence"],
-    tags: ["retiring in france", "best french cities retirees", "france seniors living guide", "retire france 2026", "expat retirement france"],
+    tags: ["retiring in france", "best french cities retirees", "france seniors living guide", "retire france 2027", "expat retirement france"],
   },
   {
     slug: "france-banking-guide-expats-2026",
@@ -3837,7 +3837,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "rennes"],
-    tags: ["france banking expats", "open bank account france", "boursorama", "french IBAN", "expat banking france 2026"],
+    tags: ["france banking expats", "open bank account france", "boursorama", "french IBAN", "expat banking france 2027"],
   },
   {
     slug: "montpellier-relocation-guide-2026",
@@ -3873,13 +3873,13 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["montpellier", "nimes", "beziers", "sete", "perpignan"],
-    tags: ["montpellier guide", "living in montpellier", "montpellier expat", "montpellier housing 2026", "france mediterranean city guide"],
+    tags: ["montpellier guide", "living in montpellier", "montpellier expat", "montpellier housing 2027", "france mediterranean city guide"],
   },
   {
     slug: "france-property-tax-guide-expats-2026",
     title: "Property tax in France: what you'll actually pay as a homeowner or landlord",
-    metaTitle: "France Property Tax for Expats 2026 — Taxe Foncière Explained",
-    metaDesc: "Taxe foncière, taxe d'habitation on second homes, DPE-linked surcharges: what property owners in France pay and how to avoid surprises. Practical 2026 guide.",
+    metaTitle: "France Property Tax for Expats 2027 — Taxe Foncière Explained",
+    metaDesc: "Taxe foncière, taxe d'habitation on second homes, DPE-linked surcharges: what property owners in France pay and how to avoid surprises. Practical 2027 guide.",
     category: "budget",
     emoji: "💶",
     readMinutes: 8,
@@ -3909,7 +3909,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "bordeaux", "lyon", "nice", "annecy"],
-    tags: ["france property tax", "taxe foncière", "taxe d'habitation second home", "rental income france tax", "expat property owner france 2026"],
+    tags: ["france property tax", "taxe foncière", "taxe d'habitation second home", "rental income france tax", "expat property owner france 2027"],
   },
   {
     slug: "france-for-scandinavian-expats-2026",
@@ -3945,7 +3945,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["strasbourg", "rennes", "grenoble", "lyon", "bordeaux"],
-    tags: ["france for scandinavians", "sweden france expat", "denmark france expat", "norway france expat", "moving to france northern europe 2026"],
+    tags: ["france for scandinavians", "sweden france expat", "denmark france expat", "norway france expat", "moving to france northern europe 2027"],
   },
   {
     slug: "best-french-cities-outdoor-sports-2026",
@@ -3981,7 +3981,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["grenoble", "annecy", "pau", "biarritz", "strasbourg", "bordeaux"],
-    tags: ["france outdoor sports cities", "best french cities skiing 2026", "biarritz surf", "grenoble mountains", "french city cycling infrastructure"],
+    tags: ["france outdoor sports cities", "best french cities skiing 2027", "biarritz surf", "grenoble mountains", "french city cycling infrastructure"],
   },
   {
     slug: "cost-of-living-france-paris-vs-province-2026",
@@ -4017,7 +4017,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "bordeaux", "lyon", "nantes", "rennes", "dijon"],
-    tags: ["france cost of living 2026", "paris vs province cost", "bordeaux vs paris cost", "french city monthly budget", "moving from paris savings"],
+    tags: ["france cost of living 2027", "paris vs province cost", "bordeaux vs paris cost", "french city monthly budget", "moving from paris savings"],
   },
   {
     slug: "france-driving-licence-guide-expats-2026",
@@ -4053,7 +4053,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "strasbourg", "toulouse"],
-    tags: ["driving licence france expats", "permis conduire echange", "UK driving licence france", "foreign licence france 2026", "code de la route expat"],
+    tags: ["driving licence france expats", "permis conduire echange", "UK driving licence france", "foreign licence france 2027", "code de la route expat"],
   },
   {
     slug: "caen-living-guide-2026",
@@ -4089,7 +4089,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["caen", "rouen", "rennes", "nantes", "cherbourg"],
-    tags: ["living in caen normandy", "caen expat guide", "normandy relocation", "british expats france", "caen housing cost 2026"],
+    tags: ["living in caen normandy", "caen expat guide", "normandy relocation", "british expats france", "caen housing cost 2027"],
   },
   {
     slug: "toulouse-vs-bordeaux-which-city-2026",
@@ -4125,7 +4125,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["toulouse", "bordeaux", "montpellier", "nantes", "lyon"],
-    tags: ["toulouse vs bordeaux 2026", "which city france", "bordeaux or toulouse", "southwest france relocation", "moving to toulouse or bordeaux"],
+    tags: ["toulouse vs bordeaux 2027", "which city france", "bordeaux or toulouse", "southwest france relocation", "moving to toulouse or bordeaux"],
   },
   {
     slug: "france-rental-market-expats-guide-2026",
@@ -4161,7 +4161,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "rennes"],
-    tags: ["renting france expat 2026", "french rental process", "visale guarantee france", "guarantor france rental", "tenant rights france 2026"],
+    tags: ["renting france expat 2027", "french rental process", "visale guarantee france", "guarantor france rental", "tenant rights france 2027"],
   },
   {
     slug: "best-french-cities-remote-workers-2026",
@@ -4173,7 +4173,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
-    intro: "The best city for remote work is not the same as the best city in general. Transport matters less, while internet quality, coworking culture, cost of living, and quality of life at a daily level matter more. Here is the honest ranking for 2026 with criteria that actually matter to someone who works from home most of the week.",
+    intro: "The best city for remote work is not the same as the best city in general. Transport matters less, while internet quality, coworking culture, cost of living, and quality of life at a daily level matter more. Here is the honest ranking for 2027 with criteria that actually matter to someone who works from home most of the week.",
     sections: [
       {
         heading: "The criteria that actually matter",
@@ -4205,7 +4205,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rennes", "bordeaux", "montpellier", "grenoble", "nantes"],
-    tags: ["best french cities remote work 2026", "remote worker france city", "coworking france cities", "work from france", "freelance france city 2026"],
+    tags: ["best french cities remote work 2027", "remote worker france city", "coworking france cities", "work from france", "freelance france city 2027"],
   },
   {
     slug: "france-visa-for-remote-workers-2026",
@@ -4217,7 +4217,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
-    intro: "France does not have a 'digital nomad visa' in the explicit sense of some countries (Portugal, Spain, Georgia). But there are several routes for non-EU nationals to work remotely from France legally. They differ in complexity, eligibility criteria, cost, and the rights they grant. Here is the honest map of your options in 2026.",
+    intro: "France does not have a 'digital nomad visa' in the explicit sense of some countries (Portugal, Spain, Georgia). But there are several routes for non-EU nationals to work remotely from France legally. They differ in complexity, eligibility criteria, cost, and the rights they grant. Here is the honest map of your options in 2027.",
     sections: [
       {
         heading: "EU/EEA citizens: no barrier",
@@ -4241,7 +4241,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "bordeaux", "rennes", "montpellier", "lyon"],
-    tags: ["france remote work visa 2026", "passeport talent france", "auto-entrepreneur non-EU", "digital nomad france", "working remotely france 2026"],
+    tags: ["france remote work visa 2027", "passeport talent france", "auto-entrepreneur non-EU", "digital nomad france", "working remotely france 2027"],
   },
   {
     slug: "nice-living-guide-for-expats-2026",
@@ -4277,7 +4277,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nice", "antibes", "cagnes-sur-mer", "cannes"],
-    tags: ["living in nice 2026", "nice expat guide", "nice housing cost", "côte d'azur expat", "nice vs bordeaux 2026"],
+    tags: ["living in nice 2027", "nice expat guide", "nice housing cost", "côte d'azur expat", "nice vs bordeaux 2027"],
   },
   {
     slug: "bordeaux-living-guide-for-expats-2026",
@@ -4292,7 +4292,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Bordeaux is one of the most-cited destinations for Parisians leaving the capital, and for good reason. It has excellent TGV connections, a renovated city centre that is genuinely beautiful, a food and wine culture that is serious without being pretentious, and housing prices that were half of Paris before the market ran up. In 2026, those prices are less cheap than they were five years ago. Here is what living there actually looks like.",
     sections: [
       {
-        heading: "Housing costs in 2026: cheaper than Paris, less cheap than expected",
+        heading: "Housing costs in 2027: cheaper than Paris, less cheap than expected",
         body: "Bordeaux experienced the sharpest price rise of any major French city between 2015 and 2022. In some neighbourhoods, prices doubled. The market corrected partially in 2023-2024 and stabilised in 2025-2026. Current median prices by area run as follows. Chartrons and Saint-Pierre (prime central, river views): €4,800-6,200/m². Triangle d'Or (Saint-Seurin, Fondaudège, Judaïque): €5,500-7,000/m². Left bank popular (Saint-Michel, Capucins): €4,200-5,200/m². Right bank (La Bastide, Belcier near the TGV station): €3,200-4,500/m², still developing but connected. First suburbs (Mérignac, Pessac, Bègles): €2,800-3,800/m². Rent for a furnished T2 (50m²) is €850-1,200/month in central areas. This is cheaper than Lyon, Paris, and Nantes. Not cheap in absolute terms.",
       },
       {
@@ -4313,7 +4313,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["bordeaux", "merignac", "pessac", "begles"],
-    tags: ["living in bordeaux 2026", "bordeaux expat guide", "bordeaux housing cost", "bordeaux neighbourhoods", "expat france atlantic 2026"],
+    tags: ["living in bordeaux 2027", "bordeaux expat guide", "bordeaux housing cost", "bordeaux neighbourhoods", "expat france atlantic 2027"],
   },
   {
     slug: "lille-living-guide-for-expats-2026",
@@ -4349,7 +4349,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lille", "roubaix", "tourcoing"],
-    tags: ["living in lille 2026", "lille expat guide", "lille housing cost", "lille vs paris cost", "expat northern france 2026"],
+    tags: ["living in lille 2027", "lille expat guide", "lille housing cost", "lille vs paris cost", "expat northern france 2027"],
   },
   {
     slug: "leaving-paris-best-cities-2026",
@@ -4385,7 +4385,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "bordeaux", "nantes", "rennes", "angers", "caen"],
-    tags: ["leaving paris 2026", "paris expat destination guide", "where to move from paris", "best french cities parisians move to", "paris to bordeaux nantes rennes"],
+    tags: ["leaving paris 2027", "paris expat destination guide", "where to move from paris", "best french cities parisians move to", "paris to bordeaux nantes rennes"],
   },
   {
     slug: "montpellier-living-guide-for-expats-2026",
@@ -4421,7 +4421,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["montpellier"],
-    tags: ["living in montpellier 2026", "montpellier expat guide", "montpellier housing cost", "montpellier mediterranean city", "expat south of france 2026"],
+    tags: ["living in montpellier 2027", "montpellier expat guide", "montpellier housing cost", "montpellier mediterranean city", "expat south of france 2027"],
   },
   {
     slug: "best-french-cities-for-families-2026",
@@ -4457,7 +4457,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rennes", "angers", "nantes", "pau", "caen", "chambery"],
-    tags: ["best french cities families 2026", "france family relocation guide", "french cities schools safety", "family friendly france", "moving france with children 2026"],
+    tags: ["best french cities families 2027", "france family relocation guide", "french cities schools safety", "family friendly france", "moving france with children 2027"],
   },
   {
     slug: "grenoble-living-guide-for-expats-2026",
@@ -4493,7 +4493,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["grenoble", "echirolles", "saint-martin-d-heres"],
-    tags: ["living in grenoble 2026", "grenoble expat guide", "grenoble alps access", "grenoble research city expat", "grenoble housing cost 2026"],
+    tags: ["living in grenoble 2027", "grenoble expat guide", "grenoble alps access", "grenoble research city expat", "grenoble housing cost 2027"],
   },
   {
     slug: "clermont-ferrand-living-guide-for-expats-2026",
@@ -4529,7 +4529,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["clermont-ferrand", "issoire"],
-    tags: ["living in clermont-ferrand 2026", "clermont expat guide", "clermont-ferrand michelin expat", "clermont affordable city france", "auvergne expat guide 2026"],
+    tags: ["living in clermont-ferrand 2027", "clermont expat guide", "clermont-ferrand michelin expat", "clermont affordable city france", "auvergne expat guide 2027"],
   },
   {
     slug: "strasbourg-living-guide-for-expats-2026",
@@ -4569,7 +4569,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["strasbourg", "mulhouse", "colmar"],
-    tags: ["living in strasbourg expat 2026", "strasbourg expat guide", "strasbourg eu institutions expat", "strasbourg cost of living 2026", "alsace expat guide"],
+    tags: ["living in strasbourg expat 2027", "strasbourg expat guide", "strasbourg eu institutions expat", "strasbourg cost of living 2027", "alsace expat guide"],
   },
   {
     slug: "rennes-living-guide-for-expats-2026",
@@ -4609,7 +4609,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rennes", "saint-malo", "brest"],
-    tags: ["living in rennes expat 2026", "rennes expat guide", "rennes tech sector expat", "rennes cost of living 2026", "brittany expat guide"],
+    tags: ["living in rennes expat 2027", "rennes expat guide", "rennes tech sector expat", "rennes cost of living 2027", "brittany expat guide"],
   },
   {
     slug: "nantes-living-guide-for-expats-2026",
@@ -4628,7 +4628,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "Nantes is the economic capital of western France, home to a diversified economy across aerospace (Airbus, Safran), digital/tech (capacity as a tech hub has grown substantially), healthcare (CHU Nantes, pharmaceutical research), and creative industries. For French and European professionals, it offers Paris-level career opportunities in some sectors at significantly lower housing costs — though this gap is narrowing. The international expat community is smaller than in Lyon or Bordeaux but present: Airbus and its supply chain attract British, German, and Spanish engineers; the university brings students from West Africa and southern Europe; and the cultural sector (Machines de l'Île, Festival des 3 Continents) draws creative professionals.",
       },
       {
-        heading: "Cost of living in Nantes in 2026",
+        heading: "Cost of living in Nantes in 2027",
         body: "Nantes is no longer cheap. The post-Covid influx of Parisians pushed rents up 20-30% between 2020-2023, and while the market has cooled, it has not reversed. A furnished T2 in the city centre or popular neighbourhoods (Bouffay, Île de Nantes, Zola) costs €800-1,100/month. A T3 for a family is €1,100-1,500/month. For context: Nantes rents are now comparable to Lyon's outer arrondissements. Groceries are similar to other French cities. The Saturday market at the Marché de Talensac is excellent for fresh local produce. Eating out: €15-25 for a decent meal at lunch. Public transport (TAN) has improved significantly with new tram lines and BusWay; a monthly pass is €55.",
       },
       {
@@ -4649,7 +4649,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nantes", "saint-nazaire", "la-rochelle"],
-    tags: ["living in nantes expat 2026", "nantes expat guide", "nantes cost of living 2026", "nantes ile de france remote work", "loire atlantique expat"],
+    tags: ["living in nantes expat 2027", "nantes expat guide", "nantes cost of living 2027", "nantes ile de france remote work", "loire atlantique expat"],
   },
   {
     slug: "french-education-system-guide-for-expat-parents-2026",
@@ -4689,7 +4689,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "strasbourg", "nantes"],
-    tags: ["french education system expat 2026", "enrol child in french school", "french school system explained", "expat parent france schools", "french baccalaureate guide"],
+    tags: ["french education system expat 2027", "enrol child in french school", "french school system explained", "expat parent france schools", "french baccalaureate guide"],
   },
   {
     slug: "driving-in-france-expat-guide-2026",
@@ -4725,7 +4725,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "marseille"],
-    tags: ["driving in france expat 2026", "french driving licence exchange", "france driving rules expat", "french motorway tolls guide", "car insurance france expat"],
+    tags: ["driving in france expat 2027", "french driving licence exchange", "france driving rules expat", "french motorway tolls guide", "car insurance france expat"],
   },
   {
     slug: "toulouse-living-guide-for-expats-2026",
@@ -4744,7 +4744,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "Toulouse is dominated by one story: Airbus and aerospace. Airbus employs over 14,000 people directly in the Toulouse area, with a supply chain of tens of thousands more across the region. CNES (national space agency), ATR (regional turboprops), Safran, Thales, and a dense ecosystem of aerospace subcontractors all recruit internationally. If you work in aeronautics, aerospace engineering, avionics, manufacturing, or related fields, Toulouse is where Europe's industry concentrates. Engineers from Spain, Germany, the UK, and across the EU and beyond make up a visible and well-established expat community. Beyond aerospace, Toulouse has a large and active university (110,000 students), a growing digital tech sector, and a healthcare research cluster (Oncopole cancer research campus).",
       },
       {
-        heading: "Cost of living in Toulouse in 2026",
+        heading: "Cost of living in Toulouse in 2027",
         body: "Toulouse is more expensive than a decade ago — the Airbus premium and post-Covid arrivals pushed rents up significantly — but it remains below Lyon or Bordeaux for equivalent housing. A furnished T2 in a central or popular neighbourhood (Carmes, Saint-Étienne, Capitole, Minimes) costs €700-1,000/month. A T3 family apartment is €1,000-1,400/month. The housing market is competitive — vacancy rates are low, particularly for well-located apartments. Groceries are similar to other large French cities. Restaurants: a lunch formule in a bistro costs €13-18; dinner €25-45 in mid-range. Public transport (Tisséo: metro 2 lines + tram + bus) works well in the centre; the first ring is less well served. Monthly transport pass: €55.",
       },
       {
@@ -4765,7 +4765,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["toulouse", "blagnac", "colomiers"],
-    tags: ["living in toulouse expat 2026", "toulouse airbus expat guide", "toulouse cost of living 2026", "toulouse neighbourhoods expat", "toulouse aerospace community"],
+    tags: ["living in toulouse expat 2027", "toulouse airbus expat guide", "toulouse cost of living 2027", "toulouse neighbourhoods expat", "toulouse aerospace community"],
   },
   {
     slug: "lyon-living-guide-for-expats-2026",
@@ -4805,7 +4805,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "villeurbanne", "caluire-et-cuire"],
-    tags: ["living in lyon expat 2026", "lyon expat guide", "lyon cost of living 2026", "lyon arrondissements expat", "lyon international school guide"],
+    tags: ["living in lyon expat 2027", "lyon expat guide", "lyon cost of living 2027", "lyon arrondissements expat", "lyon international school guide"],
   },
   {
     slug: "marseille-living-guide-for-expats-2026",
@@ -4845,7 +4845,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["marseille", "aix-en-provence", "toulon"],
-    tags: ["living in marseille expat 2026", "marseille expat guide", "marseille cost of living 2026", "marseille safe neighbourhoods expat", "mediterranean france expat guide"],
+    tags: ["living in marseille expat 2027", "marseille expat guide", "marseille cost of living 2027", "marseille safe neighbourhoods expat", "mediterranean france expat guide"],
   },
   {
     slug: "france-renting-apartment-guide-expats-2026",
@@ -4885,7 +4885,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "rennes"],
-    tags: ["renting apartment france expat 2026", "french rental dossier guide", "lease france expat", "tenant rights france", "rent france foreigner guide"],
+    tags: ["renting apartment france expat 2027", "french rental dossier guide", "lease france expat", "tenant rights france", "rent france foreigner guide"],
   },
   {
     slug: "bordeaux-living-guide-for-expats-deep-dive-2026",
@@ -4904,7 +4904,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "Bordeaux's transformation was largely driven by infrastructure (LGV, tram expansion, river quay renovation) that raised prices before the job market caught up. Today you can pay Lyon prices in Bordeaux without finding Lyon-level professional opportunities in most sectors. The exception: wine and spirits industry (Bordeaux is still the global HQ), Dassault Aviation (private jets), a growing digital sector (La Cité du Vin as catalyst, tech/startup community), and the university research cluster. For most other professions, Bordeaux's job market is thinner than its real estate prices suggest. If you are a remote worker, the price/quality equation is still good. If you are relocating for a local job, research the sector carefully first.",
       },
       {
-        heading: "Cost of living: the real numbers in 2026",
+        heading: "Cost of living: the real numbers in 2027",
         body: "The 2016-2021 price surge has plateaued somewhat. A furnished T2 in the Triangle d'Or (Chartrons, Saint-Pierre, Victoire) now runs €850-1,150/month. A T3 in the same area: €1,200-1,650/month. More accessible neighbourhoods: Bacalan (Cité du Vin area) at €750-950/month T2; La Bastide (east bank of the Garonne) at €700-900/month T2; Saint-Genès or Saint-Augustin at €750-1,000/month T2. Buying: €3,800-5,500/m² in prime areas, €3,000-3,800 in second tier. Overall grocery costs are comparable to Lyon or Nantes. The wine budget, if you take the city's identity seriously, is either a bonus (great wines accessible at cellar-door prices) or a risk (you will spend more on wine than you planned).",
       },
       {
@@ -4920,16 +4920,16 @@ export const EN_GUIDES: EnGuide[] = [
         body: "Bordeaux has the largest British expat community in France outside Paris — tens of thousands, concentrated in the Dordogne corridor and in Bordeaux itself. Post-Brexit, EU freedom of movement ended for UK nationals. Those who arrived before 31 December 2020 and registered are protected under the Withdrawal Agreement (carte de séjour 'accord de retrait', valid 10 years renewable). Those arriving after must apply for the standard French immigration procedure — job offer, or self-employed registration, or retirement visa for over-65s with sufficient income. The Consulate in Bordeaux and several local associations (ADAPT, Bordeaux British) provide support. The community is well-established and social networks exist for new arrivals.",
       },
       {
-        heading: "The verdict: for whom does Bordeaux work best in 2026",
+        heading: "The verdict: for whom does Bordeaux work best in 2027",
         body: "Bordeaux works best for: remote workers with moderate-to-high incomes who prioritise lifestyle over career growth; wine professionals and those adjacent to the industry; retirees and semi-retirees with property equity to invest; families who want good schools, Atlantic access, and a certain scale of city without Paris density. It works less well for: career-focused professionals in tech or finance (Lyon or Paris is stronger); budget-constrained young adults (Toulouse, Montpellier, or Rennes offer comparable lifestyle at lower cost); people who expected 2016 Bordeaux prices in 2026.",
       },
     ],
     relatedCities: ["bordeaux", "merignac", "pessac"],
-    tags: ["living in bordeaux expat 2026", "bordeaux expat guide real", "bordeaux cost of living 2026", "bordeaux neighbourhoods expat", "bordeaux british expat community"],
+    tags: ["living in bordeaux expat 2027", "bordeaux expat guide real", "bordeaux cost of living 2027", "bordeaux neighbourhoods expat", "bordeaux british expat community"],
   },
   {
     slug: "moving-pets-to-france-complete-guide-2026",
-    title: "Moving Your Pet to France: The Complete 2026 Guide",
+    title: "Moving Your Pet to France: The Complete 2027 Guide",
     metaTitle: "Moving Pets to France 2027 — dogs, cats, requirements, paperwork",
     metaDesc: "How to move your dog or cat to France in 2027: EU pet passport, rabies vaccination, microchip, airline rules, costs, vet network, and city-by-city pet-friendliness.",
     category: "moving",
@@ -4937,7 +4937,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "France is one of Europe's most pet-friendly countries: over 60% of French households own at least one pet, restaurants and cafés routinely accept dogs, and the legal status of animals (no longer 'movable property' since 2015, now 'sentient beings') is among the most progressive in the EU. But moving a pet to France from abroad still requires planning. The paperwork is real, the timelines are not flexible, and the difference between EU origin and non-EU origin (especially post-Brexit UK and the United States) is substantial. This guide gives you the complete picture in 2026.",
+    intro: "France is one of Europe's most pet-friendly countries: over 60% of French households own at least one pet, restaurants and cafés routinely accept dogs, and the legal status of animals (no longer 'movable property' since 2015, now 'sentient beings') is among the most progressive in the EU. But moving a pet to France from abroad still requires planning. The paperwork is real, the timelines are not flexible, and the difference between EU origin and non-EU origin (especially post-Brexit UK and the United States) is substantial. This guide gives you the complete picture in 2027.",
     sections: [
       {
         heading: "EU vs non-EU: two completely different procedures",
@@ -4965,7 +4965,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "toulouse", "annecy"],
-    tags: ["moving pets to france 2026", "dog import france guide", "cat travel france expat", "EU pet passport guide 2026", "france pet friendly cities"],
+    tags: ["moving pets to france 2027", "dog import france guide", "cat travel france expat", "EU pet passport guide 2027", "france pet friendly cities"],
   },
   {
     slug: "childcare-france-expat-parents-guide-2026",
@@ -4977,7 +4977,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 13,
     publishedAt: "2026-05-25",
     updatedAt: "2026-11-25",
-    intro: "France has one of the most developed childcare and early-education systems in the world: universal free school from age 3, subsidised daycare, paid parental leave, and direct cash support for families through CAF (Caisse d'Allocations Familiales). For expat parents, the system works once you understand it, but it is dense, region-dependent, and most foreign parents underestimate how early they need to apply. This guide walks through the real options from birth to age 6, what they actually cost in 2026, and how to navigate the system from outside it.",
+    intro: "France has one of the most developed childcare and early-education systems in the world: universal free school from age 3, subsidised daycare, paid parental leave, and direct cash support for families through CAF (Caisse d'Allocations Familiales). For expat parents, the system works once you understand it, but it is dense, region-dependent, and most foreign parents underestimate how early they need to apply. This guide walks through the real options from birth to age 6, what they actually cost in 2027, and how to navigate the system from outside it.",
     sections: [
       {
         heading: "The French childcare landscape: five options",
@@ -5009,7 +5009,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "rennes", "nantes", "strasbourg"],
-    tags: ["childcare france expat 2026", "creche france guide expat", "ecole maternelle expat parents", "CAF benefits expat france", "france bilingual schools 2026"],
+    tags: ["childcare france expat 2027", "creche france guide expat", "ecole maternelle expat parents", "CAF benefits expat france", "france bilingual schools 2027"],
   },
   {
     slug: "france-climate-change-outlook-expats-2026",
@@ -5049,19 +5049,19 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rennes", "nantes", "annecy", "caen", "tours"],
-    tags: ["france climate change 2040 expat", "france future liveability expat", "moving to france climate 2026", "best french regions climate change", "france weather projection expat 2040"],
+    tags: ["france climate change 2040 expat", "france future liveability expat", "moving to france climate 2027", "best french regions climate change", "france weather projection expat 2040"],
   },
   {
     slug: "auto-entrepreneur-france-expat-guide-2026",
-    title: "Becoming an Auto-Entrepreneur in France as an Expat (2026)",
-    metaTitle: "Auto-Entrepreneur in France 2026 — Expat Guide, Taxes, Ceilings",
-    metaDesc: "How to register as an auto-entrepreneur (micro-entreprise) in France in 2026 as an expat: eligibility, registration, social charges, VAT, ceilings, common traps.",
+    title: "Becoming an Auto-Entrepreneur in France as an Expat (2027)",
+    metaTitle: "Auto-Entrepreneur in France 2027 — Expat Guide, Taxes, Ceilings",
+    metaDesc: "How to register as an auto-entrepreneur (micro-entreprise) in France in 2027 as an expat: eligibility, registration, social charges, VAT, ceilings, common traps.",
     category: "remote-work",
     emoji: "💼",
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "The auto-entrepreneur status (officially 'micro-entreprise' since 2016, but everyone still says 'auto-entrepreneur') is France's simplified self-employment regime. It is the standard solution for foreign freelancers, consultants, and remote workers settling in France: 30-minute online registration, social charges as a flat percentage of revenue, no accounting software required, no separate bank account for revenues under €10k/year. It is genuinely the easiest way to be self-employed in Western Europe, but the ceilings, the VAT threshold, and the social-charge structure all have specific quirks expats keep tripping over. Here is the complete picture in 2026.",
+    intro: "The auto-entrepreneur status (officially 'micro-entreprise' since 2016, but everyone still says 'auto-entrepreneur') is France's simplified self-employment regime. It is the standard solution for foreign freelancers, consultants, and remote workers settling in France: 30-minute online registration, social charges as a flat percentage of revenue, no accounting software required, no separate bank account for revenues under €10k/year. It is genuinely the easiest way to be self-employed in Western Europe, but the ceilings, the VAT threshold, and the social-charge structure all have specific quirks expats keep tripping over. Here is the complete picture in 2027.",
     sections: [
       {
         heading: "Who can register and how",
@@ -5089,7 +5089,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "toulouse"],
-    tags: ["auto entrepreneur france expat 2026", "micro entreprise france guide", "freelance france expat registration", "self employed france guide", "auto entrepreneur urssaf expat"],
+    tags: ["auto entrepreneur france expat 2027", "micro entreprise france guide", "freelance france expat registration", "self employed france guide", "auto entrepreneur urssaf expat"],
   },
   {
     slug: "france-utilities-internet-mobile-setup-expat-2026",
@@ -5101,7 +5101,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Once your French lease is signed, you have roughly two weeks before your daily life depends on whether you correctly set up electricity, internet, water, and mobile service. The good news is that France's utility market is competitive, prices are reasonable by EU standards, and most providers offer online sign-up in English or with simple French. The bad news is that the contracts have quirks (engagement periods, separate landlord/tenant water systems, mobile portability rules) and the worst time to figure them out is the night you move in. Here is the complete setup playbook in 2026.",
+    intro: "Once your French lease is signed, you have roughly two weeks before your daily life depends on whether you correctly set up electricity, internet, water, and mobile service. The good news is that France's utility market is competitive, prices are reasonable by EU standards, and most providers offer online sign-up in English or with simple French. The bad news is that the contracts have quirks (engagement periods, separate landlord/tenant water systems, mobile portability rules) and the worst time to figure them out is the night you move in. Here is the complete setup playbook in 2027.",
     sections: [
       {
         heading: "Electricity: EDF, competitors, and how to choose",
@@ -5129,7 +5129,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "toulouse"],
-    tags: ["france utilities setup expat 2026", "EDF electricity expat", "france internet mobile guide expat", "free mobile france expat", "moving to france utilities checklist"],
+    tags: ["france utilities setup expat 2027", "EDF electricity expat", "france internet mobile guide expat", "free mobile france expat", "moving to france utilities checklist"],
   },
   {
     slug: "pregnancy-giving-birth-france-expat-guide-2026",
@@ -5169,7 +5169,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "strasbourg"],
-    tags: ["pregnancy france expat 2026", "giving birth france expat guide", "maternity leave france 2026", "prenatal care france", "having a baby in france expat"],
+    tags: ["pregnancy france expat 2027", "giving birth france expat guide", "maternity leave france 2027", "prenatal care france", "having a baby in france expat"],
   },
   {
     slug: "french-citizenship-naturalisation-expat-guide-2026",
@@ -5181,7 +5181,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "If you have settled in France for several years, French citizenship is more than symbolic. It gives you EU freedom of movement, the right to vote, easier access to public-sector jobs, the option to pass French nationality to children, and removal of the renewal cycle for residency permits. France allows dual citizenship (with very few exceptions for some countries that themselves restrict it), so for most expats from the US, UK, Canada, Australia, and EU countries, becoming French does not mean giving up your existing nationality. The process is bureaucratic but well-defined. Here is what 2026 applicants need to know.",
+    intro: "If you have settled in France for several years, French citizenship is more than symbolic. It gives you EU freedom of movement, the right to vote, easier access to public-sector jobs, the option to pass French nationality to children, and removal of the renewal cycle for residency permits. France allows dual citizenship (with very few exceptions for some countries that themselves restrict it), so for most expats from the US, UK, Canada, Australia, and EU countries, becoming French does not mean giving up your existing nationality. The process is bureaucratic but well-defined. Here is what 2027 applicants need to know.",
     sections: [
       {
         heading: "The three main routes to French nationality",
@@ -5209,19 +5209,19 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "toulouse"],
-    tags: ["french citizenship expat 2026", "naturalisation france guide", "becoming french expat", "french passport application expat", "dual citizenship france guide"],
+    tags: ["french citizenship expat 2027", "naturalisation france guide", "becoming french expat", "french passport application expat", "dual citizenship france guide"],
   },
   {
     slug: "pacs-marriage-france-expat-guide-2026",
-    title: "PACS vs Marriage in France: An Expat's Guide (2026)",
-    metaTitle: "PACS vs Marriage France 2026 — expat guide: rights, taxes",
-    metaDesc: "PACS or marriage in France in 2026? Tax, residency, inheritance, social rights compared. How expats register a PACS or get married — procedure, paperwork.",
+    title: "PACS vs Marriage in France: An Expat's Guide (2027)",
+    metaTitle: "PACS vs Marriage France 2027 — expat guide: rights, taxes",
+    metaDesc: "PACS or marriage in France in 2027? Tax, residency, inheritance, social rights compared. How expats register a PACS or get married — procedure, paperwork.",
     category: "family",
     emoji: "💍",
     readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "France has two formal recognition options for couples: civil marriage (mariage civil) and the PACS (Pacte Civil de Solidarité), a civil partnership introduced in 1999 originally for same-sex couples but now used overwhelmingly by mixed-sex couples too. In 2024, roughly 200,000 PACSes were registered against 240,000 marriages, leaving the two nearly equal in popularity. For expats, the choice matters more than for French citizens because PACS and marriage have different effects on residency rights, tax filing, healthcare, and inheritance. This guide compares them in 2026 and explains how to register either as a foreigner.",
+    intro: "France has two formal recognition options for couples: civil marriage (mariage civil) and the PACS (Pacte Civil de Solidarité), a civil partnership introduced in 1999 originally for same-sex couples but now used overwhelmingly by mixed-sex couples too. In 2024, roughly 200,000 PACSes were registered against 240,000 marriages, leaving the two nearly equal in popularity. For expats, the choice matters more than for French citizens because PACS and marriage have different effects on residency rights, tax filing, healthcare, and inheritance. This guide compares them in 2027 and explains how to register either as a foreigner.",
     sections: [
       {
         heading: "PACS in 30 seconds, marriage in 30 seconds",
@@ -5249,7 +5249,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "marseille"],
-    tags: ["PACS france expat 2026", "civil partnership france", "marriage france expat guide", "PACS vs marriage france", "registering PACS foreigner france"],
+    tags: ["PACS france expat 2027", "civil partnership france", "marriage france expat guide", "PACS vs marriage france", "registering PACS foreigner france"],
   },
   {
     slug: "shipping-belongings-to-france-expat-guide-2026",
@@ -5261,7 +5261,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Shipping your life across an ocean is the single biggest logistical expense of an international move, typically 2,500 to 15,000 euros depending on volume, origin, and how much you decide to bring. The good news is that France is well-served by international removal companies, customs procedures for personal effects are reasonable for arriving residents, and the country's logistical infrastructure (the ports of Le Havre and Marseille-Fos, plus Roissy CDG) handles cross-Atlantic and intercontinental freight efficiently. Here is the complete picture in 2026: what it costs, what to ship, what to leave behind, and how to do the paperwork right.",
+    intro: "Shipping your life across an ocean is the single biggest logistical expense of an international move, typically 2,500 to 15,000 euros depending on volume, origin, and how much you decide to bring. The good news is that France is well-served by international removal companies, customs procedures for personal effects are reasonable for arriving residents, and the country's logistical infrastructure (the ports of Le Havre and Marseille-Fos, plus Roissy CDG) handles cross-Atlantic and intercontinental freight efficiently. Here is the complete picture in 2027: what it costs, what to ship, what to leave behind, and how to do the paperwork right.",
     sections: [
       {
         heading: "The fundamental decision: what to ship vs sell vs store",
@@ -5289,7 +5289,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "marseille", "bordeaux", "nantes"],
-    tags: ["shipping belongings france expat 2026", "international move france", "container shipping france guide", "french customs personal effects", "moving from usa to france shipping"],
+    tags: ["shipping belongings france expat 2027", "international move france", "container shipping france guide", "french customs personal effects", "moving from usa to france shipping"],
   },
   {
     slug: "le-mans-living-guide-expats-2026",
@@ -5329,7 +5329,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["le-mans", "tours", "angers"],
-    tags: ["living in le mans expat 2026", "le mans expat guide", "le mans TGV paris", "le mans cost of living 2026", "loire valley expat le mans"],
+    tags: ["living in le mans expat 2027", "le mans expat guide", "le mans TGV paris", "le mans cost of living 2027", "loire valley expat le mans"],
   },
   {
     slug: "saint-etienne-living-guide-expats-2026",
@@ -5341,7 +5341,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Saint-Étienne is France's least-loved metropolitan city: a former coal and weapons-manufacturing capital that has spent 30 years reinventing itself as a design hub, a startup ecosystem, and (it does this quietly) the cheapest major city in France. Property is genuinely affordable in a country where 'affordable' usually means village size or northern grim. At 173,000 in the city and 514,000 in the metropolitan area, it has the scale of Bordeaux or Rennes but the price tag of a small town. For an expat willing to look past the reputation, Saint-Étienne in 2026 is one of the most rational economic decisions in France.",
+    intro: "Saint-Étienne is France's least-loved metropolitan city: a former coal and weapons-manufacturing capital that has spent 30 years reinventing itself as a design hub, a startup ecosystem, and (it does this quietly) the cheapest major city in France. Property is genuinely affordable in a country where 'affordable' usually means village size or northern grim. At 173,000 in the city and 514,000 in the metropolitan area, it has the scale of Bordeaux or Rennes but the price tag of a small town. For an expat willing to look past the reputation, Saint-Étienne in 2027 is one of the most rational economic decisions in France.",
     sections: [
       {
         heading: "Why Saint-Étienne has a bad reputation (and why it's mostly outdated)",
@@ -5364,12 +5364,12 @@ export const EN_GUIDES: EnGuide[] = [
         body: "Saint-Étienne has invested heavily in public services and quality of life. The tramway network is excellent for the city's size. The Stade Geoffroy-Guichard (les Verts, AS Saint-Étienne) gives the city a real football culture — derby with Lyon is among the most intense in France. Design Biennale and the Cité du Design create a genuine creative ecosystem. Excellent universities (Mines de Saint-Étienne, Jean Monnet university) keep a student population alive. The hills around the city (Pilat regional park, the Forez massif) offer outstanding hiking, ski touring, road cycling. What doesn't work: the architectural environment still has rough patches — long stretches of empty industrial buildings, especially in the eastern arc. Air quality is below Lyon's standard (geographic basin, residual industry). International scene is modest. Restaurants are good but the gastronomic ambition is not at the Lyon level.",
       },
       {
-        heading: "Who Saint-Étienne works for in 2026",
+        heading: "Who Saint-Étienne works for in 2027",
         body: "Works best for: young professionals working in Lyon who want maximum housing affordability; remote workers willing to live in a less-glamorous city for serious cost savings; families with young children who value space and parks over urban prestige; designers and creatives drawn to the Cité du Design ecosystem; football lovers (AS Saint-Étienne is a way of life). Less ideal for: expats seeking an international community (Lyon is a much better fit); luxury or status-driven lifestyles (Saint-Étienne is the opposite); families requiring international or bilingual schools (Lyon is a 40-minute commute — workable but adds friction). Property investors take note: rental yields in Saint-Étienne are 5-7% gross, among the best in France's mid-size cities.",
       },
     ],
     relatedCities: ["saint-etienne", "lyon", "clermont-ferrand"],
-    tags: ["living in saint etienne expat 2026", "saint etienne cost of living", "saint etienne lyon commute", "saint etienne design city", "france cheap metropolitan city expat"],
+    tags: ["living in saint etienne expat 2027", "saint etienne cost of living", "saint etienne lyon commute", "saint etienne design city", "france cheap metropolitan city expat"],
   },
   {
     slug: "france-lgbtq-expat-guide-2026",
@@ -5381,7 +5381,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "France is consistently among the EU's most LGBTQ+ friendly countries on legal protections, marriage and adoption equality, healthcare access, and broad social acceptance, but the experience differs significantly between Paris, the major regional metros, the mid-sized cities, and rural France. For LGBTQ+ expats considering a move in 2026, the legal framework is excellent, the community infrastructure is concentrated in specific cities, and a few specific issues (trans healthcare, religious-area attitudes, school environments for LGBTQ+ youth) deserve clearer explanation than most general moving-to-France guides give. This is that guide.",
+    intro: "France is consistently among the EU's most LGBTQ+ friendly countries on legal protections, marriage and adoption equality, healthcare access, and broad social acceptance, but the experience differs significantly between Paris, the major regional metros, the mid-sized cities, and rural France. For LGBTQ+ expats considering a move in 2027, the legal framework is excellent, the community infrastructure is concentrated in specific cities, and a few specific issues (trans healthcare, religious-area attitudes, school environments for LGBTQ+ youth) deserve clearer explanation than most general moving-to-France guides give. This is that guide.",
     sections: [
       {
         heading: "The legal framework: among the world's strongest",
@@ -5409,7 +5409,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "marseille", "toulouse", "montpellier"],
-    tags: ["LGBTQ moving to france 2026", "france gay friendly cities", "france trans healthcare expat", "PACS marriage same sex france", "france LGBT community expat"],
+    tags: ["LGBTQ moving to france 2027", "france gay friendly cities", "france trans healthcare expat", "PACS marriage same sex france", "france LGBT community expat"],
   },
   {
     slug: "limoges-living-guide-expats-2026",
@@ -5449,7 +5449,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["limoges", "brive-la-gaillarde", "tulle"],
-    tags: ["living in limoges expat 2026", "limoges expat guide", "limousin region expat", "cheap french city limoges", "rural france limoges porcelain"],
+    tags: ["living in limoges expat 2027", "limoges expat guide", "limousin region expat", "cheap french city limoges", "rural france limoges porcelain"],
   },
   {
     slug: "tours-vs-orleans-loire-comparison-expats-2026",
@@ -5461,7 +5461,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Tours and Orléans are the two largest cities of the Loire valley. Both are regional capitals (Tours of Indre-et-Loire, Orléans of Loiret), both have TGV access to Paris, both carry serious historical heritage, and both have populations between 110,000 and 140,000. Foreign newcomers routinely confuse them and lump them together as Loire valley cities. They are, in fact, very different in feel, in connectivity, in economic specialisation, and in what makes them work for expats. This guide compares them head to head in 2026.",
+    intro: "Tours and Orléans are the two largest cities of the Loire valley. Both are regional capitals (Tours of Indre-et-Loire, Orléans of Loiret), both have TGV access to Paris, both carry serious historical heritage, and both have populations between 110,000 and 140,000. Foreign newcomers routinely confuse them and lump them together as Loire valley cities. They are, in fact, very different in feel, in connectivity, in economic specialisation, and in what makes them work for expats. This guide compares them head to head in 2027.",
     sections: [
       {
         heading: "Geography and basic positioning",
@@ -5493,7 +5493,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["tours", "orleans", "amboise"],
-    tags: ["tours vs orleans 2026", "loire valley expat city comparison", "tours vs orleans expat", "loire valley which city expat", "best loire valley city france expat"],
+    tags: ["tours vs orleans 2027", "loire valley expat city comparison", "tours vs orleans expat", "loire valley which city expat", "best loire valley city france expat"],
   },
   {
     slug: "france-winter-ski-expat-guide-2026",
@@ -5533,7 +5533,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annecy", "chambery", "grenoble", "pau"],
-    tags: ["france ski expat 2026", "living in french alps expat", "winter france expat guide", "chamonix expat living", "best french ski towns to live in"],
+    tags: ["france ski expat 2027", "living in french alps expat", "winter france expat guide", "chamonix expat living", "best french ski towns to live in"],
   },
   {
     slug: "biarritz-basque-coast-expat-guide-2026",
@@ -5545,7 +5545,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "The French Basque coast, taking in Biarritz, Anglet, Bayonne, and Saint-Jean-de-Luz, has become one of France's most desirable expat destinations. It offers world-class surf, an Atlantic climate that is milder than the Mediterranean in summer and warmer than Brittany in winter, distinctive Basque culture, three airports within an hour (Biarritz, San Sebastián, Bilbao), and proximity to both the Pyrenees and Spain. The catch is that property prices have nearly doubled in a decade, the summer is genuinely overrun, and the local culture is more particular than guidebooks suggest. Here is what year-round Basque coast living actually looks like in 2026.",
+    intro: "The French Basque coast, taking in Biarritz, Anglet, Bayonne, and Saint-Jean-de-Luz, has become one of France's most desirable expat destinations. It offers world-class surf, an Atlantic climate that is milder than the Mediterranean in summer and warmer than Brittany in winter, distinctive Basque culture, three airports within an hour (Biarritz, San Sebastián, Bilbao), and proximity to both the Pyrenees and Spain. The catch is that property prices have nearly doubled in a decade, the summer is genuinely overrun, and the local culture is more particular than guidebooks suggest. Here is what year-round Basque coast living actually looks like in 2027.",
     sections: [
       {
         heading: "The cities of the Basque coast and what each is",
@@ -5577,7 +5577,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["biarritz", "anglet", "bayonne", "saint-jean-de-luz"],
-    tags: ["biarritz expat 2026", "basque coast expat guide", "living in biarritz year round", "bayonne anglet expat", "surf france expat basque"],
+    tags: ["biarritz expat 2027", "basque coast expat guide", "living in biarritz year round", "bayonne anglet expat", "surf france expat basque"],
   },
   {
     slug: "mortgage-france-foreigner-expat-guide-2026",
@@ -5589,7 +5589,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "France is one of the most mortgage-friendly countries in Europe for foreign buyers, with long fixed-rate loans (15-25 years standard), low rates by global standards, and clear legal protection of borrowers. But the path from foreign passport to signed mortgage involves a paperwork density that surprises Anglo-American buyers, plus a few critical distinctions (resident vs non-resident, EU vs non-EU, employed vs self-employed) that determine how much you can borrow and on what terms. Here is the complete picture in 2026, covering both expat-resident buyers and non-resident foreign investors.",
+    intro: "France is one of the most mortgage-friendly countries in Europe for foreign buyers, with long fixed-rate loans (15-25 years standard), low rates by global standards, and clear legal protection of borrowers. But the path from foreign passport to signed mortgage involves a paperwork density that surprises Anglo-American buyers, plus a few critical distinctions (resident vs non-resident, EU vs non-EU, employed vs self-employed) that determine how much you can borrow and on what terms. Here is the complete picture in 2027, covering both expat-resident buyers and non-resident foreign investors.",
     sections: [
       {
         heading: "Resident vs non-resident: the fundamental split",
@@ -5621,7 +5621,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "marseille", "nice"],
-    tags: ["mortgage france foreigner 2026", "french mortgage expat guide", "non resident mortgage france", "buying property france mortgage", "france mortgage rates 2026"],
+    tags: ["mortgage france foreigner 2027", "french mortgage expat guide", "non resident mortgage france", "buying property france mortgage", "france mortgage rates 2027"],
   },
   {
     slug: "bringing-car-to-france-immatriculation-expat-guide-2026",
@@ -5661,7 +5661,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "marseille", "bordeaux", "toulouse"],
-    tags: ["bringing car to france 2026", "car import france expat", "immatriculation france foreigner", "import US car to france", "french driving licence transfer expat"],
+    tags: ["bringing car to france 2027", "car import france expat", "immatriculation france foreigner", "import US car to france", "french driving licence transfer expat"],
   },
   {
     slug: "dental-vision-care-france-expat-guide-2026",
@@ -5701,7 +5701,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "marseille", "toulouse"],
-    tags: ["dental care france expat 2026", "vision care france expat", "100 sante reform france", "mutuelle dental glasses france", "dental implants france cost"],
+    tags: ["dental care france expat 2027", "vision care france expat", "100 sante reform france", "mutuelle dental glasses france", "dental implants france cost"],
   },
   {
     slug: "france-cross-border-workers-expat-guide-2026",
@@ -5713,7 +5713,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Cross-border work (travailleur frontalier) is a long-standing French phenomenon. Roughly 230,000 people live in France and work in Switzerland, 50,000 work in Luxembourg, 45,000 in Germany, 15,000 in Belgium, plus smaller numbers in Monaco, Spain, and Italy. The economic logic is consistent: high salaries from a higher-cost neighbour, lower living costs by living in France, but bilateral tax and social-security treaties that require careful navigation. For expats considering this lifestyle, the choice of border city matters enormously. Not all French border towns are equal in transport, infrastructure, and quality of life. Here is the complete 2026 picture for the four major corridors.",
+    intro: "Cross-border work (travailleur frontalier) is a long-standing French phenomenon. Roughly 230,000 people live in France and work in Switzerland, 50,000 work in Luxembourg, 45,000 in Germany, 15,000 in Belgium, plus smaller numbers in Monaco, Spain, and Italy. The economic logic is consistent: high salaries from a higher-cost neighbour, lower living costs by living in France, but bilateral tax and social-security treaties that require careful navigation. For expats considering this lifestyle, the choice of border city matters enormously. Not all French border towns are equal in transport, infrastructure, and quality of life. Here is the complete 2027 picture for the four major corridors.",
     sections: [
       {
         heading: "France-Switzerland: the largest and most lucrative corridor",
@@ -5741,7 +5741,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annecy", "annemasse", "strasbourg", "metz", "thionville", "lille"],
-    tags: ["frontalier france 2026", "france switzerland cross border worker", "france luxembourg frontalier", "best french border cities", "cross border worker france expat"],
+    tags: ["frontalier france 2027", "france switzerland cross border worker", "france luxembourg frontalier", "best french border cities", "cross border worker france expat"],
   },
   {
     slug: "aix-en-provence-vs-marseille-expat-comparison-2026",
@@ -5789,19 +5789,19 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["aix-en-provence", "marseille", "salon-de-provence"],
-    tags: ["aix vs marseille expat 2026", "aix en provence marseille comparison", "which provence city expat", "aix expat community", "marseille provence expat guide"],
+    tags: ["aix vs marseille expat 2027", "aix en provence marseille comparison", "which provence city expat", "aix expat community", "marseille provence expat guide"],
   },
   {
     slug: "working-from-france-foreign-employer-expat-guide-2026",
     title: "Working from France for a Foreign Employer: Your Options (2027)",
-    metaTitle: "Working from France for Foreign Employer 2026 — EOR, contractor",
+    metaTitle: "Working from France for Foreign Employer 2027 — EOR, contractor",
     metaDesc: "Working remotely from France for a US, UK or international employer in 2027: employer of record (EOR), contractor status, French branch, tax and social charges.",
     category: "remote-work",
     emoji: "💻",
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "You found a job at a US tech firm but want to live in Lyon. Your London-based consultancy is happy for you to relocate to Bordeaux. Your Australian startup hires you while you keep your French apartment. These scenarios are increasingly common, but the legal, tax, and social-security mechanics of working in France for an employer based abroad are not as obvious as 'just keep doing what you do remotely'. Doing it wrong creates serious legal and tax risk for both you and the employer. This guide walks through the four legitimate structures in 2026 and how to pick the right one.",
+    intro: "You found a job at a US tech firm but want to live in Lyon. Your London-based consultancy is happy for you to relocate to Bordeaux. Your Australian startup hires you while you keep your French apartment. These scenarios are increasingly common, but the legal, tax, and social-security mechanics of working in France for an employer based abroad are not as obvious as 'just keep doing what you do remotely'. Doing it wrong creates serious legal and tax risk for both you and the employer. This guide walks through the four legitimate structures in 2027 and how to pick the right one.",
     sections: [
       {
         heading: "The fundamental rule: where you work, taxes apply",
@@ -5833,7 +5833,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "toulouse"],
-    tags: ["working from france foreign employer 2026", "employer of record france expat", "remote work france legal", "france EOR portage international", "remote employee france setup"],
+    tags: ["working from france foreign employer 2027", "employer of record france expat", "remote work france legal", "france EOR portage international", "remote employee france setup"],
   },
   {
     slug: "lille-north-france-expat-guide-2026",
@@ -5877,7 +5877,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lille", "tourcoing", "roubaix"],
-    tags: ["living in lille expat 2026", "lille expat guide", "lille eurostar paris brussels", "hauts de france expat", "ch ti lille flemish culture"],
+    tags: ["living in lille expat 2027", "lille expat guide", "lille eurostar paris brussels", "hauts de france expat", "ch ti lille flemish culture"],
   },
   {
     slug: "studying-in-france-non-eu-students-guide-2026",
@@ -5889,7 +5889,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "France is the world's 5th largest host of international students (around 400,000 in 2024) and the leading non-English-speaking destination. The system is structured, the public-university fees are dramatically lower than in the US or UK, the diploma is internationally recognised, and the path to staying after graduation is clearer than in many other destinations. For non-EU students considering France in 2026, the choice involves understanding the institutional landscape, the Campus France process, real costs, and the post-graduation pathway. Here is the complete picture.",
+    intro: "France is the world's 5th largest host of international students (around 400,000 in 2024) and the leading non-English-speaking destination. The system is structured, the public-university fees are dramatically lower than in the US or UK, the diploma is internationally recognised, and the path to staying after graduation is clearer than in many other destinations. For non-EU students considering France in 2027, the choice involves understanding the institutional landscape, the Campus France process, real costs, and the post-graduation pathway. Here is the complete picture.",
     sections: [
       {
         heading: "The French higher education landscape",
@@ -5921,7 +5921,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "toulouse", "bordeaux", "rennes"],
-    tags: ["studying in france non eu student 2026", "campus france guide", "international student france visa", "studying in france as american indian chinese", "france student post graduation visa"],
+    tags: ["studying in france non eu student 2027", "campus france guide", "international student france visa", "studying in france as american indian chinese", "france student post graduation visa"],
   },
   {
     slug: "leaving-marseille-where-to-go-expat-2026",
@@ -5961,7 +5961,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["aix-en-provence", "lyon", "bordeaux", "montpellier", "toulon", "nantes"],
-    tags: ["leaving marseille 2026", "where to move from marseille", "marseille alternatives expat", "moving out of marseille france", "best french cities ex marseille"],
+    tags: ["leaving marseille 2027", "where to move from marseille", "marseille alternatives expat", "moving out of marseille france", "best french cities ex marseille"],
   },
   {
     slug: "perpignan-roussillon-mediterranean-expat-guide-2026",
@@ -6005,7 +6005,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["perpignan", "narbonne"],
-    tags: ["living in perpignan expat 2026", "perpignan expat guide", "french catalan coast expat", "cheap mediterranean france expat", "roussillon living guide"],
+    tags: ["living in perpignan expat 2027", "perpignan expat guide", "french catalan coast expat", "cheap mediterranean france expat", "roussillon living guide"],
   },
   {
     slug: "buying-rural-property-france-expat-guide-2026",
@@ -6049,7 +6049,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["limoges", "gueret", "aurillac", "mende"],
-    tags: ["buying rural property france 2026", "french farmhouse expat", "rural france real estate guide", "renovation france expat", "creuse limousin property expat"],
+    tags: ["buying rural property france 2027", "french farmhouse expat", "rural france real estate guide", "renovation france expat", "creuse limousin property expat"],
   },
   {
     slug: "leaving-lyon-expat-where-to-move-2026",
@@ -6061,7 +6061,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Lyon is France's most well-rounded city: serious economy, sophisticated gastronomy, manageable scale, good public transport, central geographic position. Residents leave for specific reasons. Rising property prices, the heat-island effect intensifying in summer, family-driven moves, career relocations, or a desire for either a smaller city or a different lifestyle (coast, mountains, Atlantic instead of Rhône). Where they go depends on what they want to preserve and what they want to leave behind. This guide walks through the most common alternative cities by profile in 2026.",
+    intro: "Lyon is France's most well-rounded city: serious economy, sophisticated gastronomy, manageable scale, good public transport, central geographic position. Residents leave for specific reasons. Rising property prices, the heat-island effect intensifying in summer, family-driven moves, career relocations, or a desire for either a smaller city or a different lifestyle (coast, mountains, Atlantic instead of Rhône). Where they go depends on what they want to preserve and what they want to leave behind. This guide walks through the most common alternative cities by profile in 2027.",
     sections: [
       {
         heading: "If you want a real city but milder climate or different ambiance",
@@ -6089,7 +6089,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annecy", "bordeaux", "aix-en-provence", "nantes", "dijon", "montpellier"],
-    tags: ["leaving lyon 2026", "where to move from lyon expat", "lyon alternatives", "moving out of lyon", "best french cities ex lyon"],
+    tags: ["leaving lyon 2027", "where to move from lyon expat", "lyon alternatives", "moving out of lyon", "best french cities ex lyon"],
   },
   {
     slug: "annecy-deep-dive-expat-guide-2026",
@@ -6137,7 +6137,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annecy", "annemasse", "chambery", "thonon-les-bains"],
-    tags: ["living in annecy expat 2026", "annecy deep dive expat", "annecy cost of living", "annecy geneva commute", "annecy quality of life expat"],
+    tags: ["living in annecy expat 2027", "annecy deep dive expat", "annecy cost of living", "annecy geneva commute", "annecy quality of life expat"],
   },
   {
     slug: "buying-property-france-step-by-step-expat-guide-2026",
@@ -6181,7 +6181,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nice", "marseille"],
-    tags: ["buying property france step by step 2026", "french property purchase guide expat", "notaire process france", "buying house france foreigner", "compromis de vente expat"],
+    tags: ["buying property france step by step 2027", "french property purchase guide expat", "notaire process france", "buying house france foreigner", "compromis de vente expat"],
   },
   {
     slug: "france-with-disabled-chronic-illness-expat-guide-2026",
@@ -6205,7 +6205,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Accessibility reality: city by city",
-        body: "The loi du 11 février 2005 set 2015 as the deadline for full accessibility of public buildings and transport. The deadline has been extended multiple times; reality in 2026 is mixed. **Cities with the best accessibility**: Strasbourg (consistently rated France's most accessible major city, with 100% accessible tram, extensive ramped sidewalks, and dropped curbs), Nantes (excellent municipal accessibility plan, accessible tram and bus), Lyon (good but inconsistent across arrondissements), Bordeaux (improving steadily), and Grenoble. **Cities with significant accessibility challenges**: Paris (cobblestones, narrow sidewalks, only 14 of 16 metro lines accessible, many old buildings still inaccessible), Marseille (steep terrain, inconsistent infrastructure), and Nice (old town inaccessible). **Public transport**: bus systems are now largely accessible (low-floor buses); metro accessibility varies (Paris is the most problematic at around 60% accessible; Lyon 80%; Lille 100% since 1983). **Trains**: SNCF Accès Plus is the national accompanied-travel service, free for disabled travellers, reserving assistance at stations and during journeys. It is generally reliable in major stations, less so in smaller ones. **Air travel**: French airports have generally good accessibility services through the European Regulation 1107/2006.",
+        body: "The loi du 11 février 2005 set 2015 as the deadline for full accessibility of public buildings and transport. The deadline has been extended multiple times; reality in 2027 is mixed. **Cities with the best accessibility**: Strasbourg (consistently rated France's most accessible major city, with 100% accessible tram, extensive ramped sidewalks, and dropped curbs), Nantes (excellent municipal accessibility plan, accessible tram and bus), Lyon (good but inconsistent across arrondissements), Bordeaux (improving steadily), and Grenoble. **Cities with significant accessibility challenges**: Paris (cobblestones, narrow sidewalks, only 14 of 16 metro lines accessible, many old buildings still inaccessible), Marseille (steep terrain, inconsistent infrastructure), and Nice (old town inaccessible). **Public transport**: bus systems are now largely accessible (low-floor buses); metro accessibility varies (Paris is the most problematic at around 60% accessible; Lyon 80%; Lille 100% since 1983). **Trains**: SNCF Accès Plus is the national accompanied-travel service, free for disabled travellers, reserving assistance at stations and during journeys. It is generally reliable in major stations, less so in smaller ones. **Air travel**: French airports have generally good accessibility services through the European Regulation 1107/2006.",
       },
       {
         heading: "Housing accessibility and modifications",
@@ -6217,7 +6217,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Workplace and accessibility in employment",
-        body: "**Employer obligations**: companies with 20+ employees must employ at least 6% disabled workers (or pay a financial penalty to AGEFIPH). This creates real opportunities for disabled job-seekers, as many employers actively recruit RQTH-holders to meet quotas. **Reasonable accommodation**: employers must provide reasonable workplace adaptations (specialised equipment, accessible workspace, schedule flexibility). The cost is often covered or subsidised by AGEFIPH. **Workplace medicine (médecine du travail)**: every employee has access to occupational medicine, which can certify limitations and recommend accommodations. **For self-employed disabled people**: similar support runs through OETH/AGEFIPH and the FIPHFP for the public sector. **Telework**: increasingly recognised as a reasonable accommodation. Many disabled professionals work fully remotely in 2026 with employer support.",
+        body: "**Employer obligations**: companies with 20+ employees must employ at least 6% disabled workers (or pay a financial penalty to AGEFIPH). This creates real opportunities for disabled job-seekers, as many employers actively recruit RQTH-holders to meet quotas. **Reasonable accommodation**: employers must provide reasonable workplace adaptations (specialised equipment, accessible workspace, schedule flexibility). The cost is often covered or subsidised by AGEFIPH. **Workplace medicine (médecine du travail)**: every employee has access to occupational medicine, which can certify limitations and recommend accommodations. **For self-employed disabled people**: similar support runs through OETH/AGEFIPH and the FIPHFP for the public sector. **Telework**: increasingly recognised as a reasonable accommodation. Many disabled professionals work fully remotely in 2027 with employer support.",
       },
       {
         heading: "Tips for expats arriving with disabilities or chronic conditions",
@@ -6225,7 +6225,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["strasbourg", "nantes", "lyon", "bordeaux", "grenoble"],
-    tags: ["disability france expat 2026", "chronic illness france expat", "MDPH AAH ALD france", "accessible cities france expat", "france healthcare chronic disease expat"],
+    tags: ["disability france expat 2027", "chronic illness france expat", "MDPH AAH ALD france", "accessible cities france expat", "france healthcare chronic disease expat"],
   },
   {
     slug: "navigating-cpam-doctolib-france-healthcare-expat-2026",
@@ -6237,7 +6237,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "French healthcare is consistently ranked among the world's best, but for a newly arrived expat, the first few months of navigating CPAM registration, declaring a GP (médecin traitant), getting your Carte Vitale, and figuring out how to book an appointment can feel needlessly complex. The system is well-designed once you understand the pieces. This guide walks through the practical mechanics: how to register, how to find a doctor in 2026 (genuinely harder than five years ago), how Doctolib works, and the small French conventions that make the system click.",
+    intro: "French healthcare is consistently ranked among the world's best, but for a newly arrived expat, the first few months of navigating CPAM registration, declaring a GP (médecin traitant), getting your Carte Vitale, and figuring out how to book an appointment can feel needlessly complex. The system is well-designed once you understand the pieces. This guide walks through the practical mechanics: how to register, how to find a doctor in 2027 (genuinely harder than five years ago), how Doctolib works, and the small French conventions that make the system click.",
     sections: [
       {
         heading: "Step 1: CPAM registration (Assurance Maladie)",
@@ -6269,7 +6269,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "marseille", "nantes"],
-    tags: ["CPAM expat france 2026", "doctolib guide expat", "finding doctor france", "medecin traitant france expat", "france healthcare registration expat"],
+    tags: ["CPAM expat france 2027", "doctolib guide expat", "finding doctor france", "medecin traitant france expat", "france healthcare registration expat"],
   },
   {
     slug: "france-pension-retirement-system-expat-guide-2026",
@@ -6313,19 +6313,19 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nantes", "nice"],
-    tags: ["france pension expat 2026", "french retirement system expat", "totalisation pension france", "AGIRC ARRCO expat", "retiring in france pension"],
+    tags: ["france pension expat 2027", "french retirement system expat", "totalisation pension france", "AGIRC ARRCO expat", "retiring in france pension"],
   },
   {
     slug: "buying-holiday-home-france-expat-guide-2026",
-    title: "Buying a Holiday Home (Résidence Secondaire) in France (2026)",
-    metaTitle: "Holiday Home in France 2026 — Expat Guide: Tax, Costs, Regions",
-    metaDesc: "Buying a holiday home in France in 2026: best regions, tax implications, taxe d'habitation, rental income, mortgage availability for non-residents, real costs.",
+    title: "Buying a Holiday Home (Résidence Secondaire) in France (2027)",
+    metaTitle: "Holiday Home in France 2027 — Expat Guide: Tax, Costs, Regions",
+    metaDesc: "Buying a holiday home in France in 2027: best regions, tax implications, taxe d'habitation, rental income, mortgage availability for non-residents, real costs.",
     category: "moving",
     emoji: "🏖️",
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "About 1.5 million French households own a 'résidence secondaire' (second home), of which approximately 300,000 are owned by foreign nationals, primarily British, Belgian, Dutch, German, Swiss, and increasingly American buyers. France's combination of relatively low property prices (in most regions), excellent infrastructure, climate variety, gastronomy, and rule of law makes it a globally attractive market for holiday homes. But the tax treatment of secondary residences (notably the taxe d'habitation sur les résidences secondaires, which has been intensified in tourist communes), the rental market regulations, and the practical realities of remote ownership are all genuinely complex. This guide walks through buying a French holiday home in 2026 specifically.",
+    intro: "About 1.5 million French households own a 'résidence secondaire' (second home), of which approximately 300,000 are owned by foreign nationals, primarily British, Belgian, Dutch, German, Swiss, and increasingly American buyers. France's combination of relatively low property prices (in most regions), excellent infrastructure, climate variety, gastronomy, and rule of law makes it a globally attractive market for holiday homes. But the tax treatment of secondary residences (notably the taxe d'habitation sur les résidences secondaires, which has been intensified in tourist communes), the rental market regulations, and the practical realities of remote ownership are all genuinely complex. This guide walks through buying a French holiday home in 2027 specifically.",
     sections: [
       {
         heading: "The regions and their character",
@@ -6353,7 +6353,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nice", "perpignan", "narbonne", "bayonne", "tours"],
-    tags: ["holiday home france 2026", "buying second home france", "residence secondaire france expat", "france holiday rental short let", "non resident mortgage france"],
+    tags: ["holiday home france 2027", "buying second home france", "residence secondaire france expat", "france holiday rental short let", "non resident mortgage france"],
   },
   {
     slug: "leaving-toulouse-where-to-move-expat-2026",
@@ -6365,7 +6365,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 8,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Toulouse is a thriving aerospace-and-research city with significant expat communities, but residents leave for specific reasons: the increasing summer heat (a serious factor with climate change), property prices that have risen substantially since 2018, the desire for a coastal lifestyle, or career relocations within or beyond aerospace. Where Toulouse-leavers go depends on whether they want to preserve the sunny southern lifestyle, the professional sector, or simply trade for something different. Here are the dominant options in 2026.",
+    intro: "Toulouse is a thriving aerospace-and-research city with significant expat communities, but residents leave for specific reasons: the increasing summer heat (a serious factor with climate change), property prices that have risen substantially since 2018, the desire for a coastal lifestyle, or career relocations within or beyond aerospace. Where Toulouse-leavers go depends on whether they want to preserve the sunny southern lifestyle, the professional sector, or simply trade for something different. Here are the dominant options in 2027.",
     sections: [
       {
         heading: "If you want similar climate but coastal",
@@ -6393,7 +6393,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["bordeaux", "montpellier", "lyon", "annecy", "nantes", "pau"],
-    tags: ["leaving toulouse 2026", "where to move from toulouse expat", "toulouse alternatives", "moving out of toulouse aerospace", "best french cities ex toulouse"],
+    tags: ["leaving toulouse 2027", "where to move from toulouse expat", "toulouse alternatives", "moving out of toulouse aerospace", "best french cities ex toulouse"],
   },
   {
     slug: "france-vs-germany-expat-comparison-2026",
@@ -6405,7 +6405,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "France and Germany are Europe's two largest economies, both founding EU members, both with strong industrial bases and high quality of life, and they are perennially compared by expats trying to choose between them. The choice is rarely arbitrary. The labour markets are structured very differently, the cost-of-living patterns diverge significantly, language matters in both but with different intensity, and lifestyle preferences cut decisively. This guide compares them across the key dimensions for an expat trying to decide in 2026.",
+    intro: "France and Germany are Europe's two largest economies, both founding EU members, both with strong industrial bases and high quality of life, and they are perennially compared by expats trying to choose between them. The choice is rarely arbitrary. The labour markets are structured very differently, the cost-of-living patterns diverge significantly, language matters in both but with different intensity, and lifestyle preferences cut decisively. This guide compares them across the key dimensions for an expat trying to decide in 2027.",
     sections: [
       {
         heading: "Salary and labour market: Germany pays more, France protects more",
@@ -6437,7 +6437,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "strasbourg", "bordeaux", "nantes"],
-    tags: ["france vs germany expat 2026", "france or germany move", "expat comparison france germany", "germany or france work", "europe expat which country"],
+    tags: ["france vs germany expat 2027", "france or germany move", "expat comparison france germany", "germany or france work", "europe expat which country"],
   },
   {
     slug: "leaving-bordeaux-where-to-move-expat-2026",
@@ -6449,7 +6449,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Bordeaux has been France's hottest relocation destination since 2014, but a decade of price inflation, the increasing summer heat, and the original LGV-driven Parisian influx now have many established residents looking elsewhere. The Bordeaux-leaver typically wants to preserve elements of what made Bordeaux attractive (Atlantic moderation, wine culture, scale) while escaping its newer downsides (prices, summer intensity, gentrification fatigue). Here are the dominant 2026 alternatives.",
+    intro: "Bordeaux has been France's hottest relocation destination since 2014, but a decade of price inflation, the increasing summer heat, and the original LGV-driven Parisian influx now have many established residents looking elsewhere. The Bordeaux-leaver typically wants to preserve elements of what made Bordeaux attractive (Atlantic moderation, wine culture, scale) while escaping its newer downsides (prices, summer intensity, gentrification fatigue). Here are the dominant 2027 alternatives.",
     sections: [
       {
         heading: "If you want Atlantic moderation in a cheaper city",
@@ -6477,7 +6477,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nantes", "la-rochelle", "lyon", "pau", "angouleme"],
-    tags: ["leaving bordeaux 2026", "where to move from bordeaux expat", "bordeaux alternatives", "moving out of bordeaux", "best french cities ex bordeaux"],
+    tags: ["leaving bordeaux 2027", "where to move from bordeaux expat", "bordeaux alternatives", "moving out of bordeaux", "best french cities ex bordeaux"],
   },
   {
     slug: "reims-champagne-living-expat-guide-2026",
@@ -6489,7 +6489,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Reims is the unexpected sweet spot of the Paris-orbit French cities: 45 minutes from Paris-Est by TGV, the historic capital of Champagne (where French kings were crowned for 1,000 years), 200,000 in the city and 320,000 in the metropolitan area, with property prices roughly half those of Bordeaux or Lyon. For expats who want a real French regional city with serious heritage, easy Paris access, and reasonable costs, Reims deserves much more consideration than it gets. This guide gives the honest 2026 picture.",
+    intro: "Reims is the unexpected sweet spot of the Paris-orbit French cities: 45 minutes from Paris-Est by TGV, the historic capital of Champagne (where French kings were crowned for 1,000 years), 200,000 in the city and 320,000 in the metropolitan area, with property prices roughly half those of Bordeaux or Lyon. For expats who want a real French regional city with serious heritage, easy Paris access, and reasonable costs, Reims deserves much more consideration than it gets. This guide gives the honest 2027 picture.",
     sections: [
       {
         heading: "What Reims is",
@@ -6521,7 +6521,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["reims", "epernay", "chalons-en-champagne"],
-    tags: ["living in reims expat 2026", "reims expat guide", "champagne region expat", "reims TGV paris commute", "reims cost of living"],
+    tags: ["living in reims expat 2027", "reims expat guide", "champagne region expat", "reims TGV paris commute", "reims cost of living"],
   },
   {
     slug: "americans-retiring-in-france-deep-guide-2026",
@@ -6533,7 +6533,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 13,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "France is one of the top three retirement destinations for Americans abroad (alongside Mexico and Portugal) and has been gaining share since 2018. The reasons are well known: climate, gastronomy, healthcare, walkability, and cultural depth. The complications are also real and specifically American: the long-stay visa, the US tax system following you everywhere, Medicare not covering you abroad, the FATCA reporting requirements, and currency hedging on a USD-denominated retirement income. This guide walks through everything an American specifically needs to know to retire in France in 2026.",
+    intro: "France is one of the top three retirement destinations for Americans abroad (alongside Mexico and Portugal) and has been gaining share since 2018. The reasons are well known: climate, gastronomy, healthcare, walkability, and cultural depth. The complications are also real and specifically American: the long-stay visa, the US tax system following you everywhere, Medicare not covering you abroad, the FATCA reporting requirements, and currency hedging on a USD-denominated retirement income. This guide walks through everything an American specifically needs to know to retire in France in 2027.",
     sections: [
       {
         heading: "The visa: long-stay 'Visiteur' (VLS-TS) for retirees",
@@ -6565,7 +6565,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["aix-en-provence", "nice", "sarlat-la-caneda", "bayonne", "paris"],
-    tags: ["american retiring in france 2026", "americans france long stay visa", "medicare france expat", "us retiree france guide", "americans retiring abroad france"],
+    tags: ["american retiring in france 2027", "americans france long stay visa", "medicare france expat", "us retiree france guide", "americans retiring abroad france"],
   },
   {
     slug: "vannes-morbihan-coast-living-expat-2026",
@@ -6605,7 +6605,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["vannes", "lorient", "quimper"],
-    tags: ["living in vannes expat 2026", "vannes expat guide", "morbihan gulf living", "brittany coast expat", "vannes cost of living"],
+    tags: ["living in vannes expat 2027", "vannes expat guide", "morbihan gulf living", "brittany coast expat", "vannes cost of living"],
   },
   {
     slug: "british-retiring-in-france-post-brexit-2026",
@@ -6617,7 +6617,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Britain has the longest-standing tradition of retiring to France of any English-speaking country. The Dordogne expat villages, the Provençal stone cottages, and the Brittany cottages are largely British creations. Post-Brexit, the path has become formalised: there is no more freedom of movement, a long-stay visa is required, and the S1 healthcare arrangement now governs how British pension recipients access French healthcare. The good news is that the legal pathway is well-trodden, the WA-protected retirees who moved before December 2020 retain extensive rights, and France actively wants British retirees. This guide walks through the complete 2026 picture.",
+    intro: "Britain has the longest-standing tradition of retiring to France of any English-speaking country. The Dordogne expat villages, the Provençal stone cottages, and the Brittany cottages are largely British creations. Post-Brexit, the path has become formalised: there is no more freedom of movement, a long-stay visa is required, and the S1 healthcare arrangement now governs how British pension recipients access French healthcare. The good news is that the legal pathway is well-trodden, the WA-protected retirees who moved before December 2020 retain extensive rights, and France actively wants British retirees. This guide walks through the complete 2027 picture.",
     sections: [
       {
         heading: "Two categories: WA-protected vs. post-Brexit new movers",
@@ -6640,7 +6640,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "1. **Apply at a UK-based French consulate** (London, Edinburgh, Manchester) through the VFS Global service. 2. **Documents required**: a passport (6 months remaining minimum), birth certificate, marriage certificate if applicable, proof of accommodation in France (a signed lease or sale contract), proof of income (the last 3 years of bank statements showing pension deposits, P60s, pension statements), private health insurance covering France (with minimum coverage requirements specified by the consulate), a DBS criminal record check, a photo, and the application form. **Timeline**: the visa is typically issued within 4-6 weeks after the biometric appointment. **Cost**: a €99 application fee plus a VFS service fee of around £40, plus the DBS check, insurance, and sworn translations. **After arrival**: validate the visa online via the OFII system within 3 months. Apply at the Préfecture for the carte de séjour (renewable visitor card) about 2 months before the visa expires.",
       },
       {
-        heading: "Most popular British retirement areas in France 2026",
+        heading: "Most popular British retirement areas in France 2027",
         body: "**Dordogne / Lot / Périgord**: by far the largest British expat retirement zone. Stone houses, gentle hills, a mature established community, and English-speaking services in towns like Sarlat, Bergerac, Eymet, and Beynac. Property prices run €150,000-400,000 typical. **Provence (Vaucluse, Drôme provençale, Var inland)**: a traditional British attraction. Property prices have risen substantially, to €300,000-700,000 typical. **Languedoc (Hérault, Aude, Pyrénées-Orientales)**: budget Mediterranean, with a smaller British community than Provence but growing. **Brittany (Côtes-d'Armor, Morbihan)**: emerging since 2018 due to the mild climate, Atlantic moderation, and easier ferry access from the UK. Pricing is very reasonable. **Pays Basque coast (Saint-Jean-de-Luz, Hossegor)**: smaller in scale, with recent growth. **Loire Valley (around Saumur, Chinon, Bourgueil)**: refined, wine-focused, and growing. **Pyrenees foothills (around Pau, Mirepoix)**: an emerging British and Dutch retirement zone.",
       },
       {
@@ -6649,7 +6649,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["sarlat-la-caneda", "bergerac", "pau", "saint-jean-de-luz", "saumur"],
-    tags: ["british retiring in france 2026", "post brexit british expat france", "S1 form france british", "uk pension france retire", "british long stay visa france"],
+    tags: ["british retiring in france 2027", "post brexit british expat france", "S1 form france british", "uk pension france retire", "british long stay visa france"],
   },
   {
     slug: "caen-vs-rouen-normandy-expat-comparison-2026",
@@ -6661,7 +6661,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Caen and Rouen are the two main cities of Normandy: both prefectures of their respective départements (Calvados and Seine-Maritime), both with deep medieval heritage, both within easy Paris reach. They are routinely confused, but they are very different. Rouen is the larger, more industrial, more Paris-aligned city. Caen is the smaller, coast-adjacent, family-oriented one. For expats considering Normandy, the choice matters. This guide compares them head to head in 2026.",
+    intro: "Caen and Rouen are the two main cities of Normandy: both prefectures of their respective départements (Calvados and Seine-Maritime), both with deep medieval heritage, both within easy Paris reach. They are routinely confused, but they are very different. Rouen is the larger, more industrial, more Paris-aligned city. Caen is the smaller, coast-adjacent, family-oriented one. For expats considering Normandy, the choice matters. This guide compares them head to head in 2027.",
     sections: [
       {
         heading: "Geographic and basic facts",
@@ -6693,7 +6693,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["caen", "rouen", "le-havre", "bayeux"],
-    tags: ["caen vs rouen 2026", "normandy expat city comparison", "which normandy city expat", "caen expat guide", "rouen expat guide"],
+    tags: ["caen vs rouen 2027", "normandy expat city comparison", "which normandy city expat", "caen expat guide", "rouen expat guide"],
   },
   {
     slug: "france-tech-entrepreneurs-startup-expat-guide-2026",
@@ -6737,7 +6737,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "toulouse", "grenoble", "nantes"],
-    tags: ["france tech startup expat 2026", "french tech visa founder", "BPI france funding expat", "starting startup france guide", "passeport talent tech founder"],
+    tags: ["france tech startup expat 2027", "french tech visa founder", "BPI france funding expat", "starting startup france guide", "passeport talent tech founder"],
   },
   {
     slug: "leaving-nice-cote-azur-where-to-move-2026",
@@ -6749,7 +6749,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Nice and the wider Côte d'Azur (Cannes, Antibes, Menton, Monaco) have been the gold standard for Mediterranean expat life for over a century. Residents leave for very specific reasons in 2026: extreme summer crowding, property prices that put even mid-tier neighbourhoods beyond ordinary reach, the rising heat and water stress, the demographic skew (retirement-heavy, fewer young families), or simply 10+ years on the Riviera being enough. Where they go depends on what they want to preserve. This guide covers the dominant alternatives.",
+    intro: "Nice and the wider Côte d'Azur (Cannes, Antibes, Menton, Monaco) have been the gold standard for Mediterranean expat life for over a century. Residents leave for very specific reasons in 2027: extreme summer crowding, property prices that put even mid-tier neighbourhoods beyond ordinary reach, the rising heat and water stress, the demographic skew (retirement-heavy, fewer young families), or simply 10+ years on the Riviera being enough. Where they go depends on what they want to preserve. This guide covers the dominant alternatives.",
     sections: [
       {
         heading: "If you want to keep the Mediterranean but cheaper",
@@ -6777,12 +6777,12 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["aix-en-provence", "marseille", "toulon", "antibes", "menton", "perpignan"],
-    tags: ["leaving nice 2026", "where to move from nice cote azur", "nice alternatives expat", "moving from cote azur", "best french cities ex nice"],
+    tags: ["leaving nice 2027", "where to move from nice cote azur", "nice alternatives expat", "moving from cote azur", "best french cities ex nice"],
   },
   {
     slug: "french-inheritance-succession-law-expat-guide-2026",
-    title: "French Inheritance and Succession Law for Expats (2026)",
-    metaTitle: "French Inheritance Law 2026 — succession, forced heirship, wills",
+    title: "French Inheritance and Succession Law for Expats (2027)",
+    metaTitle: "French Inheritance Law 2027 — succession, forced heirship, wills",
     metaDesc: "How French succession law works for expats: forced heirship, EU Regulation 650/2012, wills, inheritance tax bands, and how to plan around French rules.",
     category: "moving",
     emoji: "⚖️",
@@ -6817,7 +6817,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "nice", "bordeaux", "lyon", "marseille"],
-    tags: ["french inheritance law expat 2026", "succession france expat", "brussels IV election", "french inheritance tax expat", "forced heirship france"],
+    tags: ["french inheritance law expat 2027", "succession france expat", "brussels IV election", "french inheritance tax expat", "forced heirship france"],
   },
   {
     slug: "insurance-france-expat-guide-mutuelle-home-car-2026",
@@ -6853,7 +6853,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "marseille", "bordeaux", "toulouse"],
-    tags: ["france insurance expat 2026", "mutuelle expat guide", "assurance habitation expat", "car insurance france expat", "expat insurance france"],
+    tags: ["france insurance expat 2027", "mutuelle expat guide", "assurance habitation expat", "car insurance france expat", "expat insurance france"],
   },
   {
     slug: "living-in-corsica-expat-guide-2026",
@@ -6889,7 +6889,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["ajaccio", "bastia", "porto-vecchio", "calvi"],
-    tags: ["living in corsica expat 2026", "corsica expat guide", "moving to corsica", "ajaccio bastia expat life", "corsica vs french riviera"],
+    tags: ["living in corsica expat 2027", "corsica expat guide", "moving to corsica", "ajaccio bastia expat life", "corsica vs french riviera"],
   },
   {
     slug: "paris-arrondissements-expat-guide-2026",
@@ -6901,7 +6901,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
-    intro: "Paris is a city of 20 arrondissements arranged in a clockwise spiral, but for expats the meaningful distinctions reduce to maybe eight or nine genuine choices. Each arrondissement has a distinct rhythm, demographic, price range, and English-speaking presence. This guide cuts through the postcard stereotypes (Saint-Germain is not today's Saint-Germain) and tells you what each district actually feels like to live in, which expat profiles each suits, and where the genuine value-for-money sits in 2026.",
+    intro: "Paris is a city of 20 arrondissements arranged in a clockwise spiral, but for expats the meaningful distinctions reduce to maybe eight or nine genuine choices. Each arrondissement has a distinct rhythm, demographic, price range, and English-speaking presence. This guide cuts through the postcard stereotypes (Saint-Germain is not today's Saint-Germain) and tells you what each district actually feels like to live in, which expat profiles each suits, and where the genuine value-for-money sits in 2027.",
     sections: [
       {
         heading: "Central touristic Paris: 1st, 4th, 6th, 7th, 8th (premium price, premium prestige)",
@@ -6929,7 +6929,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris"],
-    tags: ["paris arrondissements expat 2026", "where to live in paris", "best paris districts expats", "paris neighbourhoods guide", "paris expat living"],
+    tags: ["paris arrondissements expat 2027", "where to live in paris", "best paris districts expats", "paris neighbourhoods guide", "paris expat living"],
   },
   {
     slug: "marseille-vs-lyon-which-city-expat-2026",
@@ -6973,7 +6973,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["marseille", "lyon", "aix-en-provence", "bordeaux", "montpellier"],
-    tags: ["marseille vs lyon expat 2026", "lyon or marseille expat", "marseille lyon comparison", "best french city not paris", "expat france second city"],
+    tags: ["marseille vs lyon expat 2027", "lyon or marseille expat", "marseille lyon comparison", "best french city not paris", "expat france second city"],
   },
   {
     slug: "renovating-old-french-house-expat-guide-2026",
@@ -6988,7 +6988,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Buying a €120,000 stone house in rural France and 'doing it up' is the canonical expat fantasy. The reality is that renovation in France takes longer, costs more, and involves more administrative complexity than expats from the UK, US, or Australia expect. This guide covers what you genuinely need to know before signing for a renovation project: realistic per-m² costs, the permit hierarchy, how to find competent artisans, the protected-heritage trap (ABF), energy regulations that have teeth, and the timeline rules of thumb that hold true.",
     sections: [
       {
-        heading: "Per-m² costs: the 2026 reality",
+        heading: "Per-m² costs: the 2027 reality",
         body: "A light refresh (paint, floors, a kitchen and bathroom cosmetic update, minor electrical, no structural work) runs €400-800/m². A standard renovation (a full kitchen and bathroom rebuild, electrical and plumbing replaced, new flooring, a modest insulation upgrade) is €1,000-1,800/m². A full renovation (structural work, full insulation, new windows, full electrical and plumbing, a heating system, a new layout) reaches €1,800-2,800/m². Heritage-grade restoration (stone repointing, traditional materials, original woodwork, ABF supervision) sits at €2,500-4,500/m². Hidden multipliers apply: rural locations run 10-15% lower in labour cost than Paris but 5-10% higher in material cost due to transport. Old houses (pre-1948) routinely run 25-40% over the initial budget due to discoveries (rotten beams, no foundations, lead, asbestos). Rule of thumb for old rural houses: budget €1,500/m² for solid mid-range work. If it comes in lower, be grateful. If it comes in 30% higher, you're average.",
       },
       {
@@ -7013,12 +7013,12 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["bordeaux", "limoges", "nimes", "carcassonne"],
-    tags: ["renovating french house expat 2026", "expat renovation france guide", "french house renovation costs", "ABF heritage renovation", "RGE artisan expat"],
+    tags: ["renovating french house expat 2027", "expat renovation france guide", "french house renovation costs", "ABF heritage renovation", "RGE artisan expat"],
   },
   {
     slug: "french-notaire-system-expat-guide-2026",
-    title: "Working with a French Notaire: An Expat Guide (2026)",
-    metaTitle: "French Notaire 2026 — How the System Works for Foreigners",
+    title: "Working with a French Notaire: An Expat Guide (2027)",
+    metaTitle: "French Notaire 2027 — How the System Works for Foreigners",
     metaDesc: "The French notaire system explained for expats: what notaires do, how they differ from Anglo lawyers, fees, choosing yours, and using them for property, marriage, succession.",
     category: "moving",
     emoji: "📜",
@@ -7053,7 +7053,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "bordeaux", "lyon", "nice", "marseille"],
-    tags: ["french notaire expat 2026", "how notaire works france", "notaire fees expat", "french property notaire", "succession notaire expat"],
+    tags: ["french notaire expat 2027", "how notaire works france", "notaire fees expat", "french property notaire", "succession notaire expat"],
   },
   {
     slug: "best-french-cities-foodies-expat-2026",
@@ -7089,7 +7089,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "paris", "marseille", "bordeaux", "toulouse", "nice", "strasbourg"],
-    tags: ["best french cities foodies 2026", "where to live france food", "best french food cities expat", "french gastronomy cities", "wine cities france expat"],
+    tags: ["best french cities foodies 2027", "where to live france food", "best french food cities expat", "french gastronomy cities", "wine cities france expat"],
   },
   {
     slug: "living-near-paris-ile-de-france-expat-guide-2026",
@@ -7129,7 +7129,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "versailles"],
-    tags: ["living near paris expat 2026", "ile de france expat guide", "best paris suburbs expats", "paris commuter suburbs", "expat suburbs paris"],
+    tags: ["living near paris expat 2027", "ile de france expat guide", "best paris suburbs expats", "paris commuter suburbs", "expat suburbs paris"],
   },
   {
     slug: "solo-female-expats-france-guide-2026",
@@ -7169,7 +7169,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "bordeaux", "nantes", "annecy", "aix-en-provence", "rennes", "montpellier"],
-    tags: ["solo female expats france 2026", "single women france guide", "best cities solo women france", "female expat life france", "moving alone france guide"],
+    tags: ["solo female expats france 2027", "single women france guide", "best cities solo women france", "female expat life france", "moving alone france guide"],
   },
   {
     slug: "france-vs-italy-where-to-live-expat-2026",
@@ -7209,7 +7209,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nice", "marseille", "paris", "lyon", "bordeaux"],
-    tags: ["france vs italy expat 2026", "italy or france expat", "moving to france or italy", "europe expat comparison", "south europe expat"],
+    tags: ["france vs italy expat 2027", "italy or france expat", "moving to france or italy", "europe expat comparison", "south europe expat"],
   },
   {
     slug: "best-french-cities-mountain-lovers-expat-2026",
@@ -7249,7 +7249,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annecy", "grenoble", "chambery", "pau", "briancon"],
-    tags: ["best french cities mountain lovers 2026", "alps expat cities", "pyrenees expat life", "skiing expats france", "mountain living france"],
+    tags: ["best french cities mountain lovers 2027", "alps expat cities", "pyrenees expat life", "skiing expats france", "mountain living france"],
   },
   {
     slug: "france-vs-uk-expat-comparison-2026",
@@ -7293,7 +7293,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "nice", "marseille"],
-    tags: ["france vs uk expat 2026", "uk or france expat", "moving from uk to france", "france uk comparison", "british expat france uk"],
+    tags: ["france vs uk expat 2027", "uk or france expat", "moving from uk to france", "france uk comparison", "british expat france uk"],
   },
   {
     slug: "best-french-cities-cycling-bike-friendly-2026",
@@ -7333,7 +7333,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["strasbourg", "grenoble", "bordeaux", "nantes", "rennes", "tours", "la-rochelle"],
-    tags: ["best french cycling cities 2026", "bike friendly france", "cycling expat france", "best cycle cities france", "strasbourg grenoble nantes cycling"],
+    tags: ["best french cycling cities 2027", "bike friendly france", "cycling expat france", "best cycle cities france", "strasbourg grenoble nantes cycling"],
   },
   {
     slug: "dordogne-perigord-living-guide-expats-2026",
@@ -7345,7 +7345,7 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     readMinutes: 10,
-    intro: "The Dordogne, or the Périgord as the French call it, is arguably the most famous expat destination in France, and possibly in all of Europe. Since the 1970s and 80s, British, Dutch, Belgian and American buyers have been purchasing farmhouses, manoirs and village houses across the Dordogne, Corrèze and Lot-et-Garonne departments. Today the English-speaking community is well-established, property prices are still reasonable by UK or Irish standards, the countryside is beautiful, and the food is exceptional. But it is also genuinely rural, and rural France in 2026 is not the romanticised version of the Peter Mayle novels. Here is what you actually need to know.",
+    intro: "The Dordogne, or the Périgord as the French call it, is arguably the most famous expat destination in France, and possibly in all of Europe. Since the 1970s and 80s, British, Dutch, Belgian and American buyers have been purchasing farmhouses, manoirs and village houses across the Dordogne, Corrèze and Lot-et-Garonne departments. Today the English-speaking community is well-established, property prices are still reasonable by UK or Irish standards, the countryside is beautiful, and the food is exceptional. But it is also genuinely rural, and rural France in 2027 is not the romanticised version of the Peter Mayle novels. Here is what you actually need to know.",
     sections: [
       {
         heading: "What the Dordogne actually is — geography first",
@@ -7369,7 +7369,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["perigueux", "bergerac", "sarlat-la-caneda"],
-    tags: ["Dordogne expat guide 2026", "living in the Dordogne UK", "Périgord expat life honest guide", "move to Dordogne France 2026", "Dordogne property expat"],
+    tags: ["Dordogne expat guide 2027", "living in the Dordogne UK", "Périgord expat life honest guide", "move to Dordogne France 2027", "Dordogne property expat"],
   },
   {
     slug: "french-alps-annecy-chambery-living-guide-2026",
@@ -7405,7 +7405,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annecy", "chambery", "grenoble", "albertville", "aix-les-bains"],
-    tags: ["French Alps living guide expats 2026", "Annecy expat guide 2026", "Chambéry living guide", "Grenoble expat living guide 2026", "move to French Alps 2026"],
+    tags: ["French Alps living guide expats 2027", "Annecy expat guide 2027", "Chambéry living guide", "Grenoble expat living guide 2027", "move to French Alps 2027"],
   },
   {
     slug: "occitanie-rural-lot-aveyron-tarn-expat-guide-2026",
@@ -7441,7 +7441,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["cahors", "figeac", "rodez", "albi", "castres"],
-    tags: ["Lot Aveyron Tarn expat guide 2026", "rural Occitanie France expat 2026", "cheap property France rural 2026", "living in Lot France expat", "Albi living guide expats 2026"],
+    tags: ["Lot Aveyron Tarn expat guide 2027", "rural Occitanie France expat 2027", "cheap property France rural 2027", "living in Lot France expat", "Albi living guide expats 2027"],
   },
   {
     slug: "bordeaux-wine-country-medoc-saint-emilion-living-2026",
@@ -7468,7 +7468,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "The wine country's central practical challenge is access. Bordeaux city has the TGV to Paris (2h10), the airport (direct to London, Dublin, New York), the CHU (the university hospital), and the major shops and services. From Entre-Deux-Mers, you're 30-40 min by car, and from the Médoc, 30-60 min depending on how far north you are. The TER train to Bordeaux exists but is infrequent and slow from many wine-country towns, so having a car is not optional. On internet, fibre has arrived in most villages over the past 3 years via the THD Gironde deployment, but check specifically for any property you're considering (eligible.arcep.fr). On healthcare, the Libournais has the Hôpital de Libourne (Libourne, 35,000 people), a reasonably well-equipped general hospital, while the Médoc has limited options and relies on Bordeaux Pellegrin for anything complex.",
       },
       {
-        heading: "Property: what the market looks like in 2026",
+        heading: "Property: what the market looks like in 2027",
         body: "The Bordeaux city property market has corrected from its peak (2022 saw prices fall 10-15% from 2021 highs), but wine-country rural property remains reasonably priced. A village house in Entre-Deux-Mers runs €180,000-320,000. A small château (10-15 hectares with working vineyard) in Castillon runs €400,000-800,000, a completely different project. A renovated farmhouse with barn and 5,000 m² of garden in the Médoc runs €250,000-450,000. Note the vineyard question: if a property comes with vines, you are taking on a complex agricultural business with significant obligations (chemical use, harvest labour, AOC rules, marketing). Most expats wanting the wine country lifestyle opt for a house with a large garden, not a working property.",
       },
       {
@@ -7477,7 +7477,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["bordeaux", "bergerac", "limoges"],
-    tags: ["Bordeaux wine country expat guide 2026", "living near Bordeaux France 2026", "Médoc Saint-Émilion living guide", "Entre-Deux-Mers expat guide", "Bordeaux Gironde property expat 2026"],
+    tags: ["Bordeaux wine country expat guide 2027", "living near Bordeaux France 2027", "Médoc Saint-Émilion living guide", "Entre-Deux-Mers expat guide", "Bordeaux Gironde property expat 2027"],
   },
   {
     slug: "normandy-coast-versus-brittany-coast-expat-2026",
@@ -7513,7 +7513,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["caen", "brest", "rennes", "rouen", "nantes"],
-    tags: ["Normandy vs Brittany expat 2026", "Normandy coast expat guide", "Brittany coast living guide 2026", "north France coast expat comparison", "move to Normandy or Brittany 2026"],
+    tags: ["Normandy vs Brittany expat 2027", "Normandy coast expat guide", "Brittany coast living guide 2027", "north France coast expat comparison", "move to Normandy or Brittany 2027"],
   },
   {
     slug: "french-cities-for-food-lovers-expat-guide-2026",
@@ -7549,7 +7549,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "bordeaux", "toulouse", "strasbourg", "marseille"],
-    tags: ["best French cities food lovers 2026", "France gastronomy expat guide", "best food markets France 2026", "Lyon Bordeaux Toulouse food guide expat", "move to France for food culture 2026"],
+    tags: ["best French cities food lovers 2027", "France gastronomy expat guide", "best food markets France 2027", "Lyon Bordeaux Toulouse food guide expat", "move to France for food culture 2027"],
   },
   {
     slug: "living-in-toulon-var-coast-expat-guide-2026",
@@ -7593,7 +7593,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["toulon", "hyeres", "marseille", "nice", "aix-en-provence"],
-    tags: ["living in Toulon expat 2026", "Var coast property prices 2026", "Toulon expat guide", "Hyères expat guide France", "Mediterranean France affordable 2026"],
+    tags: ["living in Toulon expat 2027", "Var coast property prices 2027", "Toulon expat guide", "Hyères expat guide France", "Mediterranean France affordable 2027"],
   },
   {
     slug: "living-in-saint-malo-brittany-expat-guide-2026",
@@ -7637,7 +7637,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["saint-malo", "rennes", "dinard", "dinan", "brest"],
-    tags: ["living in Saint-Malo expat 2026", "Saint-Malo property prices guide", "Brittany expat guide 2026", "Saint-Malo Brittany Ferries Portsmouth expat", "north Brittany living expat"],
+    tags: ["living in Saint-Malo expat 2027", "Saint-Malo property prices guide", "Brittany expat guide 2027", "Saint-Malo Brittany Ferries Portsmouth expat", "north Brittany living expat"],
   },
   {
     slug: "living-in-valence-drome-expat-guide-2026",
@@ -7677,7 +7677,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["valence", "grenoble", "lyon", "montpellier", "avignon"],
-    tags: ["living in Valence Drôme expat 2026", "Drôme Provençale property expat guide", "affordable Provence France 2026", "Valence Rhône expat guide", "Drôme living guide 2026"],
+    tags: ["living in Valence Drôme expat 2027", "Drôme Provençale property expat guide", "affordable Provence France 2027", "Valence Rhône expat guide", "Drôme living guide 2027"],
   },
   {
     slug: "living-in-bayonne-pays-basque-expat-guide-2026",
@@ -7717,11 +7717,11 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["bayonne", "biarritz", "bordeaux", "pau", "saint-jean-de-luz"],
-    tags: ["living in Bayonne expat 2026", "Basque coast property prices 2026", "Bayonne Biarritz Anglet expat guide", "French Basque Country living guide 2026", "Biarritz expat property guide"],
+    tags: ["living in Bayonne expat 2027", "Basque coast property prices 2027", "Bayonne Biarritz Anglet expat guide", "French Basque Country living guide 2027", "Biarritz expat property guide"],
   },
   {
     slug: "living-in-arles-camargue-expat-guide-2026",
-    title: "Living in Arles and the Camargue: Van Gogh's City at Affordable Provence Prices (2026)",
+    title: "Living in Arles and the Camargue: Van Gogh's City at Affordable Provence Prices (2027)",
     metaTitle: "Living in Arles and the Camargue: honest expat guide 2027",
     metaDesc: "Arles: Roman amphitheatre, Van Gogh's Provence, the Camargue on the doorstep — and property prices that are 40% cheaper than Aix. The honest 2027 guide.",
     category: "city-guide",
@@ -7757,7 +7757,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["arles", "avignon", "aix-en-provence", "nimes", "marseille"],
-    tags: ["living in Arles expat 2026", "Arles property prices guide 2026", "Camargue living expat guide", "affordable Provence expat 2026", "Arles LUMA expat guide"],
+    tags: ["living in Arles expat 2027", "Arles property prices guide 2027", "Camargue living expat guide", "affordable Provence expat 2027", "Arles LUMA expat guide"],
   },
   {
     slug: "living-in-colmar-alsace-expat-guide-2026",
@@ -7797,7 +7797,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["colmar", "strasbourg", "mulhouse", "metz", "belfort"],
-    tags: ["living in Colmar expat 2026", "Colmar property prices Alsace 2026", "Alsace wine route living expat", "Colmar vs Strasbourg property 2026", "cross-border worker Basel France 2026"],
+    tags: ["living in Colmar expat 2027", "Colmar property prices Alsace 2027", "Alsace wine route living expat", "Colmar vs Strasbourg property 2027", "cross-border worker Basel France 2027"],
   },
   {
     slug: "rouen-living-guide-expats-2026",
@@ -7820,7 +7820,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "The Rive Droite (right bank) holds the historic centre, the cathedral, and the main commercial streets. It's animated but property in the old town is expensive and parking is a serious problem. For day-to-day livability, expats tend to gravitate to Saint-Marc — lively market quartier east of centre, mixed residential, good food shops — or the Côte Sainte-Catherine / Mont-Saint-Aignan area on the hills above the city, where you get suburban calm with views and good schools. The Rive Gauche (left bank, south of the Seine) is cheaper, more industrial in character, with pockets of gentrification around the Sotteville-lès-Rouen area. Mont-Saint-Aignan is particularly popular with families for its campus, safe streets, and access to the Université — it functions as the educated, middle-class residential plateau.",
       },
       {
-        heading: "Property prices and rent in 2026",
+        heading: "Property prices and rent, 2027 edition",
         body: "Historic centre (Rive Droite heritage blocks): €2,800–3,500/m² — premium for the architecture but poor parking and some noise. Saint-Marc and inner residential: €2,200–2,800/m². Mont-Saint-Aignan and hillside suburbs: €2,000–2,600/m². Rive Gauche and outer zones: €1,600–2,200/m². Renovated half-timbered maison normande (the iconic black-and-white timber frame): €350,000–600,000 for a town house in the core, depending on condition. Renting: T2 (1-bed + living) city centre €750–950/month, T3 (2-bed) €1,000–1,250/month, house Mont-Saint-Aignan with garden €1,400–1,800/month. These figures represent roughly 30–40% savings versus equivalent properties in Paris suburbs at similar commute times.",
       },
       {
@@ -7841,7 +7841,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rouen", "caen", "amiens", "le-havre", "paris"],
-    tags: ["living in Rouen expat 2026", "Rouen property prices 2026", "Rouen Paris commute", "moving to Normandy expat", "Rouen vs Caen expat"],
+    tags: ["living in Rouen expat 2027", "Rouen property prices 2027", "Rouen Paris commute", "moving to Normandy expat", "Rouen vs Caen expat"],
   },
   {
     slug: "orleans-living-guide-expats-2026",
@@ -7864,7 +7864,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "City centre and Faubourg Saint-Jean: premium addresses, €2,800–3,400/m², good restaurants and market access, limited parking. La Source: university campus area 10km south of centre, connected by Tram B; a distinct suburban district with its own commercial zone; cheap (€1,600–2,200/m²), somewhat characterless, but popular for students and investors (rental demand is consistent). Nord (Fleury-les-Aubrais): near the main train station (Orléans-les-Aubrais for Paris connections), residential, €1,900–2,500/m². Saint-Marceau (south of the Loire, Rive Gauche): quieter, slightly cheaper than the core, good schools, popular with families. Olivet: semi-rural commune adjoining Orléans to the south, along the Loiret river; detached houses, gardens, highly sought by families; €2,200–3,000/m².",
       },
       {
-        heading: "Property prices and rents in 2026",
+        heading: "Property prices and rents, 2027 edition",
         body: "City centre historic core: €2,800–3,400/m². Inner residential (Saint-Marceau, Argonne): €2,200–2,800/m². La Source and outer zones: €1,600–2,200/m². Olivet and suburban villages: €2,200–3,000/m² for houses. Renting: T2 centre €700–850/month, T3 €950–1,200/month, T4 house Olivet €1,300–1,700/month. Purchase benchmark: a 3-bedroom house in Olivet with garden runs €280,000–420,000. For comparison, equivalent properties in Paris suburbs at 1h commute (Melun, Mantes-la-Jolie) cost 40–60% more with a similar or worse commute. Orléans is part of the informal Paris commuter zone but hasn't fully priced that in — which represents the value case.",
       },
       {
@@ -7885,7 +7885,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["orleans", "tours", "blois", "chartres", "angers"],
-    tags: ["living in Orléans expat 2026", "Orléans property prices 2026", "Loire Valley expat living", "Orléans Paris commute 1 hour", "moving to Orléans France 2026"],
+    tags: ["living in Orléans expat 2027", "Orléans property prices 2027", "Loire Valley expat living", "Orléans Paris commute 1 hour", "moving to Orléans France 2027"],
   },
   {
     slug: "besancon-living-guide-expats-2026",
@@ -7908,7 +7908,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "The Boucle (historic loop enclosed by the Doubs): dense urban living, medieval streets, the cathedral, market halls; property €2,200–3,000/m², limited parking, very animated. Battant: the former textile workers' quartier west of the Doubs bridge, gentrifying rapidly; independent shops, wine bars, the city's bohemian core; €2,000–2,600/m². Planoise: 1970s-era suburban district in the west, connected by tram; cheaper (€1,200–1,700/m²), some social housing, not the obvious expat choice but useful for investment. Palente-Orchamps (north): quieter residential, family-oriented, €1,700–2,200/m². Mouillère and Chaprais: bourgeois residential belts around the historic core, good schools, €2,000–2,800/m², often the preferred address for families.",
       },
       {
-        heading: "Property prices and rents in 2026",
+        heading: "Property prices and rents, 2027 edition",
         body: "Historic Boucle: €2,400–3,000/m². Battant and inner residential: €2,000–2,500/m². Middle residential belt (Mouillère, Chaprais): €1,800–2,400/m². Outer zones and Planoise: €1,200–1,800/m². Renting: T2 centre €650–800/month, T3 €850–1,050/month, T4 house with garden near centre €1,100–1,400/month. Besançon represents exceptional value relative to its quality. Annecy — a comparable city in terms of natural setting, university presence, and mountain proximity — costs roughly twice as much. The absence of Besançon from most expat shortlists is partly explained by its distance from Paris (2h45 by TGV to Paris-Gare de Lyon) and partly by lower media visibility.",
       },
       {
@@ -7929,12 +7929,12 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["besancon", "belfort", "nancy", "metz", "dijon"],
-    tags: ["living in Besançon expat 2026", "Besançon property prices 2026", "Besançon Swiss border commute", "Franche-Comté expat living", "Besançon vs Annecy cost of living"],
+    tags: ["living in Besançon expat 2027", "Besançon property prices 2027", "Besançon Swiss border commute", "Franche-Comté expat living", "Besançon vs Annecy cost of living"],
   },
   {
     slug: "france-buy-to-let-investment-guide-2026",
-    title: "Buy-to-let in France: the honest investor's guide 2026",
-    metaTitle: "Buy-to-Let in France 2026: Best Cities, Rental Yields, Tax",
+    title: "Buy-to-let in France: the honest investor's guide 2027",
+    metaTitle: "Buy-to-Let in France 2027: Best Cities, Rental Yields, Tax",
     metaDesc: "Honest guide to property investment in France as a foreigner: best cities for rental yield, LMNP tax regime, student cities, coastal vs inland, yield data by city.",
     category: "budget",
     emoji: "🏠",
@@ -7973,7 +7973,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["limoges", "saint-etienne", "amiens", "reims", "clermont-ferrand"],
-    tags: ["buy to let France expat 2026", "rental yield France by city 2026", "LMNP tax France explained", "property investment France foreigner", "best cities buy to let France 2026"],
+    tags: ["buy to let France expat 2027", "rental yield France by city 2027", "LMNP tax France explained", "property investment France foreigner", "best cities buy to let France 2027"],
   },
   {
     slug: "atlantic-coast-france-best-cities-expats-2026",
@@ -8017,7 +8017,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["la-rochelle", "nantes", "biarritz", "vannes", "brest"],
-    tags: ["Atlantic coast France expat 2026", "La Rochelle Biarritz Nantes living guide", "best Atlantic coast French city expat", "France coast living comparison 2026", "moving to Atlantic France expat"],
+    tags: ["Atlantic coast France expat 2027", "La Rochelle Biarritz Nantes living guide", "best Atlantic coast French city expat", "France coast living comparison 2027", "moving to Atlantic France expat"],
   },
   {
     slug: "sunshine-cities-france-beat-winter-blues-expats-2026",
@@ -8061,7 +8061,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nice", "montpellier", "perpignan", "nimes", "toulouse"],
-    tags: ["sunniest cities France expat 2026", "winter sunshine France SAD expat", "best cities France sunshine hours", "beat winter blues France living", "Mediterranean France vs Atlantic sunshine"],
+    tags: ["sunniest cities France expat 2027", "winter sunshine France SAD expat", "best cities France sunshine hours", "beat winter blues France living", "Mediterranean France vs Atlantic sunshine"],
   },
   {
     slug: "leaving-aix-en-provence-where-to-go-2026",
@@ -8101,7 +8101,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["aix-en-provence", "avignon", "arles", "toulon", "nimes"],
-    tags: ["leaving Aix-en-Provence expat 2026", "Aix alternatives cheaper Provence", "where to go after Aix-en-Provence", "Avignon vs Arles vs Nîmes expat", "Provence cities cheaper than Aix 2026"],
+    tags: ["leaving Aix-en-Provence expat 2027", "Aix alternatives cheaper Provence", "where to go after Aix-en-Provence", "Avignon vs Arles vs Nîmes expat", "Provence cities cheaper than Aix 2027"],
   },
   {
     slug: "leaving-strasbourg-where-to-go-expat-2026",
@@ -8141,13 +8141,13 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["strasbourg", "colmar", "metz", "nancy", "mulhouse"],
-    tags: ["leaving Strasbourg expat 2026", "Strasbourg alternatives Alsace", "where to go after Strasbourg France", "Colmar vs Nancy vs Metz expat", "EU expat leaving Strasbourg 2026"],
+    tags: ["leaving Strasbourg expat 2027", "Strasbourg alternatives Alsace", "where to go after Strasbourg France", "Colmar vs Nancy vs Metz expat", "EU expat leaving Strasbourg 2027"],
   },
   {
     slug: "leaving-grenoble-where-to-go-2026",
     title: "Leaving Grenoble: the honest guide to alternatives in 2027",
     metaTitle: "Leaving Grenoble 2027: Best Alternatives | Annecy, Lyon, Valence",
-    metaDesc: "Honest guide to leaving Grenoble for expats: Annecy, Lyon, Valence, Chambéry. Why people leave, what they find, costs. Complete 2026 guide.",
+    metaDesc: "Honest guide to leaving Grenoble for expats: Annecy, Lyon, Valence, Chambéry. Why people leave, what they find, costs. Complete 2027 guide.",
     category: "lifestyle",
     emoji: "⛷️",
     readMinutes: 8,
@@ -8181,7 +8181,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["grenoble", "annecy", "chambery", "valence", "lyon"],
-    tags: ["leaving Grenoble expat 2026", "Grenoble alternatives Annecy Chambéry", "where to go after Grenoble France", "Grenoble pollution winter fog expat", "moving from Grenoble expat 2026"],
+    tags: ["leaving Grenoble expat 2027", "Grenoble alternatives Annecy Chambéry", "where to go after Grenoble France", "Grenoble pollution winter fog expat", "moving from Grenoble expat 2027"],
   },
   {
     slug: "leaving-annecy-where-to-go-expat-2026",
@@ -8221,7 +8221,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annecy", "chambery", "grenoble", "aix-les-bains", "thonon-les-bains"],
-    tags: ["leaving Annecy expat 2026", "Annecy alternatives cheaper Alpine", "where to go after Annecy France", "Chambéry vs Aix-les-Bains vs Grenoble", "moving from Annecy Alpine expat 2026"],
+    tags: ["leaving Annecy expat 2027", "Annecy alternatives cheaper Alpine", "where to go after Annecy France", "Chambéry vs Aix-les-Bains vs Grenoble", "moving from Annecy Alpine expat 2027"],
   },
   {
     slug: "leaving-biarritz-where-to-go-2026",
@@ -8261,7 +8261,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["biarritz", "bayonne", "hendaye", "saint-jean-de-luz", "dax"],
-    tags: ["leaving Biarritz expat 2026", "Biarritz alternatives Basque coast", "where to go after Biarritz France", "Bayonne vs Anglet vs Hendaye expat", "moving from Biarritz expat 2026"],
+    tags: ["leaving Biarritz expat 2027", "Biarritz alternatives Basque coast", "where to go after Biarritz France", "Bayonne vs Anglet vs Hendaye expat", "moving from Biarritz expat 2027"],
   },
   {
     slug: "leaving-lille-where-to-go-expat-2026",
@@ -8301,7 +8301,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lille", "amiens", "reims", "paris", "valenciennes"],
-    tags: ["leaving Lille expat 2026", "Lille alternatives northern France", "where to go after Lille France", "Ghent Brussels Amiens vs Lille expat", "moving from Lille expat 2026"],
+    tags: ["leaving Lille expat 2027", "Lille alternatives northern France", "where to go after Lille France", "Ghent Brussels Amiens vs Lille expat", "moving from Lille expat 2027"],
   },
   {
     slug: "nice-vs-marseille-expat-comparison-2026",
@@ -8341,7 +8341,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nice", "marseille", "toulon", "aix-en-provence", "antibes"],
-    tags: ["Nice vs Marseille expat 2026", "Nice or Marseille which city expat", "Mediterranean France expat comparison 2026", "Nice Marseille cost of living comparison", "where to live Nice vs Marseille France"],
+    tags: ["Nice vs Marseille expat 2027", "Nice or Marseille which city expat", "Mediterranean France expat comparison 2027", "Nice Marseille cost of living comparison", "where to live Nice vs Marseille France"],
   },
   {
     slug: "lyon-vs-bordeaux-expat-comparison-2026",
@@ -8381,7 +8381,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "bordeaux", "nantes", "grenoble", "toulouse"],
-    tags: ["Lyon vs Bordeaux expat 2026", "Lyon or Bordeaux which city expat", "France cities comparison Lyon Bordeaux 2026", "Lyon Bordeaux cost of living", "where to live Lyon vs Bordeaux France"],
+    tags: ["Lyon vs Bordeaux expat 2027", "Lyon or Bordeaux which city expat", "France cities comparison Lyon Bordeaux 2027", "Lyon Bordeaux cost of living", "where to live Lyon vs Bordeaux France"],
   },
   {
     slug: "rennes-vs-nantes-expat-comparison-2026",
@@ -8421,7 +8421,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rennes", "nantes", "saint-malo", "angers", "la-rochelle"],
-    tags: ["Rennes vs Nantes expat 2026", "Rennes or Nantes which city expat", "Brittany Loire France expat comparison 2026", "Rennes Nantes cost of living", "best western France city expat 2026"],
+    tags: ["Rennes vs Nantes expat 2027", "Rennes or Nantes which city expat", "Brittany Loire France expat comparison 2027", "Rennes Nantes cost of living", "best western France city expat 2027"],
   },
   {
     slug: "montpellier-vs-toulouse-expat-comparison-2026",
@@ -8461,7 +8461,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["montpellier", "toulouse", "nimes", "perpignan", "carcassonne"],
-    tags: ["Montpellier vs Toulouse expat 2026", "Occitanie France expat comparison", "Montpellier or Toulouse which city", "south France cities comparison 2026", "Mediterranean France expat living 2026"],
+    tags: ["Montpellier vs Toulouse expat 2027", "Occitanie France expat comparison", "Montpellier or Toulouse which city", "south France cities comparison 2027", "Mediterranean France expat living 2027"],
   },
   {
     slug: "nantes-vs-bordeaux-expat-comparison-2026",
@@ -8501,7 +8501,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nantes", "bordeaux", "la-rochelle", "angers", "rennes"],
-    tags: ["Nantes vs Bordeaux expat 2026", "Nantes or Bordeaux which city expat", "Atlantic France cities comparison 2026", "Nantes Bordeaux cost of living", "best Atlantic city France expat 2026"],
+    tags: ["Nantes vs Bordeaux expat 2027", "Nantes or Bordeaux which city expat", "Atlantic France cities comparison 2027", "Nantes Bordeaux cost of living", "best Atlantic city France expat 2027"],
   },
   {
     slug: "strasbourg-vs-colmar-alsace-expat-2026",
@@ -8541,7 +8541,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["strasbourg", "colmar", "mulhouse", "belfort", "besancon"],
-    tags: ["Strasbourg vs Colmar expat 2026", "Alsace cities comparison expat", "Strasbourg Colmar which city 2026", "EU expat Alsace France comparison", "best Alsace city expat France 2026"],
+    tags: ["Strasbourg vs Colmar expat 2027", "Alsace cities comparison expat", "Strasbourg Colmar which city 2027", "EU expat Alsace France comparison", "best Alsace city expat France 2027"],
   },
   {
     slug: "toulouse-for-expats-complete-guide-2026",
@@ -8553,7 +8553,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 11,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    intro: "Toulouse is France's fourth-largest city, and arguably its most interesting for a specific expat profile: engineers, scientists, aerospace professionals, and anyone drawn to a large, warm, well-connected southern city with a lower cost of living than Lyon or Paris. The city has a strong English-speaking community, particularly around the aerospace industry, which makes it one of the more foreigner-friendly French cities. This guide covers the practical reality of moving to and settling in Toulouse in 2026.",
+    intro: "Toulouse is France's fourth-largest city, and arguably its most interesting for a specific expat profile: engineers, scientists, aerospace professionals, and anyone drawn to a large, warm, well-connected southern city with a lower cost of living than Lyon or Paris. The city has a strong English-speaking community, particularly around the aerospace industry, which makes it one of the more foreigner-friendly French cities. This guide covers the practical reality of moving to and settling in Toulouse in 2027.",
     sections: [
       {
         heading: "Who moves to Toulouse and why",
@@ -8581,7 +8581,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["toulouse", "bordeaux", "montpellier", "marseille", "nimes"],
-    tags: ["moving to Toulouse expat 2026", "Toulouse expat guide Airbus", "living Toulouse France English speaker", "Toulouse property prices 2026", "Toulouse expat community aerospace"],
+    tags: ["moving to Toulouse expat 2027", "Toulouse expat guide Airbus", "living Toulouse France English speaker", "Toulouse property prices 2027", "Toulouse expat community aerospace"],
   },
   {
     slug: "bordeaux-for-expats-complete-guide-2026",
@@ -8617,7 +8617,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["bordeaux", "toulouse", "la-rochelle", "nantes", "pau"],
-    tags: ["moving to Bordeaux expat 2026", "Bordeaux expat guide English", "living Bordeaux France property prices", "Bordeaux wine country expat life", "Bordeaux vs Lyon expat 2026"],
+    tags: ["moving to Bordeaux expat 2027", "Bordeaux expat guide English", "living Bordeaux France property prices", "Bordeaux wine country expat life", "Bordeaux vs Lyon expat 2027"],
   },
   {
     slug: "retiring-to-france-best-cities-2026",
@@ -8657,7 +8657,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["montpellier", "toulouse", "bordeaux", "nice", "antibes"],
-    tags: ["retiring to France 2026 expat", "best cities retire France English", "France retirement visa healthcare expat", "retire Montpellier Toulouse Bordeaux", "expat retirement France cost of living"],
+    tags: ["retiring to France 2027 expat", "best cities retire France English", "France retirement visa healthcare expat", "retire Montpellier Toulouse Bordeaux", "expat retirement France cost of living"],
   },
   {
     slug: "nice-vs-marseille-expat-guide-2026",
@@ -8693,7 +8693,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nice", "marseille", "toulon", "aix-en-provence", "antibes"],
-    tags: ["Nice vs Marseille expat 2026", "Nice or Marseille which city expat", "Mediterranean France expat comparison 2026", "living Nice Marseille England speaker", "Côte d'Azur vs Marseille expat"],
+    tags: ["Nice vs Marseille expat 2027", "Nice or Marseille which city expat", "Mediterranean France expat comparison 2027", "living Nice Marseille England speaker", "Côte d'Azur vs Marseille expat"],
   },
   {
     slug: "french-alps-cities-expats-annecy-grenoble-chambery-2026",
@@ -8705,7 +8705,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    intro: "The French Alps contain three distinct urban bases for expats: Annecy (the beautiful lake city), Grenoble (the tech and research capital), and Chambéry (the affordable alternative between the two). Each serves a fundamentally different profile. Annecy is a lifestyle purchase, and what you pay for is the lake. Grenoble is a career choice, made for the innovation ecosystem. Chambéry is the pragmatist's option, giving you both regions at a 40% discount on Annecy prices. This comparison covers the reality of all three in 2026.",
+    intro: "The French Alps contain three distinct urban bases for expats: Annecy (the beautiful lake city), Grenoble (the tech and research capital), and Chambéry (the affordable alternative between the two). Each serves a fundamentally different profile. Annecy is a lifestyle purchase, and what you pay for is the lake. Grenoble is a career choice, made for the innovation ecosystem. Chambéry is the pragmatist's option, giving you both regions at a 40% discount on Annecy prices. This comparison covers the reality of all three in 2027.",
     sections: [
       {
         heading: "Annecy: the lake comes at a price",
@@ -8729,7 +8729,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annecy", "grenoble", "chambery", "lyon", "aix-les-bains"],
-    tags: ["French Alps cities expats 2026", "Annecy vs Grenoble vs Chambéry expat", "best Alpine city France expat", "Annecy Grenoble property prices 2026", "French Alps expat guide 2026"],
+    tags: ["French Alps cities expats 2027", "Annecy vs Grenoble vs Chambéry expat", "best Alpine city France expat", "Annecy Grenoble property prices 2027", "French Alps expat guide 2027"],
   },
   {
     slug: "lyon-for-expats-complete-guide-2026",
@@ -8744,7 +8744,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Lyon is France's second city by economic weight, its capital of gastronomy, and one of the most liveable large cities in Europe. For expats, Lyon occupies an interesting position. It is large enough to offer genuine career opportunities and urban infrastructure, yet small enough that you can genuinely know the city within 6 months. It sits between Paris (2h TGV) and Marseille (1h45 TGV), with direct access to the Alps and the Rhône Valley. The Lyonnais reputation for cultural conservatism is somewhat overstated: the city is cosmopolitan and has a substantial international community.",
     sections: [
       {
-        heading: "Property and rents in 2026",
+        heading: "Property and rents, 2027 edition",
         body: "Lyon's property market has risen sharply over the past decade and now sits firmly in mid-range French metropolitan territory. The key benchmarks: Presqu'île (historic peninsula, most desirable) runs €5,000–7,500/m². Croix-Rousse (bohemian hillside, silk weavers' quarter) is €4,500–6,500/m². Confluence (south Presqu'île, modern architecture) is €4,000–5,500/m². Part-Dieu and east of centre (more dense, less prestigious) sit at €3,200–4,500/m². Villeurbanne (adjacent commune, effectively continuous with Lyon) is €3,000–4,200/m², the best value close-in option. Monthly rent for 70m² runs €1,100–1,800 depending on the quartier. Lyon has the sharpest intra-city price variation in France after Paris.",
       },
       {
@@ -8765,7 +8765,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "grenoble", "chambery", "dijon", "saint-etienne"],
-    tags: ["moving to Lyon expat 2026", "Lyon expat guide English", "living Lyon France property prices", "Lyon food culture expat life", "Lyon neighbourhoods Croix-Rousse Confluence expat"],
+    tags: ["moving to Lyon expat 2027", "Lyon expat guide English", "living Lyon France property prices", "Lyon food culture expat life", "Lyon neighbourhoods Croix-Rousse Confluence expat"],
   },
   {
     slug: "french-bureaucracy-guide-expats-2026",
@@ -8805,7 +8805,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "toulouse", "marseille"],
-    tags: ["French bureaucracy expats 2026", "carte de séjour France expat guide", "French visa residency permit 2026", "moving France admin paperwork expat", "CPAM OFII expat France 2026"],
+    tags: ["French bureaucracy expats 2027", "carte de séjour France expat guide", "French visa residency permit 2027", "moving France admin paperwork expat", "CPAM OFII expat France 2027"],
   },
   {
     slug: "france-vs-spain-vs-portugal-expat-comparison-2026",
@@ -8841,7 +8841,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "bordeaux", "montpellier", "nice", "toulouse"],
-    tags: ["France vs Spain vs Portugal expat 2026", "best country expats Europe 2026", "moving France Spain Portugal comparison", "expat Western Europe comparison 2026", "retire France Spain Portugal which country"],
+    tags: ["France vs Spain vs Portugal expat 2027", "best country expats Europe 2027", "moving France Spain Portugal comparison", "expat Western Europe comparison 2027", "retire France Spain Portugal which country"],
   },
   {
     slug: "cost-of-living-france-monthly-budget-2026",
@@ -8877,7 +8877,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "toulouse", "montpellier"],
-    tags: ["cost of living France 2026 expat", "monthly budget France expat Paris Lyon Bordeaux", "how much to live France 2026", "France living costs realistic budget expat", "Paris Lyon Bordeaux monthly expenses 2026"],
+    tags: ["cost of living France 2027 expat", "monthly budget France expat Paris Lyon Bordeaux", "how much to live France 2027", "France living costs realistic budget expat", "Paris Lyon Bordeaux monthly expenses 2027"],
   },
   {
     slug: "marseille-for-expats-honest-guide-2026",
@@ -8913,7 +8913,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["marseille", "aix-en-provence", "toulon", "nice", "arles"],
-    tags: ["moving to Marseille expat 2026", "Marseille expat guide honest safety", "Marseille neighbourhoods expat 2026", "living Marseille France cost property", "Marseille Calanques expat guide 2026"],
+    tags: ["moving to Marseille expat 2027", "Marseille expat guide honest safety", "Marseille neighbourhoods expat 2027", "living Marseille France cost property", "Marseille Calanques expat guide 2027"],
   },
   {
     slug: "rennes-for-expats-guide-2026",
@@ -8949,7 +8949,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rennes", "brest", "saint-malo", "nantes", "lorient"],
-    tags: ["moving to Rennes expat 2026", "Rennes expat guide English tech", "living Rennes France property prices", "Rennes Breton culture expat life", "Rennes tech hub Orange Capgemini expat"],
+    tags: ["moving to Rennes expat 2027", "Rennes expat guide English tech", "living Rennes France property prices", "Rennes Breton culture expat life", "Rennes tech hub Orange Capgemini expat"],
   },
   {
     slug: "buying-vs-renting-france-expats-2026",
@@ -8985,7 +8985,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "toulouse", "montpellier"],
-    tags: ["buying renting France expat 2026", "French mortgage expats foreigners", "should expat buy property France", "France real estate expat guide 2026", "France property transaction costs buyer"],
+    tags: ["buying renting France expat 2027", "French mortgage expats foreigners", "should expat buy property France", "France real estate expat guide 2027", "France property transaction costs buyer"],
   },
   {
     slug: "normandy-for-expats-coast-history-life-2026",
@@ -9021,7 +9021,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rouen", "caen", "le-havre", "dieppe", "bayeux"],
-    tags: ["Normandy expat guide 2026", "living Normandy France English", "Rouen Caen expat property cost", "Normandy coast affordable France", "Normandy D-Day history expat life 2026"],
+    tags: ["Normandy expat guide 2027", "living Normandy France English", "Rouen Caen expat property cost", "Normandy coast affordable France", "Normandy D-Day history expat life 2027"],
   },
   {
     slug: "pet-friendly-cities-france-expats-2026",
@@ -9057,13 +9057,13 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["toulouse", "bordeaux", "rennes", "montpellier", "grenoble"],
-    tags: ["pet friendly cities France expats 2026", "moving France with dog cat expat", "France pet travel rules 2026", "best French cities pets dogs", "France rental pet dog apartment expat"],
+    tags: ["pet friendly cities France expats 2027", "moving France with dog cat expat", "France pet travel rules 2027", "best French cities pets dogs", "France rental pet dog apartment expat"],
   },
   {
     slug: "france-for-remote-workers-complete-guide-2026",
     title: "France for remote workers: the complete guide (2027)",
     metaTitle: "France for Remote Workers 2027: Complete Guide — Visa, Cities",
-    metaDesc: "Everything about working remotely from France: the best cities, internet quality, co-working spaces, visa options, tax implications. Complete 2026 guide for remote workers.",
+    metaDesc: "Everything about working remotely from France: the best cities, internet quality, co-working spaces, visa options, tax implications. Complete 2027 guide for remote workers.",
     category: "remote-work",
     emoji: "💻",
     readMinutes: 10,
@@ -9080,7 +9080,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "France's fibre network (THD — Très Haut Débit) reached 90%+ of households by 2025 as part of the Plan France Très Haut Débit. Major cities (Paris, Lyon, Bordeaux, Toulouse, Marseille, Nice) have near-universal fibre access. Secondary cities (Rennes, Nantes, Strasbourg, Montpellier) are fully covered. Rural areas have improved significantly — most bourg centres have fibre, though isolated hamlets may still rely on ADSL or 4G home broadband. Standard residential fibre offer: 1 Gb/s download / 400 Mb/s upload for €25–35/month (Orange, SFR, Bouygues, Free). Mobile: excellent 4G/5G coverage on major networks — a sim card backup for mobile tethering is cheap and effective insurance.",
       },
       {
-        heading: "The best French cities for remote workers in 2026",
+        heading: "The best French cities for remote workers in 2027",
         body: "Montpellier leads most rankings for a reason: fibre everywhere, 30+ co-working spaces, student-young professional energy, sea 12km away, lower cost of living than Lyon or Bordeaux. Rennes is underrated: French Tech hub (Orange, Capgemini nearby), excellent internet infrastructure, genuine tech community, Paris 1h27, Breton coast weekend access. Toulouse offers the best combination of city size, remote-worker infrastructure, and aerospace/tech community to accidentally meet interesting professionals. Bordeaux has a strong co-working scene, mature expat community, and excellent Atlantic coast access. Annecy and Chambéry appeal to remote workers who want the Alpine lifestyle — Geneva commutable, mountains on the doorstep, less co-working density but excellent connectivity.",
       },
       {
@@ -9093,7 +9093,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["montpellier", "toulouse", "bordeaux", "rennes", "grenoble"],
-    tags: ["France remote workers 2026 guide", "working remotely France visa legal", "best French cities remote work 2026", "co-working France remote worker", "France digital nomad internet 2026"],
+    tags: ["France remote workers 2027 guide", "working remotely France visa legal", "best French cities remote work 2027", "co-working France remote worker", "France digital nomad internet 2027"],
   },
   {
     slug: "nantes-for-expats-guide-2026",
@@ -9129,7 +9129,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nantes", "rennes", "la-rochelle", "bordeaux", "angers"],
-    tags: ["moving to Nantes expat 2026", "Nantes expat guide English", "living Nantes France Atlantic city", "Nantes property prices 2026 expat", "Nantes Machines Île expat culture 2026"],
+    tags: ["moving to Nantes expat 2027", "Nantes expat guide English", "living Nantes France Atlantic city", "Nantes property prices 2027 expat", "Nantes Machines Île expat culture 2027"],
   },
   {
     slug: "learning-french-expats-practical-guide-2026",
@@ -9165,7 +9165,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "toulouse", "montpellier"],
-    tags: ["learning French expat guide 2026", "French language adult learner practical", "how long learn French expat France", "Alliance Française expat France", "French immersion expat tips 2026"],
+    tags: ["learning French expat guide 2027", "French language adult learner practical", "how long learn French expat France", "Alliance Française expat France", "French immersion expat tips 2027"],
   },
   {
     slug: "expat-families-france-which-cities-2026",
@@ -9201,7 +9201,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "toulouse", "bordeaux", "rennes", "nantes"],
-    tags: ["expat families France cities 2026", "best cities France family expat", "schools France expat family 2026", "moving France with children guide", "Lyon Toulouse Bordeaux family expat 2026"],
+    tags: ["expat families France cities 2027", "best cities France family expat", "schools France expat family 2027", "moving France with children guide", "Lyon Toulouse Bordeaux family expat 2027"],
   },
   {
     slug: "grenoble-for-expats-guide-2026",
@@ -9237,7 +9237,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["grenoble", "chambery", "annecy", "lyon", "albertville"],
-    tags: ["moving to Grenoble expat 2026", "Grenoble expat guide research science", "Grenoble ESRF ILL CEA expat", "living Grenoble Alps ski France 2026", "Grenoble property prices international community"],
+    tags: ["moving to Grenoble expat 2027", "Grenoble expat guide research science", "Grenoble ESRF ILL CEA expat", "living Grenoble Alps ski France 2027", "Grenoble property prices international community"],
   },
 
   // ── Expat practical series ─────────────────────────────────────────────────
@@ -9287,7 +9287,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "marseille", "toulouse"],
-    tags: ["French bureaucracy expat guide 2026", "titre de séjour France expat", "CAF APL France expat", "CPAM health insurance France foreign national", "moving to France paperwork checklist"],
+    tags: ["French bureaucracy expat guide 2027", "titre de séjour France expat", "CAF APL France expat", "CPAM health insurance France foreign national", "moving to France paperwork checklist"],
   },
   {
     slug: "buying-property-in-france-expat-guide-2026",
@@ -9331,7 +9331,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "bordeaux", "nice", "lyon", "marseille"],
-    tags: ["buying property France foreigner 2026", "French property purchase guide expat", "notaire France property buying fees", "mortgage France non-resident 2026", "French real estate taxes capital gains"],
+    tags: ["buying property France foreigner 2027", "French property purchase guide expat", "notaire France property buying fees", "mortgage France non-resident 2027", "French real estate taxes capital gains"],
   },
   {
     slug: "lyon-vs-bordeaux-which-city-to-move-to-2026",
@@ -9375,7 +9375,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "bordeaux"],
-    tags: ["Lyon vs Bordeaux expat comparison 2026", "moving to Lyon or Bordeaux France", "Lyon Bordeaux cost living property 2026", "best French city to move to expat", "Lyon Bordeaux relocation comparison"],
+    tags: ["Lyon vs Bordeaux expat comparison 2027", "moving to Lyon or Bordeaux France", "Lyon Bordeaux cost living property 2027", "best French city to move to expat", "Lyon Bordeaux relocation comparison"],
   },
   {
     slug: "paris-vs-province-real-cost-comparison-2026",
@@ -9419,7 +9419,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "lyon", "bordeaux", "toulouse", "rennes"],
-    tags: ["Paris vs province cost comparison 2026", "cost of living France cities expat", "Paris vs Lyon Bordeaux Toulouse monthly budget", "moving out of Paris France 2026", "French cities cost comparison remote work"],
+    tags: ["Paris vs province cost comparison 2027", "cost of living France cities expat", "Paris vs Lyon Bordeaux Toulouse monthly budget", "moving out of Paris France 2027", "French cities cost comparison remote work"],
   },
   {
     slug: "learning-french-in-france-guide-2026",
@@ -9459,12 +9459,12 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "bordeaux", "lyon", "toulouse", "montpellier"],
-    tags: ["learning French France expat 2026", "French language school Alliance Française", "DELF DALF certification France 2026", "how long to learn French immersion", "French immersion tips expat living France"],
+    tags: ["learning French France expat 2027", "French language school Alliance Française", "DELF DALF certification France 2027", "how long to learn French immersion", "French immersion tips expat living France"],
   },
   {
     slug: "retiring-to-france-guide-2026",
-    title: "Retiring to France — A Realistic Guide for Non-EU Nationals (2026)",
-    metaTitle: "Retiring to France 2026 — Visa, Taxes, Healthcare",
+    title: "Retiring to France — A Realistic Guide for Non-EU Nationals (2027)",
+    metaTitle: "Retiring to France 2027 — Visa, Taxes, Healthcare",
     metaDesc: "How to retire to France as a British, American, or non-EU national: long-stay visa, income requirements, tax treaties, healthcare options, and the best cities for retirees.",
     category: "moving",
     emoji: "🌻",
@@ -9503,7 +9503,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["bordeaux", "aix-en-provence", "montpellier", "tours", "nice"],
-    tags: ["retiring to France non-EU 2026", "France retirement visa British American guide", "best places retire France expat 2026", "French long-stay visa Visiteur retiree", "taxes retiring to France UK US"],
+    tags: ["retiring to France non-EU 2027", "France retirement visa British American guide", "best places retire France expat 2027", "French long-stay visa Visiteur retiree", "taxes retiring to France UK US"],
   },
   {
     slug: "things-to-do-in-paris-2026",
@@ -16419,7 +16419,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Paris gets called one of the most expensive cities on earth, and that's only half true. It can be brutal or merely steep depending on your arrondissement, your habits and how much you cook at home. Here's what a normal urban life actually costs in 2026: a comfortable single budget lands around €2,500-3,000 a month, most of it rent.",
+    intro: "Paris gets called one of the most expensive cities on earth, and that's only half true. It can be brutal or merely steep depending on your arrondissement, your habits and how much you cook at home. Here's what a normal urban life actually costs in 2027: a comfortable single budget lands around €2,500-3,000 a month, most of it rent.",
     sections: [
       {
         heading: "Rent: what your money actually gets",
@@ -16579,7 +16579,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Montpellier is the most affordable of France's big Mediterranean cities. It's cheaper than Nice, roughly on par with Marseille but seen as safer, and a notch below Bordeaux — all with the sea 12 km away and over 300 days of sun a year. That combination is why it's growing so fast: around 350,000 people today, with projections near 500,000 by 2040. This guide lays out what it actually costs to live here in 2026, in real euros, for an expat working out whether the numbers add up. Two things to flag up front: this is a young, student-heavy city, and the local job market is tighter than the lifestyle would suggest.",
+    intro: "Montpellier is the most affordable of France's big Mediterranean cities. It's cheaper than Nice, roughly on par with Marseille but seen as safer, and a notch below Bordeaux — all with the sea 12 km away and over 300 days of sun a year. That combination is why it's growing so fast: around 350,000 people today, with projections near 500,000 by 2040. This guide lays out what it actually costs to live here in 2027, in real euros, for an expat working out whether the numbers add up. Two things to flag up front: this is a young, student-heavy city, and the local job market is tighter than the lifestyle would suggest.",
     sections: [
       {
         heading: "Rent by neighbourhood",
@@ -16659,7 +16659,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Nantes is the cheapest of the big Atlantic-coast cities, and it knows it. Sitting on the Loire about 50 km from the ocean, it is less polished than Bordeaux and less student-dominated than Rennes, but bigger and economically broader than either. For expats that combination is the whole pitch: a real metropolis with tram lines, an airport and tech employers, priced well below Paris or Lyon, with beaches an hour away. This guide lays out the actual euro figures you need to budget a life here in 2026, plus the French quirks that catch newcomers out, like the housing aid you can claim and how the transport pass works.",
+    intro: "Nantes is the cheapest of the big Atlantic-coast cities, and it knows it. Sitting on the Loire about 50 km from the ocean, it is less polished than Bordeaux and less student-dominated than Rennes, but bigger and economically broader than either. For expats that combination is the whole pitch: a real metropolis with tram lines, an airport and tech employers, priced well below Paris or Lyon, with beaches an hour away. This guide lays out the actual euro figures you need to budget a life here in 2027, plus the French quirks that catch newcomers out, like the housing aid you can claim and how the transport pass works.",
     sections: [
       {
         heading: "Rent by neighbourhood",
@@ -16699,7 +16699,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Rennes is the capital of Brittany and quietly one of the best value-for-money cities in France. It has a genuine tech scene, 60,000 students, and a direct TGV that puts you in central Paris in 1h27 — one of the best provincial rail links in the country. Prices crept up after 2020 as Paris professionals discovered they could keep their jobs and move west, but Rennes is still far cheaper than the capital, and the quality of life (markets, cycling, the Breton coast an hour away) is hard to beat. Here is what it actually costs to live here in 2026, in euros, with no padding.",
+    intro: "Rennes is the capital of Brittany and quietly one of the best value-for-money cities in France. It has a genuine tech scene, 60,000 students, and a direct TGV that puts you in central Paris in 1h27 — one of the best provincial rail links in the country. Prices crept up after 2020 as Paris professionals discovered they could keep their jobs and move west, but Rennes is still far cheaper than the capital, and the quality of life (markets, cycling, the Breton coast an hour away) is hard to beat. Here is what it actually costs to live here in 2027, in euros, with no padding.",
     sections: [
       {
         heading: "Rent by neighbourhood",
@@ -16739,7 +16739,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Strasbourg is the one French city where \"European\" isn't a slogan. The European Parliament, the Council of Europe and the European Court of Human Rights all sit here, which gives the place a genuinely cosmopolitan, multilingual feel and a rental market that stays tight year-round. For an expat, that cuts two ways: salaries in the EU orbit are good, and Germany is a two-kilometre tram ride away, but the institutional demand props up rents in the smarter districts. The upside is that Strasbourg is still noticeably cheaper than Lyon or Bordeaux, roughly on par with Rennes, and you get one of the best tram networks and the best cycling infrastructure in France thrown in. Here's what it actually costs to live here in 2026, in real euros, with the French admin you'll need to navigate explained as you go.",
+    intro: "Strasbourg is the one French city where \"European\" isn't a slogan. The European Parliament, the Council of Europe and the European Court of Human Rights all sit here, which gives the place a genuinely cosmopolitan, multilingual feel and a rental market that stays tight year-round. For an expat, that cuts two ways: salaries in the EU orbit are good, and Germany is a two-kilometre tram ride away, but the institutional demand props up rents in the smarter districts. The upside is that Strasbourg is still noticeably cheaper than Lyon or Bordeaux, roughly on par with Rennes, and you get one of the best tram networks and the best cycling infrastructure in France thrown in. Here's what it actually costs to live here in 2027, in real euros, with the French admin you'll need to navigate explained as you go.",
     sections: [
       {
         heading: "Rent by neighbourhood",
@@ -16822,7 +16822,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Paris is still one of the most expensive property markets in Europe, but the ~7% slide of 2024–2026 has cracked a window open. The city averages roughly €10,500/m², though that single number hides a 1-to-2.2 spread between arrondissements: a flat in the 6th costs more than double the same square metres in the 19th. This guide maps where the money sits, where the discount is real versus temporary, and how the buying process works if you're coming from abroad.",
     sections: [
       {
-        heading: "The Paris market in 2026",
+        heading: "The Paris market, 2027 edition",
         body: "Paris sits at around €10,500/m² on average in 2026, down roughly 7% from its 2021 peak. The fall has been driven by interest rates, which sat at 3.5–4% in spring 2026 and cut borrowing capacity by about a quarter versus 2021. That repricing is the headline opportunity: prices have stopped climbing and the frenzy is gone, so buyers who were priced out a few years ago can occasionally negotiate. Crucially, the market is not uniform. Location inside the city matters far more than floor area. The same budget buys a tight one-bedroom in the prime west or a comfortable two-bedroom in the gentrifying north-east. Volumes are thinner than at the peak, which means sellers are more open to offers below asking, especially on flats that have been listed for several weeks. Don't expect a crash, though. Paris has chronic undersupply, strong rental demand and tight planning rules; the realistic read for 2026 is a flat-to-firming market where the discount is already largely priced in rather than a cliff that keeps falling. If you're buying to live for the long term, the timing is reasonable. If you're chasing capital gains, the easy money is gone.",
       },
       {
@@ -16843,7 +16843,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Bottom line: who it suits, what to watch",
-        body: "Buying in Paris in 2026 makes sense if you tick at least one of three boxes: you already live here and are confident of staying eight years or more; you have a deposit of 20% or more; or you accept a T2 / small T3 if your income is moderate. The honest maths is sobering. A €650,000 T3 needs roughly €150k down plus a 35% debt-service effort over 25 years, or two strong salaries (€5,500+ net combined per month). Many first-time-buyer couples aged 30–35 simply can't follow, which is exactly why so many migrate east to Vincennes, Montreuil, Pantin and Saint-Ouen — often for more space and a similar commute. Buy-to-let still works in the 19th and 20th, but yields are thin at around 3.5%, so it's a capital-preservation play, not income. What to watch: rate moves (a drop revives demand and prices fast), the gulf between stagnant prime addresses and gentrifying mid-tier ones, and street-level micro-location, which can swing value 10–15% within a single arrondissement. View in person, and don't overpay for a tired prime postcode when a rising one offers more upside.",
+        body: "Buying in Paris in 2027 makes sense if you tick at least one of three boxes: you already live here and are confident of staying eight years or more; you have a deposit of 20% or more; or you accept a T2 / small T3 if your income is moderate. The honest maths is sobering. A €650,000 T3 needs roughly €150k down plus a 35% debt-service effort over 25 years, or two strong salaries (€5,500+ net combined per month). Many first-time-buyer couples aged 30–35 simply can't follow, which is exactly why so many migrate east to Vincennes, Montreuil, Pantin and Saint-Ouen — often for more space and a similar commute. Buy-to-let still works in the 19th and 20th, but yields are thin at around 3.5%, so it's a capital-preservation play, not income. What to watch: rate moves (a drop revives demand and prices fast), the gulf between stagnant prime addresses and gentrifying mid-tier ones, and street-level micro-location, which can swing value 10–15% within a single arrondissement. View in person, and don't overpay for a tired prime postcode when a rising one offers more upside.",
       },
     ],
     relatedCities: ["paris","lyon"],
@@ -16862,7 +16862,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Lyon is France's second-most expensive major city after Paris, with prices roughly 2.2 times higher than 15 years ago. A 2024-2026 dip of around 5% has cracked the door open, but the market is still tight and apartments here run small (the city average is about 60 m² per home versus 75 m² in Toulouse). This guide is for buyers coming from abroad: where to look by arrondissement, what each budget actually gets you, and how the French purchase works when you don't live here yet. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Lyon market in 2026",
+        heading: "The Lyon market, 2027 edition",
         body: "The city average sits at roughly 5,000 €/m², but the spread between arrondissements is wide, running about 1 to 2.3 from the cheapest peripheral pockets to the prime centre. Prices climbed steeply for over a decade and then softened by around 5% in 2024-2026 as mortgage rates rose to about 3.5%, which is why this is a more reasonable entry point than 2022 was. Lyon's nine arrondissements each have their own price logic: the 6e (Foch, Bellecour-Est) and the 2e Presqu'ile run 6,000 €/m² and up, while peripheral districts like the 9e Vaise or 8e Bachut sit in the 3,000-4,000 €/m² band. The market is not crashing, just normalising. Note one extra cost: local property tax (taxe fonciere) is set to rise around 10% by 2027. Lyon remains a sound long-term hold, but the honest framing is that it makes sense if you plan to stay eight years or more, accept modest floor areas, and have a solid deposit. For investors, Villeurbanne and the 9e offer the best gross yields, around 4.5-5%.",
       },
       {
@@ -16899,10 +16899,10 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Marseille has the widest price spread of any major French city. The same €/m² can roughly double between two arrondissements, and a single street can shift the price by 30%. For a foreign buyer that is both the opportunity and the trap: you can still get a family flat in a genuinely good neighbourhood for under €350k, but only if you read the micro-geography correctly. This guide walks through the 2026 market arrondissement by arrondissement, what your budget actually buys, and how the French purchase process works when you live abroad. No residency requirement, no hype, real figures.",
+    intro: "Marseille has the widest price spread of any major French city. The same €/m² can roughly double between two arrondissements, and a single street can shift the price by 30%. For a foreign buyer that is both the opportunity and the trap: you can still get a family flat in a genuinely good neighbourhood for under €350k, but only if you read the micro-geography correctly. This guide walks through the 2027 market arrondissement by arrondissement, what your budget actually buys, and how the French purchase process works when you live abroad. No residency requirement, no hype, real figures.",
     sections: [
       {
-        heading: "1. The Marseille market in 2026: a city of two prices",
+        heading: "1. The Marseille market, 2027 edition: a city of two prices",
         body: "Marseille averages around €3,500/m², but that headline number hides everything that matters. The real range runs from roughly €3,000/m² in the northern arrondissements to about €6,500/m² on the seafront. The premium tier (≥€5,500/m²) is the 7th around Vauban, Endoume and Bompard (~€6,300), the 8th seafront along Prado-Plage (~€6,500), and the 9th at Sainte-Marguerite-Mazargues (~€5,700). The high tier (€4,500–5,500) covers the 6th around Castellane and Lodi, the 1st near the Préfecture, the 4th at Camas-Saint-Charles, and the 5th at Baille. Mid-range (€3,500–4,500) is the 2nd at Joliette-Euroméditerranée with its new builds, the 12th at Saint-Barnabé, and the 11th at La Pomme. The cheapest stock (under €3,000/m²) sits in parts of the 3rd, 14th, 15th and 16th, where the low price reflects a real difference in perceived safety and resale liquidity. Treat any sub-€3,000 listing as a flag to investigate, not a bargain to grab. Nearby Aix-en-Provence, for contrast, averages around €5,000/m² with far less internal spread.",
       },
       {
@@ -16911,7 +16911,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "3. Value and up-and-coming areas",
-        body: "The most interesting upside in 2026 is in districts that are visibly improving. Joliette-Euroméditerranée in the 2nd is the clearest case: a large new-build redevelopment on the M2 metro, mid-range pricing (€3,500–4,500/m²), and the kind of infrastructure investment that tends to drag values up. Endoume in the 7th is gentrifying off the back of its seafront proximity, and Camas in the 4th benefits from sitting next to the lively La Plaine quarter. For the coast on a smaller budget, Pointe-Rouge in the 8th and La Madrague in the southern 7th offer beachside living at roughly €4,500–5,500/m², where a one-bed can land around €250k. More residential value sits in the 12th at Saint-Barnabé and Saint-Julien (calm, decent public schools) and the 11th at La Pomme. Be honest about the other side: Belle-de-Mai and Saint-Mauront in the 3rd, Le Merlan in the 14th, and parts of the northern 15th and 16th are cheap for a reason. Marseille routinely puts an excellent street 100 metres from a difficult one, so the rule is to verify the exact address, not the arrondissement.",
+        body: "The most interesting upside in 2027 is in districts that are visibly improving. Joliette-Euroméditerranée in the 2nd is the clearest case: a large new-build redevelopment on the M2 metro, mid-range pricing (€3,500–4,500/m²), and the kind of infrastructure investment that tends to drag values up. Endoume in the 7th is gentrifying off the back of its seafront proximity, and Camas in the 4th benefits from sitting next to the lively La Plaine quarter. For the coast on a smaller budget, Pointe-Rouge in the 8th and La Madrague in the southern 7th offer beachside living at roughly €4,500–5,500/m², where a one-bed can land around €250k. More residential value sits in the 12th at Saint-Barnabé and Saint-Julien (calm, decent public schools) and the 11th at La Pomme. Be honest about the other side: Belle-de-Mai and Saint-Mauront in the 3rd, Le Merlan in the 14th, and parts of the northern 15th and 16th are cheap for a reason. Marseille routinely puts an excellent street 100 metres from a difficult one, so the rule is to verify the exact address, not the arrondissement.",
       },
       {
         heading: "4. What your budget actually buys",
@@ -16942,7 +16942,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Toulouse is the city most international buyers underestimate. France's aerospace capital — Airbus, Thales, the CNES space agency — pulls in thousands of relocating engineers every year, yet prices stay well below Paris, Lyon or Bordeaux. At roughly 4,000 €/m² on average, you can still buy a family house with a garden under 800,000 €, something that has become near-impossible in the bigger metros. This guide breaks down where to buy, what each budget actually gets you, and how the French purchase process works when you don't yet live here.",
     sections: [
       {
-        heading: "The Toulouse market in 2026",
+        heading: "The Toulouse market, 2027 edition",
         body: "Toulouse prices climbed roughly +35% over the past decade, driven by the aerospace sector and one of France's largest student populations. The city average sits near 4,000 €/m², but the spread by neighbourhood is wide — from about 2,200 €/m² in the cheapest sectors to 4,800 €/m² in the historic core, a ratio of roughly 1 to 2.2. That's a real gap, though less extreme than Marseille's. The 2024–2026 cooldown shaved about 4% off prices, opening a genuine buyer's window. But underlying demand stays strong: relocating aerospace staff, students and a steady flow of people leaving Paris keep the floor high. The one structural risk worth naming is Airbus exposure — a downturn in the aerospace cycle would soften demand faster here than in a more diversified city. Rental yields run around 5% citywide and closer to 5.5% near the universities, which makes Toulouse one of the better large-metro plays for buy-to-let. For owner-occupiers, the headline is simple: this is still one of the most affordable major French metros for first-time and international buyers, with a median family three-room flat around 330,000 €.",
       },
       {
@@ -16979,10 +16979,10 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Lille is one of the best-value big cities in France, and one of the easiest to reach. The TGV puts Paris an hour away, Brussels is 35 minutes, and the Eurostar runs direct to London. Prices sit at roughly half what you'd pay in the capital, yet you get a proper metropolitan economy, two metro lines, 110,000 students and a steady stream of urban renewal. This guide walks through what property actually costs by neighbourhood in 2026, what your money buys, and how the French purchase works if you're buying from abroad.",
+    intro: "Lille is one of the best-value big cities in France, and one of the easiest to reach. The TGV puts Paris an hour away, Brussels is 35 minutes, and the Eurostar runs direct to London. Prices sit at roughly half what you'd pay in the capital, yet you get a proper metropolitan economy, two metro lines, 110,000 students and a steady stream of urban renewal. This guide walks through what property actually costs by neighbourhood in 2027, what your money buys, and how the French purchase works if you're buying from abroad.",
     sections: [
       {
-        heading: "The Lille market in 2026: prices and value vs Paris",
+        heading: "The Lille market, 2027 edition: prices and value vs Paris",
         body: "The headline number for Lille is an average of around €3,500/m² across the city, but that flattens a wide range: prime streets in Vieux-Lille trade near €4,800/m², while parts of Lomme or the inner suburbs sit closer to €2,200/m². The honest comparison most international buyers care about is Paris: there, you're paying roughly €9,500–10,500/m² for anything central. Lille gives you a real city, with the same TGV network, for less than half. A family three-bed (T3, around 65–70 m²) has a median price near €280,000, which keeps Lille genuinely accessible to dual-income couples on average salaries, something Paris stopped being years ago. The market is liquid in the central and gentrifying districts and patchier on the outer edges. Two structural drivers underpin demand: the student population (one of France's largest) and continuous regeneration of former industrial land. The catch is that the metropolitan area is uneven street by street, so micro-location matters more here than in a uniformly expensive city. Buy near a metro stop and you protect your resale value.",
       },
       {
@@ -17022,7 +17022,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Bordeaux is the city the high-speed train made fashionable, then briefly overheated, and is now letting cool. The 2017 LGV line that put Paris two hours away triggered a decade of double-digit price growth, an influx of Parisian remote workers, and a reputation as the place city-leavers go. Prices have since corrected — roughly 9% off the 2022 peak — which makes 2026 a more reasonable entry point than any year since the boom. For an international buyer, Bordeaux offers a walkable UNESCO-listed centre, a mild climate, wine country on the doorstep, and an airport with direct links across Europe. Here is where the money actually goes, neighbourhood by neighbourhood, and what it takes to buy as a foreigner.",
     sections: [
       {
-        heading: "The Bordeaux market in 2026",
+        heading: "The Bordeaux market, 2027 edition",
         body: "Citywide, Bordeaux averages around 4,500 €/m², but that headline hides a wide spread. After the LGV-driven surge of 2015-2022 — when the two-hour Paris connection pulled in buyers paying capital-city psychology — the market corrected by roughly 9% across 2024-2025. That correction is the story of 2026: the froth is gone, sellers are negotiable again, and first-time buyers are back in the conversation. Expect a price range of about 1 to 2 between the cheapest and dearest districts, narrower than Paris or Marseille. The left bank (rive gauche), home to the historic centre, commands the premiums; the right bank (rive droite), reached in minutes by tram, sits 30% cheaper and is where most of the upside now lives. Rental yields run about 4.5% on average, closer to 5.5% near the universities. The risk to watch is economic concentration: Bordeaux leans on aerospace (Safran, Dassault) and wine, so a downturn in either would soften demand. For a foreign buyer, the takeaway is simple — you are entering after a correction, not at a peak, which is a far better position than buyers had three years ago.",
       },
       {
@@ -17062,8 +17062,8 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Nantes is the value play of France's Atlantic west: a city of about 320,000 with the working economy of a much bigger one (digital, biotech, agri-food, the old naval yards), an hour from the coast and two hours from Paris by TGV. Prices climbed roughly 45% over a decade through 2022, then gave back about 6% in 2024-2025. That correction is your window. This guide maps Nantes neighbourhood by neighbourhood, in euros per square metre, and explains how the French buying process actually works if you are coming from abroad. No residency is required to buy, the figures here are real, and nothing is dressed up.",
     sections: [
       {
-        heading: "The Nantes market in 2026",
-        body: "The citywide average sits around 4,200 €/m², though that number hides a wide spread between the centre and the suburbs across the Loire. After the long run-up to 2022, prices corrected by roughly 6% over 2024-2025, which is why 2026 is a calmer, more negotiable market than the frenzy of a few years ago. Demand is still strong and buildable land is genuinely scarce in the wedge between the Erdre and the Loire, so this is a tight market, not a falling one: think a modest discount on peak, not a crash. The median family three-room flat (T3, around 65-70 m²) now trades near 340,000 € after the correction. Rental yields run about 5% on average, a touch higher in emerging districts. Practical takeaways for a buyer landing in 2026: the correction has restored some room to negotiate, especially on older stock with high condo charges; tram proximity is the single biggest driver of resale value; and the long transformation of the Île de Nantes underpins the city's medium-term price floor.",
+        heading: "The Nantes market, 2027 edition",
+        body: "The citywide average sits around 4,200 €/m², though that number hides a wide spread between the centre and the suburbs across the Loire. After the long run-up to 2022, prices corrected by roughly 6% over 2024-2025, which is why 2026 is a calmer, more negotiable market than the frenzy of a few years ago. Demand is still strong and buildable land is genuinely scarce in the wedge between the Erdre and the Loire, so this is a tight market, not a falling one: think a modest discount on peak, not a crash. The median family three-room flat (T3, around 65-70 m²) now trades near 340,000 € after the correction. Rental yields run about 5% on average, a touch higher in emerging districts. Practical takeaways for a buyer landing in 2027: the correction has restored some room to negotiate, especially on older stock with high condo charges; tram proximity is the single biggest driver of resale value; and the long transformation of the Île de Nantes underpins the city's medium-term price floor.",
       },
       {
         heading: "Premium areas",
@@ -17102,7 +17102,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Strasbourg is one of the easier French cities for a foreign buyer to like. It runs on EU-institution salaries (Council of Europe, the European Parliament), a solid white-collar job market in pharma, biotech and research, and a quality of life that consistently rates well. Prices are moderate by big-city standards, the German border is a tram ride or a walk away, and Paris is 1h45 by TGV. After a mild correction in 2024 (around -3%), 2026 looks balanced rather than frothy. This guide maps the city by neighbourhood and price, then walks through how the French purchase actually works when you don't live here.",
     sections: [
       {
-        heading: "The Strasbourg market in 2026",
+        heading: "The Strasbourg market, 2027 edition",
         body: "Citywide, expect roughly 3,800 €/m² on average for an apartment, with the spread running from about 2,200 €/m² in outer Hautepierre to around 4,600 €/m² in the prime old-town pockets. That average masks a wide gap, so the neighbourhood you pick matters more than the headline figure. The 2024 dip (-3%) cooled what had been a steady climb, and 2026 is best read as a stable, slightly buyer-friendly market rather than a rising one. A few forces keep demand firm: EU-institution employment, the university, and a genuinely strong cycling and tram culture (six lines, A through F, cover roughly 80% of the city). One structural quirk worth knowing for foreigners: the tram now extends across the Rhine to Kehl in Germany, so cross-border living is a real, practical option here in a way it isn't in most of France. Rental yields sit around 5% on average, decent for a city this stable. Translation: this is a hold-and-live market, not a flip market.",
       },
       {
@@ -17142,7 +17142,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Rennes is the Brittany city that keeps showing up on \"best place to live in France\" lists, and for once the hype holds up. A genuine tech and biotech cluster keeps salaries and rental demand healthy, the TGV puts you in central Paris in 1h25, and the metro makes a car optional rather than essential. Prices climbed roughly 50% over the decade to 2022, then gave back around 5% in 2024-2025, so 2026 is a calmer, more negotiable market than it was at the peak. This guide walks through what property actually costs by neighbourhood, what your budget buys, and the practical bits of buying in France as a foreigner: notaire fees, the offre-compromis-acte timeline, and non-resident mortgages.",
     sections: [
       {
-        heading: "The Rennes market in 2026",
+        heading: "The Rennes market, 2027 edition",
         body: "The citywide average sits at roughly 3,800 €/m², but Rennes spreads wide depending on where you land. Expect a range from about 2,200 €/m² in the cheapest pockets to around 4,500 €/m² in the most sought-after streets. The story of the last two years is a modest correction: after a long run-up that added around 50% over ten years to 2022, prices eased roughly 5% across 2024-2025. That is good news for a buyer arriving now, because asking prices have softened and sellers are negotiable in a way they were not in 2021. Demand stays structurally strong, propped up by three things foreign buyers should understand: a large student population, a real employment base in tech, biotech and telecoms, and the 1h25 TGV link to Paris that makes Rennes a credible base for people who commute to the capital a couple of days a week. A family-sized three-room flat (a T3, roughly 65-70 m²) trades around a 310,000 € median. Rental yields average about 5%, rising toward 6% near the universities. The metro is the single biggest price lever in the city, far more than in most French towns of this size.",
       },
       {
@@ -17182,7 +17182,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Montpellier is the fastest-growing city in France, and the property market reflects it. A decade of population growth and a small tech scene pushed prices up around 38% over ten years before a mild 2024-2025 correction took some heat off. For a foreign buyer, the appeal is easy to state: sunshine, the Mediterranean fifteen minutes away, a free tram network, and a young, lively university town of roughly 80,000 students. The catch is the job market, which is softer than the population suggests. This guide maps the city neighbourhood by neighbourhood with real 2026 prices, shows what each budget actually buys, and walks through how the French purchase works when you are not French.",
     sections: [
       {
-        heading: "The Montpellier market in 2026",
+        heading: "The Montpellier market, 2027 edition",
         body: "The citywide average sits around 3,900 € per m², but that headline hides a wide spread, roughly 2,300 € per m² in the cheapest outer estates to 4,700 € per m² in the prime centre. The long climb (about +38% over ten years) ran out of steam in 2023, and 2024-2025 brought a modest correction of around -4% as higher interest rates cooled demand nationally. The fundamentals underneath remain strong: Montpellier grows roughly +0.9% per year, the strongest demographic dynamism of any major French city, so any dip tends to be shallow and short. The rental market is tight, which keeps yields healthy: expect around 5.5% on average and up to 6.5% near the universities. Two practical drivers shape value here more than in most French cities. First, the tram: lines L1 to L4 cover roughly 80% of the city and rides are free, so anything within ~400m of a stop carries a clear premium. Second, the climate: with around 45 days a year above 30C, air conditioning is effectively mandatory and worth checking before you buy.",
       },
       {
@@ -17222,7 +17222,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Nice is one of the most expensive housing markets in France outside Paris, and it is also one of the most opaque. International demand, including permanent foreign residents, British and Italian buyers, and wealth-preservation funds, creates micro-markets that behave nothing like an ordinary residential market. A seafront apartment is priced as a capital asset, not on rental yield. This guide gives you the real per-neighbourhood prices, what your money actually buys, which areas are overvalued, and exactly how the purchase works if you are buying from abroad.",
     sections: [
       {
-        heading: "The Nice market in 2026: prices and the Riviera premium",
+        heading: "The Nice market, 2027 edition: prices and the Riviera premium",
         body: "Nice averages around 5,200 €/m² across the city, but the spread is enormous, and the average hides the most important thing about this market: the Riviera premium. Anything with a sea view, a Belle Époque address, or a Promenade des Anglais postcode trades at a multiple driven by buyers who are not solving for yield. They are parking capital, often a second home, sometimes a legacy asset for the next generation. The practical consequence is that the headline 5,200 €/m² is closer to a floor for the desirable centre than a midpoint. Expect 3,000 to 4,500 €/m² in the outer residential districts, 4,000 to 6,500 €/m² in the sought-after central and hillside areas, and 5,000 to 8,000 €/m² for anything overlooking the water. Net rental yields on the premium stock are effectively zero once you account for the entry price, so do not buy a seafront flat expecting it to pay for itself. The flip side: the value tiers further from the sea remain genuinely useful for owner-occupiers and patient buyers.",
       },
       {
@@ -17262,7 +17262,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Grenoble is one of the best-value mid-to-large cities in France for buyers who want a serious job market and mountains on the doorstep. Average prices sit around 3,200 €/m², well below Lyon or Bordeaux, yet the city carries a world-class research and engineering ecosystem (CEA, CNRS, Inria, STMicroelectronics) and puts ski lifts inside 45 minutes. For an international buyer chasing a research or tech salary plus an Alpine lifestyle, the maths is unusually friendly. The catch is that 'affordable' here also means uneven: a handful of districts have well-documented social issues, others are rising fast on tech demand, and the valley's winter air quality is a genuine variable. This guide walks you through it, neighbourhood by neighbourhood, with real numbers.",
     sections: [
       {
-        heading: "The Grenoble market in 2026",
+        heading: "The Grenoble market, 2027 edition",
         body: "The citywide average sits near 3,200 €/m² for apartments, which is the headline that makes Grenoble interesting: you get a top-150 science university, direct TGV links to Paris (3h), Lyon (1h15) and Marseille (1h50), and the Alps next door, for a price that would barely buy a studio in central Lyon. The market here is calmer than France's headline-grabbing cities. Upward price pressure is real but modest, driven mainly by tech and research hiring rather than speculation, so swings in either direction are gentler. That cuts both ways. The genuine risk in Grenoble is not overpaying at the top of a bubble; it is buying in a weak district or a poorly maintained building, because a mediocre asset corrects downward faster in a soft market than in a hot one. Rents give a useful sanity check on yield: roughly 560 € for a studio, 750 € for a one-bedroom (T2) and around 1,020 € for a two-bedroom (T3). Across the wider metro area, prices spread from under 2,000 €/m² in discounted estates to well over 4,000 €/m² in new science-quarter builds. Where you land inside that range matters far more than the average.",
       },
       {
@@ -17302,7 +17302,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Annecy is, after Paris and a couple of Lyon's smartest arrondissements, the most expensive city in France to buy property. The drivers are simple and not going away: a lake with almost no developable land left, a 45-minute commute to Geneva that fills the town with cross-border workers paid in Swiss francs, and an international reputation as one of Europe's best places to live. Together those forces have pushed prices to levels that bear little relation to local French salaries. This guide gives you the real numbers by area, where the (relative) value still sits, what each budget actually buys, and how the French purchase process works when you are buying from abroad. No invented figures.",
     sections: [
       {
-        heading: "The Annecy market in 2026",
+        heading: "The Annecy market, 2027 edition",
         body: "The citywide average sits around 5,500 €/m², but that headline hides a wide spread. The old town and the quais run 5,500-7,500 €/m². Annecy-le-Vieux and anything with a lake view command 6,000-10,000 €/m². More ordinary central sectors — around the station, Novel, Courier — sit at 4,500-5,800 €/m². For context, a small two-bed (T2, ~50 m²) in the centre at 5,500 €/m² is roughly 275,000 € before fees. Why so expensive? Three structural reasons. First, the lake: buildable land along the water is essentially gone and tightly capped, so supply cannot respond to demand. Second, Geneva: cross-border workers earning in CHF have far more buying power than locals and bid prices up across the whole basin. Third, Annecy's status as a premium lifestyle destination, which pulls in second-home and remote-work money. None of these is reversing. This is a destination market, not an ordinary residential one — prices here will not drift back to something \"sensible\" relative to French incomes.",
       },
       {
@@ -17339,10 +17339,10 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Aix-en-Provence is one of the most expensive markets in France outside Paris and the Riviera, and it knows it. A handsome 18th-century centre, a serious cultural pedigree, and a 25-minute drive to both Marseille and the Aix TGV station keep demand permanently ahead of supply. For an international buyer, that combination is the draw and the trap: you are paying for an established brand, not a bargain. This guide walks through what the market actually costs in 2026, which areas suit which budgets, and what buying here looks like from abroad.",
+    intro: "Aix-en-Provence is one of the most expensive markets in France outside Paris and the Riviera, and it knows it. A handsome 18th-century centre, a serious cultural pedigree, and a 25-minute drive to both Marseille and the Aix TGV station keep demand permanently ahead of supply. For an international buyer, that combination is the draw and the trap: you are paying for an established brand, not a bargain. This guide walks through what the market actually costs in 2027, which areas suit which budgets, and what buying here looks like from abroad.",
     sections: [
       {
-        heading: "The Aix market in 2026",
+        heading: "The Aix market, 2027 edition",
         body: "Aix runs at roughly 4,500 to 6,000 € per m² in the centre, with the city-wide average sitting around 5,000 € per m². That puts it well above most regional capitals and within touching distance of parts of the Riviera. The reasons are structural rather than speculative. Demand is national and international: well-off retirees, Paris and Lyon families moving south for the sun, and second-home buyers. Supply is genuinely constrained because the historic centre is protected, the ABF (the national heritage architects) sign off on facades, and there is very little new-build inside the old town. Prices here do not swing much; they grind upward and hold. For a buyer that means two things. First, do not expect to negotiate the kind of discounts you might find in a softer market like Marseille next door. Second, treat Aix as a store of value with a lifestyle dividend rather than a yield play. Gross rental yields in the prime centre are thin once the high purchase price and elevated taxe fonciere are factored in. Most foreign buyers here are buying a place to live or a second home, not a buy-to-let.",
       },
       {
@@ -17382,7 +17382,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Biarritz is one of the most expensive places to buy property in France outside Paris and the Riviera, and it knows it. A town of roughly 26,000 people on the Basque coast, it runs from about 4,500 to 8,000 € per square metre depending on the street and whether you can see the Atlantic. The surf, the Belle Epoque architecture and the steady pull of international second-home buyers keep demand well ahead of a small, fixed supply. If you are buying here, you are almost certainly buying a holiday home, a remote-work base or a long-term asset rather than a cheap place to live. This guide covers what each area costs, what your money actually gets you, and how the French purchase process works when you are a foreigner. For an affordable primary home in the same region, Bayonne and Anglet are the smarter plays, and we point to them below.",
     sections: [
       {
-        heading: "The Biarritz market in 2026: why it costs so much",
+        heading: "The Biarritz market, 2027 edition: why it costs so much",
         body: "Biarritz sits in a class of its own among mid-sized French towns. The average sale price is around 6,500 € per square metre, but that headline hides a wide spread: roughly 4,500 € per m² in the plainer residential streets up to 8,000 € per m² and beyond for seafront or period property. Three things drive this. First, geography: the town is hemmed in by the ocean and its neighbours, so there is very little room to build. Second, demand: buyers come from Paris, Belgium, the UK and Spain looking for second homes, plus a wave of remote workers who can earn a city salary while living on a world-class surf coast. Third, the rental investment angle, which until recently meant short-term holiday lets (Airbnb-style). In 2024 to 2025 tighter rules on furnished tourist rentals in this 'zone tendue' (high-pressure housing area) cooled investor appetite slightly, but not enough to move prices much. The practical takeaway: Biarritz is a sellers' market with thin supply, so expect to pay close to asking on anything good and to move fast.",
       },
       {
@@ -17419,7 +17419,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Paris is the easiest big French city to live in without a car, and most residents of the inner arrondissements already do. Fourteen metro lines, five RER lines, eight tram lines and roughly 200 km of protected bike lanes mean you rarely need four wheels. But car-free is not cost-free. Here is the honest 2026 picture for an expat: what you pay, where to live, and the moments you'll still wish you had a car.",
+    intro: "Paris is the easiest big French city to live in without a car, and most residents of the inner arrondissements already do. Fourteen metro lines, five RER lines, eight tram lines and roughly 200 km of protected bike lanes mean you rarely need four wheels. But car-free is not cost-free. Here is the honest 2027 picture for an expat: what you pay, where to live, and the moments you'll still wish you had a car.",
     sections: [
       {
         heading: "How car-free is Paris, really?",
@@ -17579,7 +17579,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Nantes is the city that brought the tram back to France: in 1985 it opened the country's first modern network, and four decades later it still feels built around it. Three tram lines, a high-frequency Busway, the Navibus shuttles crossing the Loire, the Bicloo bike-share scheme and the Marguerite car-club give you a full mobility stack without owning anything with wheels. The city is flat, compact and mild, which means walking and cycling do a lot of the daily work. If you're moving here from abroad and wondering whether you can skip the car entirely, this is the honest 2026 rundown: what works, what's annoying, and what a car-free year actually costs.",
+    intro: "Nantes is the city that brought the tram back to France: in 1985 it opened the country's first modern network, and four decades later it still feels built around it. Three tram lines, a high-frequency Busway, the Navibus shuttles crossing the Loire, the Bicloo bike-share scheme and the Marguerite car-club give you a full mobility stack without owning anything with wheels. The city is flat, compact and mild, which means walking and cycling do a lot of the daily work. If you're moving here from abroad and wondering whether you can skip the car entirely, this is the honest 2027 rundown: what works, what's annoying, and what a car-free year actually costs.",
     sections: [
       {
         heading: "How car-free is Nantes, really?",
@@ -17619,7 +17619,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Toulouse is one of the easier French cities to live in without a car, and if you settle in the right place you may never miss owning one. Two metro lines, a tram, eight express bus routes, the VélôToulouse bike-share scheme, the Citiz car-sharing network and a mild climate that keeps cycling realistic almost year-round all stack up in your favour. A third metro line, Line C, is due in 2028 and will widen the car-free zone considerably. As an expat, your real question is whether your daily life lands inside the metro corridor or out in the suburban sprawl, because that single fact decides everything. Here is the honest 2026 picture: what works, what costs, where to live, and the days you will still wish you had a car.",
+    intro: "Toulouse is one of the easier French cities to live in without a car, and if you settle in the right place you may never miss owning one. Two metro lines, a tram, eight express bus routes, the VélôToulouse bike-share scheme, the Citiz car-sharing network and a mild climate that keeps cycling realistic almost year-round all stack up in your favour. A third metro line, Line C, is due in 2028 and will widen the car-free zone considerably. As an expat, your real question is whether your daily life lands inside the metro corridor or out in the suburban sprawl, because that single fact decides everything. Here is the honest 2027 picture: what works, what costs, where to live, and the days you will still wish you had a car.",
     sections: [
       {
         heading: "How car-free is Toulouse, really?",
@@ -17659,7 +17659,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Grenoble is one of the easiest cities in France to live in without a car, and the geography is the reason. The city sits dead flat in a valley floor, ringed by mountains it never has to climb. That single fact does more for cycling here than any policy could: there are no hills to grind up, just a wide grid of streets and around 480 km of cycle paths. Add five tram lines, a low-emission zone pushing cars out of the centre, and a bike modal share near 12 percent (second only to Strasbourg nationally), and you get a place where ditching the car is the default, not the sacrifice. The catch, as you'd expect, is the Alps on the doorstep. Here's the honest 2026 picture for an arriving expat.",
+    intro: "Grenoble is one of the easiest cities in France to live in without a car, and the geography is the reason. The city sits dead flat in a valley floor, ringed by mountains it never has to climb. That single fact does more for cycling here than any policy could: there are no hills to grind up, just a wide grid of streets and around 480 km of cycle paths. Add five tram lines, a low-emission zone pushing cars out of the centre, and a bike modal share near 12 percent (second only to Strasbourg nationally), and you get a place where ditching the car is the default, not the sacrifice. The catch, as you'd expect, is the Alps on the doorstep. Here's the honest 2027 picture for an arriving expat.",
     sections: [
       {
         heading: "How car-free is Grenoble, really?",
@@ -17699,7 +17699,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Rennes is one of the easiest French cities its size to live in without a car. It is compact, flat in the centre, and it punches well above its weight on transport: two fully automated metro lines, a dense STAR bus network, the cheapest big-city travel pass in France, and TER trains that put most of Brittany within reach. The climate is mild and wet rather than harsh. For an expat arriving without a French driving licence, that combination removes most of the friction. Here is the honest 2026 picture: where car-free genuinely works, where it does not, and the one thing that will eventually have you eyeing the rail timetable rather than a steering wheel.",
+    intro: "Rennes is one of the easiest French cities its size to live in without a car. It is compact, flat in the centre, and it punches well above its weight on transport: two fully automated metro lines, a dense STAR bus network, the cheapest big-city travel pass in France, and TER trains that put most of Brittany within reach. The climate is mild and wet rather than harsh. For an expat arriving without a French driving licence, that combination removes most of the friction. Here is the honest 2027 picture: where car-free genuinely works, where it does not, and the one thing that will eventually have you eyeing the rail timetable rather than a steering wheel.",
     sections: [
       {
         heading: "How car-free is Rennes, really?",
@@ -17739,7 +17739,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Montpellier did something almost no other city in Europe has done: it made the entire tram and bus network free for everyone who lives in the metro area. Add roughly 2,580 hours of sun a year, a compact flat city centre and a culture that already half-assumes you cycle, and you get one of the easiest places in France to live without a car. This is the practical 2026 rundown for an expat deciding whether to skip the parking headache entirely.",
+    intro: "Montpellier did something almost no other city in Europe has done: it made the entire tram and bus network free for everyone who lives in the metro area. Add roughly 2,580 hours of sun a year, a compact flat city centre and a culture that already half-assumes you cycle, and you get one of the easiest places in France to live without a car. This is the practical 2027 rundown for an expat deciding whether to skip the parking headache entirely.",
     sections: [
       {
         heading: "How car-free is Montpellier, really?",
@@ -17779,7 +17779,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Nice is one of the easiest big French cities to live in without a car, and most of that comes down to geography and weather. The city is strung out in a long line along the coast, so the things you need sit within a narrow corridor served by trams. Add roughly 2,700 hours of sunshine and only about 63 rainy days a year, and you have a place where cycling works almost every month. Three tram lines, the Vélo Bleu bike share, and an excellent regional rail link along the Riviera do most of the heavy lifting. The catch is the back-country: once you head into the hills behind town, public transport thins out fast. Here is the honest 2026 picture for an arriving expat.",
+    intro: "Nice is one of the easiest big French cities to live in without a car, and most of that comes down to geography and weather. The city is strung out in a long line along the coast, so the things you need sit within a narrow corridor served by trams. Add roughly 2,700 hours of sunshine and only about 63 rainy days a year, and you have a place where cycling works almost every month. Three tram lines, the Vélo Bleu bike share, and an excellent regional rail link along the Riviera do most of the heavy lifting. The catch is the back-country: once you head into the hills behind town, public transport thins out fast. Here is the honest 2027 picture for an arriving expat.",
     sections: [
       {
         heading: "How car-free is Nice, really?",
@@ -17859,7 +17859,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Annecy gets ranked among France's most bike-friendly cities, and the headline is true: this is a compact alpine town of roughly 135,000 people wrapped around one of Europe's cleanest lakes, with a famous cycle path to match. But \"bike-friendly\" and \"car-free\" aren't the same thing. Annecy has buses but no tram and no metro, a stunning lakeside route that's mostly recreational, and a retail-and-mountain periphery built squarely around the car. Here's what going without a car actually looks like here in 2026 — the parts that work effortlessly, and the parts where you'll quietly start eyeing a rental.",
+    intro: "Annecy gets ranked among France's most bike-friendly cities, and the headline is true: this is a compact alpine town of roughly 135,000 people wrapped around one of Europe's cleanest lakes, with a famous cycle path to match. But \"bike-friendly\" and \"car-free\" aren't the same thing. Annecy has buses but no tram and no metro, a stunning lakeside route that's mostly recreational, and a retail-and-mountain periphery built squarely around the car. Here's what going without a car actually looks like here in 2027 — the parts that work effortlessly, and the parts where you'll quietly start eyeing a rental.",
     sections: [
       {
         heading: "How car-free is Annecy, really?",
@@ -18339,7 +18339,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Roussillon is the French Catalan strip wedged between the Mediterranean, the Pyrenees and the Spanish border — roughly the département of the Pyrénées-Orientales. It is the sunniest corner of France, with around 3,000 hours of sunshine a year (more than Nice), one of the cheapest stretches of the Midi, and one of the most overlooked by relocation guides. This is a clear-eyed look at what it is actually like to live here in 2026 — where to base yourself, what property costs, and what no one warns you about before you sign.",
+    intro: "Roussillon is the French Catalan strip wedged between the Mediterranean, the Pyrenees and the Spanish border — roughly the département of the Pyrénées-Orientales. It is the sunniest corner of France, with around 3,000 hours of sunshine a year (more than Nice), one of the cheapest stretches of the Midi, and one of the most overlooked by relocation guides. This is a clear-eyed look at what it is actually like to live here in 2027 — where to base yourself, what property costs, and what no one warns you about before you sign.",
     sections: [
       {
         heading: "What and where Roussillon is",
@@ -18379,7 +18379,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
-    intro: "Hauts-de-France carries a reputation it never quite shakes off: grey skies, post-industrial towns, a hard-luck story. Some of that is fair, because pockets of real deprivation exist. Most of it is dated. This is the closest French region to the UK and Belgium, with property prices among the cheapest in the country and a capital, Lille, that behaves more like a small European metropolis than a provincial city. If your budget is modest, your job is in London or Brussels, or you simply want a house with a garden you can actually afford, the north deserves an honest look. Here is what it is really like to live here in 2026.",
+    intro: "Hauts-de-France carries a reputation it never quite shakes off: grey skies, post-industrial towns, a hard-luck story. Some of that is fair, because pockets of real deprivation exist. Most of it is dated. This is the closest French region to the UK and Belgium, with property prices among the cheapest in the country and a capital, Lille, that behaves more like a small European metropolis than a provincial city. If your budget is modest, your job is in London or Brussels, or you simply want a house with a garden you can actually afford, the north deserves an honest look. Here is what it is really like to live here in 2027.",
     sections: [
       {
         heading: "What and where Hauts-de-France is",
@@ -18422,7 +18422,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Amiens is one of the most rational places to buy north of Paris, sitting 1h05 from Paris-Nord by TGV with a property market that runs roughly €1,800-2,800/m² depending on the district. The city averages around €2,200/m², well below Greater Paris for an equivalent flat, and prices have been stable since 2022 after a 15-20% climb between 2019 and 2022. That stability makes it a reasonable entry point for buyers coming from abroad who want a house with a garden within commuting reach of the capital. The split between the historic core and the outer communes is wide, so the district matters more than the headline figure. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Amiens market in 2026",
+        heading: "The Amiens market, 2027 edition",
         body: "The city sits at roughly €2,200/m² on average, with most districts falling in the €1,800-2,800/m² band and a handful of priority neighbourhoods below €900/m². Prices have held flat since 2022 after the earlier run-up, so there is no urgency premium and buyers have room to negotiate on condition. Mortgage rates in 2026 sit around 3.5%, which keeps monthly costs manageable at these price levels. Amiens suits the Paris commuter who wants space: a family house with a garden in the periphery runs €160,000-250,000, far less than the equivalent in the Paris region. The gothic cathedral, the floating hortillonnages gardens and a low cost of living round out the case for a relocation rather than a pure investment."
       },
       {
@@ -18462,7 +18462,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Angers, the capital of Maine-et-Loire, is one of the French cities that has quietly risen the most over the past decade, sitting 1h35 from Paris by TGV with median flat prices of €2,600-3,200/m². Prices have climbed +22% over five years, though the 2024-2025 slowdown partly corrected the overheating, and the city averages around €3,000/m². A large university of 35,000 students, a dynamic economy and a tight rental market keep demand firm. For buyers coming from abroad it offers a still-reasonable alternative to Nantes, 50 minutes away by train but 30-40% more expensive. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Angers market in 2026",
+        heading: "The Angers market, 2027 edition",
         body: "Angers runs at median flat prices of €2,600-3,200/m², averaging roughly €3,000/m², after a +22% rise over five years that the 2024-2025 slowdown partly corrected. The spread is moderate: the dearest central streets reach €3,800/m² while quieter residential districts start near €2,200/m². Demand is supported by positive demographics of about +1% a year, a steady inflow of remote workers from Nantes and Paris, and near-zero rental vacancy. Mortgage rates in 2026 sit around 3.5%. The city suits buyers who want a mid-sized French city with culture, a strong student base and an economy spanning plant science, health and digital, while paying well below Nantes. A planned high-speed line could push prices up again by 2030."
       },
       {
@@ -18502,7 +18502,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Arles, a city of 52,000 in the Bouches-du-Rhône, is one of the most affordable Provençal towns of the Midi, with prices between €1,900 and €3,500/m² and an average near €3,200/m². The opening of the LUMA foundation in 2021 turned it into a serious cultural destination for photography and contemporary art, which has pulled prices up in the best districts. The Camargue, the Alpilles, Marseille 45 km away and Avignon 35 km away are all within reach. For buyers coming from abroad it is the way into Mediterranean Provence without paying Aix or Avignon prices. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Arles market in 2026",
+        heading: "The Arles market, 2027 edition",
         body: "Arles spans €1,900-3,500/m², a wide spread for a small city, averaging around €3,200/m². The gap is driven by the listed historic core at the top and the cheaper outer districts below. Prices in the better central buildings rose 25-30% between 2018 and 2024 on the back of the LUMA effect, drawing collectors, gallery owners and Parisian creatives. Mortgage rates in 2026 sit around 3.5%. The city suits a buyer who wants Provençal heritage, summer cultural life and solid second-home or short-let demand at prices still well below Aix. Be realistic about the older housing stock: energy ratings of D and E are common in the historic centre and renovation work is often needed."
       },
       {
@@ -18542,7 +18542,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Avignon is a city of property paradoxes: the Palais des Papes, the bridge, the ramparts and a world-famous festival, yet median prices of €2,800-3,800/m² that stay well below Marseille, Aix or Nice for a comparable quality of life. Averaging around €3,000/m², the market runs on a double logic, the walled intra-muros for heritage and character and the extra-muros for residential space at more reasonable prices. The Avignon TGV station puts Marseille 35 minutes away and Paris 2h40. For buyers coming from abroad it offers Provence, sun and high-speed rail at a real discount to Aix. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Avignon market in 2026",
+        heading: "The Avignon market, 2027 edition",
         body: "Avignon runs at median prices of €2,800-3,800/m² depending on the sector, averaging roughly €3,000/m², above Nîmes and Arles but clearly below Aix-en-Provence at €3,800-5,000/m². The intra-muros premium is real: flats in the city's old townhouses are scarce and heavily in demand, while extra-muros the prices fall sharply. That gives a wide spread between the walled core and the outer residential districts. Mortgage rates in 2026 sit around 3.5%. The city suits a buyer who wants Provençal heritage and excellent rail links, with a choice between character inside the walls or family space outside. The local economy leans on agriculture and logistics rather than the tech base that lifts Aix."
       },
       {
@@ -18582,7 +18582,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Bayonne is the gateway to the French Basque Country, one of the most strained property markets in France. Since 2019, buyers from Paris and Bordeaux chasing the surf, the ham, the rugby and the Atlantic have pushed prices up across the whole coast. Older flats in Bayonne run €3,200-4,000/m², with the wider area averaging higher still, but the city holds up better than Biarritz or Saint-Jean-de-Luz: more than 50,000 residents, a real local economy and some still-accessible districts. For buyers coming from abroad it is the most liveable entry point into the Basque coast, though waiting tends to cost money here. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Bayonne market in 2026",
+        heading: "The Bayonne market, 2027 edition",
         body: "Older flats in Bayonne run €3,200-4,000/m² with significant variation by district, and the broader area averages around €4,500/m² once houses and neighbouring Anglet are included. These prices are high for a city of this size, well above Nancy, Brest or Clermont, but 20-30% cheaper than Biarritz or Saint-Jean-de-Luz. Demand comes from three profiles: well-off remote workers who have left Paris or Bordeaux, retirees drawn to the mild Basque climate, and short-let investors now facing tightening rules. Rental tension is high, with few flats available and very short time on the market. Mortgage rates in 2026 sit around 3.5%. The city suits a buyer who genuinely wants Basque daily life and the sea 20 minutes away rather than an hour."
       },
       {
@@ -18622,7 +18622,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Besançon is one of the most underrated mid-sized French cities for buyers. The capital of Franche-Comté, UNESCO-listed for its Vauban fortifications and set in a loop of the Doubs river, it pairs real architectural beauty and quality of life with prices that stay accessible at €1,700-2,800/m² depending on the district, averaging around €2,300/m², where Annecy or Grenoble pass €4,500/m² for a comparable setting. The Swiss border, with Basel 95 km away, also makes it an attractive base for cross-border workers. For buyers coming from abroad it offers heritage, a tramway and a university city at a fraction of Alpine prices. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Besançon market in 2026",
+        heading: "The Besançon market, 2027 edition",
         body: "Besançon runs €1,700-2,800/m² across its districts, averaging around €2,300/m², with the listed historic Boucle at the top and the investor district of Planoise at the bottom. That is a moderate spread for a city of this quality, and prices remain well below comparable Alpine cities. Mortgage rates in 2026 sit around 3.5%. The city suits a buyer who wants UNESCO heritage, a tramway and a 26,000-student university without Annecy or Grenoble pricing, and it works particularly well for cross-border workers earning Swiss francs while spending in euros: Basel flats at €7,000-12,000/m² are out of reach there, but the same salary buys real space in Besançon. The TGV station 8 km out reaches Paris in 2h45 and Zurich in 2h15 via Basel."
       },
       {
@@ -18662,7 +18662,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Brest is regularly named the most affordable large city in France, and the figures back it up: median apartment prices of 1,700-2,200 €/m² for a city of 215,000 with a tramway, a teaching hospital, a 25,000-student university and direct access to one of Europe's finest coastlines. The market held steady through 2023-2025 and is edging up only in the renovated districts. A decent three-room flat still sits under 180,000 €. This guide is for buyers coming from abroad who want a foothold on the Atlantic without metropolitan prices. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Brest market in 2026",
+        heading: "The Brest market, 2027 edition",
         body: "Apartments in Brest run 1,700-2,200 €/m² on the median, among the lowest of any French city this size, with the wider spread reaching 1,500-2,500 €/m² depending on district and condition. The market was flat over 2023-2025 and is rising gently only in renovated areas such as Recouvrance. Demand comes from staff at Naval Group, the teaching hospital, Ifremer and the university, plus a growing flow of remote workers from Paris and Rennes. Mortgage rates in 2026 sit around 3.5%. Brest suits buyers who work locally or remotely, do not mind the rain and want one of the strongest rental yields in France rather than a quick resale to a broad buyer pool."
       },
       {
@@ -18703,7 +18703,7 @@ export const EN_GUIDES: EnGuide[] = [
     ,
     sections: [
       {
-        heading: "The Caen market in 2026",
+        heading: "The Caen market, 2027 edition",
         body: "Apartment prices in Caen span a wide 1,200-3,500 €/m² in 2026, from the renovation districts to the historic core, a spread that reflects sharp differences between neighbourhoods. The city stays well below the average for comparable regional capitals, which is the central reason it appeals to overseas buyers. Demand is steadied by SSMSI data showing crime below the national average for a city of 100,000-200,000, a concrete draw for families. Mortgage rates in May 2026 sit at 3.6-4.0%, around the 3.5% national mark. Caen suits families and remote workers who want safety, the sea at 20 km and ownership that is still attainable without an exceptional family deposit."
       },
       {
@@ -18743,7 +18743,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Chambéry, the 60,000-strong capital of Savoie, has become the serious alternative for buyers in the Alps who can no longer afford Annecy. At 2,000-3,600 €/m² it is 40-50% cheaper than Annecy, where prices run 4,500-7,000 €/m². It lacks the lake, but it has an authentic medieval old town, direct ski access to the Chartreuse, Beaufortain and Vanoise within an hour, and an employment base of its own. This guide is for buyers coming from abroad who want the mountains without Annecy's pricing. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Chambéry market in 2026",
+        heading: "The Chambéry market, 2027 edition",
         body: "Apartment prices in Chambéry run 2,000-3,600 €/m² in 2026, a spread that puts the city 40-50% below Annecy's 4,500-7,000 €/m². The gap between the premium old town and the value districts is wide but absolute prices stay moderate for the Alps. Demand rests on a self-standing employment base in public services, health, education and local industry rather than tourism alone. Mortgage rates in 2026 sit around 3.5%, and locally a 20-year loan is quoted near 3.9%. Chambéry suits buyers who want direct ski access and a human-scale old town, and who would rather own here than rent or overpay in Annecy."
       },
       {
@@ -18783,7 +18783,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Chartres, a town of 40,000 just 1h08 from Paris-Montparnasse by Intercités train, is one of the best-placed towns in the wider Paris orbit for a first purchase. At 1,900-3,200 €/m² you buy roughly 40% cheaper than in Orléans. The UNESCO cathedral and the Eure valley are the heritage draws; against that, the local job market is limited and the town leans on the train. This guide is for buyers coming from abroad who want commuter access to Paris without Paris prices. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Chartres market in 2026",
+        heading: "The Chartres market, 2027 edition",
         body: "Apartment prices in Chartres run 1,900-3,200 €/m² in 2026, about 40% below Orléans, with a moderate spread between the historic core and the cheaper northern district. This is a small, modestly priced market, not a metropolitan one. Demand comes partly from the Cosmetic Valley cluster and the public sector, but increasingly from buyers who commute to Paris in 1h08 or work remotely. Mortgage rates in 2026 sit around 3.5%, with a 20-year loan quoted locally near 3.9%. Chartres suits commuters and remote workers who want a UNESCO town and real access to nature, and who accept a quiet, provincial rhythm and a dependence on the SNCF network."
       },
       {
@@ -18823,7 +18823,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Clermont-Ferrand is one of the most underrated big-city property markets in France. Three hours from Paris by TGV, it offers real quality of life with the volcanoes on the doorstep, skiing 30 km away, an industrial job market anchored by Michelin and a large university, all at prices that look unreal to a Parisian. Apartments span 1,200-3,500 €/m² depending on district. This guide is for buyers coming from abroad who want a genuine city at modest prices. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Clermont-Ferrand market in 2026",
+        heading: "The Clermont-Ferrand market, 2027 edition",
         body: "Apartment prices in Clermont-Ferrand span 1,200-3,500 €/m² in 2026, from the cheapest northern district to well-renovated stock in the centre, a wide spread for a city of this size. It remains one of the most affordable large cities in France, which is the central appeal for overseas buyers. Demand is steadied by 36,000 university students and the Michelin industrial base, though that same reliance on one employer is a risk. Mortgage rates in May 2026 sit at 3.6-4.0%, around the 3.5% national mark. Clermont suits buyers who can work locally or remotely, want a flat and bike-friendly city, and accept that long-term resale is less assured than in Lyon or Bordeaux."
       },
       {
@@ -18863,7 +18863,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Colmar, a town of 68,000, pairs maximal medieval charm, with its Petite Venise canals and half-timbered houses, with access to the cross-border job market: Basel is 70 km away and Freiburg im Breisgau 40 km. At 1,900-3,800 €/m² it is meaningfully cheaper than Strasbourg, where prices run 3,000-5,500 €/m². For cross-border workers and overseas buyers who want a French base, Colmar is a balance of charm, access and budget. This guide is for buyers coming from abroad. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Colmar market in 2026",
+        heading: "The Colmar market, 2027 edition",
         body: "Apartment prices in Colmar run 1,900-3,800 €/m² in 2026, below Strasbourg's 3,000-5,500 €/m², with a clear gap between the historic core and the eastern suburbs. The market has been under pressure since the cross-border boom of 2021-2023, with prices up 20-25% in three years. Demand comes from cross-border workers, tourism-led buy-to-let and local agri-food industry. Mortgage rates in 2026 sit around 3.5%, with a 20-year loan quoted locally near 3.9%. Colmar suits buyers who prize Alsatian quality of life over commute time, since Mulhouse or Saint-Louis are often more practical for daily access to Basel."
       },
       {
@@ -18903,7 +18903,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Dijon is one of the best value-for-money property markets in France for a city this well connected, with a direct TGV to Paris in 1h35 and a stable, locally anchored economy. Prices average around €2,600/m² and run roughly €1,600 to €3,500/m² depending on the area. They rose after 2019 but stayed moderate against other regional capitals, and the local demand is residential rather than speculative, which keeps the market steady. This guide is for buyers coming from abroad who want a solid medium-sized French city without metropolitan prices. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Dijon market in 2026",
+        heading: "The Dijon market, 2027 edition",
         body: "Dijon averages about €2,600/m², with the spread running from roughly €1,600/m² in areas under renewal to €3,500/m² for well-restored Haussmann-era buildings in the centre. Prices climbed since 2019 but stayed below comparable cities, and the structure of demand keeps a sharp correction unlikely: a high share of civil servants, academics and professions with stable incomes, plus an abundant private rental stock that avoids the extreme tension seen in Bordeaux or Nantes. Mortgage rates in 2026 sit around 3.5%. The city suits buyers who want a genuine regional capital, fast Paris access and characterful pre-war stock, rather than chasing rental yield or rapid capital gains."
       },
       {
@@ -18943,7 +18943,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "La Rochelle is the textbook case of post-Covid coastal demand: from 2021 thousands of remote workers left Paris, Nantes and Bordeaux for the Atlantic coast, and prices rose 25-35% in three years in the most sought-after areas. By 2026 the surge has cooled but not reversed. Older flats average around €4,200/m² and run from roughly €2,200/m² in the cheaper quarters to €5,000/m² in the old port. It is an expensive city relative to its local job market, with prices justified by lifestyle more than rental return. This guide is for buyers coming from abroad who want to go in with eyes open. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The La Rochelle market in 2026",
+        heading: "The La Rochelle market, 2027 edition",
         body: "La Rochelle runs around €3,200 to €3,800/m² for older flats depending on the area, the level of Rennes or the Bordeaux suburbs, with houses and gardens in good condition often above €4,000/m² and the historic centre reaching €5,000/m². That is high for a city of 80,000 people. The 2023-2024 rate rise slowed the climb but did not invert it; demand still comes from remote workers, retirees from northern France chasing the sun and the sea, and second homes for well-off Parisian buyers. Seasonal tourist tension distorts annual rental yields. Mortgage rates in 2026 sit around 3.5%. The city suits long-term residents and remote workers far more than opportunistic landlords."
       },
       {
@@ -18983,7 +18983,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Le Havre is the UNESCO city few people talk about. The post-war reconstruction by Auguste Perret, listed since 2005, is unique in France, the seafront is dramatic, and the property market stays accessible at €1,500 to €2,500/m² overall (city average around €2,000/m²) despite Paris being two hours away by Intercités train. Prices range from roughly €1,000/m² in the working-class northern quarters to €4,500/m² on the clifftop at Sainte-Adresse. This guide is for buyers coming from abroad who want the sea, Normandy and a reasonable budget. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Le Havre market in 2026",
+        heading: "The Le Havre market, 2027 edition",
         body: "Le Havre runs €1,500 to €2,500/m² across most of the city, averaging around €2,000/m², with a wide spread: from about €1,000/m² in the northern social quarters to €4,500/m² on the Sainte-Adresse cliff. Mortgage rates in 2026 sit around 3.5%. The city suits buyers who want coastal Normandy and characterful architecture at a fraction of metropolitan prices, and who do not need a fast commute, because the Paris line is an ageing two-hour-plus regional service, not a TGV, with frequent delays. The Perret stock is distinctive but the energy ratings are often poor, so factor insulation work into any centre purchase."
       },
       {
@@ -19023,7 +19023,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Le Mans, a city of 143,000 people, is one of the most affordable places in France with a direct TGV to Paris: 56 minutes to Montparnasse, and property prices between €1,400 and €2,600/m² (city average around €1,900/m²). For buyers who cannot stretch to Paris, Tours or even Orléans, it is a serious and often overlooked option. World-famous for the 24-hour race, the city also has an exceptional medieval quarter, the Cité Plantagenêt. This guide is for buyers coming from abroad who want space and a fast Paris link for a modest budget. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Le Mans market in 2026",
+        heading: "The Le Mans market, 2027 edition",
         body: "Le Mans runs €1,400 to €2,600/m² depending on the area, averaging around €1,900/m², one of the lowest spreads of any TGV-connected city in France. Mortgage rates in 2026 sit around 3.5%. The city suits first-time buyers and Paris commuters who want maximum living space per euro: the 56-minute TGV to Montparnasse, with 15-20 trains a day and the station in the centre, makes it one of the best cost-to-connection combinations in the country. Remote and hybrid working has sharpened its appeal for Parisian professionals. The local economy is diversified across industry, insurance, a 15,000-student university and the hospital, which underpins steady residential demand."
       },
       {
@@ -19063,7 +19063,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Limoges has some of the lowest property prices of any French city over 130,000 people: €1,100 to €1,800/m² depending on the area (city average around €1,600/m²), which means three-room flats at €100,000 to €160,000 and houses with gardens from €120,000. The prices reflect a slow-moving market in a region whose population is not growing, but also a quality of life that holds up well. This guide is for buyers coming from abroad on a small budget, location-independent remote workers, and retirees who want the most space per euro in France. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Limoges market in 2026",
+        heading: "The Limoges market, 2027 edition",
         body: "Limoges runs €1,100 to €1,800/m² across the city, averaging around €1,600/m², among the cheapest of any large French town. Mortgage rates in 2026 sit around 3.5%. The market is slow: resale values rise gradually rather than sharply, and rental vacancy is real in some outer quarters, so it suits buyers who want low entry prices and lifestyle, not capital gains. The city works well day to day: the teaching hospital is one of the best in the Massif Central, and the sports and cultural facilities are generous for the size. It suits families who do not care about the prestige of an address and want maximum space and quality of life per euro spent."
       },
       {
@@ -19103,7 +19103,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Lorient, with 57,000 people in its built-up area, is one of the most affordable port cities in Brittany. Prices run between €1,600 and €2,800/m² (city average around €2,800/m²), which is 25-35% cheaper than Rennes and even below Brest. The city is known for its Interceltic Festival and its working fishing port, and was rebuilt entirely after the Second World War: reconstruction architecture that divides opinion, but a building stock in generally good condition. This guide is for buyers coming from abroad who want coastal Brittany without the Rennes price tag. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Lorient market in 2026",
+        heading: "The Lorient market, 2027 edition",
         body: "Lorient runs €1,600 to €2,800/m² depending on the area, with a city average near €2,800/m² and the spread reaching €3,800/m² for seafront property at Larmor-Plage. Mortgage rates in 2026 sit around 3.5%. The city suits buyers who want the Breton coast and a sailing rade (the bay has 600-plus moorings) at a clear discount to Rennes or Brest, and who either work locally or remotely: the private job market outside the naval port, fishing, marine industry and public sector is limited, and unemployment, around 11%, sits above the Breton average. Many recent buyers are professionals working remotely for Paris or Rennes employers."
       },
       {
@@ -19143,7 +19143,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Metz, the capital of the Moselle, is one of the better-value mid-size cities in eastern France: a gothic cathedral, a rising cultural scene around the Centre Pompidou-Metz, and resale prices that never overheated the way Strasbourg or Bordeaux did. Median apartment prices sit around 2,100-2,400 €/m², and the market is liquid, with rental demand from 15,000 students plus civil servants and cross-border workers commuting to Luxembourg. For a buyer coming from abroad it offers heritage stock at prices that are out of reach in most large French cities. The trend in 2026 is a gentle upward drift rather than a spike. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Metz market in 2026",
+        heading: "The Metz market, 2027 edition",
         body: "Metz trades at roughly 2,100-2,400 €/m² for older apartments, up slightly since 2023 but well short of a boom. The city avoided the speculative surge seen in Nantes or Bordeaux, so prices stay sane across the board. The spread between neighbourhoods is wide: heritage flats near the cathedral push past 3,000 €/m², while 1970s blocks in the north-east sit below 1,500 €/m². Rental vacancy in the centre is low, supported by the university and public administration. Mortgage rates in 2026 are around 3.5%. Metz suits buyers who want a walkable historic core, reliable rental demand and an entry price that leaves room for an apartment on a modest deposit. The market for houses with gardens on the edge of town is tighter.",
       },
       {
@@ -19183,7 +19183,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Mulhouse is the cheapest of the Alsace cities and the most unfairly maligned. With a developed tram network, technical museums, and Basel in Switzerland just 25 km away, it offers rental yields that are rare in the region, built on a workforce that earns in Swiss francs and lives on the French side. Prices range widely, from roughly 900 to 2,400 €/m² depending on the neighbourhood, which makes area choice decisive here more than anywhere else on this list. The city average sits around 1,700 €/m². This is a market for a buyer coming from abroad who wants entry-level prices and strong gross yields, provided they do the legwork on which street they are buying on. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Mulhouse market in 2026",
+        heading: "The Mulhouse market, 2027 edition",
         body: "Mulhouse spans an unusually wide range, from about 900 €/m² in the most troubled quarters to 2,400 €/m² on the best hill addresses, with a city average near 1,700 €/m². That spread is the whole story: the same headline price can mean a sound investment or a problem property depending on the block. Demand is structural rather than speculative, anchored by cross-border workers commuting to Basel and its big employers. Mortgage rates in 2026 are around 3.5%. The city suits yield-focused buyers and frontier workers who want a cheap base near Switzerland; it is less suited to anyone buying purely on prestige. Vigilance on the neighbourhood, and on the energy rating, is essential before committing.",
       },
       {
@@ -19223,7 +19223,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Nancy is the university city of Lorraine, with 50,000 students in a metro area of 300,000 and a UNESCO-listed Place Stanislas as its showpiece. Behind the baroque decor is a market in transition: industrial departures weighed on prices while the university reinforced a residential, student-driven economy, and some quarters are genuinely cheap for the quality of life. Older apartments trade around 1,900-2,300 €/m², a touch below Metz on standard surfaces and well below Strasbourg. For a buyer coming from abroad it offers heritage stock and strong student rental demand at moderate prices. The 2026 trend is a modest rise on the most sought-after central stock rather than a broad surge. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Nancy market in 2026",
+        heading: "The Nancy market, 2027 edition",
         body: "Nancy trades around 1,900-2,300 €/m² for older apartments, more affordable than Strasbourg and slightly below Metz on common surfaces. Rental demand is dominated by students, including the engineering and business schools, plus young professionals starting out, so rental tension is high on T1-T2 units and looser on larger flats outside the centre. The spread runs from heritage flats above 3,000 €/m² on Place Stanislas down to under 1,200 €/m² on the northern Plateau de Haye. Mortgage rates in 2026 are around 3.5%. Since 2022 the city has drawn some remote workers wanting a human-scale town with a 90-minute TGV to Paris, adding a few tens of thousands of euros to the most in-demand central properties without making the market tight in the Lyon or Bordeaux sense.",
       },
       {
@@ -19263,7 +19263,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Nîmes is an anomaly in the southern market. Under 90 minutes from Montpellier and an hour from Marseille, in an increasingly attractive Languedoc, it stays markedly cheaper than its Mediterranean neighbours. Exceptional Roman heritage, 2,700 hours of sun a year and a human scale of 150,000 people make it a market worth watching for a buyer who wants the south without the prices of the Var or the Bouches-du-Rhône. Median apartment prices run 2,000-2,700 €/m² depending on the area. For a buyer coming from abroad it is the value entry point to the sunny south-east, with gross rental yields of 5.5-7%. The 2026 trend is stabilisation after the 2020-2023 surge. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Nîmes market in 2026",
+        heading: "The Nîmes market, 2027 edition",
         body: "Nîmes shows median apartment prices of 2,000-2,700 €/m² depending on the sector. The 2020-2023 run-up of about 25% has been followed by stabilisation, so 2026 is a steadier market than the recent past. Demand stays supported by a growing population, a diversified job base across health, services, tourism and agriculture, and buyers fleeing Montpellier's prices. The spread runs from heritage flats above 3,000 €/m² in the centre down to 1,400 €/m² in the cheapest northern quarters. Gross rental yield sits at 5.5-7% by sector. Mortgage rates in 2026 are around 3.5%. The city suits remote workers and retirees who want southern sun and Languedoc living at a price well below the coast, accepting a thinner cultural and transport offer than Montpellier.",
       },
       {
@@ -19303,7 +19303,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Orléans is the largest city within an hour of Paris by train, 1h05 from Paris-Austerlitz, with a market around 2,500 €/m², less than half of Paris. For a Paris professional who can tolerate the commute, the arbitrage is large, and the local market is shaped by that commuter demand plus a real economy in cosmetics, healthcare and a busy university. Prices range roughly 2,000-3,200 €/m² across the city depending on the quarter. For a buyer coming from abroad it offers a Loire-valley city with fast Paris access at a fraction of capital prices. The 2026 trend is steady, supported by the post-Covid shift to part-time office presence. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Orléans market in 2026",
+        heading: "The Orléans market, 2027 edition",
         body: "Orléans trades around 2,500 €/m² on average, with a spread from roughly 1,500 €/m² in the student south to 3,500 €/m² and above for character stock in the old town. The market is structured by Paris commuters, who push central and family prices, alongside steady local demand from Orléans Métropole, the cosmetics cluster and the regional hospital. Unlike some comparable cities, the centre remains commercially alive, with destination retail and big stores well represented. Mortgage rates in 2026 are around 3.5%. The city suits part-time Paris commuters and families who want a functional Loire-valley town rather than a suburb, plus yield-focused investors targeting the university quarter.",
       },
       {
@@ -19343,7 +19343,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Pau is the capital of the Pyrénées-Atlantiques, 30 km from the first ski resorts and 50 km from Bayonne and Biarritz. Its Boulevard des Pyrénées offers one of the finest mountain panoramas in France, and the market stays accessible compared with the big south-western metros. Prices range from roughly 1,500 €/m² in the outer communes to 3,800 €/m² for the best residential villas, with a city average near 2,400 €/m². A solid employer base in energy and aerospace, TotalEnergies and Safran among them, underpins demand. For a buyer coming from abroad it offers mountain-and-ocean access from one home at prices well below Annecy or Grenoble. The 2026 market is steady rather than hot. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Pau market in 2026",
+        heading: "The Pau market, 2027 edition",
         body: "Pau ranges from about 1,500 €/m² in outer commercial communes to 3,800 €/m² for the smartest villas, with a city average near 2,400 €/m². The price range stays very accessible compared with Bordeaux or Toulouse, a strong argument for families and remote workers. Demand rests on a specialised rather than diversified job market, engineers and industrial managers tied to energy and aerospace, plus the UPPA university. Mortgage rates in May 2026 are around 3.6-4.0%, close to the 3.5% national mark. The city suits buyers who value outdoor access, human scale and affordability over big-city dynamism, with the TGV reaching Bordeaux in 1h15 and Paris in about five hours.",
       },
       {
@@ -19383,7 +19383,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Perpignan is, alongside Brest, one of the most affordable large cities in France, which is hard to square with a Mediterranean town of 125,000 people sitting 15 km from the sea and an hour by train from Barcelona. Median prices run 1,600 to 2,300 €/m² depending on the district, well below Montpellier or Nîmes. The market has risen about 18% over five years but remains accessible, held back by a fragile local economy and the reputation of some neighbourhoods. For buyers coming from abroad who know where to look, the value is unusual for the coast. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Perpignan market in 2026",
+        heading: "The Perpignan market, 2027 edition",
         body: "Perpignan trades at 1,600 to 2,300 €/m² across most of the city, among the lowest of any French Mediterranean city and far below the +55% Montpellier has seen. Prices rose roughly 18% over five years, but the spread between a tidy residential street and a run-down centre block is wide, so the average tells you little. Mortgage rates in 2026 sit around 3.5%, which keeps monthly costs manageable at these price points. The city suits remote workers chasing Catalan sun on a tight budget, retirees from the Netherlands and Britain following a long-established tradition, and Barcelona commuters who want a house in France for the price of a flat across the border. It rewards selectivity, not speed.",
       },
       {
@@ -19423,7 +19423,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Poitiers (95,000 people, 140,000 in the wider area) is one of the French cities where buying still makes plain financial sense. It has a medieval historic centre, 30,000 students, Paris in 1h20 by TGV, and prices that sit between 1,400 and 2,500 €/m² depending on the area. The image is a touch dull, but the fundamentals of a solid university town are here, with a predictable student rental market underneath. For buyers coming from abroad it offers a low entry price and dependable demand on small units. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Poitiers market in 2026",
+        heading: "The Poitiers market, 2027 edition",
         body: "Poitiers runs 1,400 to 2,500 €/m², among the lowest of any French university city, with a clear spread: the medieval Plateau commands the top of the range while the student south sits at the bottom. Demand is anchored by 30,000 students at the University of Poitiers (medicine, law, sciences, humanities), which keeps small flats liquid and vacancy low. Resale on larger homes leans more on local employers, with the Futuroscope park accounting for 5,000 direct jobs in the area. Mortgage rates in 2026 sit around 3.5%. The city suits buy-to-let investors targeting student demand and first-time buyers who want a real centre and a fast train to Paris without coastal-city prices. Property-tax (taxe foncière) is moderate.",
       },
       {
@@ -19463,7 +19463,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Reims carries an unfair image problem. The champagne capital has a UNESCO-listed Gothic cathedral, a rising cultural scene, and, the decisive point in 2026, a TGV that reaches Paris in 45 minutes. That makes it one of the best-placed cities for buyers who want heritage, space and affordable prices without cutting the link to the capital. Flats run 2,000 to 2,600 €/m² across most of the city, well below Strasbourg or Bordeaux. The market has seen an inflow of first-time and Paris-based buyers since 2021, but it remains reasonable. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Reims market in 2026",
+        heading: "The Reims market, 2027 edition",
         body: "Reims trades at 2,000 to 2,600 €/m² for older flats depending on the district, with a UNESCO cathedral and a faster Paris train than most cities at this price. Prices climbed 15 to 20% from 2020 on the Paris-overflow effect, then stabilised after 2023, so the spread between the bourgeois cathedral streets and the transitioning north-west is the figure to watch. Two-beds and three-beds are the most liquid stock; in-town houses are rare because the city is dense, so families look to the first ring. Mortgage rates in 2026 sit around 3.5%. Reims suits Paris-based remote workers who keep a commuter link, local first-time buyers, and landlords serving a 30,000-strong student population (URCA, Sciences Po).",
       },
       {
@@ -19503,7 +19503,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Rouen is one of the best-connected Norman cities to Paris, 1h20 from Saint-Lazare, with a property market clearly cheaper than the Paris region. The geography is complicated, though: the Seine splits the city in two and the hills create very different micro-markets, so a city average around 2,600 €/m² hides a range from 1,500 to 4,000 €/m². For buyers coming from abroad it offers genuine medieval and timber-framed character at a fraction of Paris prices, provided you read the districts carefully. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Rouen market in 2026",
+        heading: "The Rouen market, 2027 edition",
         body: "Rouen spans 1,500 to 4,000 €/m², one of the widest spreads of any French city of its size, driven by the Seine divide and the northern hills. The right-bank historic core and the residential hills sit at the top; the left-bank periphery and the outer communes sit at the bottom. A 50 m² two-bed in the historic centre at 3,200 €/m² works out near 160,000 € before fees, against 420,000 to 480,000 € for an equivalent flat in Paris's 13th, which is the single strongest argument for first-time buyers and remote workers. Mortgage rates in 2026 sit around 3.5%, with 20-year deals quoted at 3.6 to 4.0%, so 170,000 € borrowed costs roughly 990 to 1,020 € a month. The city suits Paris commuters and Normans priced out of the capital.",
       },
       {
@@ -19543,7 +19543,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Saint-Étienne is probably the cheapest large city in France to buy in: two-beds change hands at 40,000 to 60,000 €, three-beds at 70,000 to 100,000 €, and houses with a garden at 80,000 to 150,000 €. The prices reflect a hard economic story after the collapse of heavy industry, but also a city in transformation, with the MAMC modern-art museum, the design school, a new tram line and investors betting on the turnaround. With a city average near 1,500 €/m², the headline numbers are unmatched. For buyers coming from abroad it is the highest-yield, highest-risk entry point in the country. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Saint-Étienne market in 2026",
+        heading: "The Saint-Étienne market, 2027 edition",
         body: "Saint-Étienne sits at a city average near 1,500 €/m², with renovation-grade centre flats from 700 €/m² and peripheral stock below 600 €/m², prices that exist nowhere else in a city of 170,000 people. The spread is driven less by postcode glamour than by building condition and social difficulty, so two near-identical addresses can diverge sharply. Mortgage rates in 2026 sit around 3.5%, though at these prices many buyers pay cash. The city suits investors chasing double-digit gross yields and Lyon commuters who trade a 45-minute trip for a flat that costs 30,000 to 60,000 € less; Lyon is 30 minutes on the express TER at 13 € a trip. It remains a 10-to-15-year bet, not a quick flip.",
       },
       {
@@ -19583,7 +19583,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Toulon is the most accessible large city on the Côte d'Azur in property terms. An hour from Marseille by TGV and 1h30 from Nice, it offers the sea, the Mediterranean sun and prices that still appeal to buyers used to Paris. But the districts vary enormously, and a city average near 3,200 €/m² hides a range from 1,800 to 5,500 €/m² where the gap between neighbourhoods can reach 100%. For buyers coming from abroad it is the cheapest realistic way onto the French Riviera, provided you pick the area with care. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Toulon market in 2026",
+        heading: "The Toulon market, 2027 edition",
         body: "Toulon spans 1,800 to 5,500 €/m², one of the most contrasted markets on the coast, where two districts a short drive apart can differ by 100%. Sought-after seaside Mourillon and the eastern coast sit at the top; the historic centre sits at the bottom. Demand has been lifted since 2020 by the affordable-Mediterranean-city effect, with Paris and Lyon buyers pushing prices up. A 50 m² two-bed in Mourillon at 4,200 €/m² is about 210,000 € before fees, against roughly 250,000 to 350,000 € more for an equivalent in Nice, which is the key argument for buyers in the region. Mortgage rates in 2026 sit around 3.5%, with 20-year deals at 3.6 to 4.0%, so 200,000 € borrowed costs roughly 1,165 to 1,200 € a month. Plan a realistic 8-to-12-year hold for genuine capital gain.",
       },
       {
@@ -19623,7 +19623,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Tours is the main city of the Loire Valley, an hour from Paris by high-speed train, and it has kept one of the more reasonable property markets for a place of its quality of life. The city average sits around 2,700 €/m², with districts running from roughly 1,800 to 4,000 €/m² depending on location and condition. A 2024–2025 correction trimmed prices 5–8% off the 2022–2023 peak, which has opened a window for buyers coming from abroad. If you want provincial quality of life without losing easy access to Paris, Tours is one of the better-value entries in France. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Tours market in 2026",
+        heading: "The Tours market, 2027 edition",
         body: "Median prices range from 2,300 to 3,200 €/m² depending on the district and the state of the property, with the city average near 2,700 €/m². The 2024–2025 correction pulled values down 5–8% from the 2022–2023 peak, and the spread between the cheapest and the priciest areas is wide, from about 1,800 €/m² in districts under renovation to 4,000 €/m² in the historic core. Demand is increasingly driven by remote workers leaving Paris, since the high-speed line puts the capital just over an hour away. Mortgage rates in 2026 sit around 3.5%. The city suits buyers who want a walkable historic centre, a serious food scene and the Loire on the doorstep, without Bordeaux or Nantes pricing."
       },
       {
@@ -19663,7 +19663,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Troyes is one of the best-preserved medieval centres in France, an hour and a half from Paris-Est by Intercités train, with prices that stay among the most affordable for a city of this architectural quality. The city average sits around 2,000 €/m², and districts run from roughly 1,400 to 2,800 €/m². It has been on the radar of Paris-based remote workers since 2020, but values have not climbed the way they have in better-known towns. For a buyer coming from abroad who wants timber-framed charm at modest cost, Troyes is a serious option. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Troyes market in 2026",
+        heading: "The Troyes market, 2027 edition",
         body: "Prices run from about 1,400 €/m² in the outer communes to 2,800 €/m² for a renovated flat in the medieval core, with the city average near 2,000 €/m². The spread is narrow by French standards because Troyes never went through a sharp boom. Demand is supported by 14,000 students and by Paris commuters arriving since 2020, but the market is not under heavy pressure, so resale can be slow. Mortgage rates in 2026 sit around 3.5%. The city suits buyers who want exceptional medieval architecture and a low entry price, and who are happy to hold a property over a 7- to 10-year horizon rather than flip it quickly."
       },
       {
@@ -19703,7 +19703,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Valence sits at a crossroads: it is the prefecture of the Drôme with a still-affordable market, and the northern gateway to Provence with around 2,200 hours of sunshine a year. The city average is near 2,400 €/m², and districts run from roughly 1,200 to 2,800 €/m². Lyon is 35 minutes away by high-speed train, so the combination of southern sun at provincial prices makes Valence a regular feature in the calculations of remote workers and active retirees. For a buyer coming from abroad who wants sun without Riviera pricing, it is worth a close look. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Valence market in 2026",
+        heading: "The Valence market, 2027 edition",
         body: "Prices run from about 1,200 €/m² in the cheapest northern districts to 2,800 €/m² for a renovated flat in the bourgeois centre, with the city average near 2,400 €/m². The spread is driven by a sharp social divide between the priority-regeneration areas and the central Haussmann streets. Demand comes from remote workers and active retirees drawn by the climate and the fast Lyon link. Mortgage rates in 2026 sit around 3.5%. The city suits buyers who want a sunny, mid-sized town with real services and a 35-minute commute to Lyon, at prices 40 to 60% below the equivalent in the Lyon suburbs."
       },
       {
@@ -19743,7 +19743,7 @@ export const EN_GUIDES: EnGuide[] = [
     intro: "Vannes is the capital of the Morbihan and one of the most sought-after towns in Brittany for quality of life, with intact medieval ramparts and direct access to the Gulf of Morbihan. The city average is near 3,900 €/m², and districts run from roughly 2,500 to 4,800 €/m². Prices have appreciated sharply since 2018, accelerating after the pandemic, and the market is now tight. For a buyer coming from abroad who wants a coastal Breton town and is prepared to pay for it, Vannes is a prime target, but not a bargain. All figures are euros per square metre on the resale market in 2026.",
     sections: [
       {
-        heading: "The Vannes market in 2026",
+        heading: "The Vannes market, 2027 edition",
         body: "Prices run from about 2,500 €/m² in the peri-urban communes to 4,800 €/m² for a character house inside the medieval walls, with the city average near 3,900 €/m². The market is tight: correctly priced properties sell within weeks. Demand is driven by residential attractiveness and the Gulf of Morbihan rather than by commuting, since Paris is 2h40 away by direct high-speed train. Mortgage rates in 2026 sit around 3.5%. The city suits buyers who want a walled town on the water with sailing, ferries to the islands and better sunshine than Rennes or Brest, and who have the borrowing capacity to match a market that has run hard since 2018."
       },
       {
@@ -20370,7 +20370,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["le-havre","rouen","caen"],
-    tags: ["car-free Le Havre","Le Havre tram","Le Havre without a car","car-free Normandy 2026","normandie"],
+    tags: ["car-free Le Havre","Le Havre tram","Le Havre without a car","car-free Normandy 2027","normandie"],
   },
 
   {
@@ -20452,7 +20452,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["amiens","lille","rouen"],
-    tags: ["car-free Amiens","Nemo bus Amiens","Amiens without a car","car-free Somme 2026","hauts-de-france"],
+    tags: ["car-free Amiens","Nemo bus Amiens","Amiens without a car","car-free Somme 2027","hauts-de-france"],
   },
 
   {
@@ -20655,7 +20655,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["creteil","nanterre","versailles"],
-    tags: ["car-free Créteil","Créteil metro 8","Val-de-Marne transport","car-free Paris region","Créteil rents 2026"],
+    tags: ["car-free Créteil","Créteil metro 8","Val-de-Marne transport","car-free Paris region","Créteil rents 2027"],
   },
   {
     slug: "car-free-living-in-versailles-2026",
@@ -20695,7 +20695,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["versailles","nanterre","creteil"],
-    tags: ["car-free Versailles","Versailles Chantiers station","RER C Versailles","Yvelines transport","car-free Paris region 2026"],
+    tags: ["car-free Versailles","Versailles Chantiers station","RER C Versailles","Yvelines transport","car-free Paris region 2027"],
   },
   {
     slug: "car-free-living-in-nimes-2026",
@@ -20735,7 +20735,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nimes","montpellier","avignon"],
-    tags: ["car-free Nîmes","Tango Nîmes","Nîmes tram-bus","Gard transport","car-free Occitanie 2026"],
+    tags: ["car-free Nîmes","Tango Nîmes","Nîmes tram-bus","Gard transport","car-free Occitanie 2027"],
   },
   {
     slug: "car-free-living-in-aix-en-provence-2026",
@@ -20775,7 +20775,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["aix-en-provence","marseille","avignon"],
-    tags: ["car-free Aix-en-Provence","Aix-en-Provence buses","Bouches-du-Rhône transport","car-free Provence 2026","Aix-en-Provence rents 2026"],
+    tags: ["car-free Aix-en-Provence","Aix-en-Provence buses","Bouches-du-Rhône transport","car-free Provence 2027","Aix-en-Provence rents 2027"],
   },
   {
     slug: "car-free-living-in-limoges-2026",
@@ -20815,7 +20815,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["limoges","clermont-ferrand","poitiers"],
-    tags: ["car-free Limoges","Limoges trolleybus","STCL Limoges","Haute-Vienne transport","car-free Nouvelle-Aquitaine 2026"],
+    tags: ["car-free Limoges","Limoges trolleybus","STCL Limoges","Haute-Vienne transport","car-free Nouvelle-Aquitaine 2027"],
   },
   {
     slug: "car-free-living-in-poitiers-2026",
@@ -20855,7 +20855,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["poitiers","tours","limoges"],
-    tags: ["car-free Poitiers","Vitalis Poitiers","Poitiers TGV","Vienne transport","car-free Nouvelle-Aquitaine 2026"],
+    tags: ["car-free Poitiers","Vitalis Poitiers","Poitiers TGV","Vienne transport","car-free Nouvelle-Aquitaine 2027"],
   },
   {
     slug: "car-free-living-in-roubaix-2026",
@@ -20895,7 +20895,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["roubaix","lille","tourcoing"],
-    tags: ["car-free Roubaix","Roubaix metro","Lille metro line 2","Nord transport","car-free Hauts-de-France 2026"],
+    tags: ["car-free Roubaix","Roubaix metro","Lille metro line 2","Nord transport","car-free Hauts-de-France 2027"],
   },
   {
     slug: "car-free-living-in-tourcoing-2026",
@@ -20935,7 +20935,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["tourcoing","roubaix","lille"],
-    tags: ["car-free Tourcoing","Tourcoing metro","CH Dron metro","Mongy tramway Lille","car-free Nord 2026"],
+    tags: ["car-free Tourcoing","Tourcoing metro","CH Dron metro","Mongy tramway Lille","car-free Nord 2027"],
   },
   {
     slug: "car-free-living-in-merignac-2026",
@@ -20975,7 +20975,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["merignac","bordeaux","pessac"],
-    tags: ["car-free Mérignac","tram A Mérignac","Bordeaux airport tram","Gironde transport","car-free Nouvelle-Aquitaine 2026"],
+    tags: ["car-free Mérignac","tram A Mérignac","Bordeaux airport tram","Gironde transport","car-free Nouvelle-Aquitaine 2027"],
   },
   {
     slug: "car-free-living-in-saint-herblain-2026",
@@ -21015,7 +21015,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["saint-herblain","nantes","reze"],
-    tags: ["car-free Saint-Herblain","Nantes tram 1","Atlantis Saint-Herblain","Loire-Atlantique transport","car-free Pays de la Loire 2026"],
+    tags: ["car-free Saint-Herblain","Nantes tram 1","Atlantis Saint-Herblain","Loire-Atlantique transport","car-free Pays de la Loire 2027"],
   },
   {
     slug: "car-free-living-in-annemasse-2026",
@@ -21055,7 +21055,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["annemasse","annecy","thonon-les-bains"],
-    tags: ["car-free Annemasse","Léman Express Annemasse","tram 17 Annemasse Geneva","Haute-Savoie transport","car-free Auvergne-Rhône-Alpes 2026"],
+    tags: ["car-free Annemasse","Léman Express Annemasse","tram 17 Annemasse Geneva","Haute-Savoie transport","car-free Auvergne-Rhône-Alpes 2027"],
   },
   {
     slug: "car-free-living-in-saint-martin-d-heres-2026",
@@ -21095,7 +21095,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["saint-martin-d-heres","grenoble","echirolles"],
-    tags: ["car-free Saint-Martin-d'Hères","Grenoble tram B","Grenoble campus tram","Isère transport","car-free Auvergne-Rhône-Alpes 2026"],
+    tags: ["car-free Saint-Martin-d'Hères","Grenoble tram B","Grenoble campus tram","Isère transport","car-free Auvergne-Rhône-Alpes 2027"],
   },
 
   {
@@ -21136,7 +21136,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["boulogne-billancourt", "issy-les-moulineaux", "paris"],
-    tags: ["car-free Boulogne-Billancourt", "metro line 9 Boulogne", "metro line 10 Boulogne", "Hauts-de-Seine transport", "car-free Île-de-France 2026"],
+    tags: ["car-free Boulogne-Billancourt", "metro line 9 Boulogne", "metro line 10 Boulogne", "Hauts-de-Seine transport", "car-free Île-de-France 2027"],
   },
   {
     slug: "car-free-living-in-montreuil-2026",
@@ -21176,7 +21176,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["montreuil", "pantin", "paris"],
-    tags: ["car-free Montreuil", "metro line 9 Montreuil", "metro line 11 Montreuil", "Seine-Saint-Denis transport", "car-free Île-de-France 2026"],
+    tags: ["car-free Montreuil", "metro line 9 Montreuil", "metro line 11 Montreuil", "Seine-Saint-Denis transport", "car-free Île-de-France 2027"],
   },
   {
     slug: "car-free-living-in-vincennes-2026",
@@ -21216,7 +21216,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["vincennes", "montreuil", "paris"],
-    tags: ["car-free Vincennes", "metro line 1 Vincennes", "Château de Vincennes metro", "Val-de-Marne transport", "car-free Île-de-France 2026"],
+    tags: ["car-free Vincennes", "metro line 1 Vincennes", "Château de Vincennes metro", "Val-de-Marne transport", "car-free Île-de-France 2027"],
   },
   {
     slug: "car-free-living-in-saint-denis-2026",
@@ -21256,7 +21256,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["saint-denis", "pantin", "paris"],
-    tags: ["car-free Saint-Denis", "metro line 14 Saint-Denis Pleyel", "metro line 13 Saint-Denis", "Seine-Saint-Denis transport", "car-free Île-de-France 2026"],
+    tags: ["car-free Saint-Denis", "metro line 14 Saint-Denis Pleyel", "metro line 13 Saint-Denis", "Seine-Saint-Denis transport", "car-free Île-de-France 2027"],
   },
   {
     slug: "car-free-living-in-pantin-2026",
@@ -21296,7 +21296,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["pantin", "montreuil", "saint-denis"],
-    tags: ["car-free Pantin", "metro line 5 Pantin", "Église de Pantin metro", "Seine-Saint-Denis transport", "car-free Île-de-France 2026"],
+    tags: ["car-free Pantin", "metro line 5 Pantin", "Église de Pantin metro", "Seine-Saint-Denis transport", "car-free Île-de-France 2027"],
   },
   {
     slug: "car-free-living-in-nanterre-2026",
@@ -21336,7 +21336,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nanterre", "boulogne-billancourt", "paris"],
-    tags: ["car-free Nanterre", "RER A Nanterre", "RER E Nanterre-La Folie", "Hauts-de-Seine transport", "car-free Île-de-France 2026"],
+    tags: ["car-free Nanterre", "RER A Nanterre", "RER E Nanterre-La Folie", "Hauts-de-Seine transport", "car-free Île-de-France 2027"],
   },
   {
     slug: "car-free-living-in-issy-les-moulineaux-2026",
@@ -21376,7 +21376,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["issy-les-moulineaux", "boulogne-billancourt", "nanterre"],
-    tags: ["car-free Issy-les-Moulineaux", "metro line 12 Issy", "tram T2 Issy-Val de Seine", "RER C Issy", "car-free Hauts-de-Seine 2026"],
+    tags: ["car-free Issy-les-Moulineaux", "metro line 12 Issy", "tram T2 Issy-Val de Seine", "RER C Issy", "car-free Hauts-de-Seine 2027"],
   },
   {
     slug: "car-free-living-in-levallois-perret-2026",
@@ -21416,7 +21416,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["levallois-perret", "clichy", "boulogne-billancourt"],
-    tags: ["car-free Levallois-Perret", "metro line 3 Levallois", "Pont de Levallois-Bécon", "Hauts-de-Seine transport", "car-free Île-de-France 2026"],
+    tags: ["car-free Levallois-Perret", "metro line 3 Levallois", "Pont de Levallois-Bécon", "Hauts-de-Seine transport", "car-free Île-de-France 2027"],
   },
   {
     slug: "car-free-living-in-neuilly-sur-seine-2026",
@@ -21456,7 +21456,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["neuilly-sur-seine", "levallois-perret", "paris"],
-    tags: ["car-free Neuilly-sur-Seine", "metro line 1 Neuilly", "Les Sablons Pont de Neuilly", "Hauts-de-Seine transport", "car-free Île-de-France 2026"],
+    tags: ["car-free Neuilly-sur-Seine", "metro line 1 Neuilly", "Les Sablons Pont de Neuilly", "Hauts-de-Seine transport", "car-free Île-de-France 2027"],
   },
   {
     slug: "car-free-living-in-ivry-sur-seine-2026",
@@ -21496,7 +21496,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["ivry-sur-seine", "vitry-sur-seine", "issy-les-moulineaux"],
-    tags: ["car-free Ivry-sur-Seine", "metro line 7 Ivry", "Mairie d'Ivry", "RER C Ivry", "car-free Val-de-Marne 2026"],
+    tags: ["car-free Ivry-sur-Seine", "metro line 7 Ivry", "Mairie d'Ivry", "RER C Ivry", "car-free Val-de-Marne 2027"],
   },
   {
     slug: "car-free-living-in-vitry-sur-seine-2026",
@@ -21536,7 +21536,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["vitry-sur-seine", "ivry-sur-seine", "issy-les-moulineaux"],
-    tags: ["car-free Vitry-sur-Seine", "RER C Vitry", "Les Ardoines", "car-free Val-de-Marne 2026", "Grand Paris Express transport"],
+    tags: ["car-free Vitry-sur-Seine", "RER C Vitry", "Les Ardoines", "car-free Val-de-Marne 2027", "Grand Paris Express transport"],
   },
   {
     slug: "car-free-living-in-courbevoie-2026",
@@ -21576,7 +21576,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["courbevoie", "nanterre", "boulogne-billancourt"],
-    tags: ["car-free Courbevoie", "La Défense car-free", "tram T2 Faubourg de l'Arche", "RER A La Défense", "car-free Hauts-de-Seine 2026"],
+    tags: ["car-free Courbevoie", "La Défense car-free", "tram T2 Faubourg de l'Arche", "RER A La Défense", "car-free Hauts-de-Seine 2027"],
   },
   {
     slug: "living-in-ile-de-france-2026",
@@ -30516,7 +30516,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["royan", "saintes", "la-rochelle", "rochefort"],
     tags: [
-      "retiring in Royan 2026",
+      "retiring in Royan 2027",
       "retire Atlantic coast France",
       "Charente-Maritime retirement expat",
       "affordable seaside retirement France",
@@ -30568,7 +30568,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["les-sables-d-olonne", "challans", "la-rochelle", "nantes", "royan"],
     tags: [
-      "retiring in Les Sables-d'Olonne 2026",
+      "retiring in Les Sables-d'Olonne 2027",
       "Vendee retirement expat",
       "seaside retirement France",
       "retire Atlantic coast France",
@@ -30620,7 +30620,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["ile-de-re", "la-rochelle", "rochefort", "royan"],
     tags: [
-      "retiring on the Ile de Re 2026",
+      "retiring on the Ile de Re 2027",
       "Ile de Re expat retirement",
       "island retirement France",
       "Charente-Maritime retirement expat",
@@ -30672,7 +30672,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["dinan", "saint-malo", "dinard", "rennes", "vannes"],
     tags: [
-      "retiring in Dinan 2026",
+      "retiring in Dinan 2027",
       "Brittany retirement expat",
       "Cotes-d'Armor expat guide",
       "affordable retirement France",
@@ -30724,7 +30724,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["lannion", "dinan", "brest", "quimper", "saint-malo"],
     tags: [
-      "retiring in Lannion 2026",
+      "retiring in Lannion 2027",
       "Pink Granite Coast expat",
       "Brittany retirement expat",
       "affordable retirement France",
@@ -30776,7 +30776,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["vitre", "rennes", "laval", "dinan"],
     tags: [
-      "retiring in Vitre 2026",
+      "retiring in Vitre 2027",
       "Brittany retirement expat",
       "Ille-et-Vilaine expat guide",
       "affordable retirement France",
@@ -30828,7 +30828,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["anglet", "bayonne", "biarritz", "hendaye", "pau"],
     tags: [
-      "retiring in Anglet 2026",
+      "retiring in Anglet 2027",
       "Basque coast retirement expat",
       "retire south west France",
       "Pyrenees-Atlantiques expat guide",
@@ -30880,7 +30880,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["hendaye", "anglet", "bayonne", "biarritz"],
     tags: [
-      "retiring in Hendaye 2026",
+      "retiring in Hendaye 2027",
       "Basque coast retirement expat",
       "France Spain border retirement",
       "mild winter retirement France",
@@ -30932,7 +30932,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["le-puy-en-velay", "saint-etienne", "aurillac", "clermont-ferrand"],
     tags: [
-      "retiring in Le Puy-en-Velay 2026",
+      "retiring in Le Puy-en-Velay 2027",
       "Auvergne retirement expat",
       "Haute-Loire expat guide",
       "affordable retirement France",
@@ -30984,7 +30984,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["fontainebleau", "paris"],
     tags: [
-      "retiring in Fontainebleau 2026",
+      "retiring in Fontainebleau 2027",
       "retire near Paris",
       "Ile-de-France expat guide",
       "forest retirement France",
@@ -31036,7 +31036,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["challans", "les-sables-d-olonne", "la-roche-sur-yon", "nantes"],
     tags: [
-      "retiring in Challans 2026",
+      "retiring in Challans 2027",
       "Vendee retirement expat",
       "Atlantic coast retirement France",
       "affordable retirement France",
@@ -31088,7 +31088,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["tulle", "brive-la-gaillarde", "limoges", "aurillac"],
     tags: [
-      "retiring in Tulle 2026",
+      "retiring in Tulle 2027",
       "Correze retirement expat",
       "Limousin expat guide",
       "affordable retirement France",
@@ -31140,7 +31140,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["pontarlier", "besancon", "belfort", "dijon"],
     tags: [
-      "retiring in Pontarlier 2026",
+      "retiring in Pontarlier 2027",
       "Jura retirement expat",
       "Franche-Comte expat guide",
       "Swiss border France retirement",
@@ -31192,7 +31192,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["saint-die-des-vosges", "epinal", "nancy", "colmar"],
     tags: [
-      "retiring in Saint-Die-des-Vosges 2026",
+      "retiring in Saint-Die-des-Vosges 2027",
       "Vosges retirement expat",
       "Grand Est expat guide",
       "affordable retirement France",
@@ -31244,7 +31244,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["chateau-gontier-sur-mayenne", "laval", "angers", "le-mans"],
     tags: [
-      "retiring in Chateau-Gontier 2026",
+      "retiring in Chateau-Gontier 2027",
       "Mayenne retirement expat",
       "Pays de la Loire expat guide",
       "affordable retirement France",
@@ -31296,7 +31296,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["albertville", "chambery", "annecy", "grenoble"],
     tags: [
-      "retiring in Albertville 2026",
+      "retiring in Albertville 2027",
       "Savoie retirement expat",
       "French Alps expat guide",
       "mountain retirement France",
@@ -31348,7 +31348,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["gaillac", "albi", "toulouse", "castres"],
     tags: [
-      "retiring in Gaillac 2026",
+      "retiring in Gaillac 2027",
       "Tarn retirement expat",
       "Occitanie expat guide",
       "wine country retirement France",
@@ -31400,7 +31400,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["vendome", "blois", "tours", "chartres"],
     tags: [
-      "retiring in Vendome 2026",
+      "retiring in Vendome 2027",
       "Loir-et-Cher expat guide",
       "retire near Paris",
       "Loire Valley retirement expat",
@@ -31452,7 +31452,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["marmande", "agen", "bordeaux", "villeneuve-sur-lot"],
     tags: [
-      "retiring in Marmande 2026",
+      "retiring in Marmande 2027",
       "Lot-et-Garonne expat guide",
       "south west France retirement",
       "affordable retirement France",
@@ -31504,7 +31504,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["saint-lo", "bayeux", "caen", "cherbourg"],
     tags: [
-      "retiring in Saint-Lo 2026",
+      "retiring in Saint-Lo 2027",
       "Normandy retirement expat",
       "Manche expat guide",
       "affordable retirement France",
@@ -31552,7 +31552,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["montpellier","sete","nimes","beziers","perpignan"],
     tags: [
-      "retiring in Montpellier 2026",
+      "retiring in Montpellier 2027",
       "Hérault expat retirement",
       "Montpellier teaching hospital seniors",
       "retire in the south of France",
@@ -31600,7 +31600,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["bordeaux","arcachon","libourne","merignac","pessac"],
     tags: [
-      "retiring in Bordeaux 2026",
+      "retiring in Bordeaux 2027",
       "Gironde expat retirement",
       "Bordeaux university hospital seniors",
       "retire near the Atlantic",
@@ -31648,7 +31648,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["nice","antibes","menton","cagnes-sur-mer","cannes"],
     tags: [
-      "retiring in Nice 2026",
+      "retiring in Nice 2027",
       "French Riviera expat retirement",
       "Nice university hospital seniors",
       "mild winter France retirement",
@@ -31696,7 +31696,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["perpignan","collioure","narbonne","beziers","montpellier"],
     tags: [
-      "retiring in Perpignan 2026",
+      "retiring in Perpignan 2027",
       "Pyrénées-Orientales expat retirement",
       "cheap sunny retirement France",
       "Catalan France retirement",
@@ -31744,7 +31744,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["la-rochelle","rochefort","royan","ile-de-re","niort"],
     tags: [
-      "retiring in La Rochelle 2026",
+      "retiring in La Rochelle 2027",
       "Charente-Maritime expat retirement",
       "Atlantic coast retirement France",
       "flat walkable city France retirement",
@@ -31792,7 +31792,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["pau","tarbes","lourdes","bayonne","biarritz"],
     tags: [
-      "retiring in Pau 2026",
+      "retiring in Pau 2027",
       "Pyrénées-Atlantiques expat retirement",
       "Béarn mountain retirement",
       "affordable retirement south-west France",
@@ -31840,7 +31840,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["toulon","hyeres","la-seyne-sur-mer","marseille","aix-en-provence"],
     tags: [
-      "retiring in Toulon 2026",
+      "retiring in Toulon 2027",
       "Var expat retirement",
       "affordable Mediterranean retirement",
       "French Riviera alternative",
@@ -31888,7 +31888,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["vannes","lorient","carnac","quimper","rennes"],
     tags: [
-      "retiring in Vannes 2026",
+      "retiring in Vannes 2027",
       "Morbihan expat retirement",
       "Brittany coast retirement",
       "Gulf of Morbihan retirement",
@@ -31936,7 +31936,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["angers","saumur","nantes","le-mans","tours"],
     tags: [
-      "retiring in Angers 2026",
+      "retiring in Angers 2027",
       "Maine-et-Loire expat retirement",
       "Angers university hospital seniors",
       "Loire Valley retirement",
@@ -31984,7 +31984,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["hyeres","toulon","la-seyne-sur-mer","frejus","saint-tropez"],
     tags: [
-      "retiring in Hyères 2026",
+      "retiring in Hyères 2027",
       "Var coast expat retirement",
       "mild winter retirement France",
       "Îles d'Or retirement",
@@ -32033,7 +32033,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["biarritz", "bayonne", "anglet", "pau", "saint-jean-de-luz"],
     tags: [
-      "retiring in Biarritz 2026",
+      "retiring in Biarritz 2027",
       "Basque coast expat retirement",
       "retire in Pyrénées-Atlantiques",
       "Biarritz retirement budget",
@@ -32082,7 +32082,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["arcachon", "biarritz", "bordeaux"],
     tags: [
-      "retiring in Arcachon 2026",
+      "retiring in Arcachon 2027",
       "Arcachon Bay expat retirement",
       "retire in Gironde",
       "oldest retirement towns France",
@@ -32131,7 +32131,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["saint-malo", "dinan", "rennes", "dinard", "vannes"],
     tags: [
-      "retiring in Saint-Malo 2026",
+      "retiring in Saint-Malo 2027",
       "Brittany coast expat retirement",
       "retire in Ille-et-Vilaine",
       "Saint-Malo retirement budget",
@@ -32180,7 +32180,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["annecy", "chambery", "grenoble", "aix-les-bains", "thonon-les-bains"],
     tags: [
-      "retiring in Annecy 2026",
+      "retiring in Annecy 2027",
       "Alps lake expat retirement",
       "retire in Haute-Savoie",
       "Annecy retirement budget",
@@ -32229,7 +32229,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["sete", "montpellier", "beziers", "narbonne", "agde"],
     tags: [
-      "retiring in Sète 2026",
+      "retiring in Sète 2027",
       "Mediterranean expat retirement",
       "retire in Hérault",
       "cheap Mediterranean retirement France",
@@ -32278,7 +32278,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["narbonne", "beziers", "sete", "perpignan", "carcassonne"],
     tags: [
-      "retiring in Narbonne 2026",
+      "retiring in Narbonne 2027",
       "Languedoc expat retirement",
       "retire in Aude",
       "cheap sunny retirement France",
@@ -32327,7 +32327,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["nimes", "avignon", "montpellier", "arles"],
     tags: [
-      "retiring in Nîmes 2026",
+      "retiring in Nîmes 2027",
       "Gard expat retirement",
       "retire near a CHU France",
       "Nîmes retirement budget",
@@ -32376,7 +32376,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["quimper", "brest", "lorient", "vannes"],
     tags: [
-      "retiring in Quimper 2026",
+      "retiring in Quimper 2027",
       "Finistère expat retirement",
       "retire in Brittany France",
       "Quimper retirement budget",
@@ -32425,7 +32425,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["lorient", "vannes", "quimper", "brest"],
     tags: [
-      "retiring in Lorient 2026",
+      "retiring in Lorient 2027",
       "Morbihan expat retirement",
       "retire in southern Brittany",
       "Lorient retirement budget",
@@ -32474,7 +32474,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["saint-brieuc", "lorient", "quimper", "rennes"],
     tags: [
-      "retiring in Saint-Brieuc 2026",
+      "retiring in Saint-Brieuc 2027",
       "Côtes-d'Armor expat retirement",
       "cheap retirement Brittany",
       "Saint-Brieuc retirement budget",
@@ -32523,7 +32523,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["menton", "nice", "antibes", "cannes"],
     tags: [
-      "retiring in Menton 2026",
+      "retiring in Menton 2027",
       "French Riviera expat retirement",
       "retire on the Côte d'Azur",
       "Menton retirement budget",
@@ -32572,7 +32572,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["dax", "bayonne", "mont-de-marsan", "biarritz"],
     tags: [
-      "retiring in Dax 2026",
+      "retiring in Dax 2027",
       "Landes expat retirement",
       "French spa town retirement",
       "Dax retirement budget",
@@ -32621,7 +32621,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["bayonne", "biarritz", "anglet", "dax", "pau"],
     tags: [
-      "retiring in Bayonne 2026",
+      "retiring in Bayonne 2027",
       "Basque Country expat retirement",
       "retire in southwest France",
       "Bayonne retirement budget",
@@ -32670,7 +32670,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["antibes", "nice", "cannes", "cagnes-sur-mer"],
     tags: [
-      "retiring in Antibes 2026",
+      "retiring in Antibes 2027",
       "French Riviera expat retirement",
       "retire on the Côte d'Azur",
       "Antibes retirement budget",
@@ -32719,7 +32719,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["cannes", "antibes", "grasse", "nice"],
     tags: [
-      "retiring in Cannes 2026",
+      "retiring in Cannes 2027",
       "French Riviera expat retirement",
       "retire on the Côte d'Azur",
       "Cannes retirement budget",
@@ -32768,7 +32768,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["frejus", "saint-raphael", "draguignan", "cannes"],
     tags: [
-      "retiring in Fréjus 2026",
+      "retiring in Fréjus 2027",
       "Var expat retirement",
       "retire in the south of France",
       "Fréjus retirement budget",
@@ -32817,7 +32817,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["aix-en-provence", "marseille", "salon-de-provence", "avignon"],
     tags: [
-      "retiring in Aix-en-Provence 2026",
+      "retiring in Aix-en-Provence 2027",
       "Provence expat retirement",
       "retire in southern France",
       "Aix-en-Provence retirement budget",
@@ -32866,7 +32866,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["avignon", "nimes", "orange", "carpentras"],
     tags: [
-      "retiring in Avignon 2026",
+      "retiring in Avignon 2027",
       "Provence expat retirement",
       "retire in southern France",
       "Avignon retirement budget",
@@ -32915,7 +32915,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["beziers", "narbonne", "sete", "montpellier"],
     tags: [
-      "retiring in Béziers 2026",
+      "retiring in Béziers 2027",
       "Occitanie expat retirement",
       "cheap retirement south of France",
       "Béziers retirement budget",
@@ -32964,7 +32964,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["reims", "chalons-en-champagne", "troyes", "epernay"],
     tags: [
-      "retiring in Reims 2026",
+      "retiring in Reims 2027",
       "Champagne expat retirement",
       "Reims retirement budget",
       "retire near Paris France",
@@ -33013,7 +33013,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["saint-etienne", "lyon", "le-puy-en-velay", "roanne"],
     tags: [
-      "retiring in Saint-Étienne 2026",
+      "retiring in Saint-Étienne 2027",
       "Loire expat retirement",
       "cheap retirement big city France",
       "Saint-Étienne retirement budget",
@@ -33062,7 +33062,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["dijon", "besancon", "auxerre"],
     tags: [
-      "retiring in Dijon 2026",
+      "retiring in Dijon 2027",
       "Burgundy expat retirement",
       "Dijon retirement budget",
       "retire in a university city France",
@@ -33111,7 +33111,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["grenoble", "chambery", "annecy", "lyon"],
     tags: [
-      "retiring in Grenoble 2026",
+      "retiring in Grenoble 2027",
       "Alps expat retirement",
       "Grenoble retirement budget",
       "mountain retirement France",
@@ -33160,7 +33160,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["clermont-ferrand", "vichy", "limoges"],
     tags: [
-      "retiring in Clermont-Ferrand 2026",
+      "retiring in Clermont-Ferrand 2027",
       "Auvergne expat retirement",
       "Clermont-Ferrand retirement budget",
       "retire near volcanoes France",
@@ -33209,7 +33209,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["brest", "quimper", "morlaix", "lorient"],
     tags: [
-      "retiring in Brest 2026",
+      "retiring in Brest 2027",
       "Brittany expat retirement",
       "Brest retirement budget",
       "mild winter retirement France",
@@ -33257,7 +33257,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["limoges","brive-la-gaillarde","poitiers","angouleme"],
-    tags: ["retiring in Limoges 2026","Limousin expat retirement","Limoges retirement budget","cheap retirement France","expat retirement"],
+    tags: ["retiring in Limoges 2027","Limousin expat retirement","Limoges retirement budget","cheap retirement France","expat retirement"],
   },
 
   {
@@ -33300,7 +33300,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["tours","blois","angers","orleans"],
-    tags: ["retiring in Tours 2026","Loire Valley expat retirement","Tours retirement budget","retire near Loire France","expat retirement"],
+    tags: ["retiring in Tours 2027","Loire Valley expat retirement","Tours retirement budget","retire near Loire France","expat retirement"],
   },
 
   {
@@ -33343,7 +33343,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["amiens","arras","saint-quentin","rouen"],
-    tags: ["retiring in Amiens 2026","Hauts-de-France expat retirement","Amiens retirement budget","retire in northern France","expat retirement"],
+    tags: ["retiring in Amiens 2027","Hauts-de-France expat retirement","Amiens retirement budget","retire in northern France","expat retirement"],
   },
 
   {
@@ -33386,7 +33386,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["metz","nancy","thionville"],
-    tags: ["retiring in Metz 2026","Lorraine expat retirement","Metz retirement budget","retire in eastern France","expat retirement"],
+    tags: ["retiring in Metz 2027","Lorraine expat retirement","Metz retirement budget","retire in eastern France","expat retirement"],
   },
 
   {
@@ -33429,7 +33429,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["besancon","dijon","belfort"],
-    tags: ["retiring in Besançon 2026","Franche-Comté expat retirement","Besançon retirement budget","retire in eastern France","expat retirement"],
+    tags: ["retiring in Besançon 2027","Franche-Comté expat retirement","Besançon retirement budget","retire in eastern France","expat retirement"],
   },
 
   {
@@ -33472,7 +33472,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["le-havre","rouen","caen","dieppe"],
-    tags: ["retiring in Le Havre 2026","Normandy expat retirement","Le Havre retirement budget","seaside retirement France","expat retirement"],
+    tags: ["retiring in Le Havre 2027","Normandy expat retirement","Le Havre retirement budget","seaside retirement France","expat retirement"],
   },
 
 
@@ -33516,7 +33516,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["albi","castres","montauban","toulouse"],
-    tags: ["retiring in Albi 2026","Occitanie expat retirement","Albi retirement budget","retire in southwest France","expat retirement"],
+    tags: ["retiring in Albi 2027","Occitanie expat retirement","Albi retirement budget","retire in southwest France","expat retirement"],
   },
 
   {
@@ -33559,7 +33559,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["carcassonne","narbonne","beziers","toulouse"],
-    tags: ["retiring in Carcassonne 2026","Aude expat retirement","Carcassonne retirement budget","cheap retirement south of France","expat retirement"],
+    tags: ["retiring in Carcassonne 2027","Aude expat retirement","Carcassonne retirement budget","cheap retirement south of France","expat retirement"],
   },
 
   {
@@ -33602,7 +33602,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["saint-raphael","frejus","cannes","nice"],
-    tags: ["retiring in Saint-Raphaël 2026","French Riviera expat retirement","Saint-Raphaël retirement budget","retire on the Côte d'Azur","expat retirement"],
+    tags: ["retiring in Saint-Raphaël 2027","French Riviera expat retirement","Saint-Raphaël retirement budget","retire on the Côte d'Azur","expat retirement"],
   },
 
   {
@@ -33645,7 +33645,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["cagnes-sur-mer","antibes","nice","cannes"],
-    tags: ["retiring in Cagnes-sur-Mer 2026","French Riviera expat retirement","Cagnes-sur-Mer retirement budget","retire near Nice","expat retirement"],
+    tags: ["retiring in Cagnes-sur-Mer 2027","French Riviera expat retirement","Cagnes-sur-Mer retirement budget","retire near Nice","expat retirement"],
   },
 
   {
@@ -33688,7 +33688,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["poitiers","limoges","niort","tours"],
-    tags: ["retiring in Poitiers 2026","Nouvelle-Aquitaine expat retirement","Poitiers retirement budget","retire near a university hospital","expat retirement"],
+    tags: ["retiring in Poitiers 2027","Nouvelle-Aquitaine expat retirement","Poitiers retirement budget","retire near a university hospital","expat retirement"],
   },
 
   {
@@ -33731,7 +33731,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["valence","montelimar","grenoble","avignon"],
-    tags: ["retiring in Valence 2026","Drôme expat retirement","Valence retirement budget","retire in the Rhône valley","expat retirement"],
+    tags: ["retiring in Valence 2027","Drôme expat retirement","Valence retirement budget","retire in the Rhône valley","expat retirement"],
   },
 
   {
@@ -33774,7 +33774,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["saint-nazaire","nantes","lorient","vannes"],
-    tags: ["retiring in Saint-Nazaire 2026","Loire-Atlantique expat retirement","Saint-Nazaire retirement budget","Atlantic coast retirement France","expat retirement"],
+    tags: ["retiring in Saint-Nazaire 2027","Loire-Atlantique expat retirement","Saint-Nazaire retirement budget","Atlantic coast retirement France","expat retirement"],
   },
 
   {
@@ -33815,7 +33815,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["caen", "bayeux", "le-havre", "herouville-saint-clair"],
-    tags: ["retiring in Caen 2026", "Calvados expat retirement", "Caen retirement budget", "Normandy retirement France", "expat retirement"],
+    tags: ["retiring in Caen 2027", "Calvados expat retirement", "Caen retirement budget", "Normandy retirement France", "expat retirement"],
   },
 
   {
@@ -33856,7 +33856,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rennes", "vitre", "saint-malo", "dinan"],
-    tags: ["retiring in Rennes 2026", "Ille-et-Vilaine expat retirement", "Rennes retirement budget", "Brittany retirement France", "expat retirement"],
+    tags: ["retiring in Rennes 2027", "Ille-et-Vilaine expat retirement", "Rennes retirement budget", "Brittany retirement France", "expat retirement"],
   },
 
   {
@@ -33897,7 +33897,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["strasbourg", "haguenau", "colmar", "schiltigheim"],
-    tags: ["retiring in Strasbourg 2026", "Bas-Rhin expat retirement", "Strasbourg retirement budget", "Alsace retirement France", "expat retirement"],
+    tags: ["retiring in Strasbourg 2027", "Bas-Rhin expat retirement", "Strasbourg retirement budget", "Alsace retirement France", "expat retirement"],
   },
 
   {
@@ -33938,7 +33938,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rouen", "le-havre", "dieppe", "louviers"],
-    tags: ["retiring in Rouen 2026", "Seine-Maritime expat retirement", "Rouen retirement budget", "Normandy retirement France", "expat retirement"],
+    tags: ["retiring in Rouen 2027", "Seine-Maritime expat retirement", "Rouen retirement budget", "Normandy retirement France", "expat retirement"],
   },
 
   {
@@ -33979,7 +33979,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nancy", "metz", "epinal", "laxou"],
-    tags: ["retiring in Nancy 2026", "Meurthe-et-Moselle expat retirement", "Nancy retirement budget", "Lorraine retirement France", "expat retirement"],
+    tags: ["retiring in Nancy 2027", "Meurthe-et-Moselle expat retirement", "Nancy retirement budget", "Lorraine retirement France", "expat retirement"],
   },
 
   {
@@ -34020,7 +34020,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["cherbourg", "saint-lo", "granville", "caen"],
-    tags: ["retiring in Cherbourg 2026", "Manche expat retirement", "Cherbourg retirement budget", "Cotentin retirement France", "expat retirement"],
+    tags: ["retiring in Cherbourg 2027", "Manche expat retirement", "Cherbourg retirement budget", "Cotentin retirement France", "expat retirement"],
   },
 
   {
@@ -34061,7 +34061,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["orleans", "olivet", "chartres", "blois"],
-    tags: ["retiring in Orléans 2026", "Loiret expat retirement", "Orléans retirement budget", "Centre-Val de Loire retirement France", "expat retirement"],
+    tags: ["retiring in Orléans 2027", "Loiret expat retirement", "Orléans retirement budget", "Centre-Val de Loire retirement France", "expat retirement"],
   },
 
   {
@@ -34102,7 +34102,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["dunkerque", "calais", "lille", "saint-omer"],
-    tags: ["retiring in Dunkirk 2026", "Nord expat retirement", "Dunkirk retirement budget", "Hauts-de-France retirement France", "expat retirement"],
+    tags: ["retiring in Dunkirk 2027", "Nord expat retirement", "Dunkirk retirement budget", "Hauts-de-France retirement France", "expat retirement"],
   },
 
   {
@@ -34143,7 +34143,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nantes", "saint-nazaire", "angers", "reze"],
-    tags: ["retiring in Nantes 2026", "Loire-Atlantique expat retirement", "Nantes retirement budget", "Pays de la Loire retirement France", "expat retirement"],
+    tags: ["retiring in Nantes 2027", "Loire-Atlantique expat retirement", "Nantes retirement budget", "Pays de la Loire retirement France", "expat retirement"],
   },
 
   {
@@ -34184,7 +34184,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "vienne", "villefranche-sur-saone", "caluire-et-cuire"],
-    tags: ["retiring in Lyon 2026", "Rhône expat retirement", "Lyon retirement budget", "Auvergne-Rhône-Alpes retirement France", "expat retirement"],
+    tags: ["retiring in Lyon 2027", "Rhône expat retirement", "Lyon retirement budget", "Auvergne-Rhône-Alpes retirement France", "expat retirement"],
   },
 
   {
@@ -34225,7 +34225,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["toulouse", "albi", "montauban", "colomiers"],
-    tags: ["retiring in Toulouse 2026", "Haute-Garonne expat retirement", "Toulouse retirement budget", "Occitanie retirement France", "expat retirement"],
+    tags: ["retiring in Toulouse 2027", "Haute-Garonne expat retirement", "Toulouse retirement budget", "Occitanie retirement France", "expat retirement"],
   },
 
   {
@@ -34266,7 +34266,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lille", "arras", "lens", "roubaix"],
-    tags: ["retiring in Lille 2026", "Nord expat retirement", "Lille retirement budget", "Hauts-de-France retirement France", "expat retirement"],
+    tags: ["retiring in Lille 2027", "Nord expat retirement", "Lille retirement budget", "Hauts-de-France retirement France", "expat retirement"],
   },
 
   {
@@ -35122,7 +35122,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["paris", "boulogne-billancourt", "nanterre", "courbevoie", "versailles"],
-    tags: ["working in paris 2026", "working in france", "job market france", "ile-de-france", "paris"],
+    tags: ["working in paris 2027", "working in france", "job market france", "ile-de-france", "paris"],
   },
   {
     slug: "working-in-lyon-2026",
@@ -35170,7 +35170,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lyon", "villeurbanne", "saint-priest", "bron", "saint-etienne"],
-    tags: ["working in lyon 2026", "working in france", "job market france", "auvergne-rhone-alpes", "lyon"],
+    tags: ["working in lyon 2027", "working in france", "job market france", "auvergne-rhone-alpes", "lyon"],
   },
   {
     slug: "working-in-marseille-2026",
@@ -35218,7 +35218,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["marseille", "aix-en-provence", "aubagne", "martigues", "toulon"],
-    tags: ["working in marseille 2026", "working in france", "job market france", "provence-alpes-cote-d-azur", "marseille"],
+    tags: ["working in marseille 2027", "working in france", "job market france", "provence-alpes-cote-d-azur", "marseille"],
   },
   {
     slug: "working-in-toulouse-2026",
@@ -35266,7 +35266,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["toulouse", "blagnac", "colomiers", "montauban", "albi"],
-    tags: ["working in toulouse 2026", "working in france", "job market france", "occitanie", "toulouse"],
+    tags: ["working in toulouse 2027", "working in france", "job market france", "occitanie", "toulouse"],
   },
   {
     slug: "working-in-bordeaux-2026",
@@ -35314,7 +35314,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["bordeaux", "merignac", "pessac", "talence", "libourne"],
-    tags: ["working in bordeaux 2026", "working in france", "job market france", "nouvelle-aquitaine", "bordeaux"],
+    tags: ["working in bordeaux 2027", "working in france", "job market france", "nouvelle-aquitaine", "bordeaux"],
   },
   {
     slug: "working-in-lille-2026",
@@ -35362,7 +35362,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["lille", "roubaix", "tourcoing", "arras", "douai"],
-    tags: ["working in lille 2026", "working in france", "job market france", "hauts-de-france", "lille"],
+    tags: ["working in lille 2027", "working in france", "job market france", "hauts-de-france", "lille"],
   },
   {
     slug: "working-in-strasbourg-2026",
@@ -35410,7 +35410,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["strasbourg", "colmar", "mulhouse", "haguenau", "schiltigheim"],
-    tags: ["working in strasbourg 2026", "working in france", "job market france", "grand-est", "strasbourg"],
+    tags: ["working in strasbourg 2027", "working in france", "job market france", "grand-est", "strasbourg"],
   },
   {
     slug: "working-in-montpellier-2026",
@@ -35458,7 +35458,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["montpellier", "sete", "agde", "nimes", "beziers"],
-    tags: ["working in montpellier 2026", "working in france", "job market france", "occitanie", "montpellier"],
+    tags: ["working in montpellier 2027", "working in france", "job market france", "occitanie", "montpellier"],
   },
   {
     slug: "working-in-nice-2026",
@@ -35506,7 +35506,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nice", "antibes", "cannes", "cagnes-sur-mer", "menton"],
-    tags: ["working in nice 2026", "working in france", "job market france", "provence-alpes-cote-d-azur", "nice"],
+    tags: ["working in nice 2027", "working in france", "job market france", "provence-alpes-cote-d-azur", "nice"],
   },
   {
     slug: "working-in-rennes-2026",
@@ -35554,7 +35554,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rennes", "vitre", "saint-malo"],
-    tags: ["working in rennes 2026", "working in france", "job market france", "bretagne", "rennes"],
+    tags: ["working in rennes 2027", "working in france", "job market france", "bretagne", "rennes"],
   },
   {
     slug: "working-in-grenoble-2026",
@@ -35602,7 +35602,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["grenoble", "fontaine", "chambery", "annecy", "valence"],
-    tags: ["working in grenoble 2026", "working in france", "job market france", "auvergne-rhone-alpes", "grenoble"],
+    tags: ["working in grenoble 2027", "working in france", "job market france", "auvergne-rhone-alpes", "grenoble"],
   },
   {
     slug: "working-in-rouen-2026",
@@ -35650,7 +35650,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["rouen", "sotteville-les-rouen", "mont-saint-aignan", "le-havre", "evreux"],
-    tags: ["working in rouen 2026", "working in france", "job market france", "normandy", "rouen"],
+    tags: ["working in rouen 2027", "working in france", "job market france", "normandy", "rouen"],
   },
   {
     slug: "working-in-reims-2026",
@@ -35698,7 +35698,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["reims", "epernay", "chalons-en-champagne", "troyes", "charleville-mezieres"],
-    tags: ["working in reims 2026", "working in france", "job market france", "grand-est", "reims"],
+    tags: ["working in reims 2027", "working in france", "job market france", "grand-est", "reims"],
   },
   {
     slug: "working-in-saint-etienne-2026",
@@ -35746,7 +35746,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["saint-etienne", "firminy", "roanne", "saint-chamond", "montbrison"],
-    tags: ["working in saint-etienne 2026", "working in france", "job market france", "auvergne-rhone-alpes", "saint-etienne"],
+    tags: ["working in saint-etienne 2027", "working in france", "job market france", "auvergne-rhone-alpes", "saint-etienne"],
   },
   {
     slug: "working-in-toulon-2026",
@@ -35794,7 +35794,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["toulon", "hyeres", "la-seyne-sur-mer", "frejus", "draguignan"],
-    tags: ["working in toulon 2026", "working in france", "job market france", "provence-alpes-cote-d-azur", "toulon"],
+    tags: ["working in toulon 2027", "working in france", "job market france", "provence-alpes-cote-d-azur", "toulon"],
   },
   {
     slug: "working-in-angers-2026",
@@ -35842,7 +35842,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["angers", "cholet", "saumur", "nantes", "tours"],
-    tags: ["working in angers 2026", "working in france", "job market france", "pays-de-la-loire", "angers"],
+    tags: ["working in angers 2027", "working in france", "job market france", "pays-de-la-loire", "angers"],
   },
   {
     slug: "working-in-dijon-2026",
@@ -35890,7 +35890,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["dijon", "chenove", "beaune", "chalon-sur-saone", "macon"],
-    tags: ["working in dijon 2026", "working in france", "job market france", "bourgogne-franche-comte", "dijon"],
+    tags: ["working in dijon 2027", "working in france", "job market france", "bourgogne-franche-comte", "dijon"],
   },
   {
     slug: "working-in-nancy-2026",
@@ -35938,7 +35938,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nancy", "laxou", "vandoeuvre-les-nancy", "metz", "thionville"],
-    tags: ["working in nancy 2026", "working in france", "job market france", "grand-est", "nancy"],
+    tags: ["working in nancy 2027", "working in france", "job market france", "grand-est", "nancy"],
   },
   {
     slug: "working-in-clermont-ferrand-2026",
@@ -35986,7 +35986,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["clermont-ferrand", "riom", "vichy", "issoire", "aurillac"],
-    tags: ["working in clermont-ferrand 2026", "working in france", "job market france", "auvergne-rhone-alpes", "clermont-ferrand"],
+    tags: ["working in clermont-ferrand 2027", "working in france", "job market france", "auvergne-rhone-alpes", "clermont-ferrand"],
   },
   {
     slug: "working-in-metz-2026",
@@ -36034,14 +36034,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["metz", "montigny-les-metz", "thionville", "saint-avold", "verdun"],
-    tags: ["working in metz 2026", "working in france", "job market france", "grand-est", "metz"],
+    tags: ["working in metz 2027", "working in france", "job market france", "grand-est", "metz"],
   },
   {
     slug: "working-in-caen-2026",
     title: "Working in Caen: hospitals, dairy, and a particle accelerator",
     metaTitle: "Working in Caen 2027 — Health, Food, Research",
     metaDesc:
-      "Working in Caen in 2026: job market 5.1/10, T2 rent €700, €2,500 per m². The teaching hospital, Normandy dairy, GANIL, and no direct TGV to Paris.",
+      "Working in Caen in 2027: job market 5.1/10, T2 rent €700, €2,500 per m². The teaching hospital, Normandy dairy, GANIL, and no direct TGV to Paris.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36084,14 +36084,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["caen", "herouville-saint-clair", "bayeux", "evreux", "alencon"],
-    tags: ["working in caen 2026", "working in france", "job market france", "normandy", "caen"],
+    tags: ["working in caen 2027", "working in france", "job market france", "normandy", "caen"],
   },
   {
     slug: "working-in-brest-2026",
     title: "Working in Brest: the navy, the ocean, and a security clearance",
     metaTitle: "Working in Brest 2027 — Navy, Ocean Science, Pay",
     metaDesc:
-      "Working in Brest in 2026: job market 5.4/10, T2 rent €650, €2,500 per m². Naval Group, the navy, Ifremer, and the clearance that gates half the jobs.",
+      "Working in Brest in 2027: job market 5.4/10, T2 rent €650, €2,500 per m². Naval Group, the navy, Ifremer, and the clearance that gates half the jobs.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36134,14 +36134,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["brest", "quimper", "morlaix", "concarneau", "lorient"],
-    tags: ["working in brest 2026", "working in france", "job market france", "brittany", "brest"],
+    tags: ["working in brest 2027", "working in france", "job market france", "brittany", "brest"],
   },
   {
     slug: "working-in-tours-2026",
     title: "Working in Tours: hospitals, banking, and 55 minutes from Paris",
     metaTitle: "Working in Tours 2027 — Health, Banking, TGV Paris",
     metaDesc:
-      "Working in Tours in 2026: job market 5.3/10, T2 rent €700, €2,700 per m². The teaching hospital, Michelin, Sanofi, and a two-tier commuter market.",
+      "Working in Tours in 2027: job market 5.3/10, T2 rent €700, €2,700 per m². The teaching hospital, Michelin, Sanofi, and a two-tier commuter market.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36184,14 +36184,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["tours", "joue-les-tours", "amboise", "blois", "orleans"],
-    tags: ["working in tours 2026", "working in france", "job market france", "centre-val de loire", "tours"],
+    tags: ["working in tours 2027", "working in france", "job market france", "centre-val de loire", "tours"],
   },
   {
     slug: "working-in-orleans-2026",
     title: "Working in Orléans: pharma research, geoscience, and an hour from Paris",
     metaTitle: "Working in Orléans 2027 — Pharma, R&D, Cosmetics",
     metaDesc:
-      "Working in Orléans in 2026: job market 4.9/10, T2 rent €700, €2,400 per m². Servier research, the BRGM, Dior cosmetics, and a one-hour Paris line.",
+      "Working in Orléans in 2027: job market 4.9/10, T2 rent €700, €2,400 per m². Servier research, the BRGM, Dior cosmetics, and a one-hour Paris line.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36234,14 +36234,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["orleans", "olivet", "blois", "fleury-les-aubrais", "chartres"],
-    tags: ["working in orleans 2026", "working in france", "job market france", "centre-val de loire", "orleans"],
+    tags: ["working in orleans 2027", "working in france", "job market france", "centre-val de loire", "orleans"],
   },
   {
     slug: "working-in-le-mans-2026",
     title: "Working in Le Mans: insurance, car parts, and one week a year that changes everything",
     metaTitle: "Working in Le Mans 2027 — Insurance, Industry, TGV",
     metaDesc:
-      "Working in Le Mans in 2026: job market 4.8/10, T2 rent €650, €1,900 per m². Covéa and mutual insurance, car components, and 55 minutes to Paris.",
+      "Working in Le Mans in 2027: job market 4.8/10, T2 rent €650, €1,900 per m². Covéa and mutual insurance, car components, and 55 minutes to Paris.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36284,14 +36284,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["le-mans", "laval", "angers", "sable-sur-sarthe", "tours"],
-    tags: ["working in le mans 2026", "working in france", "job market france", "pays de la loire", "le mans"],
+    tags: ["working in le mans 2027", "working in france", "job market france", "pays de la loire", "le mans"],
   },
   {
     slug: "working-in-amiens-2026",
     title: "Working in Amiens: food processing, factories, and a squeeze between two cities",
     metaTitle: "Working in Amiens 2027 — Industry, Food, Salaries",
     metaDesc:
-      "Working in Amiens in 2026: job market 4.4/10, T2 rent €680, €2,200 per m². Sugar and food processing, the teaching hospital, and cheap rent with hard maths.",
+      "Working in Amiens in 2027: job market 4.4/10, T2 rent €680, €2,200 per m². Sugar and food processing, the teaching hospital, and cheap rent with hard maths.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36334,14 +36334,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["amiens", "abbeville", "saint-quentin", "beauvais", "compiegne"],
-    tags: ["working in amiens 2026", "working in france", "job market france", "hauts-de-france", "amiens"],
+    tags: ["working in amiens 2027", "working in france", "job market france", "hauts-de-france", "amiens"],
   },
   {
     slug: "working-in-le-havre-2026",
     title: "Working in Le Havre: the port, the refinery, and an industry changing shape",
     metaTitle: "Working in Le Havre 2027 — Port, Industry, Energy",
     metaDesc:
-      "Working in Le Havre in 2026: job market 4.6/10, T2 rent €650, €2,000 per m². France's leading container port, refining in transition, and shift work.",
+      "Working in Le Havre in 2027: job market 4.6/10, T2 rent €650, €2,000 per m². France's leading container port, refining in transition, and shift work.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36384,14 +36384,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["le-havre", "dieppe", "rouen", "sotteville-les-rouen", "mont-saint-aignan"],
-    tags: ["working in le havre 2026", "working in france", "job market france", "normandy", "le havre"],
+    tags: ["working in le havre 2027", "working in france", "job market france", "normandy", "le havre"],
   },
   {
     slug: "working-in-nimes-2026",
     title: "Working in Nîmes: sunshine, Roman stone, and the hardest job market in this series",
     metaTitle: "Working in Nîmes 2027 — Jobs, Salaries, Reality",
     metaDesc:
-      "Working in Nîmes in 2026: job market 4.3/10, T2 rent €720, €2,800 per m². Food processing, public administration, high unemployment, and 40°C summers.",
+      "Working in Nîmes in 2027: job market 4.3/10, T2 rent €720, €2,800 per m². Food processing, public administration, high unemployment, and 40°C summers.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36434,14 +36434,14 @@ export const EN_GUIDES: EnGuide[] = [
       },
     ],
     relatedCities: ["nimes", "ales", "arles", "avignon", "montpellier"],
-    tags: ["working in nimes 2026", "working in france", "job market france", "occitanie", "nimes"],
+    tags: ["working in nimes 2027", "working in france", "job market france", "occitanie", "nimes"],
   },
   {
     slug: "working-in-aix-en-provence-2026",
     title: "Working in Aix-en-Provence: law, consulting, fusion research, and the rent",
     metaTitle: "Working in Aix-en-Provence 2027 — Law, Consulting",
     metaDesc:
-      "Working in Aix-en-Provence in 2026: job market 6.5/10, T2 rent €1,050, €5,000 per m². Audit and law firms, Airbus Helicopters, ITER, and the housing squeeze.",
+      "Working in Aix-en-Provence in 2027: job market 6.5/10, T2 rent €1,050, €5,000 per m². Audit and law firms, Airbus Helicopters, ITER, and the housing squeeze.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36485,7 +36485,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["aix-en-provence", "marseille", "salon-de-provence", "pertuis", "vitrolles"],
     tags: [
-      "working in aix-en-provence 2026",
+      "working in aix-en-provence 2027",
       "working in france",
       "job market france",
       "provence-alpes-cote-d-azur",
@@ -36497,7 +36497,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Working in Nantes: aerospace, shipyards, tech, and a city that keeps arriving",
     metaTitle: "Working in Nantes 2027 — Sectors, Pay, Job Search",
     metaDesc:
-      "Working in Nantes in 2026: job market 6.4/10, aerospace and shipbuilding, French Tech, €850 two-bed, remote work 9/10.",
+      "Working in Nantes in 2027: job market 6.4/10, aerospace and shipbuilding, French Tech, €850 two-bed, remote work 9/10.",
     category: "moving",
     emoji: "💼",
     readMinutes: 8,
@@ -36541,7 +36541,7 @@ export const EN_GUIDES: EnGuide[] = [
     ],
     relatedCities: ["nantes", "saint-nazaire", "saint-herblain", "reze", "angers"],
     tags: [
-      "working in nantes 2026",
+      "working in nantes 2027",
       "working in france",
       "job market france",
       "pays-de-la-loire",
@@ -36889,7 +36889,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Lyon (2027): districts, schools, the real budget",
     metaTitle: "Family Life in Lyon 2027: Districts, Schools, Budget",
     metaDesc:
-      "Raising children in Lyon in 2026: which districts work, how school enrolment really happens, a €1,380 T3, and the childcare gap nobody warns you about.",
+      "Raising children in Lyon in 2027: which districts work, how school enrolment really happens, a €1,380 T3, and the childcare gap nobody warns you about.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -36935,7 +36935,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Nantes (2027): the house-with-a-garden metro",
     metaTitle: "Family Life in Nantes 2027: Schools, Houses, Budget",
     metaDesc:
-      "Raising children in Nantes in 2026: a €1,150 T3, houses at €4,128/m², schools in the national top 40, and the ring communes families actually buy in.",
+      "Raising children in Nantes in 2027: a €1,150 T3, houses at €4,128/m², schools in the national top 40, and the ring communes families actually buy in.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -36981,7 +36981,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Bordeaux (2027): the district decides everything",
     metaTitle: "Family Life in Bordeaux 2027: Schools, Districts, Cost",
     metaDesc:
-      "Raising children in Bordeaux in 2026: a €1,200 T3, flats at €4,171/m², and the lowest child share of this series. Where families actually end up.",
+      "Raising children in Bordeaux in 2027: a €1,200 T3, flats at €4,171/m², and the lowest child share of this series. Where families actually end up.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37027,7 +37027,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Toulouse (2027): top-scoring schools, ring-commune prices",
     metaTitle: "Family Life in Toulouse 2027: Schools, Suburbs, Budget",
     metaDesc:
-      "Raising children in Toulouse in 2026: schools tied for first of 593, a €1,150 T3, flats at €3,222/m², and why the family market is in the ring communes.",
+      "Raising children in Toulouse in 2027: schools tied for first of 593, a €1,150 T3, flats at €3,222/m², and why the family market is in the ring communes.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37073,7 +37073,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Rennes (2027): top-scoring schools, and a close ring",
     metaTitle: "Family Life in Rennes 2027: Schools, Districts, Budget",
     metaDesc:
-      "Raising children in Rennes in 2026: schools tied for first of 593, a €1,100 T3, houses at €4,529/m², and the sea 55 minutes away by train.",
+      "Raising children in Rennes in 2027: schools tied for first of 593, a €1,100 T3, houses at €4,529/m², and the sea 55 minutes away by train.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37119,7 +37119,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Strasbourg (2027): free bilingual schooling",
     metaTitle: "Family Life in Strasbourg 2027: Bilingual Schools, Cost",
     metaDesc:
-      "Raising children in Strasbourg in 2026: free German-French bilingual state schooling, a €1,080 T3, cargo bikes, and Germany a tram ride away.",
+      "Raising children in Strasbourg in 2027: free German-French bilingual state schooling, a €1,080 T3, cargo bikes, and Germany a tram ride away.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37165,7 +37165,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Lille (2027): where the family house still exists",
     metaTitle: "Family Life in Lille 2027: Houses, Schools, Real Budget",
     metaDesc:
-      "Raising children in Lille in 2026: houses at €2,815/m², cheaper per m² than flats, a €1,080 T3, and three capitals within 90 minutes.",
+      "Raising children in Lille in 2027: houses at €2,815/m², cheaper per m² than flats, a €1,080 T3, and three capitals within 90 minutes.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37211,7 +37211,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Montpellier (2027): the sea, and the school map",
     metaTitle: "Family Life in Montpellier 2027: Schools, Districts, Cost",
     metaDesc:
-      "Raising children in Montpellier in 2026: a €1,150 T3, flats at €3,354/m², the Mediterranean after school, and the widest school gaps in this series.",
+      "Raising children in Montpellier in 2027: a €1,150 T3, flats at €3,354/m², the Mediterranean after school, and the widest school gaps in this series.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37257,7 +37257,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Marseille (2027): the school question comes first",
     metaTitle: "Family Life in Marseille 2027: Schools, Districts, Cost",
     metaDesc:
-      "Raising children in Marseille in 2026: the most children of any city in this series, the weakest schools ranking, and the method families use to make it work.",
+      "Raising children in Marseille in 2027: the most children of any city in this series, the weakest schools ranking, and the method families use to make it work.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37303,7 +37303,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Nice (2027): the mildest winter, at Riviera prices",
     metaTitle: "Family Life in Nice 2027: Schools, Districts, Real Cost",
     metaDesc:
-      "Raising children in Nice in 2026: the most expensive housing in this series at €1,500 a T3 and €4,802/m², international schools, and winters spent outdoors.",
+      "Raising children in Nice in 2027: the most expensive housing in this series at €1,500 a T3 and €4,802/m², international schools, and winters spent outdoors.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37349,7 +37349,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Angers (2027): where the house costs what the flat costs",
     metaTitle: "Family Life in Angers 2027: Schools, Districts, Budget",
     metaDesc:
-      "Raising children in Angers in 2026: schools in the national top 40, a €1,000 T3, and houses at €3,235/m² against flats at €3,143. The full picture.",
+      "Raising children in Angers in 2027: schools in the national top 40, a €1,000 T3, and houses at €3,235/m² against flats at €3,143. The full picture.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37395,7 +37395,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Caen (2027): the sea at 15 km, and the fewest children",
     metaTitle: "Family Life in Caen 2027: Schools, the Sea, Real Costs",
     metaDesc:
-      "Raising children in Caen in 2026: a €930 T3, houses at €3,545/m², the Channel 15 km away, and the lowest child share of any city in this series.",
+      "Raising children in Caen in 2027: a €930 T3, houses at €3,545/m², the Channel 15 km away, and the lowest child share of any city in this series.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37441,7 +37441,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Dijon (2027): the highest incomes of the batch",
     metaTitle: "Family Life in Dijon 2027: Schools, Districts, Budget",
     metaDesc:
-      "Raising children in Dijon in 2026: a €950 T3, flats at €2,625/m², the lowest poverty rate in this series, and the ring communes families buy in.",
+      "Raising children in Dijon in 2027: a €950 T3, flats at €2,625/m², the lowest poverty rate in this series, and the ring communes families buy in.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37487,7 +37487,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Tours (2027): top-35 schools on the Loire",
     metaTitle: "Family Life in Tours 2027: Schools, the Loire, Budget",
     metaDesc:
-      "Raising children in Tours in 2026: schools in the national top 40, a €940 T3, flats at €2,827/m², and the classes for children who arrive without French.",
+      "Raising children in Tours in 2027: schools in the national top 40, a €940 T3, flats at €2,827/m², and the classes for children who arrive without French.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37533,7 +37533,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Metz (2027): local law, Luxembourg, and no price data",
     metaTitle: "Family Life in Metz 2027: Schools, Local Law, Budget",
     metaDesc:
-      "Raising children in Metz in 2026: a €910 T3, the Alsace-Moselle local law that changes school and health cover, and what Luxembourg does to a family budget.",
+      "Raising children in Metz in 2027: a €910 T3, the Alsace-Moselle local law that changes school and health cover, and what Luxembourg does to a family budget.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37579,7 +37579,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Clermont-Ferrand (2027): volcanoes and the cheapest flats",
     metaTitle: "Family Life in Clermont-Ferrand 2027: Schools, Costs",
     metaDesc:
-      "Raising children in Clermont-Ferrand in 2026: flats at €2,105/m², a €900 T3, volcanoes on the doorstep, and the highest poverty rate in this batch.",
+      "Raising children in Clermont-Ferrand in 2027: flats at €2,105/m², a €900 T3, volcanoes on the doorstep, and the highest poverty rate in this batch.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37625,7 +37625,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Orléans (2027): the one city here with children in it",
     metaTitle: "Family Life in Orléans 2027: Schools, Houses, Budget",
     metaDesc:
-      "Raising children in Orléans in 2026: the only city in this batch above the national child share, houses at €2,572/m², a €930 T3, and the Paris commute.",
+      "Raising children in Orléans in 2027: the only city in this batch above the national child share, houses at €2,572/m², a €930 T3, and the Paris commute.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37671,7 +37671,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Pau (2027): the Pyrenees at the end of the street",
     metaTitle: "Family Life in Pau 2027: Schools, Mountains, Budget",
     metaDesc:
-      "Raising children in Pau in 2026: a €900 T3, flats at €2,135/m², ski resorts an hour away, and the oldest population of any city in this series.",
+      "Raising children in Pau in 2027: a €900 T3, flats at €2,135/m², ski resorts an hour away, and the oldest population of any city in this series.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37717,7 +37717,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Besançon (2027): forest at the end of every street",
     metaTitle: "Family Life in Besançon 2027: Schools, Nature, Costs",
     metaDesc:
-      "Raising children in Besançon in 2026: a €900 T3, flats at €2,178/m², a UNESCO citadel with a zoo in it, and what working in Switzerland really involves.",
+      "Raising children in Besançon in 2027: a €900 T3, flats at €2,178/m², a UNESCO citadel with a zoo in it, and what working in Switzerland really involves.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 9,
@@ -37763,7 +37763,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Grenoble (2027): the numbers, the schools, the catch",
     metaTitle: "Family Life in Grenoble 2027: T3 Rent, Schools, Safety",
     metaDesc:
-      "Raising children in Grenoble in 2026: a €1,020 T3, a top-band schools score, mountains at the end of the street, and a safety score that deserves a second look.",
+      "Raising children in Grenoble in 2027: a €1,020 T3, a top-band schools score, mountains at the end of the street, and a safety score that deserves a second look.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -37805,7 +37805,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Reims (2027): a house at flat prices, and what it costs elsewhere",
     metaTitle: "Family Life in Reims 2027: Budget, Schools, House or Flat",
     metaDesc:
-      "Raising children in Reims in 2026: a €900 T3, houses priced the same per m² as flats, 16.2% of residents under 15, and how Reims compares with Châlons.",
+      "Raising children in Reims in 2027: a €900 T3, houses priced the same per m² as flats, 16.2% of residents under 15, and how Reims compares with Châlons.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -37847,7 +37847,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Rouen (2027): a growing city, a €950 T3",
     metaTitle: "Family Life in Rouen 2027: Budget, Schools, Daily Life",
     metaDesc:
-      "Raising children in Rouen in 2026: a €950 T3, 5.6% more residents since 2016, schooling score 6.6, and how Rouen compares with Le Havre.",
+      "Raising children in Rouen in 2027: a €950 T3, 5.6% more residents since 2016, schooling score 6.6, and how Rouen compares with Le Havre.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -37889,7 +37889,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Brest (2027): sea, schools and an €850 T3",
     metaTitle: "Family Life in Brest 2027: T3 at €850, Schools, Sea",
     metaDesc:
-      "Raising children in Brest in 2026: a €850 T3, schooling score 7.4, a decent 5.7 on safety, and the sea within reach. Figures, Quimper and Lorient compared.",
+      "Raising children in Brest in 2027: a €850 T3, schooling score 7.4, a decent 5.7 on safety, and the sea within reach. Figures, Quimper and Lorient compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -37931,7 +37931,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Saint-Étienne (2027): cheap, big, and honest about the catch",
     metaTitle: "Family Life in Saint-Étienne 2027: T3 at €770, Prices",
     metaDesc:
-      "Raising children in Saint-Étienne in 2026: a €770 T3, flats at €1,197/m², 17.1% of residents under 15. The figures, and the reservations, plainly.",
+      "Raising children in Saint-Étienne in 2027: a €770 T3, flats at €1,197/m², 17.1% of residents under 15. The figures, and the reservations, plainly.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -37973,7 +37973,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Limoges (2027): calm, cheap, and short of children",
     metaTitle: "Family Life in Limoges 2027: T3 at €800, Safety, Costs",
     metaDesc:
-      "Raising children in Limoges in 2026: a €800 T3, safety scored 6.1, cost of living 7.1 but few children (13.9%). Figures, Poitiers and Brive compared.",
+      "Raising children in Limoges in 2027: a €800 T3, safety scored 6.1, cost of living 7.1 but few children (13.9%). Figures, Poitiers and Brive compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38015,7 +38015,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Amiens (2027): where a house is cheaper than a flat",
     metaTitle: "Family Life in Amiens 2027: Budget, Schools, Houses",
     metaDesc:
-      "Raising children in Amiens in 2026: a €900 T3, houses cheaper than flats (€2,273 vs €2,491 per m²), 16.2% of residents under 15. Figures and verdict.",
+      "Raising children in Amiens in 2027: a €900 T3, houses cheaper than flats (€2,273 vs €2,491 per m²), 16.2% of residents under 15. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38057,7 +38057,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Perpignan (2027): low rents, a pricey house market",
     metaTitle: "Family Life in Perpignan 2027: €870 T3, Schools, Budget",
     metaDesc:
-      "Raising children in Perpignan in 2026: a €870 T3, houses at €2,181 per m² against €1,500 for flats, 17.5% under 15. Figures and verdict.",
+      "Raising children in Perpignan in 2027: a €870 T3, houses at €2,181 per m² against €1,500 for flats, 17.5% under 15. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38099,7 +38099,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Annecy (2027): an exceptional setting, a budget to plan",
     metaTitle: "Family Life in Annecy 2027: €1,450 T3, Schools, Costs",
     metaDesc:
-      "Raising children in Annecy in 2026: a €1,450 T3, flats at €5,092 per m², schools scored 8.7 and daily life 9.0, but cost of living 3.1. Figures and verdict.",
+      "Raising children in Annecy in 2027: a €1,450 T3, flats at €5,092 per m², schools scored 8.7 and daily life 9.0, but cost of living 3.1. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38141,7 +38141,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in La Rochelle (2027): sea, bikes and a high price per m²",
     metaTitle: "Family Life in La Rochelle 2027: €1,100 T3, Bikes, Costs",
     metaDesc:
-      "Raising children in La Rochelle in 2026: a €1,100 T3, flats at €4,844 per m² (dearer than houses), 12.9% under 15, population up 5.6% since 2016.",
+      "Raising children in La Rochelle in 2027: a €1,100 T3, flats at €4,844 per m² (dearer than houses), 12.9% under 15, population up 5.6% since 2016.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38183,7 +38183,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Poitiers (2027): a controlled budget, upper-middle schools",
     metaTitle: "Family Life in Poitiers 2027: €880 T3, Schools, Budget",
     metaDesc:
-      "Raising children in Poitiers in 2026: a €880 T3, flats at €2,200 per m², schools scored 7.4 but safety 5.7, 13.9% under 15. Figures and verdict.",
+      "Raising children in Poitiers in 2027: a €880 T3, flats at €2,200 per m², schools scored 7.4 but safety 5.7, 13.9% under 15. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38225,7 +38225,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Nancy (2027): solid schools, city-centre parks, fair prices",
     metaTitle: "Family Life in Nancy 2027: €950 T3, Schools, Parks",
     metaDesc:
-      "Raising children in Nancy in 2026: a €950 T3, flats at €2,282 per m² (houses €2,610), 12.2% under 15, schools scored 7.4. Figures and verdict.",
+      "Raising children in Nancy in 2027: a €950 T3, flats at €2,282 per m² (houses €2,610), 12.2% under 15, schools scored 7.4. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38267,7 +38267,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Vannes (2027): the gulf, high safety and prices to match",
     metaTitle: "Family Life in Vannes 2027: €1,150 T3, Safety 6.9, Costs",
     metaDesc:
-      "Raising children in Vannes in 2026: a €1,150 T3, flats at €3,864 per m² (houses €4,112), safety 6.9, schools 7.4, 12.7% under 15. Figures, verdict.",
+      "Raising children in Vannes in 2027: a €1,150 T3, flats at €3,864 per m² (houses €4,112), safety 6.9, schools 7.4, 12.7% under 15. Figures, verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38309,7 +38309,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Le Havre (2027): low rents, the sea close, points to watch",
     metaTitle: "Family Life in Le Havre 2027: €870 T3, 17.7% Under 15",
     metaDesc:
-      "Raising children in Le Havre in 2026: a €870 T3, flats at €2,237 per m², 17.7% under 15, but population down 2.3% since 2016 and safety 4.5.",
+      "Raising children in Le Havre in 2027: a €870 T3, flats at €2,237 per m², 17.7% under 15, but population down 2.3% since 2016 and safety 4.5.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38351,7 +38351,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Quimper (2027): a Breton préfecture at child scale",
     metaTitle: "Family Life in Quimper 2027: €940 T3, Houses €2,259/m²",
     metaDesc:
-      "Raising children in Quimper in 2026: a €940 T3, flats at €2,122 per m², houses at €2,259, 14.3% under 15, schools 6.6 and safety 6.1.",
+      "Raising children in Quimper in 2027: a €940 T3, flats at €2,122 per m², houses at €2,259, 14.3% under 15, schools 6.6 and safety 6.1.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38393,7 +38393,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Valence (2027): gentle rents, middling safety, Rhône valley",
     metaTitle: "Family Life in Valence 2027: €900 T3, 16.3% Under 15",
     metaDesc:
-      "Raising children in Valence in 2026: a €900 T3, flats at €1,989 per m², houses at €2,510, 16.3% under 15, safety 5.2, cost of living 6.7.",
+      "Raising children in Valence in 2027: a €900 T3, flats at €1,989 per m², houses at €2,510, 16.3% under 15, safety 5.2, cost of living 6.7.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38435,7 +38435,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Bayonne (2027): the Basque coast without Anglet's prices",
     metaTitle: "Family Life in Bayonne 2027: €1,200 T3, Flats €4,039/m²",
     metaDesc:
-      "Raising children in Bayonne in 2026: a €1,200 T3, flats at €4,039 per m², schools 7.0, daily life 7.0, but cost of living 3.8 and 13.0% under 15.",
+      "Raising children in Bayonne in 2027: a €1,200 T3, flats at €4,039 per m², schools 7.0, daily life 7.0, but cost of living 3.8 and 13.0% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38477,7 +38477,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Chambéry (2027): the Alps at hand, the bill included",
     metaTitle: "Family Life in Chambéry 2027: €1,100 T3, Nature 8.1",
     metaDesc:
-      "Raising children in Chambéry in 2026: a €1,100 T3, flats at €2,895 per m², houses at €3,817, nature 8.1, schools 7.4, 17.0% under 15.",
+      "Raising children in Chambéry in 2027: a €1,100 T3, flats at €2,895 per m², houses at €3,817, nature 8.1, schools 7.4, 17.0% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38519,7 +38519,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Avignon (2027): a fair rent, scores to read closely",
     metaTitle: "Family Life in Avignon 2027: €1,000 T3, 19.3% Under 15",
     metaDesc:
-      "Raising children in Avignon in 2026: a €1,000 T3, flats at €2,321 per m², 19.3% under 15, but schools 5.3, safety 4.3 and 33% poverty.",
+      "Raising children in Avignon in 2027: a €1,000 T3, flats at €2,321 per m², 19.3% under 15, but schools 5.3, safety 4.3 and 33% poverty.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38561,7 +38561,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Nîmes (2027): Roman, young and demanding on the choice of neighbourhood",
     metaTitle: "Family Life in Nîmes 2027: €960 T3, Houses €2,852/m²",
     metaDesc:
-      "Raising children in Nîmes in 2026: a €960 T3, flats at €2,106 per m², houses at €2,852, 16.9% under 15, schools 5.3, safety 3.9.",
+      "Raising children in Nîmes in 2027: a €960 T3, flats at €2,106 per m², houses at €2,852, 16.9% under 15, schools 5.3, safety 3.9.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38603,7 +38603,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Toulon (2027): the roadstead, Mont Faron and a balance to check",
     metaTitle: "Family Life in Toulon 2027: €1,050 T3, Nature 7.0",
     metaDesc:
-      "Raising children in Toulon in 2026: a €1,050 T3, flats at €2,667 per m², houses at €4,518, nature 7.0 but schools 4.5 and safety 4.1.",
+      "Raising children in Toulon in 2027: a €1,050 T3, flats at €2,667 per m², houses at €4,518, nature 7.0 but schools 4.5 and safety 4.1.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38645,7 +38645,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Aix-en-Provence (2027): the best schools in the lot, at a premium",
     metaTitle: "Family Life in Aix-en-Provence 2027: €1,400 T3, Schools 8.3",
     metaDesc:
-      "Raising children in Aix-en-Provence in 2026: a €1,400 T3, flats at €4,819 per m², schools 8.3 (rank 30), 15% poverty. The price of the top score.",
+      "Raising children in Aix-en-Provence in 2027: a €1,400 T3, flats at €4,819 per m², schools 8.3 (rank 30), 15% poverty. The price of the top score.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38687,7 +38687,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Montauban (2027): a €860 T3 and a city that looks to Toulouse",
     metaTitle: "Family Life in Montauban 2027: €860 T3, €1,983 per m²",
     metaDesc:
-      "Raising children in Montauban in 2026: a €860 T3, flats at €1,983 per m², houses at €2,233, 17% under 15, schools 6.2 and safety 5.5.",
+      "Raising children in Montauban in 2027: a €860 T3, flats at €1,983 per m², houses at €2,233, 17% under 15, schools 6.2 and safety 5.5.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38729,7 +38729,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Troyes (2027): low prices for a city of 62,000, low incomes too",
     metaTitle: "Family Life in Troyes 2027: €860 T3, €1,586 per m²",
     metaDesc:
-      "Raising children in Troyes in 2026: a €860 T3, flats at €1,586 per m², 17.4% under 15, schools 6.4 (rank 215) but 30% poverty. Verdict by profile.",
+      "Raising children in Troyes in 2027: a €860 T3, flats at €1,586 per m², 17.4% under 15, schools 6.4 (rank 215) but 30% poverty. Verdict by profile.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38771,7 +38771,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Angoulême (2027): comics, low rents and a shrinking population",
     metaTitle: "Family Life in Angoulême 2027: €820 T3, €1,597 per m²",
     metaDesc:
-      "Raising children in Angoulême in 2026: a €820 T3, flats at €1,597 per m², schools 6.2, safety 5.1, 26% poverty and a population down 1.2% since 2016.",
+      "Raising children in Angoulême in 2027: a €820 T3, flats at €1,597 per m², schools 6.2, safety 5.1, 26% poverty and a population down 1.2% since 2016.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38813,7 +38813,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Lorient (2027): sailing for children and a €900 T3",
     metaTitle: "Family Life in Lorient 2027: €900 T3, €2,574 per m²",
     metaDesc:
-      "Raising children in Lorient in 2026: a €900 T3, flats at €2,574 per m², houses at €3,016, schools 6.6, nature 6.4 and 21% poverty.",
+      "Raising children in Lorient in 2027: a €900 T3, flats at €2,574 per m², houses at €3,016, schools 6.6, nature 6.4 and 21% poverty.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38855,7 +38855,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Arles (2027): Roman monuments and the Camargue, but low scores",
     metaTitle: "Family Life in Arles 2027: €930 T3, Schools 4.5, Safety 4.1",
     metaDesc:
-      "Raising children in Arles in 2026: a €930 T3, flats at €2,586 per m², houses at €2,903, schools 4.5 (rank 442), safety 4.1, population down 3.2% since 2016.",
+      "Raising children in Arles in 2027: a €930 T3, flats at €2,586 per m², houses at €2,903, schools 4.5 (rank 442), safety 4.1, population down 3.2% since 2016.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38897,7 +38897,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Cherbourg (2027): an €820 T3 and a city losing residents",
     metaTitle: "Family Life in Cherbourg 2027: €820 T3, 14% Poverty",
     metaDesc:
-      "Raising children in Cherbourg-en-Cotentin in 2026: an €820 T3, flats at €2,264 per m², 14% poverty, 15.4% under 15, but 2.6% fewer residents.",
+      "Raising children in Cherbourg-en-Cotentin in 2027: an €820 T3, flats at €2,264 per m², 14% poverty, 15.4% under 15, but 2.6% fewer residents.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38939,7 +38939,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Bourges (2027): a €760 T3 in a city shrinking by 2%",
     metaTitle: "Family Life in Bourges 2027: €760 T3, Schools 5.8",
     metaDesc:
-      "Raising children in Bourges in 2026: a €760 T3, flats at €1,570 per m², houses at €1,738, schools 5.8, safety 5.3, but 2% fewer residents since 2016.",
+      "Raising children in Bourges in 2027: a €760 T3, flats at €1,570 per m², houses at €1,738, schools 5.8, safety 5.3, but 2% fewer residents since 2016.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -38981,7 +38981,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in La Roche-sur-Yon (2027): schools 7.7 and safety 8.0 for an €800 T3",
     metaTitle: "Family Life in La Roche-sur-Yon 2027: €800 T3, Schools 7.7",
     metaDesc:
-      "Raising children in La Roche-sur-Yon in 2026: an €800 T3, flats at €2,404 per m², schools 7.7 (rank 38), safety 8.0 (rank 72), 15% poverty, population +1.8%.",
+      "Raising children in La Roche-sur-Yon in 2027: an €800 T3, flats at €2,404 per m², schools 7.7 (rank 38), safety 8.0 (rank 72), 15% poverty, population +1.8%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39023,7 +39023,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Niort (2027): an €860 T3, 16% poverty and a city regaining residents",
     metaTitle: "Family Life in Niort 2027: €860 T3, Schools 6.6, 16% Poverty",
     metaDesc:
-      "Raising children in Niort in 2026: an €860 T3, flats at €2,000 per m², houses at €2,021, schools 6.6, safety 5.9, living standard €23,120, population up 1.8%.",
+      "Raising children in Niort in 2027: an €860 T3, flats at €2,000 per m², houses at €2,021, schools 6.6, safety 5.9, living standard €23,120, population up 1.8%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39065,7 +39065,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Chartres (2027): a €22,770 living standard, an €890 T3, but 2% fewer residents",
     metaTitle: "Family Life in Chartres 2027: €890 T3, Schools 6.6",
     metaDesc:
-      "Raising children in Chartres in 2026: an €890 T3, flats at €2,438 per m², schools 6.6, safety 5.5, living standard €22,770, 16% poverty, population down 2%.",
+      "Raising children in Chartres in 2027: an €890 T3, flats at €2,438 per m², schools 6.6, safety 5.5, living standard €22,770, 16% poverty, population down 2%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39107,7 +39107,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Blois (2027): young and growing, but 27% poverty",
     metaTitle: "Family Life in Blois 2027: €820 T3, 18.5% Under 15",
     metaDesc:
-      "Raising children in Blois in 2026: an €820 T3, flats at €1,814 per m², schools 6.2, safety 5.3, 18.5% under 15, 27% poverty, population up 3.1%.",
+      "Raising children in Blois in 2027: an €820 T3, flats at €1,814 per m², schools 6.2, safety 5.3, 18.5% under 15, 27% poverty, population up 3.1%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39149,7 +39149,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Auxerre (2027): a €660 T3, among the lowest of the batch, and schools 6.6",
     metaTitle: "Family Life in Auxerre 2027: €660 T3, Schools 6.6, Cost 7.2",
     metaDesc:
-      "Raising children in Auxerre in 2026: a €660 T3, flats at €1,568 per m², houses at €1,831, schools 6.6, safety 5.7, 22% poverty, population up 1.1%.",
+      "Raising children in Auxerre in 2027: a €660 T3, flats at €1,568 per m², houses at €1,831, schools 6.6, safety 5.7, 22% poverty, population up 1.1%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39191,7 +39191,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Saint-Brieuc (2027): the bay and a €780 T3, but weak transport",
     metaTitle: "Family Life in Saint-Brieuc 2027: €780 T3, Schools 6.2",
     metaDesc:
-      "Raising children in Saint-Brieuc in 2026: a €780 T3, flats at €1,760 per m², houses at €1,988, schools 6.2, nature 6.4, transport 4.9, 15.7% under 15.",
+      "Raising children in Saint-Brieuc in 2027: a €780 T3, flats at €1,760 per m², houses at €1,988, schools 6.2, nature 6.4, transport 4.9, 15.7% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39233,7 +39233,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Nevers (2027): a €710 T3 and cost 8.2, but 23% poverty",
     metaTitle: "Family Life in Nevers 2027: €710 T3, Cost 8.2, Schools 5.5",
     metaDesc:
-      "Raising children in Nevers in 2026: a €710 T3, flats at €1,050 per m², houses at €1,362, cost 8.2, schools 5.5, 23% poverty, population steady (-0.2%).",
+      "Raising children in Nevers in 2027: a €710 T3, flats at €1,050 per m², houses at €1,362, cost 8.2, schools 5.5, 23% poverty, population steady (-0.2%).",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39275,7 +39275,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Cholet (2027): schools 7.7, safety 7.1 and a €800 T3, €200 under Angers",
     metaTitle: "Family Life in Cholet 2027: €800 T3, Schools 7.7, Safety 7.1",
     metaDesc:
-      "Raising children in Cholet in 2026: a €800 T3, flats at €2,007 per m², houses at €2,106, schools 7.7, safety 7.1, 14% poverty, 16.9% under 15.",
+      "Raising children in Cholet in 2027: a €800 T3, flats at €2,007 per m², houses at €2,106, schools 7.7, safety 7.1, 14% poverty, 16.9% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39317,7 +39317,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Albi (2027): schools 7.7, a €840 T3 and houses cheaper than flats",
     metaTitle: "Family Life in Albi 2027: €840 T3, Schools 7.7, Safety 6.7",
     metaDesc:
-      "Raising children in Albi in 2026: a €840 T3, flats at €2,392 per m², houses at €2,018, schools 7.7, safety 6.7, population up 3.2%, 20% poverty.",
+      "Raising children in Albi in 2027: a €840 T3, flats at €2,392 per m², houses at €2,018, schools 7.7, safety 6.7, population up 3.2%, 20% poverty.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39359,7 +39359,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Laval (2027): a €660 T3, safety 6.8 and a town at demographic rest",
     metaTitle: "Family Life in Laval 2027: €660 T3, Safety 6.8, Schools 6.6",
     metaDesc:
-      "Raising children in Laval in 2026: a €660 T3, flats at €2,035 per m², houses at €2,164, safety 6.8, schools 6.6, 18% poverty, 16% under 15.",
+      "Raising children in Laval in 2027: a €660 T3, flats at €2,035 per m², houses at €2,164, safety 6.8, schools 6.6, 18% poverty, 16% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39401,7 +39401,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Saint-Malo (2027): the sea, nature 7.2, but flats at €4,531 per m²",
     metaTitle: "Family Life in Saint-Malo 2027: €1,080 T3, Nature 7.2",
     metaDesc:
-      "Raising children in Saint-Malo in 2026: a €1,080 T3, flats at €4,531 per m², nature 7.2, schools 6.2, cost 5.0, 13% poverty, 11.9% under 15.",
+      "Raising children in Saint-Malo in 2027: a €1,080 T3, flats at €4,531 per m², nature 7.2, schools 6.2, cost 5.0, 13% poverty, 11.9% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 7,
@@ -39443,7 +39443,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Belfort (2027): a €690 T3, flats at €1,275 per m² and 6.8% fewer residents",
     metaTitle: "Family Life in Belfort 2027: €690 T3, Schools 6.6",
     metaDesc:
-      "Raising children in Belfort in 2026: a €690 T3, flats at €1,275 per m², houses at €1,655, schools 6.6, transport 6.2, 29% poverty, population down 6.8%.",
+      "Raising children in Belfort in 2027: a €690 T3, flats at €1,275 per m², houses at €1,655, schools 6.6, transport 6.2, 29% poverty, population down 6.8%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39485,7 +39485,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Villeurbanne (2027): a €1,150 T3, €230 under Lyon, with schools 7.7",
     metaTitle: "Family Life in Villeurbanne 2027: €1,150 T3, Schools 7.7",
     metaDesc:
-      "Raising children in Villeurbanne in 2026: a €1,150 T3, flats at €3,554 per m², schools 7.7, transport 9.0, 21% poverty, 16.6% under 15.",
+      "Raising children in Villeurbanne in 2027: a €1,150 T3, flats at €3,554 per m², schools 7.7, transport 9.0, 21% poverty, 16.6% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39527,7 +39527,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Versailles (2027): schools 9.0 at rank 1, but flats at €6,491 per m²",
     metaTitle: "Family Life in Versailles 2027: Schools 9.0, T3 €1,700",
     metaDesc:
-      "Raising children in Versailles in 2026: a €1,700 T3, flats at €6,491 per m², schools 9.0, safety 6.3, 7% poverty, 18.0% under 15.",
+      "Raising children in Versailles in 2027: a €1,700 T3, flats at €6,491 per m², schools 9.0, safety 6.3, 7% poverty, 18.0% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39569,7 +39569,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Boulogne-Billancourt (2027): schools 8.7, a €2,000 T3 and €8,243 per m²",
     metaTitle: "Family Life in Boulogne-Billancourt 2027: T3 €2,000",
     metaDesc:
-      "Raising children in Boulogne-Billancourt in 2026: a €2,000 T3, flats at €8,243 per m², schools 8.7, transport 9.0, 9% poverty, 16.1% under 15.",
+      "Raising children in Boulogne-Billancourt in 2027: a €2,000 T3, flats at €8,243 per m², schools 8.7, transport 9.0, 9% poverty, 16.1% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39611,7 +39611,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Dunkerque (2027): a €750 T3, houses cheaper than flats and free buses",
     metaTitle: "Family Life in Dunkerque 2027: €750 T3, Free Buses",
     metaDesc:
-      "Raising children in Dunkerque in 2026: a €750 T3, flats at €2,227 per m², houses at €2,027, schools 5.8, 22% poverty, population down 1.2%.",
+      "Raising children in Dunkerque in 2027: a €750 T3, flats at €2,227 per m², houses at €2,027, schools 5.8, 22% poverty, population down 1.2%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39653,7 +39653,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Créteil (2027): a €1,250 T3, metro line 8 to the lake and €3,495 per m²",
     metaTitle: "Family Life in Créteil 2027: €1,250 T3, €3,495 per m²",
     metaDesc:
-      "Raising children in Créteil in 2026: a €1,250 T3, flats at €3,495 per m², schools 5.3, transport 9.0, 21% poverty, 19.7% under 15.",
+      "Raising children in Créteil in 2027: a €1,250 T3, flats at €3,495 per m², schools 5.3, transport 9.0, 21% poverty, 19.7% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39695,7 +39695,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Montreuil (2027): a €1,400 T3, €5,938 per m² and a €21,150 median income",
     metaTitle: "Family Life in Montreuil 2027: €1,400 T3, €5,938 per m²",
     metaDesc:
-      "Raising children in Montreuil in 2026: a €1,400 T3, flats at €5,938 per m², schools 5.3, transport 9.0, 25% poverty, 19.4% under 15.",
+      "Raising children in Montreuil in 2027: a €1,400 T3, flats at €5,938 per m², schools 5.3, transport 9.0, 25% poverty, 19.4% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39737,7 +39737,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Nanterre (2027): a €1,400 T3, schools 5.8, €4,996 per m² and 4.1% more residents",
     metaTitle: "Family Life in Nanterre 2027: €1,400 T3, €4,996 per m²",
     metaDesc:
-      "Raising children in Nanterre in 2026: a €1,400 T3, flats at €4,996 per m², schools 5.8, transport 9.0, 22% poverty, 19.6% under 15.",
+      "Raising children in Nanterre in 2027: a €1,400 T3, flats at €4,996 per m², schools 5.8, transport 9.0, 22% poverty, 19.6% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39779,7 +39779,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Mérignac (2027): a €1,080 T3, €3,439 per m², transport 7.7 and 9.7% more residents",
     metaTitle: "Family Life in Mérignac 2027: €1,080 T3, €3,439 per m²",
     metaDesc:
-      "Raising children in Mérignac in 2026: a €1,080 T3, flats at €3,439 per m², schools 5.5, transport 7.7, 16.1% under 15, Bourgailh forest.",
+      "Raising children in Mérignac in 2027: a €1,080 T3, flats at €3,439 per m², schools 5.5, transport 7.7, 16.1% under 15, Bourgailh forest.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39821,7 +39821,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Pessac (2027): a €1,080 T3, schools 6.6, €3,482 per m² and a university next door",
     metaTitle: "Family Life in Pessac 2027: €1,080 T3, €3,482 per m²",
     metaDesc:
-      "Raising children in Pessac in 2026: a €1,080 T3, flats at €3,482 per m², schools 6.6, transport 7.7, 13% poverty, 15.6% under 15.",
+      "Raising children in Pessac in 2027: a €1,080 T3, flats at €3,482 per m², schools 6.6, transport 7.7, 13% poverty, 15.6% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39863,7 +39863,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Saint-Nazaire (2027): a €850 T3, cost 6.3, €2,849 per m² and 30.5% aged 60+",
     metaTitle: "Family Life in Saint-Nazaire 2027: €850 T3, €2,849 per m²",
     metaDesc:
-      "Raising children in Saint-Nazaire in 2026: a €850 T3, flats at €2,849 per m², schools 6.6, safety 5.5, cost 6.3, 30.5% aged 60 and over.",
+      "Raising children in Saint-Nazaire in 2027: a €850 T3, flats at €2,849 per m², schools 6.6, safety 5.5, cost 6.3, 30.5% aged 60 and over.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39905,7 +39905,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Antibes (2027): a €1,450 T3, €5,149 per m², nature 7.0 and only 13.8% under 15",
     metaTitle: "Family Life in Antibes 2027: €1,450 T3, €5,149 per m²",
     metaDesc:
-      "Raising children in Antibes in 2026: a €1,450 T3, flats at €5,149 per m², nature 7.0, schools 5.3, 13.8% under 15, 33.8% aged 60 and over.",
+      "Raising children in Antibes in 2027: a €1,450 T3, flats at €5,149 per m², nature 7.0, schools 5.3, 13.8% under 15, 33.8% aged 60 and over.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39947,7 +39947,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Rueil-Malmaison (2027): schools 9.0 at rank 1, a €1,600 T3 and €5,478 per m²",
     metaTitle: "Family Life in Rueil-Malmaison 2027: Schools 9.0, €1,600 T3",
     metaDesc:
-      "Raising children in Rueil-Malmaison in 2026: schools 9.0 (rank 1), a €1,600 T3, flats at €5,478 per m², safety 7.2, 19.2% under 15.",
+      "Raising children in Rueil-Malmaison in 2027: schools 9.0 (rank 1), a €1,600 T3, flats at €5,478 per m², safety 7.2, 19.2% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -39989,7 +39989,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Cergy (2027): a €1,150 T3, 23.4% under 15, transport 8.4 and €3,192 per m²",
     metaTitle: "Family Life in Cergy 2027: €1,150 T3, €3,192 per m²",
     metaDesc:
-      "Raising children in Cergy in 2026: a €1,150 T3, flats at €3,192 per m², transport 8.4, schools 6.6, safety 4.4, 23.4% under 15.",
+      "Raising children in Cergy in 2027: a €1,150 T3, flats at €3,192 per m², transport 8.4, schools 6.6, safety 4.4, 23.4% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40031,7 +40031,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Béziers (2027): a €720 T3, €1,667 per m², but schools 3.6 and 36% poverty",
     metaTitle: "Family Life in Béziers 2027: €720 T3, €1,667 per m²",
     metaDesc:
-      "Raising children in Béziers in 2026: a €720 T3, flats at €1,667 per m², but schools 3.6, safety 3.5 and 36% poverty. Figures and nearby options.",
+      "Raising children in Béziers in 2027: a €720 T3, flats at €1,667 per m², but schools 3.6, safety 3.5 and 36% poverty. Figures and nearby options.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40073,7 +40073,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Compiègne (2027): a €980 T3, schools 7.7 and 14,000 hectares of forest next door",
     metaTitle: "Family Life in Compiègne 2027: €980 T3, Schools 7.7",
     metaDesc:
-      "Raising children in Compiègne in 2026: a €980 T3, flats at €2,273 per m², schools 7.7, safety 6.2. Budget, forest, parks and nearby towns compared.",
+      "Raising children in Compiègne in 2027: a €980 T3, flats at €2,273 per m², schools 7.7, safety 6.2. Budget, forest, parks and nearby towns compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40115,7 +40115,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Les Sables-d'Olonne (2027): safety 8.0 and nature 8.5, but €4,647 per m² and 10% children",
     metaTitle: "Family Life in Les Sables-d'Olonne 2027: €1,050 T3",
     metaDesc:
-      "Raising children in Les Sables-d'Olonne in 2026: a €1,050 T3, flats at €4,647 per m², safety 8.0, nature 8.5, but only 10% under 15. Figures and options.",
+      "Raising children in Les Sables-d'Olonne in 2027: a €1,050 T3, flats at €4,647 per m², safety 8.0, nature 8.5, but only 10% under 15. Figures and options.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40157,7 +40157,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Anglet (2027): schools 8.7 and 11 beaches, but €5,188 per m² and a cost score of 4.5",
     metaTitle: "Family Life in Anglet 2027: €1,200 T3, Schools 8.7",
     metaDesc:
-      "Raising children in Anglet in 2026: a €1,200 T3, flats at €5,188 per m², schools 8.7, safety 7.2, cost 4.5. Beaches, forest, Bayonne and Biarritz compared.",
+      "Raising children in Anglet in 2027: a €1,200 T3, flats at €5,188 per m², schools 8.7, safety 7.2, cost 4.5. Beaches, forest, Bayonne and Biarritz compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40199,7 +40199,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Saint-Germain-en-Laye (2027): schools 9.0 (rank 1), but a €1,600 T3 and €6,429 per m²",
     metaTitle: "Family Life in Saint-Germain-en-Laye 2027: €1,600 T3",
     metaDesc:
-      "Raising children in Saint-Germain-en-Laye in 2026: schools 9.0, a €1,600 T3, flats at €6,429 per m², RER A to Paris. Budget and Poissy, Rueil compared.",
+      "Raising children in Saint-Germain-en-Laye in 2027: schools 9.0, a €1,600 T3, flats at €6,429 per m², RER A to Paris. Budget and Poissy, Rueil compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40241,7 +40241,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Arras (2027): a €720 T3, €2,450 per m², but nature 4.2 and 25% poverty",
     metaTitle: "Family Life in Arras 2027: €720 T3, €2,450 per m²",
     metaDesc:
-      "Raising children in Arras in 2026: a €720 T3, flats at €2,450 per m², schools 6.6, safety 5.3, nature 4.2. Budget, places and Lens, Douai, Cambrai compared.",
+      "Raising children in Arras in 2027: a €720 T3, flats at €2,450 per m², schools 6.6, safety 5.3, nature 4.2. Budget, places and Lens, Douai, Cambrai compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40283,7 +40283,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Bourg-en-Bresse (2027): a €840 T3, €1,866 per m², schools 6.6 and a 61-hectare park",
     metaTitle: "Family Life in Bourg-en-Bresse 2027: €840 T3",
     metaDesc:
-      "Raising children in Bourg-en-Bresse in 2026: a €840 T3, flats at €1,866 per m², schools 6.6, safety 5.5. Budget, Bouvent park and Mâcon, Villefranche compared.",
+      "Raising children in Bourg-en-Bresse in 2027: a €840 T3, flats at €1,866 per m², schools 6.6, safety 5.5. Budget, Bouvent park and Mâcon, Villefranche compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40325,7 +40325,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Brive-la-Gaillarde (2027): a €780 T3, €1,834 per m², safety 6.7 and culture 7.5",
     metaTitle: "Family Life in Brive-la-Gaillarde 2027: €780 T3",
     metaDesc:
-      "Raising children in Brive-la-Gaillarde in 2026: a €780 T3, flats at €1,834 per m², schools 6.6, safety 6.7. Budget, parks and Limoges, Périgueux compared.",
+      "Raising children in Brive-la-Gaillarde in 2027: a €780 T3, flats at €1,834 per m², schools 6.6, safety 6.7. Budget, parks and Limoges, Périgueux compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40367,7 +40367,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Castres (2027): a €700 T3, €1,695 per m², cost 7.2 but transport 5.5",
     metaTitle: "Family Life in Castres 2027: €700 T3, €1,695/m²",
     metaDesc:
-      "Raising children in Castres in 2026: a €700 T3, flats at €1,695 per m², schools 6.6, transport 5.5. Budget, Gourjade park and Albi, Toulouse compared.",
+      "Raising children in Castres in 2027: a €700 T3, flats at €1,695 per m², schools 6.6, transport 5.5. Budget, Gourjade park and Albi, Toulouse compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40409,7 +40409,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Annemasse (2027): a €1,350 T3, €3,506 per m², schools 7.7 and transport 9.0",
     metaTitle: "Family Life in Annemasse 2027: €1,350 T3, Schools 7.7",
     metaDesc:
-      "Raising children in Annemasse in 2026: a €1,350 T3, flats at €3,506 per m², schools 7.7, transport 9.0, cost 3.4. Budget and Annecy, Thonon, Cluses compared.",
+      "Raising children in Annemasse in 2027: a €1,350 T3, flats at €3,506 per m², schools 7.7, transport 9.0, cost 3.4. Budget and Annecy, Thonon, Cluses compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40451,7 +40451,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Issy-les-Moulineaux (2027): a €1,800 T3, €7,511 per m², schools 9.0, nature 4.3",
     metaTitle: "Family Life in Issy-les-Moulineaux 2027: €1,800 T3",
     metaDesc:
-      "Raising children in Issy-les-Moulineaux in 2026: a €1,800 T3, flats at €7,511 per m², schools 9.0, nature 4.3. Budget, parks, metro and Vanves, Meudon compared.",
+      "Raising children in Issy-les-Moulineaux in 2027: a €1,800 T3, flats at €7,511 per m², schools 9.0, nature 4.3. Budget, parks, metro and Vanves, Meudon compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40493,7 +40493,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Villefranche-sur-Saône (2027): a €1,070 T3, €2,439 per m² and schools 8.7",
     metaTitle: "Family Life in Villefranche-sur-Saône 2027: €1,070 T3",
     metaDesc:
-      "Raising children in Villefranche-sur-Saône in 2026: a €1,070 T3, flats at €2,439 per m², schools 8.7, safety 6.3. Budget, train to Lyon and Mâcon, Bourg compared.",
+      "Raising children in Villefranche-sur-Saône in 2027: a €1,070 T3, flats at €2,439 per m², schools 8.7, safety 6.3. Budget, train to Lyon and Mâcon, Bourg compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40535,7 +40535,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Montélimar (2027): a €780 T3, €1,760 per m², cost 6.7 and nature 6.4",
     metaTitle: "Family Life in Montélimar 2027: €780 T3, €1,760/m²",
     metaDesc:
-      "Raising children in Montélimar in 2026: a €780 T3, flats at €1,760 per m², schools 6.6, nature 6.4, safety 5.7. Budget and Valence, Orange, Bagnols compared.",
+      "Raising children in Montélimar in 2027: a €780 T3, flats at €1,760 per m², schools 6.6, nature 6.4, safety 5.7. Budget and Valence, Orange, Bagnols compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40577,7 +40577,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Colomiers (2027): a €1,010 T3, €2,623 per m², schools 6.2, Toulouse 9 km away",
     metaTitle: "Family Life in Colomiers 2027: €1,010 T3, €2,623/m²",
     metaDesc:
-      "Raising children in Colomiers in 2026: a €1,010 T3, flats at €2,623 per m², schools 6.2, remote work 6.3. Budget and Tournefeuille, Blagnac, Toulouse compared.",
+      "Raising children in Colomiers in 2027: a €1,010 T3, flats at €2,623 per m², schools 6.2, remote work 6.3. Budget and Tournefeuille, Blagnac, Toulouse compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40619,7 +40619,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Saint-Médard-en-Jalles (2027): a €1,080 T3, €3,577 per m², 7% poverty",
     metaTitle: "Family Life in Saint-Médard-en-Jalles 2027: €1,080 T3",
     metaDesc:
-      "Raising children in Saint-Médard-en-Jalles in 2026: a €1,080 T3, flats at €3,577 per m², schools 6.2, cost 4.0. Eysines, Mérignac, Pessac, Bordeaux compared.",
+      "Raising children in Saint-Médard-en-Jalles in 2027: a €1,080 T3, flats at €3,577 per m², schools 6.2, cost 4.0. Eysines, Mérignac, Pessac, Bordeaux compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40661,7 +40661,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Thonon-les-Bains (2027): a €1,200 T3, €3,594 per m², nature 7.8 on Lake Geneva",
     metaTitle: "Family Life in Thonon-les-Bains 2027: €1,200 T3",
     metaDesc:
-      "Raising children in Thonon-les-Bains in 2026: a €1,200 T3, flats at €3,594 per m², nature 7.8, schools 5.8. Annemasse and Annecy compared.",
+      "Raising children in Thonon-les-Bains in 2027: a €1,200 T3, flats at €3,594 per m², nature 7.8, schools 5.8. Annemasse and Annecy compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40703,7 +40703,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Gap (2027): a €900 T3, €2,276 per m², nature 7.8 and 33.2% aged 60+",
     metaTitle: "Family Life in Gap 2027: €900 T3, €2,276/m², Nature 7.8",
     metaDesc:
-      "Raising children in Gap in 2026: a €900 T3, flats at €2,276 per m², nature 7.8, cost 5.5, schools 5.8. Budget and Grenoble, Manosque compared.",
+      "Raising children in Gap in 2027: a €900 T3, flats at €2,276 per m², nature 7.8, cost 5.5, schools 5.8. Budget and Grenoble, Manosque compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40745,7 +40745,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Évreux (2027): an €820 T3, €1,750 per m², cost 6.3 and Paris about an hour away",
     metaTitle: "Family Life in Évreux 2027: €820 T3, €1,750/m², Cost 6.3",
     metaDesc:
-      "Raising children in Évreux in 2026: an €820 T3, flats at €1,750 per m², cost 6.3, schools 5.5, safety 4.7. Vernon, Dreux and Mantes-la-Jolie compared.",
+      "Raising children in Évreux in 2027: an €820 T3, flats at €1,750 per m², cost 6.3, schools 5.5, safety 4.7. Vernon, Dreux and Mantes-la-Jolie compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40787,7 +40787,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Chalon-sur-Saône (2027): a €740 T3, €1,381 per m², cost 7.2 and a 69-hectare lake",
     metaTitle: "Family Life in Chalon-sur-Saône 2027: €740 T3, €1,381/m²",
     metaDesc:
-      "Raising children in Chalon-sur-Saône in 2026: a €740 T3, flats at €1,381 per m², cost 7.2, schools 6.2. Beaune, Mâcon and Dijon compared.",
+      "Raising children in Chalon-sur-Saône in 2027: a €740 T3, flats at €1,381 per m², cost 7.2, schools 6.2. Beaune, Mâcon and Dijon compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40829,7 +40829,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Agen (2027): a €750 T3, €1,719 per m², cost 6.4 and 4.1% fewer residents",
     metaTitle: "Family Life in Agen 2027: €750 T3, €1,719/m², Cost 6.4",
     metaDesc:
-      "Raising children in Agen in 2026: a €750 T3, flats at €1,719 per m², cost 6.4, schools 5.3, safety 4.7. Villeneuve-sur-Lot and Montauban compared.",
+      "Raising children in Agen in 2027: a €750 T3, flats at €1,719 per m², cost 6.4, schools 5.3, safety 4.7. Villeneuve-sur-Lot and Montauban compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -40871,7 +40871,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Family life in Mont-de-Marsan (2027): a €740 T3, €2,101 per m², cost 6.2 and 5.3% more residents",
     metaTitle: "Family Life in Mont-de-Marsan 2027: €740 T3, €2,101/m²",
     metaDesc:
-      "Raising children in Mont-de-Marsan in 2026: a €740 T3, flats at €2,101 per m², cost 6.2, safety 5.7. Dax, Pau and Bayonne compared.",
+      "Raising children in Mont-de-Marsan in 2027: a €740 T3, flats at €2,101 per m², cost 6.2, safety 5.7. Dax, Pau and Bayonne compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
     readMinutes: 6,
@@ -41597,7 +41597,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Vaucluse: Provence without the postcard",
     metaTitle: "Living in the Vaucluse 2027: Avignon, Luberon, Carpentras",
     metaDesc:
-      "Moving to the Vaucluse? Honest 2026 guide to Avignon, the Luberon and Carpentras: rents, €/m², the mistral, 40 °C summers, doctors and who it suits.",
+      "Moving to the Vaucluse? Honest 2027 guide to Avignon, the Luberon and Carpentras: rents, €/m², the mistral, 40 °C summers, doctors and who it suits.",
     category: "moving",
     emoji: "🌻",
     readMinutes: 8,
@@ -41639,7 +41639,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Gard: Roman Nîmes, Uzès and the Cévennes",
     metaTitle: "Living in the Gard 2027: Nîmes, Uzès, Alès Expat Guide",
     metaDesc:
-      "Moving to the Gard? Honest 2026 guide to Nîmes, Uzès and Alès: property prices, 2,700 hours of sun, flash-flood risk, ferias and who the department suits.",
+      "Moving to the Gard? Honest 2027 guide to Nîmes, Uzès and Alès: property prices, 2,700 hours of sun, flash-flood risk, ferias and who the department suits.",
     category: "moving",
     emoji: "🏛️",
     readMinutes: 8,
@@ -41681,7 +41681,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in Gascony: the Gers, France's slowest department",
     metaTitle: "Living in the Gers 2027: Gascony Expat Guide",
     metaDesc:
-      "Moving to the Gers? Honest 2026 guide to Auch, Condom and Lectoure: property from €1,000/m², 2,000 hours of sun, no motorway, no TGV, and who it suits.",
+      "Moving to the Gers? Honest 2027 guide to Auch, Condom and Lectoure: property from €1,000/m², 2,000 hours of sun, no motorway, no TGV, and who it suits.",
     category: "moving",
     emoji: "🦆",
     readMinutes: 8,
@@ -41723,7 +41723,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Landes: pine forest, Atlantic surf, low prices",
     metaTitle: "Living in the Landes 2027: Dax, Mont-de-Marsan, Hossegor",
     metaDesc:
-      "Moving to the Landes? Honest 2026 guide to Dax, Mont-de-Marsan and the surf coast: rents, €/m², forest fire risk, rip currents and who it suits.",
+      "Moving to the Landes? Honest 2027 guide to Dax, Mont-de-Marsan and the surf coast: rents, €/m², forest fire risk, rip currents and who it suits.",
     category: "moving",
     emoji: "🌲",
     readMinutes: 8,
@@ -41765,7 +41765,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Vendée: Atlantic coast, bocage and actual jobs",
     metaTitle: "Living in the Vendée 2027: Les Sables, La Roche, Challans",
     metaDesc:
-      "Moving to the Vendée? Honest 2026 guide to La Roche-sur-Yon, Les Sables-d'Olonne and Challans: rents, €/m², 2,100 hours of sun, jobs and who it suits.",
+      "Moving to the Vendée? Honest 2027 guide to La Roche-sur-Yon, Les Sables-d'Olonne and Challans: rents, €/m², 2,100 hours of sun, jobs and who it suits.",
     category: "moving",
     emoji: "🌊",
     readMinutes: 8,
@@ -41807,7 +41807,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Corrèze and Limousin: France's cheapest stone houses",
     metaTitle: "Living in the Corrèze & Limousin 2027: Brive, Tulle, Limoges",
     metaDesc:
-      "Moving to the Limousin? Honest 2026 guide to Limoges, Brive and Tulle: houses from €80,000, real train times, medical access and the resale question.",
+      "Moving to the Limousin? Honest 2027 guide to Limoges, Brive and Tulle: houses from €80,000, real train times, medical access and the resale question.",
     category: "moving",
     emoji: "🌿",
     readMinutes: 8,
@@ -41849,7 +41849,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Ain: Geneva salaries, French prices",
     metaTitle: "Living in the Ain 2027: Pays de Gex & Geneva Border Guide",
     metaDesc:
-      "Moving to the Ain? Honest 2026 guide to the Pays de Gex and Geneva cross-border work: rents, €/m², where you pay tax, health cover and who it suits.",
+      "Moving to the Ain? Honest 2027 guide to the Pays de Gex and Geneva cross-border work: rents, €/m², where you pay tax, health cover and who it suits.",
     category: "moving",
     emoji: "🐔",
     readMinutes: 9,
@@ -41891,7 +41891,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Ardèche and Drôme: sun, space and no trains",
     metaTitle: "Living in the Ardèche & Drôme 2027: Valence, Aubenas, Die",
     metaDesc:
-      "Moving to the Ardèche or Drôme? Honest 2026 guide to Valence, Montélimar, Die and Aubenas: rents, €/m², 2,400 hours of sun and the rail problem.",
+      "Moving to the Ardèche or Drôme? Honest 2027 guide to Valence, Montélimar, Die and Aubenas: rents, €/m², 2,400 hours of sun and the rail problem.",
     category: "moving",
     emoji: "☀️",
     readMinutes: 8,
@@ -41933,7 +41933,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Pyrenees: the foothill towns",
     metaTitle: "Living in the Pyrenees 2027: Pau, Tarbes & Foothills",
     metaDesc:
-      "Moving to the Pyrenees? Honest 2026 guide to Pau, Bayonne, Tarbes, Foix and Perpignan: rents, €/m², mountain and sea access, and who each town suits.",
+      "Moving to the Pyrenees? Honest 2027 guide to Pau, Bayonne, Tarbes, Foix and Perpignan: rents, €/m², mountain and sea access, and who each town suits.",
     category: "moving",
     emoji: "⛰️",
     readMinutes: 10,
@@ -41979,7 +41979,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in Lorraine: Metz, Nancy and the Luxembourg effect",
     metaTitle: "Living in Lorraine 2027: Metz, Nancy & Luxembourg",
     metaDesc:
-      "Moving to Lorraine? Honest 2026 guide to Metz, Nancy, Thionville and Épinal: rents, €/m², Luxembourg cross-border work, tax and remote-work limits.",
+      "Moving to Lorraine? Honest 2027 guide to Metz, Nancy, Thionville and Épinal: rents, €/m², Luxembourg cross-border work, tax and remote-work limits.",
     category: "moving",
     emoji: "⚜️",
     readMinutes: 11,
@@ -42025,7 +42025,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Sarthe: Le Mans, the Loir and the forests",
     metaTitle: "Living in the Sarthe 2027: Le Mans & the Loir Valley",
     metaDesc:
-      "Moving to the Sarthe? Honest 2026 guide to Le Mans, La Flèche and Sablé: rents, €/m², 55 minutes to Paris by TGV, and who the department suits.",
+      "Moving to the Sarthe? Honest 2027 guide to Le Mans, La Flèche and Sablé: rents, €/m², 55 minutes to Paris by TGV, and who the department suits.",
     category: "moving",
     emoji: "🏎️",
     readMinutes: 8,
@@ -42067,7 +42067,7 @@ export const EN_GUIDES: EnGuide[] = [
     title: "Living in the Auvergne: volcanoes and cheap houses",
     metaTitle: "Living in the Auvergne 2027: Volcanoes, Cheap Property",
     metaDesc:
-      "Moving to the Auvergne? Honest 2026 guide to Clermont-Ferrand, Vichy, Thiers and Aurillac: rents, €/m², the volcano country and who it suits.",
+      "Moving to the Auvergne? Honest 2027 guide to Clermont-Ferrand, Vichy, Thiers and Aurillac: rents, €/m², the volcano country and who it suits.",
     category: "moving",
     emoji: "🌋",
     readMinutes: 10,
@@ -43613,7 +43613,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-la-roche-sur-yon-2026",
     title:
-      "Single parent in La Roche-sur-Yon (2026): the only city this ranking rates Excellent",
+      "Single parent in La Roche-sur-Yon (2027): the only city this ranking rates Excellent",
     metaTitle: "Single Parent in La Roche-sur-Yon 2027: 1st of 363",
     metaDesc:
       "Fit 7.5/10, 1st of 363 and the only city rated Excellent. T3 at €800, entry floor €2,400, €104 of rent per school point. The full file.",
@@ -43758,7 +43758,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-challans-2026",
     title:
-      "Single parent in Challans (2026): the best safety mark in France, and 20.9 per cent more residents",
+      "Single parent in Challans (2027): the best safety mark in France, and 20.9 per cent more residents",
     metaTitle: "Single Parent in Challans 2027: Safety 8.3, T3 €860",
     metaDesc:
       "Fit 7.1/10, 4th of 363. The best safety mark of the 363 ranked cities, a T3 at €860, floor €2,600, and the growth that stretches childcare.",
@@ -43807,7 +43807,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-saint-die-des-vosges-2026",
     title:
-      "Single parent in Saint-Dié-des-Vosges (2026): €71,500 for 65 square metres, in a town losing residents",
+      "Single parent in Saint-Dié-des-Vosges (2027): €71,500 for 65 square metres, in a town losing residents",
     metaTitle: "Single Parent in Saint-Dié 2027: T3 €670, €1,100/m²",
     metaDesc:
       "Fit 7.1/10, joint 4th of 416. The cheapest square metre and the second lowest entry floor in the series, against the second steepest decline. The trade-off.",
@@ -43856,7 +43856,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-albi-2026",
     title:
-      "Single parent in Albi (2026): a €2,550 floor for schools at 7.7, the best combination in Occitanie",
+      "Single parent in Albi (2027): a €2,550 floor for schools at 7.7, the best combination in Occitanie",
     metaTitle: "Single Parent in Albi 2027: T3 €840, Schools 7.7/10",
     metaDesc:
       "Fit 7.0/10, joint 7th of 416 and 1st in Occitanie. T3 at €840, entry floor €2,550, €109 of rent per school point, against €3,500 at Toulouse.",
@@ -43905,7 +43905,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-cholet-2026",
     title:
-      "Single parent in Cholet (2026): a €800 T3 for schools at 7.7, and €650 less income than Angers",
+      "Single parent in Cholet (2027): a €800 T3 for schools at 7.7, and €650 less income than Angers",
     metaTitle: "Single Parent in Cholet 2027: T3 €800, Floor €2,400",
     metaDesc:
       "Fit 7.0/10, joint 7th of 416. T3 at €800, entry floor €2,400, €104 of rent per school point: €650 less monthly income than Angers, at equal provision.",
@@ -43954,7 +43954,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-laon-2026",
     title:
-      "Single parent in Laon (2026): a €2,250 floor, and three towns in the Aisne to compare before signing",
+      "Single parent in Laon (2027): a €2,250 floor, and three towns in the Aisne to compare before signing",
     metaTitle: "Single Parent in Laon 2027: T3 €740, Floor €2,250",
     metaDesc:
       "Fit 7.0/10, joint 7th of 416 and 1st in Hauts-de-France. T3 at €740, €1,400 a square metre, floor €2,250, against Soissons and Saint-Quentin next door.",
@@ -44003,7 +44003,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-anglet-2026",
     title:
-      "Single parent in Anglet (2026): the same rent as Bayonne, 1.7 more points of schools",
+      "Single parent in Anglet (2027): the same rent as Bayonne, 1.7 more points of schools",
     metaTitle: "Single Parent in Anglet 2027: T3 €1,200, Floor €3,450",
     metaDesc:
       "Fit 6.9/10, 11th of 363 and 1st in Nouvelle-Aquitaine. Same T3 and same floor as Bayonne for 1.7 more points of schools, and the floor is the lenient one.",
@@ -45874,7 +45874,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-fontainebleau-2026",
     title:
-      "Single parent in Fontainebleau (2026): first in the Paris region, on 15,787 residents",
+      "Single parent in Fontainebleau (2027): first in the Paris region, on 15,787 residents",
     metaTitle: "Single Parent in Fontainebleau 2027: Floor €3,450",
     metaDesc:
       "Fit 6.9/10, 12th of 363 and first of the 115 ranked Paris-region communes. T3 €1,200, floor €3,450, schools 8.7/10 without the Hauts-de-Seine price.",
@@ -45923,7 +45923,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-soissons-2026",
     title:
-      "Single parent in Soissons (2026): joint 11th of 416, and Laon does as well for €190 less",
+      "Single parent in Soissons (2027): joint 11th of 416, and Laon does as well for €190 less",
     metaTitle: "Single Parent in Soissons 2027: T3 €930, Floor €2,800",
     metaDesc:
       "Fit 6.9/10, joint 11th of 416 and second in Hauts-de-France. T3 €930, floor €2,800, but €141 of rent per point of schools: the worst ratio in the top 15.",
@@ -45972,7 +45972,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-vienne-2026",
     title:
-      "Single parent in Vienne (2026): first in Auvergne-Rhône-Alpes, ahead of Lyon and Grenoble",
+      "Single parent in Vienne (2027): first in Auvergne-Rhône-Alpes, ahead of Lyon and Grenoble",
     metaTitle: "Single Parent in Vienne, Isère 2027: Floor €2,850",
     metaDesc:
       "Fit 6.9/10, 14th of 363 and first of 39 in Auvergne-Rhône-Alpes. T3 €940, floor €2,850, transport and schools both 7.7/10. Safety 5.7 is the reserve.",
@@ -46021,7 +46021,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-villefranche-sur-saone-2026",
     title:
-      "Single parent in Villefranche-sur-Saône (2026): 8.7/10 of schools for €700 less income than Lyon",
+      "Single parent in Villefranche-sur-Saône (2027): 8.7/10 of schools for €700 less income than Lyon",
     metaTitle: "Single Parent in Villefranche-sur-Saône 2027: T3 €1,070",
     metaDesc:
       "Fit 6.9/10, 15th of 363. Schools 8.7/10, the level of Strasbourg and Annecy, for a floor of €3,250 against €3,950 at Lyon. But the population is falling.",
@@ -46070,7 +46070,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-auch-2026",
     title:
-      "Single parent in Auch (2026): €97 of rent per point of schools, the best ratio in the series",
+      "Single parent in Auch (2027): €97 of rent per point of schools, the best ratio in the series",
     metaTitle: "Single Parent in Auch 2027: T3 €640, Floor €1,950",
     metaDesc:
       "Fit 6.8/10, 16th of 363. T3 €640, floor €1,950 and €97 of rent per point of schools, the best ratio in the series. Transport 4.2/10 is the counterpart.",
@@ -46119,7 +46119,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-chaumont-2026",
     title:
-      "Single parent in Chaumont (2026): the cheapest square metre of the 363 ranked communes",
+      "Single parent in Chaumont (2027): the cheapest square metre of the 363 ranked communes",
     metaTitle: "Single Parent in Chaumont 2027: €950/m², Floor €1,900",
     metaDesc:
       "Fit 6.8/10, 17th of 363. The cheapest square metre in the ranking at €950, that is €61,750 for 65 m². Schools 5.5/10 and a falling population: the two reserves.",
@@ -46168,7 +46168,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-compiegne-2026",
     title:
-      "Single parent in Compiègne (2026): transport and schools both 7.7/10, cost as the counterpart",
+      "Single parent in Compiègne (2027): transport and schools both 7.7/10, cost as the counterpart",
     metaTitle: "Single Parent in Compiègne 2027: T3 €980, Floor €2,950",
     metaDesc:
       "Fit 6.8/10, joint 16th of 416 and third in Hauts-de-France. Transport 7.7/10 and schools 7.7/10, one of only five in the top 20 to do both. Cost 5.9 in reserve.",
@@ -46217,7 +46217,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-les-sables-d-olonne-2026",
     title:
-      "Single parent in Les Sables-d'Olonne (2026): €800 more income than La Roche-sur-Yon for the same schools",
+      "Single parent in Les Sables-d'Olonne (2027): €800 more income than La Roche-sur-Yon for the same schools",
     metaTitle: "Single Parent in Les Sables-d'Olonne 2027: Floor €3,200",
     metaDesc:
       "Fit 6.8/10, 19th of 363 and fourth in Pays de la Loire. Safety 8.0/10 and schools 7.7/10, but La Roche-sur-Yon offers as much for €800 less income.",
@@ -46266,7 +46266,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-sens-2026",
     title:
-      "Single parent in Sens (2026): no axis under 6.4, the second flattest profile in the top 20",
+      "Single parent in Sens (2027): no axis under 6.4, the second flattest profile in the top 20",
     metaTitle: "Single Parent in Sens 2027: T3 €920, Floor €2,800",
     metaDesc:
       "Fit 6.8/10, 20th of 363 and second in Bourgogne-Franche-Comté. None of the four axes under 6.4/10: the second most even profile in the top 20.",
@@ -46315,7 +46315,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-alencon-2026",
     title:
-      "Single parent in Alençon (2026): the best rent-to-schools ratio of the 363 ranked towns",
+      "Single parent in Alençon (2027): the best rent-to-schools ratio of the 363 ranked towns",
     metaTitle: "Single Parent in Alençon 2027: T3 €620, Floor €1,900",
     metaDesc:
       "Fit 6.7/10, 22nd of 363 and first in Normandy. €94 of rent per point of school provision, the lowest of the ranking, against 4.2/10 of transport.",
@@ -46364,7 +46364,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-brive-la-gaillarde-2026",
     title:
-      "Single parent in Brive-la-Gaillarde (2026): the most even profile of the 363 ranked towns",
+      "Single parent in Brive-la-Gaillarde (2027): the most even profile of the 363 ranked towns",
     metaTitle: "Single Parent in Brive 2027: T3 €780, Floor €2,350",
     metaDesc:
       "Fit 6.7/10, 24th of 363 and second in Nouvelle-Aquitaine. 0.4 of a point separates its best axis from its weakest: the narrowest spread of the ranking.",
@@ -46413,7 +46413,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-etampes-2026",
     title:
-      "Single parent in Étampes (2026): second in the Paris region, and the only town of the batch that is growing",
+      "Single parent in Étampes (2027): second in the Paris region, and the only town of the batch that is growing",
     metaTitle: "Single Parent in Étampes 2027: T3 €1,120, Floor €3,400",
     metaDesc:
       "Fit 6.7/10, 25th of 363 and second of the 115 ranked Paris-region communes. Schools 7.7/10, but an entry floor of €3,400: the Paris region is paid for.",
@@ -46462,7 +46462,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-vichy-2026",
     title:
-      "Single parent in Vichy (2026): €97 a point of schooling, and 41.5 per cent of residents aged 60 and over",
+      "Single parent in Vichy (2027): €97 a point of schooling, and 41.5 per cent of residents aged 60 and over",
     metaTitle: "Single Parent in Vichy 2027: T3 €640, Floor €1,950",
     metaDesc:
       "Fit 6.7/10, 26th of 363 and fourth in Auvergne-Rhône-Alpes. One of the three best rent-to-schools ratios of the ranking, in a very old commune.",
@@ -46511,7 +46511,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-beaune-2026",
     title:
-      "Single parent in Beaune (2026): 8.1/10 of safety, and the hardest cost of the ten towns in the batch",
+      "Single parent in Beaune (2027): 8.1/10 of safety, and the hardest cost of the ten towns in the batch",
     metaTitle: "Single Parent in Beaune 2027: T3 €1,080, Floor €3,250",
     metaDesc:
       "Fit 6.6/10, joint 27th of 416 and third in Bourgogne-Franche-Comté. Schools 7.7/10 and safety 8.1/10, for a cost of living sitting exactly on 5.0/10.",
@@ -46560,7 +46560,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-dieppe-2026",
     title:
-      "Single parent in Dieppe (2026): first in Seine-Maritime, and 0.8 of a point of spread",
+      "Single parent in Dieppe (2027): first in Seine-Maritime, and 0.8 of a point of spread",
     metaTitle: "Single Parent in Dieppe 2027: T3 €820, Floor €2,500",
     metaDesc:
       "Fit 6.6/10, 30th of 363 and first of the 5 ranked communes of Seine-Maritime. An almost flat profile, in a commune losing 8.2 per cent of its residents.",
@@ -46609,7 +46609,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-dreux-2026",
     title:
-      "Single parent in Dreux (2026): first in Centre-Val de Loire, ahead of Tours and Orléans",
+      "Single parent in Dreux (2027): first in Centre-Val de Loire, ahead of Tours and Orléans",
     metaTitle: "Single Parent in Dreux 2027: T3 €930, Floor €2,800",
     metaDesc:
       "Fit 6.6/10, 31st of 363 and first of the 11 ranked communes of Centre-Val de Loire. Transport 7.0/10, and a safety mark of 5.7/10 that caps the file.",
@@ -46658,7 +46658,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-laval-2026",
     title:
-      "Single parent in Laval (2026): €100 a point of schooling, and five towns of its region ahead of it",
+      "Single parent in Laval (2027): €100 a point of schooling, and five towns of its region ahead of it",
     metaTitle: "Single Parent in Laval 2027: T3 €660, Floor €2,000",
     metaDesc:
       "Fit 6.6/10, 33rd of 363 and sixth of the 14 ranked communes of Pays de la Loire. One of the five best rent-to-schools ratios, in a very dense region.",
@@ -46707,7 +46707,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-roanne-2026",
     title:
-      "Single parent in Roanne (2026): first in the Loire, and €97,500 for 65 square metres",
+      "Single parent in Roanne (2027): first in the Loire, and €97,500 for 65 square metres",
     metaTitle: "Single Parent in Roanne 2027: T3 €700, Floor €2,100",
     metaDesc:
       "Fit 6.6/10, 35th of 363 and first of the 3 ranked communes of the Loire, ahead of Saint-Étienne. Cost of living 7.7/10, safety 5.7/10: the trade is clear.",
@@ -46756,7 +46756,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-saint-quentin-2026",
     title:
-      "Single parent in Saint-Quentin (2026): the best budget of the Aisne, the two weak axes of the trio",
+      "Single parent in Saint-Quentin (2027): the best budget of the Aisne, the two weak axes of the trio",
     metaTitle: "Single Parent in Saint-Quentin 2027: T3 €650",
     metaDesc:
       "Fit 6.6/10, 36th of 363 and fourth in Hauts-de-France. Cost 8.3/10 and transport 7.7/10, against 5.5/10 of schools and 4.7/10 of safety.",
@@ -47174,7 +47174,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "things-to-do-in-melun-2026",
     title: "Things to do in Melun: the town Henry V spent a summer besieging",
-    metaTitle: "Things to Do in Melun, Seine-et-Marne (2026)",
+    metaTitle: "Things to Do in Melun, Seine-et-Marne (2027)",
     metaDesc:
       "A collegiate church founded by Robert the Pious, a church built crooked, an eighteen-week siege by Henry V, and the château that is not in the town.",
     category: "city-guide",
@@ -47735,7 +47735,7 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
-      "Bordeaux has paid for its decade of fashionable in-migration: a rent cap now in force, prices that no longer resemble 2015, and a pale-stone centre whose narrow streets and single-storey échoppes make the photographs and complicate the moving. It remains a much-wanted destination, deservedly. This is the 2026 operating manual: getting a lease under the rent cap, choosing where to land, surviving the day itself in eighteenth-century stairwells, and closing out the administrative list.",
+      "Bordeaux has paid for its decade of fashionable in-migration: a rent cap now in force, prices that no longer resemble 2015, and a pale-stone centre whose narrow streets and single-storey échoppes make the photographs and complicate the moving. It remains a much-wanted destination, deservedly. This is the 2027 operating manual: getting a lease under the rent cap, choosing where to land, surviving the day itself in eighteenth-century stairwells, and closing out the administrative list.",
     sections: [
       {
         heading: "The rental market you are landing in",
@@ -53141,7 +53141,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-annemasse-2026",
     title:
-      "Single parent in Annemasse (2026): everything works except the price, and the price comes from Geneva",
+      "Single parent in Annemasse (2027): everything works except the price, and the price comes from Geneva",
     metaTitle: "Single Parent in Annemasse 2027: floor €3,850",
     metaDesc:
       "Fit 6.4/10. Transport 9.0, schools 7.7, safety 6.8, and one axis that blocks: cost at 3.4/10 for a T3 at €1,350. The reason is across the border.",
@@ -53196,7 +53196,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-belfort-2026",
     title:
-      "Single parent in Belfort (2026): the median household is €58 short, and that is the whole subject",
+      "Single parent in Belfort (2027): the median household is €58 short, and that is the whole subject",
     metaTitle: "Single Parent in Belfort 2027: floor €2,100",
     metaDesc:
       "Fit 6.4/10. A T3 at €690 and €105 of rent per point of school provision, 12th of 416. Against that: 29 per cent poverty and 6.8 per cent fewer people.",
@@ -53251,7 +53251,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-cambrai-2026",
     title:
-      "Single parent in Cambrai (2026): the lowest entry floor of the band, and a safety mark of 4.6",
+      "Single parent in Cambrai (2027): the lowest entry floor of the band, and a safety mark of 4.6",
     metaTitle: "Single Parent in Cambrai 2027: floor €1,950",
     metaDesc:
       "Fit 6.4/10. An entry floor of €1,950 net and €97 of rent per point of school provision, among the three lowest of 363. Safety 4.6/10 is the hollow.",
@@ -53306,7 +53306,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-epernay-2026",
     title:
-      "Single parent in Épernay (2026): the steadiest profile of the band, with no weak point",
+      "Single parent in Épernay (2027): the steadiest profile of the band, with no weak point",
     metaTitle: "Single Parent in Épernay 2027: floor €2,600",
     metaDesc:
       "Fit 6.4/10. Four axes between 5.6 and 6.7, a spread of 1.1 points: the steadiest profile of the batch, and first of the three Marne communes.",
@@ -53362,7 +53362,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-neuilly-sur-seine-2026",
     title:
-      "Single parent in Neuilly-sur-Seine (2026): the richest commune of the ranking, and a floor of €7,150",
+      "Single parent in Neuilly-sur-Seine (2027): the richest commune of the ranking, and a floor of €7,150",
     metaTitle: "Single Parent in Neuilly 2027: floor €7,150",
     metaDesc:
       "Fit 6.4/10. Transport and schools at 9.0/10, cost of living at 2.2: the widest spread in the corpus. The median household misses the floor by €1,949.",
@@ -53417,7 +53417,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-nevers-2026",
     title:
-      "Single parent in Nevers (2026): the median household clears the floor by €22",
+      "Single parent in Nevers (2027): the median household clears the floor by €22",
     metaTitle: "Single Parent in Nevers 2027: floor €2,150",
     metaDesc:
       "Fit 6.4/10. Cost of living 8.2/10, the best of the band, against schools and transport both at 5.5. The median household clears the floor by €22.",
@@ -53472,7 +53472,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-oyonnax-2026",
     title:
-      "Single parent in Oyonnax (2026): transport at 4.2, the lowest mark of the batch",
+      "Single parent in Oyonnax (2027): transport at 4.2, the lowest mark of the batch",
     metaTitle: "Single Parent in Oyonnax 2027: floor €2,400",
     metaDesc:
       "Fit 6.4/10. Cost 7.6/10 and safety 6.5/10 against transport at 4.2, the lowest of the batch. A valley town where a car is not optional.",
@@ -53527,7 +53527,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-troyes-2026",
     title:
-      "Single parent in Troyes (2026): one of two communes in this batch that is growing, and 30 per cent poverty",
+      "Single parent in Troyes (2027): one of two communes in this batch that is growing, and 30 per cent poverty",
     metaTitle: "Single Parent in Troyes 2027: floor €2,600",
     metaDesc:
       "Fit 6.4/10. A T3 at €860 and a population up 3.0 per cent in six years, against the highest poverty rate of the batch at 30 per cent.",
@@ -53583,7 +53583,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-auxerre-2026",
     title:
-      "Single parent in Auxerre (2026): a €2,000 floor, and the only clear margin of its tier",
+      "Single parent in Auxerre (2027): a €2,000 floor, and the only clear margin of its tier",
     metaTitle: "Single Parent in Auxerre 2027: T3 €660, Floor €2,000",
     metaDesc:
       "Fit 6.3/10, inside a sixteen-commune tie. The only one of the sixteen where a median single-parent household clears its own entry floor, by €204.",
@@ -53632,7 +53632,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-chalon-sur-saone-2026",
     title:
-      "Single parent in Chalon-sur-Saône (2026): €128 short of the floor, and safety at 5.2/10",
+      "Single parent in Chalon-sur-Saône (2027): €128 short of the floor, and safety at 5.2/10",
     metaTitle: "Single Parent in Chalon 2027: T3 €740, Floor €2,250",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. A median household falls €128 short of the entry floor, and safety at 5.2/10 is the weakest of the batch.",
@@ -53681,7 +53681,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-macon-2026",
     title:
-      "Single parent in Mâcon (2026): transport 7.0/10, the best of the nine provincial towns",
+      "Single parent in Mâcon (2027): transport 7.0/10, the best of the nine provincial towns",
     metaTitle: "Single Parent in Mâcon 2027: T3 €800, Floor €2,400",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. Transport 7.0/10 is the best of the nine provincial towns of the batch, on the lowest median income of the eleven.",
@@ -53730,7 +53730,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-montauban-2026",
     title:
-      "Single parent in Montauban (2026): 10.5 per cent more residents, and the Ingres collection",
+      "Single parent in Montauban (2027): 10.5 per cent more residents, and the Ingres collection",
     metaTitle: "Single Parent in Montauban 2027: T3 €860, Floor €2,600",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. Cost of living 7.2/10 carries the file, on a population up 10.5 per cent in eleven years.",
@@ -53779,7 +53779,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-montelimar-2026",
     title:
-      "Single parent in Montélimar (2026): €37 from clearing the floor, and the strongest growth of the batch",
+      "Single parent in Montélimar (2027): €37 from clearing the floor, and the strongest growth of the batch",
     metaTitle: "Single Parent in Montélimar 2027: T3 €780, Floor €2,350",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. A median household falls just €37 short of the entry floor, on a population up 14.1 per cent in eleven years.",
@@ -53828,7 +53828,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-bourgoin-jallieu-2026",
     title:
-      "Single parent in Bourgoin-Jallieu (2026): four axes inside 0.6 of a point, and the youngest commune of the batch",
+      "Single parent in Bourgoin-Jallieu (2027): four axes inside 0.6 of a point, and the youngest commune of the batch",
     metaTitle: "Single Parent in Bourgoin-Jallieu 2027: Floor €3,200",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. The flattest profile of the batch, no axis below 6.0, in the youngest of the eleven communes covered.",
@@ -53877,7 +53877,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-muret-2026",
     title:
-      "Single parent in Muret (2026): the same entry floor as Toulouse, and 1.8 points more safety",
+      "Single parent in Muret (2027): the same entry floor as Toulouse, and 1.8 points more safety",
     metaTitle: "Single Parent in Muret 2027: T3 €1,150, Floor €3,500",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. Identical rent and entry floor to Toulouse, with safety at 6.1/10 against 4.3 and schools at 6.6 against 9.0.",
@@ -53926,7 +53926,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-tarbes-2026",
     title:
-      "Single parent in Tarbes (2026): the only 7.4 of the ranking on cost, and the two weakest axes of the batch",
+      "Single parent in Tarbes (2027): the only 7.4 of the ranking on cost, and the two weakest axes of the batch",
     metaTitle: "Single Parent in Tarbes 2027: T3 €770, Floor €2,350",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. The only commune of the 363 scoring 7.4 on cost of living, with transport and schools the weakest of the batch.",
@@ -53975,7 +53975,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-vannes-2026",
     title:
-      "Single parent in Vannes (2026): the best schools and safety outside Paris, and a third of the commune over 60",
+      "Single parent in Vannes (2027): the best schools and safety outside Paris, and a third of the commune over 60",
     metaTitle: "Single Parent in Vannes 2027: T3 €1,150, Floor €3,500",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie, fourth in Brittany. Schools 7.4/10 and safety 6.9/10, on a coastal market and 33.1 per cent aged 60 and over.",
@@ -54024,7 +54024,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-courbevoie-2026",
     title:
-      "Single parent in Courbevoie (2026): a €5,000 floor for the same mark as a €2,000 town",
+      "Single parent in Courbevoie (2027): a €5,000 floor for the same mark as a €2,000 town",
     metaTitle: "Single Parent in Courbevoie 2027: Floor €5,000",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. Transport 9.0/10 and schools 8.7/10, against a cost-of-living mark of 2.2 and the highest floor of the batch.",
@@ -54073,7 +54073,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-rueil-malmaison-2026",
     title:
-      "Single parent in Rueil-Malmaison (2026): schools at the top of the scale, cancelled by a cost mark of 2.2",
+      "Single parent in Rueil-Malmaison (2027): schools at the top of the scale, cancelled by a cost mark of 2.2",
     metaTitle: "Single Parent in Rueil 2027: T3 €1,600, Floor €4,550",
     metaDesc:
       "Fit 6.3/10 inside a sixteen-commune tie. Schools 9.0/10 and the best safety of the batch at 7.2, against a cost-of-living mark of 2.2 out of 10.",
@@ -54122,7 +54122,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-beauvais-2026",
     title:
-      "Single parent in Beauvais (2026): a €2,650 floor carried by rent and transport, on a local income of €19,520",
+      "Single parent in Beauvais (2027): a €2,650 floor carried by rent and transport, on a local income of €19,520",
     metaTitle: "Single Parent in Beauvais 2027: Floor €2,650",
     metaDesc:
       "Floor €2,650 a month, T3 €870, poverty 25%. Transport 7.7/10 and cost of living 6.7/10 in a 13-commune tie. The median household is €535 short.",
@@ -54171,7 +54171,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-cergy-2026",
     title:
-      "Single parent in Cergy (2026): +19.3% in residents over eleven years, 12.8% seniors and safety at 4.4/10",
+      "Single parent in Cergy (2027): +19.3% in residents over eleven years, 12.8% seniors and safety at 4.4/10",
     metaTitle: "Single Parent in Cergy 2027: Floor €3,500, Safety 4.4",
     metaDesc:
       "Fit 6.2/10: transport 8.4, schools 6.6, but safety 4.4. Entry floor of €3,500 a month, median household at €2,196, population up 19.3% since 2011.",
@@ -54220,7 +54220,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-chalons-en-champagne-2026",
     title:
-      "Single parent in Châlons-en-Champagne (2026): an entry floor of €2,200 that the median household clears by one euro",
+      "Single parent in Châlons-en-Champagne (2027): an entry floor of €2,200 that the median household clears by one euro",
     metaTitle: "Single Parent in Châlons 2027: Floor €2,200",
     metaDesc:
       "Entry floor €2,200 against €2,201 for the median local household: +€1. T3 at €720, a 1.0-point spread, but 3.9% fewer residents since 2016.",
@@ -54269,7 +54269,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-chartres-2026",
     title:
-      "Single parent in Chartres (2026): a €2,700 floor, a €233 gap and a commune that has lost 3.3% of its residents",
+      "Single parent in Chartres (2027): a €2,700 floor, a €233 gap and a commune that has lost 3.3% of its residents",
     metaTitle: "Single Parent in Chartres 2027: Floor €2,700, T3 €890",
     metaDesc:
       "Fit 6.2/10, floor €2,700 a month, T3 at €890, median household €233 short. Schools 6.6/10, safety 5.5/10, but 3.3% fewer residents since 2011.",
@@ -54318,7 +54318,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-haguenau-2026",
     title:
-      "Single parent in Haguenau (2026): the flattest profile in its tier, €346 below the floor",
+      "Single parent in Haguenau (2027): the flattest profile in its tier, €346 below the floor",
     metaTitle: "Single Parent in Haguenau 2027: Floor €2,850",
     metaDesc:
       "Floor €2,850 against €2,504 for the median local household: €346 short. T3 at €940, a 0.9-point spread, 14% poverty and +4.7% residents since 2016.",
@@ -54367,7 +54367,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-libourne-2026",
     title:
-      "Single parent in Libourne (2026): a €2,900 floor, 21% poverty and a median household €640 short",
+      "Single parent in Libourne (2027): a €2,900 floor, 21% poverty and a median household €640 short",
     metaTitle: "Single Parent in Libourne 2027: Floor €2,900",
     metaDesc:
       "Fit 6.2/10, income floor €2,900 a month, T3 at €960. But 21% poverty, a median household at €2,260 (€640 short) and transport at 5.2/10.",
@@ -54416,7 +54416,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-rambouillet-2026",
     title:
-      "Single parent in Rambouillet (2026): strong on three axes, weak on cost of living, a €4,050 floor and 27.6% aged 60 and over",
+      "Single parent in Rambouillet (2027): strong on three axes, weak on cost of living, a €4,050 floor and 27.6% aged 60 and over",
     metaTitle: "Single Parent in Rambouillet 2027: Floor €4,050",
     metaDesc:
       "Fit 6.2/10, safety 7/10, schools 7.7/10. A floor of €4,050 a month, a €1,018 shortfall for the median local household, 27.6% aged 60 and over.",
@@ -54465,7 +54465,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-saint-germain-en-laye-2026",
     title:
-      "Single parent in Saint-Germain-en-Laye (2026): schools at 9/10, cost of living at 2.2/10, and a €4,550 floor",
+      "Single parent in Saint-Germain-en-Laye (2027): schools at 9/10, cost of living at 2.2/10, and a €4,550 floor",
     metaTitle: "Single Parent in Saint-Germain-en-Laye 2027: Floor €4,550",
     metaDesc:
       "Fit 6.2/10, schools 9/10, safety 6.5/10, but cost of living 2.2/10: a €4,550 monthly floor, with the local median household €948 short of it.",
@@ -54514,7 +54514,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-versailles-2026",
     title:
-      "Single parent in Versailles (2026): schools 9.0/10, cost of living 2.4/10 and a floor of €4,850",
+      "Single parent in Versailles (2027): schools 9.0/10, cost of living 2.4/10 and a floor of €4,850",
     metaTitle: "Single Parent in Versailles 2027: Floor €4,850",
     metaDesc:
       "Floor €4,850 a month, T3 at €1,700, cost of living 2.4/10. Schools 9.0/10 and transport 8.4/10 give a 6.6-point spread. The median household is €1,190 short.",
@@ -54563,7 +54563,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "single-parent-in-vincennes-2026",
     title:
-      "Single parent in Vincennes (2026): transport at 9/10, cost of living at 2.2/10 and an entry floor of €5,150",
+      "Single parent in Vincennes (2027): transport at 9/10, cost of living at 2.2/10 and an entry floor of €5,150",
     metaTitle: "Single Parent in Vincennes 2027: Floor €5,150",
     metaDesc:
       "Fit 6.2/10: transport 9.0, schools 8.7, safety 6.1, but cost of living 2.2. A €5,150 monthly floor for a €1,800 T3, against a median household at €3,779.",
@@ -65691,9 +65691,9 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     "slug": "ptz-zero-interest-loan-france-first-time-buyers-2026",
-    "title": "The PTZ in France: the interest-free loan for first-time buyers (2026)",
-    "metaTitle": "PTZ 2026: France's Interest-Free Loan Explained",
-    "metaDesc": "How the prêt à taux zéro works in 2026: who qualifies, how zones and income caps apply, new build vs older homes with works, and how to get your bank to include it.",
+    "title": "The PTZ in France: the interest-free loan for first-time buyers (2027)",
+    "metaTitle": "PTZ 2027: France's Interest-Free Loan Explained",
+    "metaDesc": "How the prêt à taux zéro works in 2027: who qualifies, how zones and income caps apply, new build vs older homes with works, and how to get your bank to include it.",
     "category": "budget",
     "emoji": "🏦",
     "readMinutes": 6,
@@ -65707,7 +65707,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         "heading": "Who qualifies",
-        "body": "Two tests matter. First, you must be a first-time buyer in the French sense: you must not have owned your main residence during the two years before the application. The usual exceptions are people with a disability and people who lost a home in a natural disaster. Second, your reference tax income (revenu fiscal de référence, the figure printed on your tax notice) must stay under a ceiling that depends on the property zone and on the number of people in the household. The ceilings rise with household size and are highest in the Paris area. The income used is from two years back, so a PTZ requested in 2026 is tested against the tax notice issued in 2024 for 2023 income. If you have just moved to France, ask your bank how it will treat a tax history that is short or partly foreign."
+        "body": "Two tests matter. First, you must be a first-time buyer in the French sense: you must not have owned your main residence during the two years before the application. The usual exceptions are people with a disability and people who lost a home in a natural disaster. Second, your reference tax income (revenu fiscal de référence, the figure printed on your tax notice) must stay under a ceiling that depends on the property zone and on the number of people in the household. The ceilings rise with household size and are highest in the Paris area. The income used is from two years back, so a PTZ requested in 2027 is tested against the tax notice issued in 2024 for 2023 income. If you have just moved to France, ask your bank how it will treat a tax history that is short or partly foreign."
       },
       {
         "heading": "New build and older homes with works",
@@ -65745,7 +65745,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "negotiating-property-price-france-2026",
     "title": "How to negotiate the price of a property in France",
-    "metaTitle": "Negotiating Property Prices in France (2026)",
+    "metaTitle": "Negotiating Property Prices in France (2027)",
     "metaDesc": "How much discount is realistic in France, which arguments work (energy rating, works, time on market) and how to write an offer that holds up legally.",
     "category": "budget",
     "emoji": "🤝",
@@ -65798,8 +65798,8 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "buying-low-energy-rated-home-france-dpe-2026",
     "title": "Buying a home rated F or G in France: renovate or walk away?",
-    "metaTitle": "Buying a DPE F or G Home in France (2026)",
-    "metaDesc": "What the DPE energy rating means for buyers in France in 2026: rental bans, typical discounts, renovation costs, MaPrimeRénov' aid and when it pays.",
+    "metaTitle": "Buying a DPE F or G Home in France (2027)",
+    "metaDesc": "What the DPE energy rating means for buyers in France in 2027: rental bans, typical discounts, renovation costs, MaPrimeRénov' aid and when it pays.",
     "category": "budget",
     "emoji": "🌡️",
     "readMinutes": 7,
@@ -65851,7 +65851,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "buying-off-plan-vefa-france-2026",
     "title": "Buying a new-build off plan (VEFA) in France: where it makes sense, where it does not",
-    "metaTitle": "Buying Off Plan (VEFA) in France: 2026 Guide",
+    "metaTitle": "Buying Off Plan (VEFA) in France: 2027 Guide",
     "metaDesc": "How VEFA works: lower notary fees, energy rating and builder guarantees, the real risks of delays and defects, and which cities still make sense.",
     "category": "budget",
     "emoji": "🏗️",
@@ -65903,7 +65903,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "visale-vs-rental-guarantee-insurance-france-2026",
     "title": "Visale vs rent guarantee insurance (GLI): what tenants and landlords in France need to know",
-    "metaTitle": "Visale vs GLI: Rental Guarantees in France (2026)",
+    "metaTitle": "Visale vs GLI: Rental Guarantees in France (2027)",
     "metaDesc": "Visale is a free state guarantee for some tenants; GLI is paid landlord insurance. Who qualifies, what each covers, rent caps, and why not both.",
     "category": "moving",
     "emoji": "🔑",
@@ -66012,7 +66012,7 @@ export const EN_GUIDES: EnGuide[] = [
     "slug": "internet-fibre-coverage-france-remote-workers-2026",
     "title": "Internet in France for remote workers: fibre coverage and how to check an address",
     "metaTitle": "Fibre Internet in France: Check Before You Rent",
-    "metaDesc": "Most French cities have fibre in 2026, but rural valleys and old buildings can be weak. How to check an address, real speeds and the 4G fallback.",
+    "metaDesc": "Most French cities have fibre in 2027, but rural valleys and old buildings can be weak. How to check an address, real speeds and the 4G fallback.",
     "category": "remote-work",
     "emoji": "📶",
     "readMinutes": 5,
@@ -66022,7 +66022,7 @@ export const EN_GUIDES: EnGuide[] = [
     "sections": [
       {
         "heading": "Where things stand",
-        "body": "The FR source, citing ARCEP, puts fibre eligibility at roughly 89 percent of homes in 2026, with about 72 percent of households actually subscribed. Large cities such as Paris, Lyon, Marseille, Bordeaux, Nantes, Toulouse and Rennes are above 95 percent. Mid-sized cities such as Limoges, Poitiers, Angers, Tours and Clermont-Ferrand sit between 90 and 95. The weak spots are rural and mountain areas, where roughly 3 to 5 percent of the territory and around 600,000 homes lack decent fixed access."
+        "body": "The FR source, citing ARCEP, puts fibre eligibility at roughly 89 percent of homes in 2027, with about 72 percent of households actually subscribed. Large cities such as Paris, Lyon, Marseille, Bordeaux, Nantes, Toulouse and Rennes are above 95 percent. Mid-sized cities such as Limoges, Poitiers, Angers, Tours and Clermont-Ferrand sit between 90 and 95. The weak spots are rural and mountain areas, where roughly 3 to 5 percent of the territory and around 600,000 homes lack decent fixed access."
       },
       {
         "heading": "What speeds to expect",
@@ -66063,7 +66063,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "buying-a-viager-france-life-annuity-property-2026",
     "title": "Buying a viager in France: how a life-annuity property purchase works",
-    "metaTitle": "Buying a Viager in France: Risks and Maths (2026)",
+    "metaTitle": "Buying a Viager in France: Risks and Maths (2027)",
     "metaDesc": "A viager lets you buy a home at a discount in exchange for a lump sum and monthly payments for life. How the sums work, who it suits and the risks to price in.",
     "category": "budget",
     "emoji": "⏳",
@@ -66145,7 +66145,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         "heading": "Which sticker, where",
-        "body": "According to the FR guide, unclassified vehicles are excluded from every active ZFE, category 5 from nearly all, and category 4 from several metropolitan areas including Lyon, Grenoble and Greater Paris. Category 3 is the contested band, with some zones already excluding it. Category 2 (recent diesels and petrol cars from the mid-2000s) is allowed everywhere in 2026 but is the logical next target. Category 1 and electric vehicles are allowed without condition. Look up your car's year and fuel, find the sticker it corresponds to, and test whether it will still work in three to five years, which is a typical holding period for a used car."
+        "body": "According to the FR guide, unclassified vehicles are excluded from every active ZFE, category 5 from nearly all, and category 4 from several metropolitan areas including Lyon, Grenoble and Greater Paris. Category 3 is the contested band, with some zones already excluding it. Category 2 (recent diesels and petrol cars from the mid-2000s) is allowed everywhere in 2027 but is the logical next target. Category 1 and electric vehicles are allowed without condition. Look up your car's year and fuel, find the sticker it corresponds to, and test whether it will still work in three to five years, which is a typical holding period for a used car."
       },
       {
         "heading": "Buying or importing a car",
@@ -66180,9 +66180,9 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     slug: "buying-property-in-france-as-a-non-resident-2026",
-    title: "Buying property in France as a non-resident in 2026: process, tax, traps",
-    metaTitle: "Buying property in France as a non-resident (2026)",
-    metaDesc: "Foreigners can buy freely in France. What non-resident mortgages, notary fees, property tax, capital gains and the classic traps look like in 2026.",
+    title: "Buying property in France as a non-resident in 2027: process, tax, traps",
+    metaTitle: "Buying property in France as a non-resident (2027)",
+    metaDesc: "Foreigners can buy freely in France. What non-resident mortgages, notary fees, property tax, capital gains and the classic traps look like in 2027.",
     category: "budget",
     emoji: "🌐",
     readMinutes: 9,
@@ -66220,13 +66220,13 @@ export const EN_GUIDES: EnGuide[] = [
       }
     ],
     relatedCities: ["paris", "nice", "bordeaux", "aix-en-provence", "annecy"],
-    tags: ["non-resident", "buying property", "mortgage", "notary", "tax", "2026"],
+    tags: ["non-resident", "buying property", "mortgage", "notary", "tax", "2027"],
   },
   {
     slug: "lmnp-furnished-rental-france-which-cities-2026",
-    title: "LMNP furnished rental in France: how it works and which cities suit it (2026)",
-    metaTitle: "LMNP furnished rental in France: how it works (2026)",
-    metaDesc: "LMNP is France's favoured tax regime for furnished lets. Micro-BIC versus real regime, student, professional and tourist rentals, and the traps in 2026.",
+    title: "LMNP furnished rental in France: how it works and which cities suit it (2027)",
+    metaTitle: "LMNP furnished rental in France: how it works (2027)",
+    metaDesc: "LMNP is France's favoured tax regime for furnished lets. Micro-BIC versus real regime, student, professional and tourist rentals, and the traps in 2027.",
     category: "budget",
     emoji: "📊",
     readMinutes: 9,
@@ -66255,7 +66255,7 @@ export const EN_GUIDES: EnGuide[] = [
         body: "Start with the purchase price plus notary fees. Divide the annual rent by that figure to get the gross yield. Then subtract what you actually pay each year: property tax, building charges, insurance, management or accountancy, and an allowance for empty months. That is your net yield before tax. Only then add the tax effect of the regime you will use. If the property is financed, look at cash flow after loan payments as well, because a yield that looks fine can leave you paying the bank out of your own pocket each month. Developers' brochures often quote gross figures of 6 or 7 percent; the net result after all costs is regularly several points lower."
       },
       {
-        heading: "Traps to avoid in 2026",
+        heading: "Traps to avoid in 2027",
         body: "Be wary of managed residences (student, senior or care-home flats) sold with a guaranteed rent: the guarantee sits in a commercial lease that can be renegotiated, and rent cuts have been imposed on owners in the past. On resale, a 2025 change means that depreciation you have claimed is now generally added back when calculating the taxable gain, with exceptions for some serviced residences, so the apparent tax-free years are partly a deferral. Furnished landlords whose rent exceeds 23,000 euros a year and more than half their income can slip from LMNP to the professional status (LMP), which has different social contributions. Rent control now applies in a growing list of towns, so check the zoning before you buy. And thresholds and allowances change from year to year, so confirm the current figures with an accountant."
       },
       {
@@ -66264,12 +66264,12 @@ export const EN_GUIDES: EnGuide[] = [
       }
     ],
     relatedCities: ["lille", "rennes", "montpellier", "toulouse", "nantes"],
-    tags: ["lmnp", "furnished rental", "rental investment", "tax", "student housing", "2026"],
+    tags: ["lmnp", "furnished rental", "rental investment", "tax", "student housing", "2027"],
   },
   {
     slug: "second-home-in-france-tax-traps-where-it-makes-sense-2026",
-    title: "Second home in France in 2026: tax traps and where it makes sense",
-    metaTitle: "Second home in France: tax traps and best places (2026)",
+    title: "Second home in France in 2027: tax traps and where it makes sense",
+    metaTitle: "Second home in France: tax traps and best places (2027)",
     metaDesc: "Second-home tax in France: the resident surcharge, wealth tax on property, capital gains, short-let limits, and where buying a holiday home is sensible.",
     category: "budget",
     emoji: "🏖️",
@@ -66304,7 +66304,7 @@ export const EN_GUIDES: EnGuide[] = [
       }
     ],
     relatedCities: ["nice", "saint-malo", "biarritz", "annecy", "la-rochelle"],
-    tags: ["second home", "holiday home", "property tax", "wealth tax", "short-term rental", "2026"],
+    tags: ["second home", "holiday home", "property tax", "wealth tax", "short-term rental", "2027"],
   },
   {
     slug: "solar-panels-self-consumption-france-worth-it-2026",
@@ -66348,7 +66348,7 @@ export const EN_GUIDES: EnGuide[] = [
       }
     ],
     relatedCities: ["marseille", "montpellier", "perpignan", "avignon", "toulouse", "nice"],
-    tags: ["solar panels", "photovoltaic", "self-consumption", "energy", "home costs", "2026"],
+    tags: ["solar panels", "photovoltaic", "self-consumption", "energy", "home costs", "2027"],
   },
   {
     slug: "raising-bilingual-english-french-children-france-which-cities-2026",
@@ -66388,7 +66388,7 @@ export const EN_GUIDES: EnGuide[] = [
       }
     ],
     relatedCities: ["paris", "lyon", "strasbourg", "aix-en-provence", "toulouse"],
-    tags: ["bilingual", "international school", "expat family", "english speaking", "schools", "2026"],
+    tags: ["bilingual", "international school", "expat family", "english speaking", "schools", "2027"],
   },
   {
     slug: "freelancing-in-france-choosing-a-city-micro-entrepreneur-2026",
@@ -66424,7 +66424,7 @@ export const EN_GUIDES: EnGuide[] = [
       }
     ],
     relatedCities: ["lyon", "nantes", "rennes", "bordeaux", "montpellier", "toulouse"],
-    tags: ["freelance", "micro-entrepreneur", "auto-entrepreneur", "coworking", "business tax", "2026"],
+    tags: ["freelance", "micro-entrepreneur", "auto-entrepreneur", "coworking", "business tax", "2027"],
   },
   {
     slug: "test-a-french-city-before-you-move-recce-weekend-2026",
@@ -66464,7 +66464,7 @@ export const EN_GUIDES: EnGuide[] = [
       }
     ],
     relatedCities: ["rennes", "nantes", "angers", "tours", "la-rochelle"],
-    tags: ["moving", "city visit", "checklist", "quality of life", "neighbourhoods", "2026"],
+    tags: ["moving", "city visit", "checklist", "quality of life", "neighbourhoods", "2027"],
   },
   {
     slug: "buying-a-country-house-in-france-where-rural-life-works-2026",
@@ -66476,7 +66476,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 8,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
-    intro: "A house in the country, with a garden and quiet, is a recurring French dream. In 2026 the countryside splits in two: areas with fibre broadband, doctors and schools, and areas where services keep shrinking. This guide gives five tests to tell liveable countryside from picturesque countryside, the regions that usually pass or fail them, and the traps in buying an old rural house.",
+    intro: "A house in the country, with a garden and quiet, is a recurring French dream. In 2027 the countryside splits in two: areas with fibre broadband, doctors and schools, and areas where services keep shrinking. This guide gives five tests to tell liveable countryside from picturesque countryside, the regions that usually pass or fail them, and the traps in buying an old rural house.",
     sections: [
       {
         heading: "Five tests for liveable countryside",
@@ -66508,7 +66508,7 @@ export const EN_GUIDES: EnGuide[] = [
       }
     ],
     relatedCities: ["aurillac", "guingamp", "auxerre", "rodez", "le-puy-en-velay"],
-    tags: ["country house", "rural france", "fibre broadband", "renovation", "rural life", "2026"],
+    tags: ["country house", "rural france", "fibre broadband", "renovation", "rural life", "2027"],
   },
   {
     slug: "income-needed-to-rent-a-studio-in-france-409-cities-2026",
@@ -67852,8 +67852,8 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     slug: "moving-to-villeurbanne-2026",
-    title: "Moving to Villeurbanne in 2026: Lyon's twin, with rent control and a metro",
-    metaTitle: "Moving to Villeurbanne 2026 — Rents, Costs, Moving Day",
+    title: "Moving to Villeurbanne in 2027: Lyon's twin, with rent control and a metro",
+    metaTitle: "Moving to Villeurbanne 2027 — Rents, Costs, Moving Day",
     metaDesc:
       "Moving to Villeurbanne: a two-room flat at €870, rent control since 2021, metro line A, the 1930s Gratte-Ciel district, and what landing costs.",
     category: "moving",
@@ -68521,7 +68521,7 @@ export const EN_GUIDES: EnGuide[] = [
     {
     "slug": "family-property-company-sci-france-guide-2026",
     "title": "The French family property company (SCI): when it helps and when it doesn't",
-    "metaTitle": "SCI in France 2026: family property company explained",
+    "metaTitle": "SCI in France 2027: family property company explained",
     "metaDesc": "What a French SCI is, income-tax vs corporate-tax option, gifting shares to children, the real costs and the cases where a SCI is the wrong tool.",
     "category": "budget",
     "emoji": "🏛️",
@@ -68838,13 +68838,13 @@ export const EN_GUIDES: EnGuide[] = [
       "notaire",
       "buying property France",
       "inheritance",
-      "2026",
+      "2027",
     ],
   },
   {
     slug: "scpi-in-life-insurance-france-2026",
     title: "SCPI inside a French life-insurance policy: how it works and when it pays",
-    metaTitle: "SCPI in French Life Insurance: Tax & Trade-offs (2026)",
+    metaTitle: "SCPI in French Life Insurance: Tax & Trade-offs (2027)",
     metaDesc:
       "Holding SCPI property funds inside a French assurance-vie: how the wrapper works, the tax and inheritance edge over holding directly, and the costs to weigh.",
     category: "budget",
@@ -68888,7 +68888,7 @@ export const EN_GUIDES: EnGuide[] = [
       "property investment",
       "inheritance tax",
       "expat finance",
-      "2026",
+      "2027",
     ],
   },
   {
@@ -68939,7 +68939,7 @@ export const EN_GUIDES: EnGuide[] = [
       "Strasbourg",
       "Lyon",
       "community",
-      "2026",
+      "2027",
     ],
   },
   {
@@ -69179,7 +69179,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "zero-interest-loan-ptz-france-2026",
     title: "The PTZ in France: how the zero-interest loan for first-time buyers works",
-    metaTitle: "PTZ in France 2026: The Zero-Interest Loan Explained",
+    metaTitle: "PTZ in France 2027: The Zero-Interest Loan Explained",
     metaDesc:
       "The prêt à taux zéro (PTZ) for foreign and French first-time buyers: who qualifies, what it funds, how it sits beside your main mortgage, and the traps.",
     category: "budget",
@@ -69432,8 +69432,8 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     slug: "pinel-ends-denormandie-and-alternatives-france-2026",
-    title: "Pinel is over: what is left for French rental investors in 2026",
-    metaTitle: "Pinel Ended: Denormandie and Alternatives in France 2026",
+    title: "Pinel is over: what is left for French rental investors in 2027",
+    metaTitle: "Pinel Ended: Denormandie and Alternatives in France 2027",
     metaDesc:
       "The Pinel tax break stopped for new purchases at the end of 2024. What happens to existing Pinel deals, what Denormandie covers, and the alternatives for a landlord.",
     category: "budget",
@@ -69733,7 +69733,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "apartment-prices-per-m2-french-cities-552-cities-dvf-2026",
     title: "Apartment price per m² by city: 552 French cities ranked (DVF 2024-2025)",
-    metaTitle: "Apartment price per m² by French city: 552 ranked (2026)",
+    metaTitle: "Apartment price per m² by French city: 552 ranked (2027)",
     metaDesc: "Saint-Tropez €11,173/m², Montluçon €680/m²: median price of apartments sold in 2024-2025 across 552 French cities, by region and size (DVF).",
     category: "budget",
     emoji: "🏢",
@@ -70008,8 +70008,8 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     "slug": "living-near-a-french-nuclear-power-plant-2026",
-    "title": "Living Near a Nuclear Power Plant in France (2026): Risk, Tax, Jobs, Prices",
-    "metaTitle": "Living Near a French Nuclear Plant 2026: Risk and Prices",
+    "title": "Living Near a Nuclear Power Plant in France (2027): Risk, Tax, Jobs, Prices",
+    "metaTitle": "Living Near a French Nuclear Plant 2027: Risk and Prices",
     "metaDesc": "What the 20 km emergency zone means, how real the risk is, why nearby towns are well funded and what it does to house prices. A sober guide for buyers.",
     "category": "lifestyle",
     "emoji": "⚛️",
@@ -70079,8 +70079,8 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     "slug": "living-in-a-french-spa-town-2026",
-    "title": "Living in a French Spa Town (2026): Vichy, Dax, Aix-les-Bains and Others",
-    "metaTitle": "Living in a French Spa Town 2026: Vichy, Dax, Aix",
+    "title": "Living in a French Spa Town (2027): Vichy, Dax, Aix-les-Bains and Others",
+    "metaTitle": "Living in a French Spa Town 2027: Vichy, Dax, Aix",
     "metaDesc": "Can a French thermal town work as a main home? What Vichy, Aix-les-Bains, Dax, Évian, Lourdes and Bagnères-de-Bigorre offer, who thrives there and who gets bored.",
     "category": "lifestyle",
     "emoji": "♨️",
@@ -70145,8 +70145,8 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     "slug": "living-near-an-airport-in-france-noise-2026",
-    "title": "Living Near an Airport in France (2026): Noise Zones, Prices and Checks",
-    "metaTitle": "Living Near a French Airport 2026: Noise and Prices",
+    "title": "Living Near an Airport in France (2027): Noise Zones, Prices and Checks",
+    "metaTitle": "Living Near a French Airport 2027: Noise and Prices",
     "metaDesc": "How French airport noise zones (PEB) work, why flight paths matter more than distance, what it does to prices and how to check a property before you buy.",
     "category": "lifestyle",
     "emoji": "✈️",
@@ -70706,7 +70706,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "house-prices-per-m2-french-cities-560-cities-dvf-2026",
     title: "House prices per m² in French cities: 560 cities ranked (DVF 2024-2025)",
-    metaTitle: "House prices per m² in French cities: 560 cities (2026)",
+    metaTitle: "House prices per m² in French cities: 560 cities (2027)",
     metaDesc: "Saint-Tropez €18,649/m², Vierzon €1,024/m²: median price of houses sold in 2024-2025 in 560 French cities, by region and size (DVF).",
     category: "budget",
     emoji: "🏡",
@@ -70810,7 +70810,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "family-property-company-sci-france-2026",
     title: "Family property company (SCI) in France: set-up, tax and when it is worth it",
-    metaTitle: "Family SCI in France 2026: when it is worth it",
+    metaTitle: "Family SCI in France 2027: when it is worth it",
     metaDesc: "A family SCI holds property through a company. How it works, income tax vs corporate tax, gifting shares, costs, and who should skip it.",
     category: "budget",
     emoji: "👨‍👩‍👧",
@@ -71301,7 +71301,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "perceived-vs-real-safety-french-cities-2026",
     title: "Perceived vs real safety in French cities: how to read the data",
-    metaTitle: "Is Your French City Safe? Perception vs Crime Data (2026)",
+    metaTitle: "Is Your French City Safe? Perception vs Crime Data (2027)",
     metaDesc: "How to check real crime levels in a French city: the official SSMSI statistics, why reputation misleads, and how to judge a single neighbourhood.",
     category: "lifestyle",
     emoji: "🛡️",
@@ -71567,8 +71567,8 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
       "slug": "building-a-house-in-france-2026-land-contract-costs",
-      "title": "Building a House in France in 2026: Land, Contract, Real Costs",
-      "metaTitle": "Building a House in France 2026: Land, CCMI, Real Costs",
+      "title": "Building a House in France in 2027: Land, Contract, Real Costs",
+      "metaTitle": "Building a House in France 2027: Land, CCMI, Real Costs",
       "metaDesc": "Building a new house in France: land checks, the CCMI fixed-price contract, RE2020 energy rules, timeline and the costs buyers forget. Plain-English guide.",
       "category": "budget",
       "emoji": "🏗️",
@@ -71854,7 +71854,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "cities-with-covered-markets-france-2026",
     "title": "Living near a covered market in France: which cities still shop daily",
-    "metaTitle": "Covered Markets in France: Cities to Shop Daily (2026)",
+    "metaTitle": "Covered Markets in France: Cities to Shop Daily (2027)",
     "metaDesc": "Halles and daily covered markets in Bordeaux, Lyon, Toulouse, Dijon and Narbonne: what daily fresh shopping changes, and how to check a town's market.",
     "category": "lifestyle",
     "emoji": "🥖",
@@ -71921,7 +71921,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "cities-to-recover-after-burnout-france-2026",
     "title": "Where to recover after burnout in France: eight calmer cities",
-    "metaTitle": "Where to Recover After Burnout in France (2026)",
+    "metaTitle": "Where to Recover After Burnout in France (2027)",
     "metaDesc": "Eight French cities that suit a long recovery: mild climate, walkable nature, manageable size. And the honest limits on doctors, cost and summer crowds.",
     "category": "lifestyle",
     "emoji": "🌿",
@@ -71996,7 +71996,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "living-in-a-french-city-with-a-tgv-station-2026",
     "title": "Living in a French city with a TGV station: what direct high-speed rail really changes",
-    "metaTitle": "Living in a French City With a TGV Station (2026)",
+    "metaTitle": "Living in a French City With a TGV Station (2027)",
     "metaDesc": "What a TGV station changes: real door-to-door times, central versus out-of-town stations, frequency and season tickets, and who actually benefits.",
     "category": "moving",
     "emoji": "🚄",
@@ -72193,7 +72193,7 @@ export const EN_GUIDES: EnGuide[] = [
   {
     "slug": "buying-property-in-france-on-one-income-2026",
     "title": "Buying a home in France on a single income: what's realistic",
-    "metaTitle": "Buying in France on One Income: What's Realistic (2026)",
+    "metaTitle": "Buying in France on One Income: What's Realistic (2027)",
     "metaDesc": "Single salary, single buyer: the 35% debt ceiling, down payment, interest-free PTZ loan, family gifts and the traps that sink one-income purchases in France.",
     "category": "budget",
     "emoji": "👤",
@@ -72248,13 +72248,13 @@ export const EN_GUIDES: EnGuide[] = [
       "first-time buyer",
       "mortgage",
       "budget",
-      "2026"
+      "2027"
     ]
   },
   {
     "slug": "buying-property-in-french-overseas-departments-2026",
     "title": "Buying property in the French overseas departments: what to know first",
-    "metaTitle": "Buying Property in France's Overseas Departments (2026)",
+    "metaTitle": "Buying Property in France's Overseas Departments (2027)",
     "metaDesc": "Réunion, Martinique, Guadeloupe, French Guiana and Mayotte: what changes when you buy overseas: cyclones, quakes, family land titles, insurance and tax schemes.",
     "category": "budget",
     "emoji": "🌴",
@@ -72312,13 +72312,13 @@ export const EN_GUIDES: EnGuide[] = [
       "Guadeloupe",
       "property",
       "insurance",
-      "2026"
+      "2027"
     ]
   },
   {
     "slug": "living-by-the-sea-year-round-france-2026",
     "title": "Living by the sea all year in France: the July postcard vs. January",
-    "metaTitle": "Living by the Sea Year-Round in France: Reality Check (2026)",
+    "metaTitle": "Living by the Sea Year-Round in France: Reality Check (2027)",
     "metaDesc": "The French seaside in winter: closed shops, scarce doctors, salt damage and seasonal rentals. How to pick a coastal town you can actually live in all year.",
     "category": "lifestyle",
     "emoji": "🌊",
@@ -72380,7 +72380,7 @@ export const EN_GUIDES: EnGuide[] = [
       "year-round",
       "off-season",
       "lifestyle",
-      "2026"
+      "2027"
     ]
   },
   {

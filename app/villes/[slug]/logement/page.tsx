@@ -97,7 +97,7 @@ export default async function LogementPage({ params }: Props) {
 
   const faq = faqJsonLd([
     {
-      q: `Combien coûte un loyer à ${city.name} en 2026 ?`,
+      q: `Combien coûte un loyer à ${city.name} en 2027 ?`,
       a: h
         ? `À ${city.name}, les loyers observés sont : studio / T1 environ ${h.avgRentT1} €/mois, T2 autour de ${h.avgRentT2} €/mois et T3 environ ${h.avgRentT3} €/mois. Ces chiffres proviennent des observatoires locaux des loyers (Clameur 2024).`
         : `Les loyers à ${city.name} ne sont pas individualisés dans notre base. Consultez les annonces récentes sur PAP, Leboncoin ou Se Loger pour les prix du marché.`,

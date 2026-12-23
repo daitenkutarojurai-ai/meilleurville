@@ -225,7 +225,7 @@ export default async function ComparerRegionsPage({ params }: Props) {
       {/* Header */}
       <section className="bg-[var(--bg-surface)] border-b border-[var(--border)] py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <Badge variant="accent" className="mb-3">Comparatif régions · 2026</Badge>
+          <Badge variant="accent" className="mb-3">Comparatif régions · 2027</Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] mb-2">
             <span aria-hidden className="mr-2">
               {REGION_EMOJIS[a] ?? "📍"}

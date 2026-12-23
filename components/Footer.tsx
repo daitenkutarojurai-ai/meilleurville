@@ -110,8 +110,8 @@ const PUBLISHER_LINE =
     : "Édité par Thomas Fendrich · hello@mavilleideale.fr";
 const COPY_LINE =
   DEFAULT_LOCALE === "en"
-    ? "© 2026 BestCitiesInFrance · Made with"
-    : "© 2026 MaVilleIdéale · Fait avec";
+    ? "© 2027 BestCitiesInFrance · Made with"
+    : "© 2027 MaVilleIdéale · Fait avec";
 const COPY_SUFFIX =
   DEFAULT_LOCALE === "en" ? "in France" : "en France";
 const SIGNAL_LINE =

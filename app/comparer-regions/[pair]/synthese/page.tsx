@@ -71,8 +71,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { a, b } = parsed;
   return {
     title: fitTitle(
-      `${a} vs ${b} · synthèse 8 axes des régions 2026`,
-      `${a} vs ${b} · synthèse 2026`,
+      `${a} vs ${b} · synthèse 8 axes des régions 2027`,
+      `${a} vs ${b} · synthèse 2027`,
     ),
     description: clampMeta(
       `Comparatif régional ${a} vs ${b} sur les 8 dimensions data : environnement, santé, emploi, cadre de vie, vélo, sécurité, démographie, services publics. Profil moyen agrégé par région.`,

@@ -231,7 +231,7 @@ export default function EnGlossaryPage() {
         intro={
           <>
             {TERM_COUNT} key terms for understanding French property, rental law, investment
-            and relocation in 2026. No unnecessary jargon — just the definitions you need
+            and relocation in 2027. No unnecessary jargon — just the definitions you need
             before signing anything.
           </>
         }

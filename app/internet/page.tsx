@@ -14,7 +14,7 @@ import { pathAlternates } from "@/lib/i18n";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Couverture fibre · palmarès internet par ville 2026",
+  title: "Couverture fibre · palmarès internet par ville 2027",
   description:
     "Où la fibre est largement déployée et où elle manque encore en France. Top 30 villes les mieux connectées vs top 20 les moins bien fibrées, données ARCEP T4 2024.",
   alternates: pathAlternates("/internet", "/internet-quality"),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
-    title: "Couverture fibre · palmarès internet par ville 2026",
+    title: "Couverture fibre · palmarès internet par ville 2027",
     description:
       "Top 30 villes les mieux connectées en fibre vs top 20 où la connexion reste précaire. Estimation régionale ARCEP T4 2024.",
   },

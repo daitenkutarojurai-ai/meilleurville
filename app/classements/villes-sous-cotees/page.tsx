@@ -77,7 +77,7 @@ export default function VillesSousCoteesPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Villes françaises sous-cotées 2026",
+            name: "Villes françaises sous-cotées 2027",
             itemListElement: rows.slice(0, 10).map((row, i) => ({
               "@type": "ListItem",
               position: i + 1,

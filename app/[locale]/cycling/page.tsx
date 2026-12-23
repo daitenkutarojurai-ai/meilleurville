@@ -53,7 +53,7 @@ export default function EnCyclingPage() {
 
   const faq = faqJsonLd([
     {
-      q: "Which French cities are the most cycle-friendly in 2026?",
+      q: "Which French cities are the most cycle-friendly in 2027?",
       a: `According to our composite F57 (network, topography, safety, climate), the most cycle-friendly cities (population ≥ 15,000) are: ${best
         .slice(0, 5)
         .map((c) => `${c.name} (${c.cycling.composite.toFixed(1)}/10)`)

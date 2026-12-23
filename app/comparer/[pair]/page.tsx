@@ -247,7 +247,7 @@ export default async function PairPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <EmojiBadge emoji="⚔️" tone="indigo" />
             <span className="inline-flex items-center rounded-full grad-head-0 px-3 py-1 text-xs font-semibold uppercase tracking-widest">
-              Comparaison 2026 · Mode battle
+              Comparaison 2027 · Mode battle
             </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold text-[var(--text-primary)] mb-3 tracking-tight leading-[1.08]">

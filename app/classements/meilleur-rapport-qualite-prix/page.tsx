@@ -12,9 +12,9 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Meilleur rapport qualité/prix 2026 · Villes sous-cotées",
+  title: "Meilleur rapport qualité/prix 2027 · Villes sous-cotées",
   description:
-    clampMeta("Top 50 villes françaises au meilleur rapport qualité de vie / prix m² 2026. Indicateur unique : score qualité de vie pondéré par le prix immobilier. Les bons plans sous-cotés."),
+    clampMeta("Top 50 villes françaises au meilleur rapport qualité de vie / prix m² 2027. Indicateur unique : score qualité de vie pondéré par le prix immobilier. Les bons plans sous-cotés."),
   alternates: { canonical: "/classements/meilleur-rapport-qualite-prix" },
 };
 
@@ -61,7 +61,7 @@ export default function MeilleurRapportPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Villes françaises au meilleur rapport qualité/prix 2026",
+            name: "Villes françaises au meilleur rapport qualité/prix 2027",
             itemListElement: rows.slice(0, 10).map((row, i) => ({
               "@type": "ListItem",
               position: i + 1,

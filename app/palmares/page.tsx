@@ -21,14 +21,14 @@ import { clampMeta } from "@/lib/brand";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Palmarès national 2026 · Meilleur cadre de vie en France",
+  title: "Palmarès national 2027 · Meilleur cadre de vie en France",
   description: clampMeta(`Classement national des ${CITIES_COUNT} villes françaises sur 8 dimensions : environnement, santé, emploi, cadre de vie, vélo, sécurité, démographie, services publics.`),
   alternates: pathAlternates("/palmares", "/overall-ranking"),
   openGraph: {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
-    title: "Palmarès national · meilleur cadre de vie 2026",
+    title: "Palmarès national · meilleur cadre de vie 2027",
     description:
       "Classement universel agrégeant les 8 clusters data du site. Top 30 profils favorables vs. top 20 tendus.",
   },

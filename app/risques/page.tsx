@@ -19,7 +19,7 @@ import { clampMeta } from "@/lib/brand";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Risques naturels en France · palmarès par ville 2026",
+  title: "Risques naturels en France · palmarès par ville 2027",
   description:
     clampMeta("Quelles villes cumulent le plus de risques naturels (inondation, sismicité, argile, feux) vs lesquelles sont les plus tranquilles. Synthèse 4 aléas, BCSF + BRGM + ONF."),
   alternates: pathAlternates("/risques", "/natural-risks"),
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
-    title: "Risques naturels en France · palmarès par ville 2026",
+    title: "Risques naturels en France · palmarès par ville 2027",
     description:
       "Top 30 villes les plus exposées vs top 20 les plus tranquilles. Inondation, sismicité, argile, feux de forêt.",
   },

@@ -1337,7 +1337,7 @@ export default function GlossairePage() {
             {TERM_COUNT}{" "}termes clés pour comprendre l&apos;immobilier, la location, l&apos;investissement
             locatif, l&apos;assurance du logement, le déménagement, la scolarisation des enfants,
             l&apos;accès aux soins, les transports, le marché du travail, les factures d&apos;eau et
-            de déchets et la dépendance du grand âge, les études supérieures, le logement étudiant, l&apos;électricité et le gaz, le vote et le courrier à l&apos;arrivée en France, les animaux de compagnie en 2026. Pas de jargon inutile, juste les définitions qu&apos;il faut
+            de déchets et la dépendance du grand âge, les études supérieures, le logement étudiant, l&apos;électricité et le gaz, le vote et le courrier à l&apos;arrivée en France, les animaux de compagnie en 2027. Pas de jargon inutile, juste les définitions qu&apos;il faut
             connaître avant de signer.
           </>
         }

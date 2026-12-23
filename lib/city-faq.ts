@@ -59,7 +59,7 @@ export function cityFaq(city: CitySeed, lang: Lang = "fr"): FaqItem[] {
   if (lang === "fr") {
     items.push({
       q: `Fait-il bon vivre à ${city.name} ?`,
-      a: `${city.name} affiche un score qualité de vie global de ${fmtScoreFR(city.scores.global)}/10 en 2026. Les axes les plus forts : ${strongAxesFR(city)}. Les points de vigilance : ${weakAxesFR(city)}. La ville compte ~${city.population.toLocaleString("fr-FR")} habitants en ${region}.${facts.length ? " " + facts.slice(0, 2).map((f) => f.fr).join(" ") : ""}`,
+      a: `${city.name} affiche un score qualité de vie global de ${fmtScoreFR(city.scores.global)}/10 dans notre édition 2027. Les axes les plus forts : ${strongAxesFR(city)}. Les points de vigilance : ${weakAxesFR(city)}. La ville compte ~${city.population.toLocaleString("fr-FR")} habitants en ${region}.${facts.length ? " " + facts.slice(0, 2).map((f) => f.fr).join(" ") : ""}`,
     });
 
     if (hoods.length >= 2 && bestHood && cheapHood) {
@@ -76,7 +76,7 @@ export function cityFaq(city: CitySeed, lang: Lang = "fr"): FaqItem[] {
 
     if (housing) {
       items.push({
-        q: `Quel loyer prévoir à ${city.name} en 2026 ?`,
+        q: `Quel loyer prévoir à ${city.name} en 2027 ?`,
         a: `Loyers observés : studio/T1 ${housing.avgRentT1} €, T2 ${housing.avgRentT2} €, T3 ${housing.avgRentT3} € par mois. Prix d'achat médian autour de ${housing.avgBuyPriceM2} €/m². Données observatoires locaux Clameur 2024 — toujours croiser avec les annonces récentes.`,
       });
       items.push({
@@ -85,7 +85,7 @@ export function cityFaq(city: CitySeed, lang: Lang = "fr"): FaqItem[] {
       });
     } else {
       items.push({
-        q: `Quel loyer prévoir à ${city.name} en 2026 ?`,
+        q: `Quel loyer prévoir à ${city.name} en 2027 ?`,
         a: `Nous n'avons pas de relevé Clameur officiel pour ${city.name}. Le score coût de la vie est de ${fmtScoreFR(city.scores.cost)}/10 (10 = très accessible). Pour les loyers réels, consulter PAP, Leboncoin ou l'observatoire des loyers de votre département.`,
       });
     }
@@ -148,7 +148,7 @@ export function cityFaq(city: CitySeed, lang: Lang = "fr"): FaqItem[] {
     // English
     items.push({
       q: `Why move to ${city.name}?`,
-      a: `${city.name} scores ${fmtScore(city.scores.global)}/10 overall on our 2026 quality-of-life index. Strongest axes: ${strongAxesEN(city)}. Watch-outs: ${weakAxesEN(city)}. Population ~${city.population.toLocaleString("en-US")} in ${region}.${facts.length ? " " + facts.slice(0, 2).map((f) => f.en).join(" ") : ""}`,
+      a: `${city.name} scores ${fmtScore(city.scores.global)}/10 overall on our 2027 quality-of-life index. Strongest axes: ${strongAxesEN(city)}. Watch-outs: ${weakAxesEN(city)}. Population ~${city.population.toLocaleString("en-US")} in ${region}.${facts.length ? " " + facts.slice(0, 2).map((f) => f.en).join(" ") : ""}`,
     });
 
     if (hoods.length >= 2 && bestHood && cheapHood) {
@@ -165,7 +165,7 @@ export function cityFaq(city: CitySeed, lang: Lang = "fr"): FaqItem[] {
 
     if (housing) {
       items.push({
-        q: `What rent should I budget for in ${city.name} (2026)?`,
+        q: `What rent should I budget for in ${city.name} (2027)?`,
         a: `Observed rents: studio €${housing.avgRentT1}, 1-bedroom €${housing.avgRentT2}, 2-bedroom €${housing.avgRentT3} per month. Median purchase price ~€${housing.avgBuyPriceM2}/m². Source: Clameur 2024 local rent observatories — always cross-check with current listings.`,
       });
       items.push({
@@ -174,7 +174,7 @@ export function cityFaq(city: CitySeed, lang: Lang = "fr"): FaqItem[] {
       });
     } else {
       items.push({
-        q: `What rent should I budget for in ${city.name} (2026)?`,
+        q: `What rent should I budget for in ${city.name} (2027)?`,
         a: `We don't have official Clameur data for ${city.name}. Cost-of-living score: ${fmtScore(city.scores.cost)}/10 (10 = very affordable). For actual rents, check PAP, Leboncoin or your département's official rent observatory.`,
       });
     }

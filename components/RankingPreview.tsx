@@ -72,15 +72,15 @@ export function RankingPreview({ locale = "fr" }: { locale?: "fr" | "en" } = {})
             <EmojiBadge emoji="📊" tone="pink" size="lg" className="mb-3" />
             <p className="mb-2 font-mono-data text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
               {L(
-                `2026 · ${SHEET_ORDER.length} classements`,
-                `2026 · ${SHEET_ORDER.length} rankings`,
+                `2027 · ${SHEET_ORDER.length} classements`,
+                `2027 · ${SHEET_ORDER.length} rankings`,
               )}
             </p>
             <h2 className="text-3xl font-bold text-[var(--text-primary)]">
               {L("Classements par style de vie", "Rankings by lifestyle")}
             </h2>
             <p className="mt-2 text-[var(--text-secondary)]">
-              {L("Algorithme composite · données 2026", "Composite algorithm · 2026 data")}
+              {L("Algorithme composite · édition 2027", "Composite algorithm · 2027 edition")}
             </p>
           </div>
           <Link

@@ -52,7 +52,7 @@ export default function Image() {
               fontSize: "14px",
             }}
           >
-            Classement 2026
+            Classement 2027
           </div>
         </div>
 

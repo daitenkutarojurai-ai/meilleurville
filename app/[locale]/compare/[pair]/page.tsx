@@ -171,7 +171,7 @@ function TripletPage({ cities }: { cities: [(typeof CITIES_SEED)[number], (typeo
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <EmojiBadge emoji="🥊" tone="indigo" />
             <span className="inline-flex items-center rounded-full grad-head-0 px-3 py-1 text-xs font-semibold uppercase tracking-widest">
-              2026 comparison · 3 cities
+              2027 comparison · 3 cities
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight leading-[1.1] mb-3">
@@ -528,7 +528,7 @@ export default async function EnComparePair({ params }: Props) {
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <EmojiBadge emoji="⚔️" tone="indigo" />
             <span className="inline-flex items-center rounded-full grad-head-0 px-3 py-1 text-xs font-semibold uppercase tracking-widest">
-              2026 comparison · Head to head
+              2027 comparison · Head to head
             </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold text-[var(--text-primary)] tracking-tight leading-[1.08] mb-3">

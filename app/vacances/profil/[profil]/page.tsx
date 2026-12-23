@@ -43,10 +43,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const isMono = profil === "monoparental";
   const isCelib = profil === "celibataire";
   const title = isMono
-    ? "Vacances en famille monoparentale 2026 · sans voiture, sans supplément single"
+    ? "Vacances en famille monoparentale 2027 · sans voiture, sans supplément single"
     : isCelib
-      ? "Vacances célibataire 2026 · villes vivantes hors saison, sans supplément single"
-      : `Vacances ${def.label.toLowerCase()} en France 2026 · destinations adaptées`;
+      ? "Vacances célibataire 2027 · villes vivantes hors saison, sans supplément single"
+      : `Vacances ${def.label.toLowerCase()} en France 2027 · destinations adaptées`;
   return {
     title,
     description: def.metaDesc,

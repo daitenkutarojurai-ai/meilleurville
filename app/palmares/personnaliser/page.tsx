@@ -11,7 +11,7 @@ import { clampMeta } from "@/lib/brand";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Palmarès personnalisé 8 axes · top 10 villes 2026",
+  title: "Palmarès personnalisé 8 axes · top 10 villes 2027",
   description:
     clampMeta("Quiz court 8 sliders : pondérez environnement, santé, emploi, cadre de vie, vélo, sécurité, démographie, services publics selon vos priorités. Top 10 villes recalculé en direct + lien partageable."),
   alternates: { canonical: "/palmares/personnaliser" },

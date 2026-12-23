@@ -169,7 +169,7 @@ export default async function AFairePage({ params }: Props) {
             </h1>
             <p className="mt-2 text-[var(--text-secondary)] max-w-2xl">
               Activités, sorties et bons plans à {city.name} — nature, gastronomie, culture,
-              vie de quartier. Tout ce qui vaut le déplacement en {new Date().getFullYear()}.
+              vie de quartier. Tout ce qui vaut le déplacement en 2027.
             </p>
           </div>
         </div>

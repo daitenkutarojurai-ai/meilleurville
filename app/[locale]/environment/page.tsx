@@ -53,7 +53,7 @@ export default function EnEnvironmentPage() {
 
   const faq = faqJsonLd([
     {
-      q: "Which French cities are the most environmentally healthy in 2026?",
+      q: "Which French cities are the most environmentally healthy in 2027?",
       a: `According to our composite environmental index (air quality, noise, water stress, natural risks), the healthiest cities (population ≥ 15,000) are: ${healthiest
         .slice(0, 5)
         .map((c) => `${c.name} (${c.index.healthScore.toFixed(1)}/10)`)

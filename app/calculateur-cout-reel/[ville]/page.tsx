@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = CITIES_SEED.find((c) => c.slug === ville);
   if (!city) return {};
   return {
-    title: fitTitle(`Coût réel mensuel à ${city.name} 2026 · Calculateur (loyer, voiture, taxes)`),
+    title: fitTitle(`Coût réel mensuel à ${city.name} 2027 · Calculateur (loyer, voiture, taxes)`),
     description: clampMeta(`Calcul honnête du coût de la vie à ${city.name} : loyer T2 médian, chauffage selon zone climatique, voiture ou transports, taxe foncière, TEOM. Comparatif vs Paris.`),
     alternates: pathAlternates(`/calculateur-cout-reel/${ville}`, `/calculator/real-cost/${ville}`),
     openGraph: {

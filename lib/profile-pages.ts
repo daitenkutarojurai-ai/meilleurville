@@ -578,7 +578,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Jeunes diplômés (20-26 ans)",
     metaTitle: "Meilleures villes jeunes diplômés 2027 — Top 20 France",
     metaDescription:
-      "Top 20 villes pour un premier poste après le diplôme : loyer compatible avec salaire d'entrée, densité jeune actif pour le réseau, transports, culture. 2026.",
+      "Top 20 villes pour un premier poste après le diplôme : loyer compatible avec salaire d'entrée, densité jeune actif pour le réseau, transports, culture. 2027.",
     intro:
       "Jeunes diplômés : la fenêtre 20-26 ans, juste après le master ou l'école, premier CDI ou première alternance longue, premier vrai loyer hors résidence étudiante ou hors logement parental. La situation n'a presque rien à voir avec celle d'un étudiant Crous (qui pèse sur une bourse, un loyer subventionné et un emploi du temps universitaire) ni avec celle d'un jeune actif installé 28-35 (qui négocie sa première augmentation et envisage parfois un premier achat). Ici on entre dans la vie salariée avec un revenu d'entrée — 1 700 à 2 200 € net pour un bac+5 hors finance/conseil (Apec 2024), parfois moins — et zéro épargne accumulée. Le premier loyer hors campus est souvent un T1 ou une colocation, et la marge entre revenu et reste à vivre est étroite. Le coût d'abord, parce qu'à ce niveau de salaire un loyer parisien à 950 € absorbe la moitié du net, tandis qu'un T1 lyonnais ou bordelais à 600 € libère deux fois plus de marge pour le reste — sortir, voyager, rembourser le prêt étudiant, commencer à épargner. La densité de jeunes actifs ensuite, parce qu'à 22 ans on quitte le réseau étudiant constitué en cinq ans et qu'il faut tout reconstruire — collègues bien sûr, mais aussi colocataires, amis de soirée, partenaires de sport, premières relations amoureuses sérieuses : une ville où la tranche 25-35 est représentée massivement (Toulouse, Montpellier, Lyon, Bordeaux) intègre vite, une ville vieillissante isole. La culture pour la même raison — bars, salles de concert, cinémas indé, festivals, scènes ouvertes — c'est l'infrastructure de la vie sociale post-études. Les transports parce que le permis B coûte 1 300 € en moyenne, une voiture d'occasion 5 000 € minimum plus assurance et essence : à l'entrée de carrière la voiture est très souvent reportée, donc tram-métro-bus-vélo doivent suffire pour aller au travail et sortir. Le télétravail et la qualité de vie complètent — les premiers postes intègrent de plus en plus l'hybride (deux à trois jours bureau, le reste télétravail), et une ville agréable au quotidien quand on y passe ses cinq premières années d'adulte compte plus que la performance pure d'une métropole tendue. Ce classement pondère le coût comme premier critère, à parité quasi avec la densité jeune actif, complète par la culture, les transports, le télétravail, la qualité de vie générale et la praticabilité sans voiture. Résultat : un palmarès qui privilégie les grandes capitales étudiantes du Sud-Ouest et de l'Ouest (Toulouse, Bordeaux, Rennes, Nantes, Montpellier), les métropoles régionales équilibrées (Lyon, Strasbourg, Lille), plusieurs préfectures universitaires sous-cotées (Grenoble, Angers, Reims), et systématiquement décote pour Paris (premier loyer écrase tout le reste à ce niveau de salaire — Paris devient un choix possible une fois la première augmentation passée, pas dès la sortie de l'école).",
     weights: {
@@ -598,7 +598,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     emoji: "🌅",
     label: "Retraités",
     metaTitle: "Meilleures villes retraités 2027 — Top 20 France",
-    metaDescription: "Top 20 villes françaises pour retraités : santé, sécurité, climat doux, calme, coût accessible. Sélection 2026 calibrée.",
+    metaDescription: "Top 20 villes françaises pour retraités : santé, sécurité, climat doux, calme, coût accessible. Sélection 2027 calibrée.",
     intro:
       "Retraités : santé d'abord, sécurité ensuite, climat agréable, qualité de vie quotidienne. Le coût compte mais moins que pour des actifs (la pension est fixe — c'est la valeur de l'immobilier déjà acquis qui importe). Ces 20 villes maximisent ce mélange.",
     weights: { safety: 2.5, life: 2.5, nature: 1.5, securiteNocturne: 1.5, qualiteAir: 1.5, canicule: 1.0 },
@@ -610,7 +610,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     emoji: "💼",
     label: "Freelances et indépendants",
     metaTitle: "Meilleures villes freelances 2027 — Top 20 France",
-    metaDescription: "Top 20 villes françaises pour freelances et indépendants : fibre + coworking + culture + coût optimisé. Calibré 2026.",
+    metaDescription: "Top 20 villes françaises pour freelances et indépendants : fibre + coworking + culture + coût optimisé. Calibré 2027.",
     intro:
       "Freelances : fibre, coworking, communauté locale d'indépendants, qualité de vie pour ne pas crever sous le travail. Ces 20 villes ont le bon mélange — pas juste les grandes métros, plusieurs villes moyennes en montée s'y glissent.",
     weights: { remoteWork: 2.5, teletravail: 2.0, culture: 1.5, life: 1.5, cost: 1.0, jeuneActif: 1.0 },
@@ -622,7 +622,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     emoji: "💻",
     label: "Télétravailleurs salariés",
     metaTitle: "Meilleures villes télétravail salarié 2027 — Top 20 France",
-    metaDescription: "Top 20 villes françaises pour salarié·e·s en télétravail : fibre, qualité de vie, accès week-end, coût raisonnable. Calibré 2026.",
+    metaDescription: "Top 20 villes françaises pour salarié·e·s en télétravail : fibre, qualité de vie, accès week-end, coût raisonnable. Calibré 2027.",
     intro:
       "Salariés en télétravail : différents des freelances. Vous gardez votre employeur (souvent parisien), donc l'éloignement coûte zéro côté carrière mais beaucoup côté loyer. Ces 20 villes optimisent le rapport qualité de vie / connectivité / accessibilité Paris.",
     weights: { remoteWork: 2.5, teletravail: 2.0, life: 2.0, transport: 1.5, nature: 1.5, cost: 1.0 },
@@ -634,7 +634,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     emoji: "🎓",
     label: "Étudiants",
     metaTitle: "Meilleures villes étudiantes 2027 — Top 20 France",
-    metaDescription: "Top 20 villes étudiantes en France : universités, culture, transports, coût logement étudiant abordable. Calibré 2026.",
+    metaDescription: "Top 20 villes étudiantes en France : universités, culture, transports, coût logement étudiant abordable. Calibré 2027.",
     intro:
       "Étudiants : universités, vie nocturne, transports, et surtout des loyers compatibles avec une bourse Crous. Ces 20 villes ont le mélange — Toulouse, Montpellier, Rennes en tête sans surprise, mais aussi des petites villes universitaires sous-cotées.",
     weights: { culture: 2.0, transport: 2.0, cost: 2.0, schools: 1.5, jeuneActif: 1.5 },
@@ -683,7 +683,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Couple sans enfant",
     metaTitle: "Meilleures villes couple sans enfant 2027 — Top 20",
     metaDescription:
-      "Top 20 villes françaises pour couples sans enfant : culture, restaurants, sorties, week-ends nature, transport. Score composite calibré 2026.",
+      "Top 20 villes françaises pour couples sans enfant : culture, restaurants, sorties, week-ends nature, transport. Score composite calibré 2027.",
     intro:
       "Couple sans enfant : les écoles ne pèsent rien dans l'arbitrage, et avec deux salaires le coût du logement passe au second plan. Ce qui compte vraiment, c'est une scène culturelle vivante, des restaurants et des sorties qui ne ferment pas à 22 h, une nature accessible pour les week-ends à deux, et des transports qui suivent. Ces 20 villes maximisent exactement ce mélange.",
     weights: { culture: 2.5, life: 2.0, jeuneActif: 1.5, nature: 1.5, transport: 1.5, remoteWork: 1.0 },
@@ -696,7 +696,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Célibataires (25-45)",
     metaTitle: "Meilleures villes célibataires 2027 — Top 20 France",
     metaDescription:
-      "Top 20 villes françaises pour célibataires 25-45 ans : densité célibataires, sorties, culture, coût sur un revenu, transports tardifs. Calibré 2026.",
+      "Top 20 villes françaises pour célibataires 25-45 ans : densité célibataires, sorties, culture, coût sur un revenu, transports tardifs. Calibré 2027.",
     intro:
       "Célibataires (25-45) : votre équation n'est celle d'aucun autre profil du site. Vous n'êtes pas un jeune actif de 25-30 ans encore aimanté par la première étape professionnelle et le premier vrai loyer, pas un jeune diplômé qui sort tout juste du master, pas un couple sans enfant qui négocie à deux salaires un centre-ville coûteux, et pas exactement le profil « femme seule » — celui-là pondère avant tout la sécurité nocturne et le retour serein depuis un transport tardif, une dimension essentielle mais plus étroite. Ici on regarde une fenêtre plus large — vingt ans de vie adulte entre l'école et la famille éventuelle, ou vingt ans qui prolongent un choix de vie assumé — dans laquelle le célibat n'est ni une transition ni une contrainte mais un mode d'organisation quotidien, avec ses avantages (souplesse d'emploi du temps, budget individuel, mobilité géographique intacte) et ses vraies contraintes (un seul revenu qui absorbe seul le loyer, l'assurance, l'énergie et l'abonnement mobile, une vie sociale à reconstruire régulièrement quand un ami se met en couple ou quitte la ville, une pression discrète mais réelle sur la question des rencontres passées trente ans). Le critère cardinal n'est pas le score global d'une ville, il est la combinaison de trois choses très concrètes. La densité de célibataires 25-45 d'abord — cela se traduit dans les données par la part de ménages d'une personne au niveau département (proxy Insee 2020 recalibré au niveau ville, dérivé dans le score « lien social ») et par la vitalité du bassin jeune-actif : une ville où la médiane d'âge tourne autour de 35 ans et où la population 25-45 dépasse 30 % du total (Toulouse, Montpellier, Bordeaux, Rennes, Lyon, Nantes, Strasbourg, Grenoble) intègre socialement en quelques mois, une ville vieillissante avec une médiane à 47 ans et une part 25-45 sous 22 % laisse structurellement seul même les personnalités les plus sociables. La scène culturelle et sortie ensuite — bars, cafés, restaurants qui servent jusqu'à minuit en semaine, salles de concert, cinémas indépendants, festivals de printemps et d'automne, terrasses en juin, marchés de quartier le samedi matin — c'est l'infrastructure concrète de la vie sociale d'un célibataire, autant l'occasion de rencontres nouvelles que le prétexte à sortir un mardi soir avec les amis. Le coût de la vie en troisième pilier, parce qu'un T1 ou T2 à 700-1 100 € encaisse un loyer non partagé et qu'une ville où ce ticket d'entrée passe à 1 400 € restreint mécaniquement les sorties, les week-ends et l'épargne — deux salariés partagent un T3 à 1 500 €, un célibataire porte seul le T2 à 900 €, l'arbitrage n'est pas symétrique. On complète par les transports pour rentrer d'une soirée sans faire quinze kilomètres en voiture avec deux verres dans le nez (un réseau nocturne, un tram jusqu'à minuit, un vélo en libre-service à trois heures du matin change concrètement la vie), par la qualité de vie urbaine qui garde une ville respirable au quotidien, et par la praticabilité sans voiture pour compléter les transports en commun — parce que beaucoup de célibataires optimisent leur budget en zappant la voiture individuelle et compensent par la marche, le vélo et le TER. Ce classement pondère la culture et la densité célibataires comme piliers, complète par la qualité de vie et le coût, garde un œil sur les transports et la praticabilité sans voiture et ne sacrifie pas le lien social — parce qu'un beau centre-ville historique dans un désert démographique tient rarement plus de deux ans. Résultat : un palmarès tiré par les grandes capitales étudiantes qui deviennent capitales jeunes-actifs (Toulouse, Bordeaux, Montpellier, Rennes, Nantes), les métropoles régionales équilibrées (Lyon, Strasbourg, Lille, Grenoble), plusieurs préfectures universitaires sous-cotées (Angers, Reims, Dijon, Tours), et systématiquement décoté pour Paris — sa scène est incomparable, mais le loyer à un revenu absorbe la moitié du salaire net, ce qui restreint le reste au point de rendre la vie sociale contradictoire avec la faisabilité budgétaire jusqu'à un salaire élevé.",
     weights: {
@@ -728,7 +728,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     emoji: "🔑",
     label: "Primo-accédants",
     metaTitle: "Meilleures villes primo-accédants 2027 — Top 20 France",
-    metaDescription: "Top 20 villes françaises pour acheter son premier logement : prix au m² accessibles, qualité de vie correcte, sécurité, transport. Sélection 2026.",
+    metaDescription: "Top 20 villes françaises pour acheter son premier logement : prix au m² accessibles, qualité de vie correcte, sécurité, transport. Sélection 2027.",
     intro:
       "Primo-accédants : le premier achat se joue d'abord sur le prix au m². Pas la peine de viser une métropole où le ticket d'entrée pour un T3 correct dépasse 350 000 € — la mensualité étouffe tout le reste. Ces 20 villes mettent en avant un prix d'achat raisonnable sans sacrifier la qualité de vie quotidienne ni la valeur de revente à 10 ans.",
     weights: { cost: 3.0, life: 1.5, safety: 1.5, transport: 1.0, nature: 1.0, schools: 1.0, jeuneActif: 1.0 },
@@ -740,7 +740,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     emoji: "👩‍👧",
     label: "Familles monoparentales",
     metaTitle: "Meilleures villes familles monoparentales 2027 — Top 20",
-    metaDescription: "Top 20 villes pour parents solos : coût accessible avec un seul revenu, sécurité, écoles, transport, services famille. Sélection 2026 calibrée.",
+    metaDescription: "Top 20 villes pour parents solos : coût accessible avec un seul revenu, sécurité, écoles, transport, services famille. Sélection 2027 calibrée.",
     intro:
       "Familles monoparentales : un seul revenu, des contraintes d'organisation doublées et zéro marge sur le budget. Le triangle qui compte vraiment, c'est coût accessible, sécurité (jour et soir) et école proche d'un transport efficace. Le réseau de garde et les services famille font la différence entre survivre et tenir. Ces 20 villes maximisent ce mélange — souvent des préfectures moyennes plus que des grandes métropoles, parce qu'elles concentrent les services à un coût soutenable.",
     weights: {
@@ -761,7 +761,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Familles nombreuses",
     metaTitle: "Meilleures villes familles nombreuses 2027 — Top 20",
     metaDescription:
-      "Top 20 villes françaises pour familles nombreuses : logement spacieux abordable, écoles, sécurité, espaces verts. Score composite calibré 2026.",
+      "Top 20 villes françaises pour familles nombreuses : logement spacieux abordable, écoles, sécurité, espaces verts. Score composite calibré 2027.",
     intro:
       "Familles nombreuses : trois enfants ou plus, et tout change d'échelle. Le critère qui domine, c'est le logement — il faut un T4 ou un T5, et dans une métropole tendue le ticket d'entrée devient vite infranchissable. Vient ensuite la capacité des écoles, la sécurité, et des espaces verts où plusieurs enfants peuvent réellement respirer. Ces 20 villes mettent en avant l'espace abordable sans sacrifier les services. Souvent des villes moyennes plutôt que de grandes métropoles : elles offrent le mètre carré qui manque ailleurs.",
     weights: {
@@ -781,7 +781,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Amateurs de plein air",
     metaTitle: "Meilleures villes nature et plein air 2027 — Top 20",
     metaDescription:
-      "Top 20 villes françaises pour les amateurs de plein air : accès nature, air respirable, climat tempéré pour rando, vélo, mer. Score composite calibré 2026.",
+      "Top 20 villes françaises pour les amateurs de plein air : accès nature, air respirable, climat tempéré pour rando, vélo, mer. Score composite calibré 2027.",
     intro:
       "Amateurs de plein air : votre semaine se construit autour de ce qui se passe dehors — la rando du week-end, le vélo après le boulot, la baignade ou la montagne à portée. Le critère qui domine reste l'accès à la nature, mais il ne suffit pas seul. Un air respirable change tout quand on passe ses journées dehors, et un climat tempéré évite les étés où la moindre sortie devient un supplice. Ce classement combine nature, qualité de l'air et confort climatique plutôt que la seule animation urbaine. Résultat : des villes moyennes proches du relief ou du littoral se hissent souvent devant les grandes métropoles.",
     weights: { nature: 3.0, qualiteAir: 1.5, canicule: 1.5, life: 1.5, transport: 1.0 },
@@ -794,7 +794,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Néo-ruraux",
     metaTitle: "Meilleures villes pour néo-ruraux 2027 — Top 20 France",
     metaDescription:
-      "Top 20 villes pour quitter la métropole et s'installer au vert : coût abordable, nature, calme, fibre télétravail. Score composite calibré 2026.",
+      "Top 20 villes pour quitter la métropole et s'installer au vert : coût abordable, nature, calme, fibre télétravail. Score composite calibré 2027.",
     intro:
       "Néo-ruraux : vous voulez quitter la métropole sans pour autant disparaître au fond d'un hameau sans connexion. La bonne cible, c'est la petite ou moyenne ville bien placée — celle où le loyer redevient soutenable, où la nature commence au bout de la rue, et où le calme tient sans couper la fibre ni l'épicerie. Ce classement pondère d'abord le coût et la nature, complète avec le calme sonore, garde un œil sur la qualité de vie et la connectivité télétravail, et laisse une marge pour le lien social — parce qu'une installation rurale qui se solde par l'isolement total tient rarement plus de deux ans. Résultat : peu de grandes métropoles, beaucoup de préfectures et de villes moyennes accessibles en train.",
     weights: { cost: 3.0, nature: 2.5, bruit: 2.0, life: 1.5, teletravail: 1.5, solitude: 1.0 },
@@ -844,9 +844,9 @@ export const PROFILE_PAGES: ProfileDef[] = [
     slug: "jeunes-parents",
     emoji: "🍼",
     label: "Jeunes parents (0-3 ans)",
-    metaTitle: "Meilleures villes pour jeunes parents 2026 — Top 20 France",
+    metaTitle: "Meilleures villes pour jeunes parents 2027 — Top 20 France",
     metaDescription:
-      "Top 20 villes françaises pour jeunes parents avec un enfant 0-3 ans : air respirable, sécurité poussette, parcs accessibles, coût soutenable, services petite enfance. Calibré 2026.",
+      "Top 20 villes françaises pour jeunes parents avec un enfant 0-3 ans : air respirable, sécurité poussette, parcs accessibles, coût soutenable, services petite enfance. Calibré 2027.",
     intro:
       "Jeunes parents : un enfant de 0-3 ans, ce n'est pas la même équation qu'une famille avec un collégien. L'école attendra encore quatre ans ; ce qui compte immédiatement, c'est la qualité de l'air que respirent des poumons en formation, la sécurité d'un trottoir où la poussette tient sans gêner personne, des parcs accessibles à pied pour la balade quotidienne, un loyer ou une mensualité qui résiste à un congé parental ou à un passage temporaire à un seul revenu, et le calme ambiant qui ne réveille pas systématiquement la sieste. La densité de crèches, de PMI et de pédiatres conventionnés pèse aussi lourd que les écoles dans les classements concurrents — mais reste plus difficile à mesurer ville par ville. Ce classement pondère d'abord la sécurité globale et la nature accessible (parcs urbains et premier rang d'arbres), ajoute une qualité de l'air sérieuse, intègre les services famille agrégés (crèches, ludothèques, PMI proxy) et le calme sonore, et garde une marge sur le coût — parce qu'une fenêtre de un à trois ans à 100 % du loyer plus 600 €/mois de crèche réduit toute la marge financière du foyer. Résultat : peu de très grandes métropoles centrales (air dégradé, espaces verts saturés, trottoirs étroits), beaucoup de villes moyennes côtières ou de couronnes pavillonnaires bien équipées en services petite enfance.",
     weights: {
@@ -868,7 +868,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Investisseurs locatifs",
     metaTitle: "Meilleures villes investissement locatif 2027 — Top 20",
     metaDescription:
-      "Top 20 villes françaises pour investir en locatif : rendement brut estimé, tension de marché, demande jeunes actifs, sécurité de l'actif. Calibré 2026.",
+      "Top 20 villes françaises pour investir en locatif : rendement brut estimé, tension de marché, demande jeunes actifs, sécurité de l'actif. Calibré 2027.",
     intro:
       "Investisseurs locatifs : votre arbitrage ne se joue pas comme celui d'un primo-accédant. Vous ne choisissez pas la ville où vous voulez vivre, vous choisissez celle qui dégage le meilleur rendement net une fois la fiscalité passée, sans rogner sur les fondamentaux qui protègent l'actif à dix ans. Le triangle qui compte vraiment, c'est rendement brut (loyer annuel rapporté au prix d'acquisition), tension de marché (un appartement qui se reloue en quinze jours et pas en trois mois) et qualité de la demande locative (bassin de jeunes actifs, de cadres en télétravail et d'étudiants qui paient à l'heure). Le rendement seul, sans demande, c'est une vacance locative qui ronge la rentabilité ; la tension seule, sans rendement, c'est un cash-flow négatif qui ne tient que par l'espoir de la plus-value. Ce classement pondère d'abord le rendement brut estimé sur un T2 — dérivé du loyer médian T2 et du prix m² appartement par ville — complète par l'indicateur de tension de marché, intègre le poids démographique des 25-35 ans (premier bassin de locataires français), garde un œil sur la couverture fibre et la part de cadres (qui tirent le loyer vers le haut), et ne sacrifie pas la sécurité de l'actif. Résultat : peu de grandes métropoles ultra-tendues comme Paris ou Lyon (rendement effondré sous 4 %), beaucoup de villes moyennes industrielles ou universitaires en reconversion où l'on trouve encore du 7-9 % brut avec une demande locale solide.",
     weights: {
@@ -894,7 +894,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Familles avec ados (12-17 ans)",
     metaTitle: "Meilleures villes familles avec ados 2027 — Top 20",
     metaDescription:
-      "Top 20 villes françaises pour familles avec adolescents 12-17 ans : lycée, transport autonomie ado, sécurité nocturne, scène culturelle, espaces pour s'aérer. Calibré 2026.",
+      "Top 20 villes françaises pour familles avec adolescents 12-17 ans : lycée, transport autonomie ado, sécurité nocturne, scène culturelle, espaces pour s'aérer. Calibré 2027.",
     intro:
       "Familles avec ados : un adolescent de 12-17 ans, ce n'est ni l'enfant scolarisé en primaire couvert par familles avec enfants, ni le nourrisson de jeunes parents. Ce qui change brutalement à l'adolescence, c'est l'autonomie : votre ado rentre seul du lycée, traverse la ville pour son sport ou son club, sort le soir en groupe au cinéma ou au concert, prend les transports pour ses amis. La qualité du lycée pèse plus que celle du primaire — l'orientation post-bac se joue dès la seconde. La sécurité nocturne devient un vrai critère, plus une abstraction : un retour de l'arrêt de bus à 22 h en hiver n'a pas la même tête à Annecy qu'à Aubervilliers. La densité culturelle se met à compter — cinéma, salle de concert, club sportif fédéré, médiathèque ouverte le samedi — parce qu'un ado qui s'ennuie est un ado qui s'isole. Le réseau de transport en commun fait la différence entre un parent-taxi épuisé et un ado autonome. Ce classement pondère d'abord les transports et la sécurité, intègre lourdement la sécurité nocturne et l'offre culturelle, garde le poids des établissements scolaires (lycée + supérieur de proximité) et ajoute la vitalité jeune-actif — les ados ont besoin d'une ville qui ne se vide pas le soir. La nature reste utile pour les week-ends, mais moins centrale qu'à l'âge primaire. Résultat : un palmarès tiré par les villes universitaires moyennes bien desservies, les métropoles régionales équilibrées, et beaucoup moins par les petites communes isolées où l'autonomie de l'ado se résume à la voiture des parents.",
     weights: {
@@ -917,7 +917,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Sportifs réguliers",
     metaTitle: "Meilleures villes pour sportifs 2027 — Top 20 France",
     metaDescription:
-      "Top 20 villes françaises pour pratiquants réguliers : équipements (piscines, gymnases, salles), clubs, cadre outdoor, climat propice. Calibré 2026.",
+      "Top 20 villes françaises pour pratiquants réguliers : équipements (piscines, gymnases, salles), clubs, cadre outdoor, climat propice. Calibré 2027.",
     intro:
       "Sportifs réguliers : votre semaine se construit autour de la pratique — l'entraînement du mardi soir au gymnase, la sortie longue du dimanche, la piscine deux fois par semaine, le club de tennis qui reprend en mars. Ce profil n'est pas celui du randonneur du dimanche déjà couvert par les amateurs de plein air. Le critère qui domine, c'est la densité d'équipements municipaux ouverts jusqu'à 22 h, le maillage des fédérations agréées Jeunesse & Sport qui ouvrent un vrai créneau adulte, et un climat qui ne réduit pas la pratique à trois mois par an. Ce classement pondère d'abord le composite sport et loisirs (équipements + clubs + outdoor + climat) dérivé du Recensement des Équipements Sportifs INJEP et des données fédérales, complète avec la nature accessible pour les sorties trail, vélo et rando, garde un œil sur le confort climatique d'été et d'hiver, et la qualité de vie générale — parce qu'une ville bien équipée mais vidée le soir tient rarement les pratiquants au-delà de deux saisons. Résultat : un palmarès tiré par les grandes métropoles dotées (Lyon, Bordeaux, Nantes, Toulouse), les pôles d'excellence sportive (Annecy, Chambéry, Antibes, Grenoble, Talence, Vichy) et plusieurs villes moyennes au tissu associatif dense — peu de petites communes rurales et zéro département en déprise.",
     weights: {
@@ -936,7 +936,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Proches aidants",
     metaTitle: "Meilleures villes proches aidants 2027 — Top 20 France",
     metaDescription:
-      "Top 20 villes françaises adaptées aux proches aidants : sécurité, calme, tissu médico-social, coût maîtrisé, transports vers l'hôpital. Calibré 2026.",
+      "Top 20 villes françaises adaptées aux proches aidants : sécurité, calme, tissu médico-social, coût maîtrisé, transports vers l'hôpital. Calibré 2027.",
     intro:
       "Proches aidants : selon la DREES, près de 11 millions de personnes en France accompagnent au quotidien un parent âgé, un conjoint malade, un enfant en situation de handicap ou un proche en perte d'autonomie. Ce rôle, souvent invisible, pèse sur la santé mentale, la carrière et le budget — et choisir sa ville quand on est aidant relève d'arbitrages très différents de ceux d'un actif sans charge ou d'un retraité standard. Le critère qui domine, c'est l'accès à un cadre apaisé qui ne rajoute pas une couche de stress aux trajets répétés vers l'EHPAD, la clinique ou le cabinet de soins infirmiers. La sécurité diurne et nocturne pèsent lourd : une visite tardive ou un retour de garde à 22 h n'a pas la même tension dans une commune calme qu'en pleine zone tendue. Le tissu social familial fait la différence entre un aidant qui tient quinze ans et un aidant qui craque en deux — haltes-répit, accueils de jour, plateformes d'accompagnement et associations locales soutiennent dans la durée. Le coût de la vie compte plus qu'à l'ordinaire, parce qu'aider un proche, c'est très souvent réduire son temps de travail (passage à 80 %, congé proche aidant indemnisé environ 65 €/jour, abandon temporaire d'activité), donc encaisser une baisse de revenus durable. Le bruit et la qualité de vie générale comptent parce que le sommeil de l'aidant est déjà fragmenté par les sollicitations, et qu'une ville bruyante achève l'épuisement. Ce classement pondère d'abord la sécurité et le tissu familial, complète par la qualité de vie, la sécurité nocturne, la maîtrise des coûts, la maîtrise du bruit et l'accessibilité en transports en commun pour les trajets domicile-soin sans dépendre de la voiture. Résultat : un palmarès qui privilégie les villes moyennes au tissu associatif dense et les chefs-lieux de département dotés d'un hôpital de proximité, beaucoup moins les hyper-centres tendus ou les communes isolées sans services médico-sociaux.",
     weights: {
@@ -958,7 +958,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     label: "Futurs retraités (55-65 ans)",
     metaTitle: "Meilleures villes futurs retraités 2027 — Top 20 France",
     metaDescription:
-      "Top 20 villes françaises pour préparer sa retraite (55-65 ans) : coût maîtrisé, santé future, climat tempéré, transports, qualité de vie. Calibré 2026.",
+      "Top 20 villes françaises pour préparer sa retraite (55-65 ans) : coût maîtrisé, santé future, climat tempéré, transports, qualité de vie. Calibré 2027.",
     intro:
       "Futurs retraités (55-65 ans) : la phase où vous préparez le grand virage. Vous travaillez encore, votre revenu est encore à son maximum, mais vous savez que dans cinq ou dix ans la pension va remplacer le salaire — souvent avec 25 à 40 % de moins selon la trajectoire de carrière (cadres COR 2024, salariés du privé estimation DREES). C'est la fenêtre où le bon choix de ville coûte le moins cher et rapporte le plus. Vendre une résidence principale chère en zone tendue pour acheter plus modeste dans une ville mieux dimensionnée libère une plus-value qui peut financer dix à quinze ans de revenus complémentaires — et anticiper l'installation avant que la santé ne dicte le calendrier, c'est garder la main sur le choix. L'arbitrage est sensiblement différent du profil « retraités » (déjà installés, pension fixe, immobilier amorti, axes prioritaires santé et qualité de vie immédiate) : ici vous êtes encore mobiles, encore actifs, encore en train d'optimiser pour deux temporalités à la fois — le présent salarié et le futur retraité. Le coût d'abord, parce que vous préparez une baisse de revenu durable : une ville où le panier loyer-énergie-vie courante est inférieur à votre métropole actuelle libère immédiatement de la marge pour la suite, et un prix m² accessible permet de monétiser l'écart à l'achat. La qualité de vie générale ensuite, parce que vous serez là chaque jour pendant trente ans, et l'écart entre une ville agréable et une ville fonctionnelle s'élargit avec le temps. La sécurité et la sécurité nocturne montent dans la hiérarchie parce que la perception du risque change après 55 ans — on sort plus prudemment, on évite certaines zones, on veut un environnement quotidien qui n'ajoute pas de stress de fond. La résistance canicule devient un critère qu'on ne pèse pas à 35 ans mais qu'on pèse à 60 (canicule 2003, 2022, 2023 — la surmortalité s'envole au-delà de 65 ans). La qualité de l'air pour la même raison — exposition cumulée et capacité respiratoire qui décline progressivement. Les transports en commun pèsent à cet âge parce qu'à 75 ans la voiture n'est plus une option fiable, et qu'installer son foyer sur une ligne TER ou un réseau urbain dense, c'est garder son autonomie une décennie plus longtemps. Ce classement pondère le coût comme premier critère, à parité avec la qualité de vie, complète par la sécurité diurne et nocturne, la résistance canicule, la qualité de l'air, l'accessibilité en transports et la maîtrise du bruit (le sommeil se dégrade physiologiquement après 55 ans — une ville calme prolonge la santé). Résultat : un palmarès qui privilégie les villes moyennes au tissu hospitalier solide (chefs-lieux régionaux dotés d'un CHU ou hôpital intercommunal), les villes intermédiaires bien desservies à coût accessible, et plusieurs côtes atlantiques ou intérieurs tempérés où on peut vendre la maison parisienne pour acheter plus modeste sans perdre en services. Logique : si vous avez déjà 70 ans et que vous êtes installés depuis longtemps, regardez le profil « retraités » ; si vous êtes à cinq ou dix ans de l'arrêt et que vous envisagez le déménagement, ce classement-ci est calibré pour vous.",
     weights: {

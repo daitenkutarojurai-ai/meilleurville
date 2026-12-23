@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = CITIES_SEED.find((x) => x.slug === slug);
   if (!c) return {};
   return {
-    title: fitTitle(`${c.name} job market — unemployment, dynamism, salaries (2026)`),
+    title: fitTitle(`${c.name} job market — unemployment, dynamism, salaries (2027)`),
     description: computeEmploymentMarket(c).measured
       ? `The job market in ${c.name}: census unemployment, job growth and private-sector pay measured by INSEE, sector mix estimated.`
       : `The job market in ${c.name}: local unemployment, business creation, sector mix and median salary. What it's like to find work here.`,

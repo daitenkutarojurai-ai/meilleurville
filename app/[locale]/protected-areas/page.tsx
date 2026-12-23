@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "French cities ringed by protected natural areas",
     description:
-      "2026 ranking of French cities by the share of their 15 km radius under statutory environmental protection. MNHN perimeters via IGN BD TOPO®.",
+      "2027 ranking of French cities by the share of their 15 km radius under statutory environmental protection. MNHN perimeters via IGN BD TOPO®.",
   },
 };
 

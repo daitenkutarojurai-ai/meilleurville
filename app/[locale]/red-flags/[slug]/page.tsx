@@ -379,7 +379,7 @@ export default async function EnCityRedFlagsPage({ params }: Props) {
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Red Flags
               </Link>
-              <span className="rounded-full bg-white/70 px-3 py-1 text-[#4338CA] ring-1 ring-[var(--accent)]/15">City report · 2026 data</span>
+              <span className="rounded-full bg-white/70 px-3 py-1 text-[#4338CA] ring-1 ring-[var(--accent)]/15">City report · 2027 edition</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-[1.08]">
               Red flags for <span className="gradient-text">{city.name}</span>
@@ -499,7 +499,7 @@ export default async function EnCityRedFlagsPage({ params }: Props) {
                 <strong className="text-[var(--text-primary)]">Géorisques before signing</strong>{" "}— for any purchase, the legally mandatory Environmental Risk Statement (ERP) appended to the deed summarises known hazards for the exact address.
               </li>
               <li>
-                <strong className="text-[var(--text-primary)]">Last updated</strong>{" "}— 2026 synthesis based on the most recent published data. For regulatory zoning (PPRI, PPRL, seismic plan), Géorisques is the authoritative source.
+                <strong className="text-[var(--text-primary)]">Last updated</strong>{" "}— 2027 synthesis based on the most recent published data. For regulatory zoning (PPRI, PPRL, seismic plan), Géorisques is the authoritative source.
               </li>
             </ul>
           </div>

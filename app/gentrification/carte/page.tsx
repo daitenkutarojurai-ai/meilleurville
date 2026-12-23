@@ -69,7 +69,7 @@ export default function GentrificationCartePage() {
             🗺️ Heatmap gentrification
           </Badge>
           <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] mb-3 tracking-tight leading-[1.1]">
-            Carte de la gentrification — 2026
+            Carte de la gentrification — 2027
           </h1>
           <p className="text-[var(--text-secondary)] text-base max-w-2xl mx-auto">
             Score moyen par région et top ville par région. Filtrage par trajectoire.

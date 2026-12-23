@@ -2938,7 +2938,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où l'on regrette d'avoir acheté",
     metaTitle: "Villes regrets d'achat 2027 — payer cher pour moins bien",
     metaDescription:
-      `Classement 2026 des villes où le prix d'achat dépasse largement la qualité de vie réelle : score global, €/m² de référence, canicule et air. ${CITIES_SEED.length} villes.`,
+      `Classement 2027 des villes où le prix d'achat dépasse largement la qualité de vie réelle : score global, €/m² de référence, canicule et air. ${CITIES_SEED.length} villes.`,
     emoji: "💸",
     intro:
       "Sur le papier : marketing immobilier ronflant, agence qui promet « un investissement sûr », plaquettes office du tourisme. Sur le terrain : prix au m² qui ferait blêmir un Parisien, et une qualité de vie en réalité moyenne — voire dégradée par la canicule, l'air ou le bruit.",
@@ -2966,7 +2966,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
   {
     slug: "villes-belles-invivables-ete",
     title: "Villes belles… mais invivables l'été",
-    metaTitle: "Villes invivables l'été 2026 : belles, mais étouffantes",
+    metaTitle: "Villes invivables l'été 2027 : belles, mais étouffantes",
     metaDescription:
       "Classement des villes françaises séduisantes mais en surchauffe estivale : canicule, tourisme de masse, étés ≥ 27 °C. Données Météo-France (climato 1991-2020).",
     emoji: "🥵",
@@ -2983,7 +2983,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes à l'air irrespirable l'hiver",
     metaTitle: "Pollution de l'air 2027 : les villes au PM2.5 élevé",
     metaDescription:
-      "Classement 2026 des villes françaises où l'air dépasse durablement le seuil OMS : cuvettes alpines, bassin parisien, couloir rhodanien. Source ATMO France.",
+      "Classement 2027 des villes françaises où l'air dépasse durablement le seuil OMS : cuvettes alpines, bassin parisien, couloir rhodanien. Source ATMO France.",
     emoji: "🌫️",
     intro:
       "L'agence immobilière vante la vue sur les Alpes ou les boulevards haussmanniens. Personne ne mentionne le brouillard épais de janvier-février quand l'inversion thermique piège les particules fines au fond de la vallée, ni les alertes NO₂ chroniques le long du périphérique parisien. La pollution chronique ne se voit pas sur la photo immobilière — mais elle se respire 365 jours par an.",
@@ -2998,7 +2998,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes les plus exposées aux risques naturels",
     metaTitle: "Risques naturels 2027 : les villes les plus exposées",
     metaDescription:
-      "Classement 2026 des villes françaises au composite le plus élevé sur les 4 aléas : inondation, retrait-gonflement argile (BRGM), feu de forêt (ONF/ECASC), sismicité (zonage 2011). Données ouvertes Géorisques.",
+      "Classement 2027 des villes françaises au composite le plus élevé sur les 4 aléas : inondation, retrait-gonflement argile (BRGM), feu de forêt (ONF/ECASC), sismicité (zonage 2011). Données ouvertes Géorisques.",
     emoji: "⚠️",
     intro:
       "L'annonce immobilière vante la vue sur le fleuve, la proximité du massif, le terrain en pente douce. Personne ne dit que la cave a déjà été inondée trois fois en quinze ans, que les fissures sur les murs sont l'argile qui gonfle l'été et se rétracte l'hiver, ou que le PPRif classe le quartier en aléa fort feu de forêt. Les risques naturels ne se voient pas sur la photo — ils se découvrent dans le rapport ERP signé en bas de l'acte.",
@@ -3013,7 +3013,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où le bruit est un cauchemar quotidien",
     metaTitle: "Villes les plus bruyantes de France · classement 2027",
     metaDescription:
-      "Classement 2026 des villes françaises où le bruit cumule trafic routier saturé, survols aéroportuaires (PEB), LGV et vie nocturne. Données CBS / DGAC / Bruitparif. Composite agrégé.",
+      "Classement 2027 des villes françaises où le bruit cumule trafic routier saturé, survols aéroportuaires (PEB), LGV et vie nocturne. Données CBS / DGAC / Bruitparif. Composite agrégé.",
     emoji: "🔊",
     intro:
       "L'agence vante le quartier calme, la rue résidentielle, l'orientation cour. Sur le terrain : périphérique à 200 m, A86 en fond sonore, A380 toutes les 90 secondes au-dessus de Goussainville, ou centre-ville étudiant où les terrasses ferment à 2 h. Le bruit ne s'écoute pas sur une photo immobilière — il s'endure 24 h sur 24.",
@@ -3028,7 +3028,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où l'eau manquera l'été — sécheresse & restrictions",
     metaTitle: "Sécheresse 2027 : villes au stress hydrique le plus élevé",
     metaDescription:
-      "Classement 2026 des villes françaises où la sécheresse est devenue récurrente : arrêtés Propluvia quasi annuels, nappes basses, eau potable sous tension.",
+      "Classement 2027 des villes françaises où la sécheresse est devenue récurrente : arrêtés Propluvia quasi annuels, nappes basses, eau potable sous tension.",
     emoji: "💧",
     intro:
       "L'annonce vante le climat ensoleillé, la piscine, le jardin méditerranéen. Personne ne mentionne que l'arrosage est interdit cinq mois par an, que la piscine se vide à la mi-juillet, que la nappe locale est basse depuis trois ans et que la commune envisage des tours d'eau l'été prochain. La sécheresse ne se voit pas sur la photo en mai — elle se subit en août.",
@@ -3073,7 +3073,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes au cadre de vie tendu — cumul environnement + santé + emploi",
     metaTitle: "Cadre de vie tendu 2027 : les villes les moins bien notées",
     metaDescription:
-      "Classement 2026 des villes ≥ 15 000 hab. au Cadre de Vie le plus bas : environnement dégradé, accès aux soins difficile et marché du travail tendu.",
+      "Classement 2027 des villes ≥ 15 000 hab. au Cadre de Vie le plus bas : environnement dégradé, accès aux soins difficile et marché du travail tendu.",
     emoji: "😓",
     intro:
       "Sur le papier : maison accessible, fiscalité raisonnable, vie de quartier. Sur le terrain : air médiocre, désert médical, marché du travail sinistré. Quand un seul pilier dérape, on s'adapte ; quand deux ou trois piliers s'effondrent en même temps, le projet de vie devient une succession de compromis perdants. Le cadre de vie tendu ne se voit pas sur la photo — il se subit à chaque appel chez le médecin, à chaque recherche d'emploi, à chaque pic de pollution.",
@@ -3088,7 +3088,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes aux coûts explosifs — quand le ménage famille pèse plus que le salaire local",
     metaTitle: "Coût de la vie 2027 : villes trop chères pour une famille",
     metaDescription:
-      "Classement 2026 des villes françaises ≥ 20 000 hab. où le coût mensuel d'un ménage famille (lib) dépasse 60 % du salaire net médian départemental. Loyer, chauffage, mobilité, taxes.",
+      "Classement 2027 des villes françaises ≥ 20 000 hab. où le coût mensuel d'un ménage famille (lib) dépasse 60 % du salaire net médian départemental. Loyer, chauffage, mobilité, taxes.",
     emoji: "💥",
     intro:
       "L'agence vante le « bon plan » d'une grande métropole, le quartier qui monte, l'investissement de la décennie. Personne ne fait le calcul élémentaire : loyer T3 famille + chauffage + mobilité voiture + taxe foncière + TEOM + cantine = X €/mois ; salaire net médian du département = Y €/mois ; X / Y = ratio qui devrait alerter. Quand le ratio dépasse 60 %, il ne reste plus rien pour l'imprévu, les vacances, l'épargne — la machine à explosion programmée.",
@@ -3103,7 +3103,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes en désert de services publics — la double peine du rural et des DROM tendus",
     metaTitle: "Services publics 2027 : les villes les moins bien loties",
     metaDescription:
-      "Classement 2026 des villes ≥ 10 000 hab. au composite services publics ≥ 6,5/10 : écoles, La Poste & France Services, mairie, médiathèque. Sources DEPP / CAF / La Poste / ANCT.",
+      "Classement 2027 des villes ≥ 10 000 hab. au composite services publics ≥ 6,5/10 : écoles, La Poste & France Services, mairie, médiathèque. Sources DEPP / CAF / La Poste / ANCT.",
     emoji: "🏛️",
     intro:
       "La carte vitale change d'adresse, la Poste a fermé, le collège du chef-lieu est à 15 km, la mairie ouvre 2 demi-journées par semaine. Aucun de ces signaux ne se voit sur une plaquette immobilière, mais cumulés ils définissent ce que vivre dans un « désert de services » veut dire au quotidien — démarches reportées, école par car, file d'attente à Pôle Emploi à 30 min de route.",
@@ -3118,7 +3118,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où le vélo au quotidien reste hors de portée",
     metaTitle: "Villes anti-vélo 2027 : où pédaler au quotidien coince",
     metaDescription:
-      "Classement 2026 des villes ≥ 15 000 hab. au composite cyclabilité ≤ 4,5/10 : faible réseau, relief, dangerosité, climat hostile. Sources Baromètre FUB + EuroVelo + Vélo & Territoires.",
+      "Classement 2027 des villes ≥ 15 000 hab. au composite cyclabilité ≤ 4,5/10 : faible réseau, relief, dangerosité, climat hostile. Sources Baromètre FUB + EuroVelo + Vélo & Territoires.",
     emoji: "🚲",
     intro:
       "Toutes les mairies promettent leur plan vélo. Dans les faits, certaines villes restent structurellement hostiles : pas de pistes continues, relief de massif central qui décourage le quotidien, périphérique saturé d'usagers, climat venté ou pluvieux 200 jours par an. Le vélo y est un sport de week-end, pas un mode de déplacement utilitaire.",
@@ -3133,7 +3133,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes en vieillissement critique — pyramide étroite à la base et solde négatif",
     metaTitle: "Villes qui vieillissent et se dépeuplent · 2027",
     metaDescription:
-      "Classement 2026 des villes ≥ 10 000 hab. au composite démographique ≥ 7/10 : seniors 60+, déficit jeunes actifs, solde naturel + migratoire négatif. Source INSEE RP + Bilan démographique.",
+      "Classement 2027 des villes ≥ 10 000 hab. au composite démographique ≥ 7/10 : seniors 60+, déficit jeunes actifs, solde naturel + migratoire négatif. Source INSEE RP + Bilan démographique.",
     emoji: "🕰️",
     intro:
       "La maison à 80 k€ est tentante, le notaire confirme « un beau patrimoine », l'agent immobilier parle d'investissement. Personne ne mentionne le contexte : la commune perd 1 % de sa population par an depuis 30 ans, la médiane d'âge dépasse 50, l'école ferme une classe tous les 3 ans, et la pharmacie cherche un repreneur qui ne vient jamais. Démographie négative = services qui se rétractent = patrimoine qui se dévalorise.",
@@ -3148,7 +3148,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes à la sécurité nocturne tendue — centres festifs sous pression",
     metaTitle: "Sécurité la nuit 2027 : les villes festives sous tension",
     metaDescription:
-      "Classement 2026 des villes ≥ 15 000 hab. où la nuit est la plus tendue : rixes et agressions concentrées dans les centres festifs. Source SSMSI.",
+      "Classement 2027 des villes ≥ 15 000 hab. où la nuit est la plus tendue : rixes et agressions concentrées dans les centres festifs. Source SSMSI.",
     emoji: "🌙",
     intro:
       "La sécurité globale dit « moyenne », mais le ressenti nocturne dans certaines hyper-centres festifs, étudiants ou touristiques est tout autre : rixes en sortie de boîte, agressions sur le retour de soirée, signalements concentrés sur 4 rues du centre. Indicateur particulièrement pertinent pour étudiantes, jeunes actifs, femmes seules en sortie nocturne.",
@@ -3163,7 +3163,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où le logement locatif est introuvable",
     metaTitle: "Logement introuvable 2027 — Marché locatif le plus serré",
     metaDescription:
-      "Classement 2026 des villes où décrocher un bail est une bataille : marché tendu, loyer T2 bien au-dessus de la médiane. Proxy DGALN-aligned.",
+      "Classement 2027 des villes où décrocher un bail est une bataille : marché tendu, loyer T2 bien au-dessus de la médiane. Proxy DGALN-aligned.",
     emoji: "🔑",
     intro:
       "L'annonce alléchante reste en ligne huit minutes. Les visites sont collectives, douze candidats au pas de la porte, dossier déjà imprimé en trois exemplaires. L'agence ne rappelle pas, ou demande deux garants et trois bulletins de salaire pour un T2 à 950 €. Sur le papier, le marché est « dynamique » ; pour le locataire, la même réalité s'appelle simplement : introuvable. Cette tension ne se voit ni sur une carte des prix ni dans une plaquette de ville — elle se découvre quand on a deux semaines pour signer un bail et qu'on n'a vu aucun bien correct.",
@@ -3178,7 +3178,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où l'hiver est le plus rude",
     metaTitle: "Hiver rude 2027 : les villes les plus dures en janvier",
     metaDescription:
-      "Classement 2026 des villes françaises au pire hiver : janvier glacial et grisaille tenace cumulés. Températures et ensoleillement Météo-France 1991-2020.",
+      "Classement 2027 des villes françaises au pire hiver : janvier glacial et grisaille tenace cumulés. Températures et ensoleillement Météo-France 1991-2020.",
     emoji: "❄️",
     intro:
       "L'annonce immobilière vante toujours la ville sous son meilleur jour : photos prises en mai, terrasses au soleil, jardin verdoyant. Personne ne montre le mois de janvier — la gelée qui colle au pare-brise tous les matins, le ciel bas qui ne se lève pas avant midi, et ces semaines entières où l'on ne voit pas une heure de soleil. L'hiver ne se voit pas sur une photo de printemps : il se traverse, quatre mois par an.",
@@ -3193,7 +3193,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes mono-touristiques — la saison morte qui plombe",
     metaTitle: "Villes mono-touristiques 2027 — La saison morte qui plombe",
     metaDescription:
-      "Classement 2026 des villes françaises au tissu mono-touristique : économie dépendante d'une saison, vie locale en sommeil hors-saison. Mix sectoriel INSEE.",
+      "Classement 2027 des villes françaises au tissu mono-touristique : économie dépendante d'une saison, vie locale en sommeil hors-saison. Mix sectoriel INSEE.",
     emoji: "🏖️",
     intro:
       "Sur la plaquette : carte postale, photo prise en août, terrasses pleines, plage à 800 m. Personne ne montre la même rue en février — vitrines aux volets baissés, restaurants fermés six mois sur douze, écoles sous-remplies, médecin parti à 60 km. Une économie dont la saison fait 80 % du chiffre d'affaires n'est pas un mode de vie : c'est un calendrier de chômage technique partagé par tout le bassin.",
@@ -3208,7 +3208,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes que les 25-35 ans quittent en silence",
     metaTitle: "Villes fuite jeunes actifs 2027 — 25-35 ans en départ",
     metaDescription:
-      "Classement 2026 des villes françaises que les 25-35 ans quittent : déficit démographique, chômage et emploi local mesurés par l'Insee.",
+      "Classement 2027 des villes françaises que les 25-35 ans quittent : déficit démographique, chômage et emploi local mesurés par l'Insee.",
     emoji: "🎒",
     intro:
       "Le scénario ne se voit pas sur les plaquettes d'attractivité. Les 18-22 ans partent étudier à Lyon, Bordeaux ou Toulouse, certains envisagent vaguement de revenir « plus tard, quand ce sera le moment de fonder une famille »… et ne reviennent jamais. À 30 ans, la promotion entière a basculé sur les pôles métropolitains, et la ville se retrouve avec une démographie de couvercle : les seniors qui restent, les ados qui partiront, et un trou béant en haut de la pyramide active. C'est l'inverse exact du discours de revitalisation des centres-villes.",
@@ -3223,7 +3223,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où le très haut débit reste un compromis",
     metaTitle: "Internet précaire 2027 — Villes au débit limité",
     metaDescription:
-      "Classement 2026 des villes françaises où la fibre n'est pas arrivée : ADSL plafonné, 4G fixe saturée, dépts ARCEP peu denses (Creuse, Cantal, Lozère).",
+      "Classement 2027 des villes françaises où la fibre n'est pas arrivée : ADSL plafonné, 4G fixe saturée, dépts ARCEP peu denses (Creuse, Cantal, Lozère).",
     emoji: "📡",
     intro:
       "L'annonce immobilière vante le calme, la vue, le prix au m² accessible. Personne ne mentionne que la fibre s'arrête au prochain hameau, que l'ADSL plafonne à 12 Mbps en aval et 1 Mbps en amont, et que la 4G fixe sature deux jours par semaine quand le voisin lance Netflix. Sur le papier, la France est « presque entièrement fibrée » ; pour le télétravailleur qui doit tenir une visio quotidienne, la même réalité s'appelle simplement : compromis permanent.",
@@ -3238,7 +3238,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où l'on se sent le plus seul",
     metaTitle: "Villes où l'on se sent le plus seul — Isolement 2027",
     metaDescription:
-      "Classement 2026 des villes françaises où le lien social est le plus fragile : forte part de ménages d'une personne (Insee) et anonymat des grandes métropoles.",
+      "Classement 2027 des villes françaises où le lien social est le plus fragile : forte part de ménages d'une personne (Insee) et anonymat des grandes métropoles.",
     emoji: "🫥",
     intro:
       "Sur le papier : « grande ville qui ne dort jamais », vie culturelle foisonnante, des milliers de gens à rencontrer. Dans la réalité, beaucoup de néo-arrivants vivent l'inverse — des semaines sans une vraie conversation, des voisins qu'on ne croise jamais sur le palier, une métropole pleine de monde où l'on reste pourtant un visage anonyme de plus. Le lien social ne se voit pas sur une photo de centre-ville animé.",
@@ -3253,7 +3253,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où la pratique sportive régulière reste compliquée",
     metaTitle: "Villes pauvres en sport 2027 : pratiquer y est compliqué",
     metaDescription:
-      "Classement 2026 des villes ≥ 15 000 hab. au composite sport & loisirs ≤ 4,5/10 : peu d'équipements municipaux, tissu associatif fragile, cadre outdoor limité. Sources INJEP/RES + DRAJES + Météo-France.",
+      "Classement 2027 des villes ≥ 15 000 hab. au composite sport & loisirs ≤ 4,5/10 : peu d'équipements municipaux, tissu associatif fragile, cadre outdoor limité. Sources INJEP/RES + DRAJES + Météo-France.",
     emoji: "🏟️",
     intro:
       "Le discours municipal vante les « équipements rénovés », la plaquette met en avant une photo de stade ou de piscine. Sur le terrain, le même quotidien ressemble à : un seul gymnase scolaire ouvert au public, une piscine couverte intercommunale à 18 km, un club de tennis qui ne prend plus d'inscriptions, et le créneau cardio du mardi soir à six mois d'attente. Faire du sport régulièrement y devient une logistique permanente, pas une habitude. Les profils les plus pénalisés : familles qui veulent inscrire deux enfants à deux disciplines, jeunes actifs sans voiture, retraités qui cherchent un encadrement médicalisé.",
@@ -3266,9 +3266,9 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
   {
     slug: "villes-fiscalite-lourde",
     title: "Villes à la fiscalité immobilière la plus lourde",
-    metaTitle: "Fiscalité lourde 2026 — Villes au foncier le plus pesant",
+    metaTitle: "Fiscalité lourde 2027 — Villes au foncier le plus pesant",
     metaDescription:
-      "Classement 2026 des villes françaises où la fiscalité immobilière pèse le plus : taxe foncière élevée, zone tendue (THRS), base cadastrale tirée par le prix au m². Source DGFiP / OFL.",
+      "Classement 2027 des villes françaises où la fiscalité immobilière pèse le plus : taxe foncière élevée, zone tendue (THRS), base cadastrale tirée par le prix au m². Source DGFiP / OFL.",
     emoji: "🧾",
     intro:
       "L'annonce vante le quartier qui monte, le bien rare, le prix au m² « encore raisonnable ». Personne ne sort le dernier avis de taxe foncière du vendeur, ni ne mentionne que la commune est en zone tendue (THRS majoration jusqu'à +60 % depuis 2023), ni que les DMTO ajouteront près de 6 % au prix d'achat le jour de la signature. La fiscalité immobilière ne se voit pas sur la plaquette — elle se découvre sur le premier appel de taxe foncière, six mois après l'emménagement.",
@@ -3283,7 +3283,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où l'offre culturelle reste maigre",
     metaTitle: "Désert culturel 2027 — Villes à l'offre limitée",
     metaDescription:
-      "Classement 2026 des villes ≥ 15 000 hab. au score culture ≤ 4,5/10 : peu de scènes labellisées, cinémas d'art et essai rares, médiathèque municipale tendue. Sources DEPS-MC + BNF.",
+      "Classement 2027 des villes ≥ 15 000 hab. au score culture ≤ 4,5/10 : peu de scènes labellisées, cinémas d'art et essai rares, médiathèque municipale tendue. Sources DEPS-MC + BNF.",
     emoji: "🎭",
     intro:
       "Sur la plaquette, on parle de « centre-ville vivant » et d'une photo de festival annuel. Dans la réalité du quotidien, le même contour donne : un seul cinéma multiplexe qui programme la même affiche que partout, pas de scène nationale labellisée, une médiathèque ouverte quatre jours par semaine, et la programmation culturelle estivale réduite à deux concerts gratuits sur la place du marché. Pour le profil urbain qui aime sortir, lire, voir une exposition un dimanche pluvieux, la ville devient rapidement un déplacement obligatoire à 80 kilomètres de chez soi.",
@@ -3298,7 +3298,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où les enfants devront partir étudier ailleurs",
     metaTitle: "Villes sans enseignement supérieur 2027 · top 12",
     metaDescription:
-      "Classement 2026 des villes ≥ 30 000 hab. sans université, école d'ingénieur, école de commerce ni Sciences Po. Source MESR / CGE 2024.",
+      "Classement 2027 des villes ≥ 30 000 hab. sans université, école d'ingénieur, école de commerce ni Sciences Po. Source MESR / CGE 2024.",
     emoji: "🎓",
     intro:
       "L'agence vante le calme, la maison de ville accessible, l'école primaire à 200 m, le collège à 1 km. Personne ne projette le scénario à 8 ans : un bachelier qui veut une licence universitaire ou une école d'ingénieur n'aura aucune option sur place. Il faudra trouver une chambre étudiante à Lyon, Toulouse ou Rennes, financer un loyer en plus du foyer parental, et la trajectoire familiale bascule. L'absence d'enseignement supérieur ne se voit pas sur une plaquette immobilière — elle se découvre quand le premier ado arrive en terminale et que les portes ouvertes se font toutes à 100 km.",
@@ -3313,7 +3313,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où cambriolages et vols de véhicules pèsent au quotidien",
     metaTitle: "Vols & cambriolages 2027 — Villes les plus touchées",
     metaDescription:
-      "Classement 2026 des villes ≥ 30 000 hab. où le sous-score « atteintes aux biens » dépasse 6,5/10 : cambriolages, vols de véhicules, dégradations volontaires. Estimation communale, pas les faits enregistrés.",
+      "Classement 2027 des villes ≥ 30 000 hab. où le sous-score « atteintes aux biens » dépasse 6,5/10 : cambriolages, vols de véhicules, dégradations volontaires. Estimation communale, pas les faits enregistrés.",
     emoji: "🔓",
     intro:
       "Le score safety global dit « ville moyenne » et l'annonce immobilière vante la rue résidentielle, le parking sécurisé, l'alarme incluse. Sur le terrain : voiture retrouvée fracturée le mardi matin, cave du logement collectif visitée, scooter du voisin volé deux fois en six mois, et la même conversation chez le carreleur la troisième fois qu'on remplace une vitre arrière. Les atteintes aux biens — cambriolages, vols véhicules, dégradations — ne tuent pas, mais elles érodent la vie quotidienne et le portefeuille avec une régularité qui n'apparaît jamais sur une plaquette.",
@@ -3328,7 +3328,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes en péril côtier — érosion littorale & submersion marine",
     metaTitle: "Érosion côtière 2027 : les villes du littoral exposées",
     metaDescription:
-      "Classement 2026 des villes du littoral français les plus exposées au recul du trait de côte : érosion, falaise, submersion. Sources BRGM TRAIT + GIEC AR6.",
+      "Classement 2027 des villes du littoral français les plus exposées au recul du trait de côte : érosion, falaise, submersion. Sources BRGM TRAIT + GIEC AR6.",
     emoji: "🌊",
     intro:
       "L'annonce vend la vue mer, la plage à 200 m, la dune qui protège du vent. Personne ne ressort la photo aérienne de 1950 : des villas alignées là où s'étend aujourd'hui un terrain nu à 80 m du bord. Des blockhaus de la Seconde Guerre engloutis à chaque marée haute. La falaise d'Étretat qui perd 20 cm chaque année. Le recul du trait de côte ne se lit pas sur une plaquette prise à marée basse en juillet ; il se découvre dans l'État des Risques annexé à l'acte — ou pire, un matin d'hiver, quand la mer touche le jardin pour la première fois.",
@@ -3343,7 +3343,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où le chauffage hivernal pèse le plus sur le salaire local",
     metaTitle: "Chauffage coûteux 2027 : villes à précarité énergétique",
     metaDescription:
-      "Classement 2026 des villes françaises où la facture chauffage T2 (ADEME) pèse le plus dans le salaire net médian départemental. Zone climatique, altitude, salaire INSEE.",
+      "Classement 2027 des villes françaises où la facture chauffage T2 (ADEME) pèse le plus dans le salaire net médian départemental. Zone climatique, altitude, salaire INSEE.",
     emoji: "🥶",
     intro:
       "L'agence vante la cheminée, le radiateur en fonte, la « belle hauteur sous plafond ». Personne ne sort la dernière facture EDF du vendeur, ni ne mentionne que le département est en zone climatique H1a-b-c (ADEME), que l'altitude rallonge la saison de chauffe d'un mois, et que le salaire médian local rend cette facture insoutenable sept mois sur douze. La précarité énergétique ne se voit pas sur la photo immobilière prise en mai — elle se découvre à la première relève de compteur en février, quand le prélèvement automatique dépasse le rappel de loyer.",
@@ -3358,10 +3358,10 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes au climat 2040 le plus dégradé — projection ARPEGE",
     metaTitle: "Climat 2040 dégradé 2027 — Villes les plus exposées",
     metaDescription:
-      "Classement 2026 des villes ≥ 15 000 hab. dont la projection 2040 cumule hausse de juillet, jours > 30 °C et nuits tropicales. Source Météo-France ARPEGE.",
+      "Classement 2027 des villes ≥ 15 000 hab. dont la projection 2040 cumule hausse de juillet, jours > 30 °C et nuits tropicales. Source Météo-France ARPEGE.",
     emoji: "🌡️",
     intro:
-      "L'annonce immobilière vante le climat d'aujourd'hui — étés tempérés, nuits agréables, jardin verdoyant. Sur l'horizon d'un crédit sur 20 ans, le climat de la ville aura déjà changé : la moyenne de juillet pourrait grimper de 2 °C, les jours > 30 °C doubler, les nuits tropicales devenir banales. Acheter en 2026, c'est habiter dans la projection 2040 — pas dans la photo de l'agence prise en mai dernier.",
+      "L'annonce immobilière vante le climat d'aujourd'hui — étés tempérés, nuits agréables, jardin verdoyant. Sur l'horizon d'un crédit sur 20 ans, le climat de la ville aura déjà changé : la moyenne de juillet pourrait grimper de 2 °C, les jours > 30 °C doubler, les nuits tropicales devenir banales. Acheter en 2027, c'est habiter dans la projection 2040 — pas dans la photo de l'agence prise en mai dernier.",
     reality:
       "On classe les villes ≥ 15 000 habitants dont la projection climatique 2040 (lib/climate-2040, deltas ARPEGE par macro-région) cumule trois signaux : hausse marquée de juillet, jours > 30 °C estimés en 2040, nuits tropicales (> 20 °C) projetées. La différence avec villes-belles-invivables-ete (qui regarde le climat actuel 1991-2020) est temporelle : ici, le couloir rhodanien, le Sud-Ouest, la Corse, l'arrière-pays méditerranéen et l'Île-de-France interne s'imposent — pas seulement le pourtour méditerranéen. Bonus de gravité quand jours ET nuits dépassent 7/10 (climat estival doublement dégradé, climatisation devenue nécessité) ou quand la commune est balnéaire / thermale (saturation touristique estivale amplifiée par la chaleur).",
     methodology:
@@ -3373,7 +3373,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes en déficit chronique de soleil l'hiver",
     metaTitle: "Villes les moins ensoleillées l'hiver · top 12, 2027",
     metaDescription:
-      "Classement 2026 des villes françaises au-dessus du 45,5e parallèle avec ≤ 1 950 h de soleil/an : Bretagne, Normandie, Hauts-de-France, Lorraine. Insolation, latitude, janvier.",
+      "Classement 2027 des villes françaises au-dessus du 45,5e parallèle avec ≤ 1 950 h de soleil/an : Bretagne, Normandie, Hauts-de-France, Lorraine. Insolation, latitude, janvier.",
     emoji: "☁️",
     intro:
       "L'annonce vante la maison de ville, le jardin, la mer ou la campagne à 10 minutes — photos prises en juillet, à 19 h, ciel dégagé. Personne ne mentionne que de novembre à février, le jour se lève à 8 h 45 et baisse à 17 h, que les couches nuageuses océaniques ou continentales s'installent durablement, et qu'une vraie journée ensoleillée devient un événement qu'on attend deux semaines. Le déficit de lumière hivernale ne se voit pas sur une plaquette immobilière prise au printemps — il se découvre au premier hiver, quand le télétravailleur s'aperçoit qu'il quitte son bureau à 17 h dans l'obscurité, ou quand le retraité réalise qu'il n'a pas vu le soleil de la semaine.",
@@ -3388,7 +3388,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes prises dans les embouteillages quotidiens",
     metaTitle: "Embouteillages quotidiens 2027 — Villes bloquées aux pics",
     metaDescription:
-      "Classement 2026 des villes françaises ≥ 40 000 hab. bloquées aux heures de pointe : A86, A7, A8, cuvette grenobloise. Score transport + couloirs saturés.",
+      "Classement 2027 des villes françaises ≥ 40 000 hab. bloquées aux heures de pointe : A86, A7, A8, cuvette grenobloise. Score transport + couloirs saturés.",
     emoji: "🚥",
     intro:
       "L'agence immobilière insiste sur les « 15 minutes de la gare » et le « quart d'heure du centre commercial » — chronométrés à 11 h un dimanche de septembre. La réalité de novembre à mars, du lundi au vendredi, entre 7 h 30 et 9 h 15 puis entre 17 h et 19 h 30 : le tuyau sature. La rocade bordelaise passe de 20 à 55 minutes, la A7 lyonnaise se transforme en parking sur 12 km, le tunnel Fourvière avale son bouchon quotidien, l'A86 francilienne accroche à Rueil dès 7 h 40. Les commutateurs perdent 1 h à 1 h 30 par jour de trajet — soit 300 heures par an, l'équivalent de six semaines de travail passées au volant, moteur allumé, dans l'attente que le convoi redémarre. Le prix cognitif (fatigue, irritabilité, sommeil raccourci) et le prix financier (carburant, entretien, péage, dépréciation accélérée) ne figurent nulle part sur l'annonce.",
@@ -3403,7 +3403,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où la verdure quotidienne manque cruellement",
     metaTitle: "Villes qui manquent de verdure · classement 2027",
     metaDescription:
-      "Classement 2026 des villes françaises ≥ 30 000 hab. au score nature ≤ 5/10 : peu de parcs, ceinture verte lointaine, densité urbaine étouffante. Familles, retraités, télétravailleurs.",
+      "Classement 2027 des villes françaises ≥ 30 000 hab. au score nature ≤ 5/10 : peu de parcs, ceinture verte lointaine, densité urbaine étouffante. Familles, retraités, télétravailleurs.",
     emoji: "🌵",
     intro:
       "L'annonce vante « la lumière traversante », « les perspectives urbaines », « le boulevard planté ». Personne ne mentionne que le premier vrai parc digne du nom se trouve à 25 minutes de marche, que la ceinture forestière commence à 40 kilomètres en voiture, et que sur la carte satellite le quartier apparaît uniformément gris de toits. Pour les enfants qui devraient s'aérer chaque soir, pour les retraités qui marchent une heure par jour, pour le télétravailleur enfermé cinq jours sur sept derrière son écran, l'accès quotidien à la verdure n'est pas un luxe — c'est une composante documentée du bien-être psychique. Et elle ne se voit pas sur une photo d'intérieur baignée de soleil de mai.",
@@ -3418,7 +3418,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où se garer devient un cauchemar quotidien",
     metaTitle: "Stationnement 2027 : les villes où se garer épuise",
     metaDescription:
-      "Classement 2026 des villes françaises ≥ 40 000 hab. avec centre historique saturé, hyper-centre sans stationnement, tournée 15-25 min pour se garer. Cerema, INDIGO, FNMS.",
+      "Classement 2027 des villes françaises ≥ 40 000 hab. avec centre historique saturé, hyper-centre sans stationnement, tournée 15-25 min pour se garer. Cerema, INDIGO, FNMS.",
     emoji: "🅿️",
     intro:
       "L'annonce vante le « charme du vieux centre », les « ruelles pavées », le « restaurant à 300 m ». Personne ne mentionne que le premier parking public affiche « complet » de 10 h à 20 h, que la place résidentielle à 250 €/an ne garantit rien puisque les rues sont saturées de véhicules ventouse, et que le remontage de courses du dimanche soir depuis le parking-relais devient un exercice hebdomadaire. La saturation du stationnement en hyper-centre ne se voit pas sur la plaquette immobilière prise à midi un mardi de mars — elle se découvre le premier vendredi soir de juillet, quand on tourne 25 minutes pour rentrer dans son propre quartier.",
@@ -3433,7 +3433,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où trouver une place de crèche relève du parcours du combattant",
     metaTitle: "Manque de crèches 2027 — Villes françaises tendues",
     metaDescription:
-      "Classement 2026 des villes ≥ 25 000 hab. en Île-de-France, PACA littorale et DROM où les places de crèche saturent. Sources Onape, CAF, CNAF.",
+      "Classement 2027 des villes ≥ 25 000 hab. en Île-de-France, PACA littorale et DROM où les places de crèche saturent. Sources Onape, CAF, CNAF.",
     emoji: "🍼",
     intro:
       "L'annonce vante la « proximité des écoles » et la « famille au centre du quartier » — photos d'enfants à trottinette, jardin partagé, halte-garderie repérée sur la même rue. Personne ne dit que la halte-garderie affichée sur Google Maps a fermé sa liste d'attente en janvier pour la rentrée suivante, que le collectif municipal ne prend plus de nouveau dossier avant douze à dix-huit mois, et que les crèches privées non conventionnées démarrent à 1 200 € nets par mois plein tarif Petite Couronne, 1 500 à 1 700 € Paris intramuros. Le calcul CAF « aide au libre choix du mode de garde » suppose une place obtenue en temps utile — ce qui n'est pas garanti sur la moitié dense de l'Île-de-France, sur les métropoles littorales de la Riviera et de la baie marseillaise, ou dans l'ensemble des DROM. La conséquence pratique : le second parent bascule sur un congé parental de six mois à un an, ce qui grippe la carrière et le budget familial au moment où le loyer d'un T3 vient d'augmenter.",
@@ -3446,9 +3446,9 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
   {
     slug: "villes-pauvrete-elevee",
     title: "Villes où la pauvreté monétaire pèse au quotidien",
-    metaTitle: "Pauvreté monétaire élevée 2026 — Villes Insee Filosofi",
+    metaTitle: "Pauvreté monétaire élevée 2027 — Villes Insee Filosofi",
     metaDescription:
-      "Classement 2026 des villes françaises au taux de pauvreté ≥ 22 % (Insee Filosofi 2021) : bassins urbains fragiles, marché locatif tendu, économie précaire.",
+      "Classement 2027 des villes françaises au taux de pauvreté ≥ 22 % (Insee Filosofi 2021) : bassins urbains fragiles, marché locatif tendu, économie précaire.",
     emoji: "💸",
     intro:
       "L'annonce insiste sur le prix au m² « accessible », la « ville en pleine reconversion », le « quartier qui bouge ». La brochure municipale parle de « dynamique », de « quartier prioritaire en renouvellement ». Personne ne pose la donnée la plus simple : la moitié des ménages du bassin vivent avec un revenu disponible mensuel inférieur à la médiane locale, et une fraction significative — parfois 35 à 45 % — se situe en dessous du seuil national de pauvreté monétaire. Cette réalité n'annule pas les efforts de reconversion, ni ne prédit une trajectoire individuelle — mais elle structure très concrètement la carte scolaire, l'offre commerciale de proximité, l'équilibre du parc locatif et la mixité sociale d'un quartier. Le taux de pauvreté ne se voit pas sur une photo prise à midi le samedi de marché, il se lit dans les statistiques Insee Filosofi et il tient, année après année.",
@@ -3461,9 +3461,9 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
   {
     slug: "villes-qui-se-vident",
     title: "Villes qui se vident — la population baisse depuis 2011",
-    metaTitle: "Villes qui se vident 2026 — le recul mesuré par l'Insee",
+    metaTitle: "Villes qui se vident 2027 — le recul mesuré par l'Insee",
     metaDescription:
-      "Classement 2026 des villes françaises qui perdent des habitants : recul confirmé par les recensements Insee 2011, 2016 et 2022, marché du logement détendu.",
+      "Classement 2027 des villes françaises qui perdent des habitants : recul confirmé par les recensements Insee 2011, 2016 et 2022, marché du logement détendu.",
     emoji: "🏚️",
     intro:
       "L'annonce vante le prix au m² imbattable, la maison de ville avec jardin pour le prix d'un studio ailleurs, la ville à taille humaine où « on a tout sur place ». Ce qu'elle ne dit pas, c'est que la commune comptait 38 000 habitants en 2011 et qu'elle en compte 33 000 aujourd'hui. On ne voit rien de tout cela en visitant un samedi matin : les rues sont les mêmes, le marché a lieu, l'école est ouverte. Le recul se lit ailleurs, et plus tard. Dans les classes fermées à la rentrée suivante, la ligne de bus qui passe de six à trois rotations, la vitrine relouée puis rendue, le service de maternité regroupé à quarante minutes de route. Et le jour où l'on remet le bien en vente, dans le nombre de mois qu'il faut pour trouver un acheteur au prix payé.",
@@ -3478,7 +3478,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où acheter est hors de portée des habitants",
     metaTitle: "Villes où acheter est hors de portée — classement 2027",
     metaDescription:
-      "Classement 2026 des villes où le prix d'achat mesuré (DVF 2024-2025) s'éloigne le plus des revenus locaux : jusqu'à 18,6 années de revenu pour 65 m².",
+      "Classement 2027 des villes où le prix d'achat mesuré (DVF 2024-2025) s'éloigne le plus des revenus locaux : jusqu'à 18,6 années de revenu pour 65 m².",
     emoji: "🔑",
     intro:
       "On visite un week-end, on regarde les annonces le dimanche soir, et le calcul paraît tenable : un 65 m² à ce prix-là, avec un apport et vingt-cinq ans de crédit, ça se discute. Ce que le calcul du dimanche soir ne dit jamais, c'est ce que gagnent les gens qui habitent déjà là. Dans certaines communes l'écart entre les deux est devenu tel que le marché ne s'adresse plus à eux : ni au boulanger, ni à l'infirmière de l'hôpital voisin, ni aux enfants de ceux qui ont acheté il y a trente ans. La ville reste belle, l'école reste ouverte, le marché a toujours lieu le mercredi. Elle a simplement cessé d'être achetable par ceux qui y vivent, et c'est un fait qui rattrape l'arrivant deux fois : le jour où il veut passer du loyer à la propriété, et le jour où il veut revendre pour acheter plus grand sans quitter la commune.",
@@ -3493,7 +3493,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où le prix au m² affiché ne veut rien dire",
     metaTitle: "Prix au m² trompeur 2027 — marchés à deux vitesses",
     metaDescription:
-      "Classement 2026 des villes où les quartiles de prix s'écartent le plus (DVF 2024-2025) : jusqu'à 121 % d'écart entre le quart cher et le quart bon marché.",
+      "Classement 2027 des villes où les quartiles de prix s'écartent le plus (DVF 2024-2025) : jusqu'à 121 % d'écart entre le quart cher et le quart bon marché.",
     emoji: "📊",
     intro:
       "On commence toujours par le même geste : taper le nom de la ville, lire le prix au m², multiplier par la surface visée. Deux mille euros le mètre, soixante-cinq mètres, cent trente mille euros — le projet tient, on prend rendez-vous. Ce chiffre est le seul que retiennent l'article de presse, la plaquette de l'agence, le tableau comparatif d'un site comme celui-ci. Et dans la plupart des villes il fait très bien son travail : les biens se ressemblent, le marché est un marché, la médiane le décrit. Puis il y a les autres, celles où le même chiffre recouvre deux marchés qui n'ont plus rien à voir l'un avec l'autre. À Montbéliard, un quart des appartements vendus en 2024 et 2025 sont partis sous 624 € le m² et un quart au-dessus de 1 382 €, autour d'une médiane à 934 €. Écrire « Montbéliard, 934 € du m² » n'est pas faux, c'est simplement une phrase qui ne permet de prévoir aucun achat.",
@@ -3508,7 +3508,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où les enfants sont devenus rares",
     metaTitle: "Villes où les enfants sont rares — classement 2027",
     metaDescription:
-      "Classement 2026 des villes comptant le plus de seniors par enfant (recensement Insee 2022) : jusqu'à 9,1 habitants de 60 ans et plus pour un moins de 15 ans.",
+      "Classement 2027 des villes comptant le plus de seniors par enfant (recensement Insee 2022) : jusqu'à 9,1 habitants de 60 ans et plus pour un moins de 15 ans.",
     emoji: "🧸",
     intro:
       "On y vient d'abord en août, et en août la démonstration est imparable : la plage est pleine d'enfants, le manège tourne, il y a la queue devant le marchand de glaces et le club de voile affiche complet. On rentre avec l'idée que c'est un endroit où élever les siens. Ce que le mois d'août ne montre pas, c'est qui habite là le reste de l'année. Les enfants de la plage sont ceux des vacanciers, et ils repartent le 31. En novembre, la même commune compte parfois neuf habitants de soixante ans et plus pour un enfant de moins de quinze. Cela ne se voit toujours pas en visitant : les rues sont belles, les commerces ouverts, la ville est calme et bien tenue, souvent mieux tenue que celle qu'on quitte. Cela se découvre plus tard, au moment de trouver un camarade pour l'anniversaire, une place au club de foot qui n'a plus assez de licenciés pour aligner une équipe dans sa catégorie, ou un remplaçant au pédiatre qui part à la retraite.",
@@ -3523,7 +3523,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où l'on arrive en masse et où le loyer est déjà haut",
     metaTitle: "Arrivées en masse, loyers hauts — classement 2027",
     metaDescription:
-      "Classement 2026 des villes qui gagnent le plus d'habitants (Insee 2011-2022) avec un loyer T3 au moins 15 % au-dessus de la médiane des villes comparées.",
+      "Classement 2027 des villes qui gagnent le plus d'habitants (Insee 2011-2022) avec un loyer T3 au moins 15 % au-dessus de la médiane des villes comparées.",
     emoji: "🧳",
     intro:
       "L'annonce vante la ville qui bouge : les chantiers de la ligne de métro, les programmes neufs, les nouvelles enseignes, le quartier « qu'on a vu changer en dix ans ». Tout cela est vrai, et on le voit en visitant. Ce qu'on ne voit pas depuis le trottoir, c'est que ces dix ans ont amené des milliers de ménages qui cherchaient la même chose que vous, et que le loyer qu'on vous annonce est celui que ce flux de candidats a installé. Une ville qui grandit vite n'est pas un défaut. Une ville qui grandit vite dans un marché déjà cher se paie au moment de signer le bail, puis chaque année au moment de le renouveler.",
@@ -3538,7 +3538,7 @@ export const RED_FLAG_THEMES: RedFlagTheme[] = [
     title: "Villes où l'on arrive jeune et où le studio est déjà cher",
     metaTitle: "Villes jeunes, studios chers — classement 2027",
     metaDescription:
-      "Classement 2026 des villes où les 15-29 ans pèsent au moins 24 % des habitants (Insee 2022) et où le T1 dépasse de 10 % la médiane : Talence, Paris, Toulouse.",
+      "Classement 2027 des villes où les 15-29 ans pèsent au moins 24 % des habitants (Insee 2022) et où le T1 dépasse de 10 % la médiane : Talence, Paris, Toulouse.",
     emoji: "🎓",
     intro:
       "La brochure parle d'une ville « jeune », « étudiante », « qui bouge » : des terrasses pleines, des amphis, des vélos devant la gare. C'est exact, et c'est précisément ce qui se paie au moment de chercher un premier logement. Une ville jeune est une ville où beaucoup de gens de vingt ans cherchent la même chose que vous la même semaine de septembre. Cela ne la rend pas mauvaise, loin de là : beaucoup de villes très jeunes de notre corpus restent bon marché. Mais l'étiquette « ville jeune » ne dit rien du loyer d'un studio, et c'est cette confusion que ce classement sépare.",

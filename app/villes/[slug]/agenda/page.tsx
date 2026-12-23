@@ -103,7 +103,7 @@ export default async function AgendaPage({ params }: Props) {
                   Agenda culturel & saisonnier — {city.name}
                 </h1>
                 <p className="text-sm text-[var(--text-secondary)] mt-1">
-                  Calendrier 2026 indicatif. Toujours vérifier les dates exactes sur le site de la mairie ou de l'office de tourisme.
+                  Calendrier 2027 indicatif. Toujours vérifier les dates exactes sur le site de la mairie ou de l'office de tourisme.
                 </p>
               </div>
             </div>

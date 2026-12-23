@@ -41,7 +41,7 @@ export function getCityTitle(
   locale: Locale,
 ): string {
   if (locale === "en") return city.seoTitleEn ?? `${city.name} — Quality of life, reviews & rankings 2027`;
-  return `${city.name} — Avis habitants, qualité de vie & classements 2026`;
+  return `${city.name} — Avis habitants, qualité de vie & classements 2027`;
 }
 
 export function getCityDescription(

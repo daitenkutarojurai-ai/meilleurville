@@ -1,4 +1,9 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-23 · session manuelle (propriétaire + Claude) · fin du passage au millésime 2027
+  - Tous les libellés d’année restants passent en 2027 : gabarits FR/EN (titres, badges, FAQ, descriptions, images de partage, pied de page), les guides exclus le 2026-11-24, intertitres, introductions et tags des guides. Slugs de guides inchangés.
+  - 7 pages de tags changent d’adresse (le libellé fait l’adresse) : 301 dans `public/_redirects`.
+  - Restent en 2026 : dates, palmarès mensuels, événements 2026, chiffres datés, règles fiscales et aides 2026 dans le corps des guides.
+  - À faire : mettre à jour les montants (fiscalité, aides, PTZ, SMIC, barèmes) quand les valeurs 2027 sont publiées ; réécrire « Quand acheter de l’immobilier », dont le corps raisonne encore sur 2026.
 - 2026-12-22 · session manuelle (propriétaire + Claude) · audit SEO + fidélisation
   - Titres/descriptions/chapôs refaits (ne pas y revenir avant le 2027-01-19) : 14 guides, /classements, budget, /depuis, /depuis-paris, /departements, /leaderboard, /vivre-avec, /statistiques. 404 et données structurées corrigées ; accueil, /avis et /villes allégés.
   - Fidélisation : « Reprendre où vous en étiez », « Suivre » sans compte, suite proposée après un duel, offre e-mail. Awin : HomeServe, Tiqets (23/12, 24 villes) et SeDomicilier (23/12, 6 guides) actifs, Viator en attente, Camping and Co refusé.

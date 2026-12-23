@@ -78,7 +78,7 @@ export default async function EnLocalMindsetPage({ params }: Props) {
                   Local mindset — {city.name}
                 </h1>
                 <p className="text-sm text-[var(--text-tertiary)] mt-1">
-                  2026 synthesis derived from seed + tags + regional archetype. Indicative — every individual experiences a city differently.
+                  2027 synthesis derived from seed + tags + regional archetype. Indicative — every individual experiences a city differently.
                 </p>
               </div>
             </div>

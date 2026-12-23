@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
     // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
     images: ["/opengraph-image"],
-    title: "Services publics en France · palmarès 2026",
+    title: "Services publics en France · palmarès 2027",
     description:
       "Top 30 villes au meilleur accès aux services publics vs. top 20 zones désertiques.",
   },

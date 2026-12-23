@@ -11,7 +11,7 @@ import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Pour qui · Villes françaises adaptées à votre profil 2026",
+  title: "Pour qui · Villes françaises adaptées à votre profil 2027",
   description: clampMeta(`${PROFILE_PAGES.length} profils de vie, ${PROFILE_PAGES.length} classements top 20 : familles, couples, jeunes actifs, retraités, freelances, étudiants, primo-accédants.`),
   alternates: pathAlternates("/pour-qui", "/for-who"),
 };

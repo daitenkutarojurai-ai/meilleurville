@@ -52,8 +52,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = buildRentVsBuy(slug);
   return {
     title: data
-      ? `Renting vs buying in ${city.name} 2026 — ratio ${data.rentToPriceRatio} (${VERDICT_EN[data.verdict].label})`
-      : `Renting vs buying in ${city.name} 2026`,
+      ? `Renting vs buying in ${city.name} 2027 — ratio ${data.rentToPriceRatio} (${VERDICT_EN[data.verdict].label})`
+      : `Renting vs buying in ${city.name} 2027`,
     description: clampMeta(
       data
         ? `Should you rent or buy in ${city.name}? Price-to-rent ratio ${data.rentToPriceRatio}, T3 mortgage ${data.monthlyMortgage} €/mo, deposit payback ${data.paybackYears ? data.paybackYears + " years" : "n/a"}. Built on rent/price medians + 2026 lending rates.`

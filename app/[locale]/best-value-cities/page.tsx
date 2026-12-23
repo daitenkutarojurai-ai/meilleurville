@@ -65,7 +65,7 @@ export default function BestValueCitiesPage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Best value-for-money cities in France 2026",
+            name: "Best value-for-money cities in France 2027",
             itemListElement: rows.slice(0, 10).map((row, i) => ({
               "@type": "ListItem",
               position: i + 1,

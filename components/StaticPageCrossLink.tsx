@@ -14,7 +14,7 @@ const ITEMS: Item[] = [
   {
     href: "/calendrier-immobilier",
     emoji: "📅",
-    label: "Calendrier immobilier 2026",
+    label: "Calendrier immobilier 2027",
     desc: "Quand acheter, vendre, louer, déménager — mois par mois.",
   },
   {

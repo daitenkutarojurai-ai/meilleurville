@@ -73,7 +73,7 @@ export default async function EnQuestionsPage({ params }: Props) {
                   Frequently asked questions — {city.name}
                 </h1>
                 <p className="text-sm text-[var(--text-tertiary)] mt-1">
-                  Indicative 2026 data. Always cross-check with a site visit.
+                  Indicative data, 2027 edition. Always cross-check with a site visit.
                 </p>
               </div>
             </div>

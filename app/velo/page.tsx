@@ -15,7 +15,7 @@ import { clampMeta } from "@/lib/brand";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Villes cyclables en France · palmarès 2026",
+  title: "Villes cyclables en France · palmarès 2027",
   description:
     clampMeta("Classement national des villes françaises selon la cyclabilité quotidienne : réseau cyclable, topographie, sécurité, climat. Top 30 villes les plus cyclables vs. top 20 les plus difficiles à vélo."),
   alternates: pathAlternates("/velo", "/cycling"),

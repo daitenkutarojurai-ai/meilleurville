@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const PRIORITY_PAIRS: ReadonlyArray<readonly [string, string, string]> = [
-  ["Bretagne", "Occitanie", "Côte vs soleil — le grand arbitrage relocation 2026"],
+  ["Bretagne", "Occitanie", "Côte vs soleil — le grand arbitrage relocation 2027"],
   ["Bretagne", "Normandie", "Atlantique nord-ouest — proximité Paris ou identité régionale"],
   ["Provence-Alpes-Côte d'Azur", "Nouvelle-Aquitaine", "Sud-est vs sud-ouest — Méditerranée ou Atlantique"],
   ["Île-de-France", "Auvergne-Rhône-Alpes", "Paris ou Lyon — quitter la capitale sans perdre l'urbanité"],

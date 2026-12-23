@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "Villes françaises entourées d'espaces naturels protégés",
     description:
-      "Classement 2026 des villes selon la part de leur rayon de 15 km couverte par une protection réglementaire. Périmètres MNHN via l'IGN BD TOPO®.",
+      "Classement 2027 des villes selon la part de leur rayon de 15 km couverte par une protection réglementaire. Périmètres MNHN via l'IGN BD TOPO®.",
   },
 };
 

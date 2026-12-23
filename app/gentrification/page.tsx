@@ -35,7 +35,7 @@ export default function GentrificationIndex() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Villes françaises en gentrification 2026",
+            name: "Villes françaises en gentrification 2027",
             itemListElement: top30.slice(0, 10).map((row, i) => ({
               "@type": "ListItem",
               position: i + 1,
@@ -51,7 +51,7 @@ export default function GentrificationIndex() {
       <section className="pt-20 pb-10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
           <Badge variant="accent" className="mb-3">
-            📈 Index de gentrification 2026
+            📈 Index de gentrification 2027
           </Badge>
           <h1 className="text-4xl sm:text-5xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-[1.1]">
             Les villes françaises qui montent

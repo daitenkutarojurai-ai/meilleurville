@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Calendrier immobilier 2026 — MaVilleIdéale";
+export const alt = "Calendrier immobilier 2027 — MaVilleIdéale";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
@@ -56,7 +56,7 @@ export default function Image() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           <div style={{ color: "#8b949e", fontSize: "16px", letterSpacing: "2px", textTransform: "uppercase" }}>
-            Calendrier 2026
+            Calendrier 2027
           </div>
           <div style={{ display: "flex", flexDirection: "column", color: "#f0f6fc", fontSize: "64px", fontWeight: 900, lineHeight: 1.05 }}>
             <span>Quand acheter, vendre,</span>

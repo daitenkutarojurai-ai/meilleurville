@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = CITIES_SEED.find((x) => x.slug === slug);
   if (!c) return {};
   return {
-    title: fitTitle(`${c.name} natural risks — flood, seismic, clay, wildfire (2026)`),
+    title: fitTitle(`${c.name} natural risks — flood, seismic, clay, wildfire (2027)`),
     description: `Natural-risk exposure in ${c.name}: flooding, seismic activity, clay-shrinkage subsidence and wildfire. What to check before you buy.`,
     alternates: cityAlternatesEn("natural-risks", slug),
   };

@@ -461,7 +461,7 @@ export default async function ProfilePage({ params }: Props) {
                   <span className="text-2xl" aria-hidden>🧑‍🍼</span>
                   <div>
                     <p className="font-semibold text-[var(--text-primary)]">
-                      Parent solo : les villes qui tiennent en 2026
+                      Parent solo : les villes qui tiennent en 2027
                     </p>
                     <p className="text-xs text-[var(--text-secondary)] mt-1">
                       Le top ci-dessus applique les pondérations « familles

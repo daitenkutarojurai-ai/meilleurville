@@ -58,7 +58,7 @@ const EN_PROFILES: EnProfile[] = [
     label: "Retirees",
     metaTitle: "Best French cities for retirees 2027 — Top 20",
     metaDescription:
-      "Top 20 French cities for retirees: healthcare access, safety, mild climate, quality of life, affordable cost. 2026 selection.",
+      "Top 20 French cities for retirees: healthcare access, safety, mild climate, quality of life, affordable cost. 2027 selection.",
     intro:
       "For retirees, the priority order is health access first, safety second, pleasant climate, quality of daily life. Cost matters but less than for working people — the pension is fixed, and property already acquired holds its value. These 20 cities maximise that combination.",
     weights: { safety: 2.5, life: 2.5, nature: 1.5, securiteNocturne: 1.5, qualiteAir: 1.5, canicule: 1.0 },
@@ -72,7 +72,7 @@ const EN_PROFILES: EnProfile[] = [
     label: "Freelancers",
     metaTitle: "Best French cities for freelancers 2027 — Top 20",
     metaDescription:
-      "Top 20 French cities for freelancers and independents: fibre, coworking spaces, culture, optimised cost. 2026 calibration.",
+      "Top 20 French cities for freelancers and independents: fibre, coworking spaces, culture, optimised cost. 2027 calibration.",
     intro:
       "Freelancers need fibre, coworking spaces, a local community of independents, and quality of life so you don't burn out. These 20 cities have the right mix — not just big metros; several mid-sized cities punching above their weight make the cut.",
     weights: { remoteWork: 2.5, teletravail: 2.0, culture: 1.5, life: 1.5, cost: 1.0, jeuneActif: 1.0 },
@@ -86,7 +86,7 @@ const EN_PROFILES: EnProfile[] = [
     label: "Remote workers",
     metaTitle: "Best French cities for remote workers 2027 — Top 20",
     metaDescription:
-      "Top 20 French cities for employed remote workers: fibre connectivity, quality of life, weekend access, reasonable cost. 2026.",
+      "Top 20 French cities for employed remote workers: fibre connectivity, quality of life, weekend access, reasonable cost. 2027.",
     intro:
       "Employed remote workers are different from freelancers. You keep your employer — often Paris-based — so the distance costs nothing career-wise but saves a lot on rent. These 20 cities optimise the quality-of-life / connectivity / Paris-access ratio.",
     weights: { remoteWork: 2.5, teletravail: 2.0, life: 2.0, transport: 1.5, nature: 1.5, cost: 1.0 },
@@ -100,7 +100,7 @@ const EN_PROFILES: EnProfile[] = [
     label: "Students",
     metaTitle: "Best French student cities 2027 — Top 20",
     metaDescription:
-      "Top 20 French cities for students: universities, culture, transport, affordable student housing. 2026 calibration.",
+      "Top 20 French cities for students: universities, culture, transport, affordable student housing. 2027 calibration.",
     intro:
       "Students need universities, nightlife, transport, and above all rents compatible with a student budget. These 20 cities have the mix — Toulouse, Montpellier, Rennes up front as expected, but also underrated smaller university towns worth considering.",
     weights: { culture: 2.0, transport: 2.0, cost: 2.0, schools: 1.5, jeuneActif: 1.5 },
@@ -156,7 +156,7 @@ const EN_PROFILES: EnProfile[] = [
     label: "Couples without children",
     metaTitle: "Best French cities for couples without children 2027 — Top 20",
     metaDescription:
-      "Top 20 French cities for DINK couples: culture, restaurants, nightlife, weekend nature access, transport. 2026.",
+      "Top 20 French cities for DINK couples: culture, restaurants, nightlife, weekend nature access, transport. 2027.",
     intro:
       "Couples without children: schools don't factor in at all, and with two incomes housing cost becomes secondary. What actually matters is a lively cultural scene, restaurants and events that don't close at 10pm, nature within reach for weekends, and transport that keeps up. These 20 cities maximise exactly that mix.",
     weights: { culture: 2.5, life: 2.0, jeuneActif: 1.5, nature: 1.5, transport: 1.5, remoteWork: 1.0 },
@@ -196,7 +196,7 @@ const EN_PROFILES: EnProfile[] = [
     slug: "familles-monoparentales",
     emoji: "🧑‍👧",
     label: "Single parents",
-    metaTitle: "Best French cities for single parents 2026 — Top 20",
+    metaTitle: "Best French cities for single parents 2027 — Top 20",
     metaDescription:
       "Top 20 French cities for single-parent families: affordable housing, excellent schools, safety, walkability. Where a single income covers a decent family life.",
     intro:

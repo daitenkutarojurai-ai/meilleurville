@@ -397,7 +397,7 @@ export default async function CityRedFlagsPage({ params }: Props) {
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Red Flags
               </Link>
-              <span className="rounded-full bg-white/70 px-3 py-1 text-[#4338CA] ring-1 ring-[var(--accent)]/15">Fiche ville · Données 2026</span>
+              <span className="rounded-full bg-white/70 px-3 py-1 text-[#4338CA] ring-1 ring-[var(--accent)]/15">Fiche ville · Édition 2027</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-[1.08]">
               Red Flags de <span className="gradient-text">{city.name}</span>
@@ -547,7 +547,7 @@ export default async function CityRedFlagsPage({ params }: Props) {
                 <strong className="text-[var(--text-primary)]">Géorisques avant signature</strong>{" "}— pour toute acquisition, l&apos;État de Risques et Pollutions (ERP) joint à l&apos;acte est obligatoire et synthétise les aléas connus sur l&apos;adresse exacte.
               </li>
               <li>
-                <strong className="text-[var(--text-primary)]">Mise à jour</strong>{" "}— synthèse 2026 sur données les plus récentes publiées. Pour les zonages réglementaires (PPRI, PPRL, plan séisme), seul Géorisques fait foi.
+                <strong className="text-[var(--text-primary)]">Mise à jour</strong>{" "}— synthèse 2027 sur données les plus récentes publiées. Pour les zonages réglementaires (PPRI, PPRL, plan séisme), seul Géorisques fait foi.
               </li>
             </ul>
           </div>

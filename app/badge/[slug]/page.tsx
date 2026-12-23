@@ -88,7 +88,7 @@ export default async function BadgePerCityPage({ params }: Props) {
           Badge {city.name} — {ordinal(rank)} ville de France
         </h1>
         <p className="mt-3 text-base text-[var(--text-secondary)]">
-          Selon le classement MaVilleIdéale 2026, <strong>{city.name}</strong>{" "}
+          Selon le classement MaVilleIdéale 2027, <strong>{city.name}</strong>{" "}
           ({city.department}) occupe la <strong>{ordinal(rank)} place</strong>{" "}
           sur {total} villes analysées, avec un score global de{" "}
           <strong className="tabular-nums">{city.scores.global.toFixed(1)}/10</strong>.
