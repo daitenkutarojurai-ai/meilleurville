@@ -25,7 +25,7 @@ export default function MentionsLegalesPage() {
             dans l&apos;Économie Numérique (LCEN), articles 6-III-1 et 6-III-2.
           </p>
           <p className="text-xs text-[var(--text-tertiary)] mt-1">
-            Dernière mise à jour : 22 décembre 2026.
+            Dernière mise à jour : 23 décembre 2026.
           </p>
         </div>
 
@@ -100,10 +100,13 @@ export default function MentionsLegalesPage() {
             </h2>
             <p>
               MaVilleIdéale est inscrite au réseau d&apos;affiliation Awin
-              (AWIN Ltd). Les encadrés « Préparer l&apos;emménagement » et
-              « Organiser le séjour » renvoient vers des partenaires de ce réseau
+              (AWIN Ltd). Les encadrés « Préparer l&apos;emménagement »,
+              « Organiser le séjour », « Réserver une visite » et
+              « Trouver une adresse pour son entreprise »
+              renvoient vers des partenaires de ce réseau
               (déménagement, location d&apos;utilitaires, énergie, assurance
-              habitation, train, hébergement de vacances). Si vous souscrivez
+              habitation, train, hébergement de vacances, billets de visites,
+              domiciliation d&apos;entreprise). Si vous souscrivez
               ou réservez après un clic, l&apos;éditeur peut percevoir une
               commission, sans surcoût pour vous.
             </p>

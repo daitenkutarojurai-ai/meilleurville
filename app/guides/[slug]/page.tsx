@@ -23,6 +23,9 @@ import { slugifyTag, TAG_SLUGS } from "@/lib/guide-tags";
 import { GuidePoiCard } from "@/components/GuidePoiCard";
 import { guidePois } from "@/lib/guide-pois";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import { PartnerOffers } from "@/components/PartnerOffers";
+import { TicketOffer } from "@/components/TicketOffer";
+import { AWIN_BUSINESS_GUIDES } from "@/lib/awin";
 import { decodeParam } from "@/lib/route-params";
 import { articleModifiedDate, cityPhotoJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { VersusScoreboard, versusCities } from "@/components/VersusScoreboard";
@@ -105,6 +108,10 @@ export default async function GuidePage({ params }: Props) {
   );
   const hero = guideCityPhoto(guide.slug, guide.relatedCities);
   const pois = guidePois(guide.slug);
+  // Billets partenaires : seulement sur les guides « 10 choses à faire », pour la ville du guide.
+  const ticketCity = guide.slug.startsWith("10-choses-a-faire-")
+    ? CITIES_SEED.find((c) => c.slug === guide.relatedCities[0])
+    : undefined;
   const heroCityName = hero ? CITIES_SEED.find((c) => c.slug === hero.slug)?.name ?? hero.slug : null;
   const catMeta = GUIDE_CATEGORIES.find((c) => c.id === guide.category);
   const versus = versusCities(guide.slug, guide.relatedCities.map((s) => CITIES_SEED.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => Boolean(c)));
@@ -309,6 +316,22 @@ export default async function GuidePage({ params }: Props) {
                 );
               })}
             </div>
+
+            {ticketCity && (
+              <div className="mt-6">
+                <TicketOffer citySlug={ticketCity.slug} cityName={ticketCity.name} placement="guide" />
+              </div>
+            )}
+
+            {AWIN_BUSINESS_GUIDES.has(guide.slug) && (
+              <div className="mt-6">
+                <PartnerOffers
+                  placement="entreprise"
+                  clickref={`guide-${guide.slug.slice(0, 38)}`}
+                  title="Trouver une adresse pour son entreprise"
+                />
+              </div>
+            )}
 
             <div className="mt-10">
               <FeedbackWidget />

@@ -60,7 +60,7 @@ Les pages vacances proposent des liens ordinaires vers Booking.com, sans rémun�
   },
   {
     title: "5. Liens d'affiliation (Awin)",
-    content: `MaVilleIdéale est inscrite au réseau d'affiliation Awin. Les encadrés « Préparer l'emménagement » (pages « S'installer à… ») et « Organiser le séjour » (pages vacances) renvoient vers des partenaires de ce réseau. Si vous souscrivez ou réservez après un clic, nous pouvons toucher une commission, sans surcoût pour vous et sans recevoir de donnée personnelle : Awin nous indique seulement les clics et les ventes (date, montant, commission, emplacement du lien).
+    content: `MaVilleIdéale est inscrite au réseau d'affiliation Awin. Les encadrés « Préparer l'emménagement » (pages « S'installer à… »), « Organiser le séjour » (pages vacances), « Réserver une visite » (guides « 10 choses à faire » et pages vacances) et « Trouver une adresse pour son entreprise » (guides pour indépendants et créateurs d'entreprise) renvoient vers des partenaires de ce réseau. Si vous souscrivez ou réservez après un clic, nous pouvons toucher une commission, sans surcoût pour vous et sans recevoir de donnée personnelle : Awin nous indique seulement les clics et les ventes (date, montant, commission, emplacement du lien).
 
 Tous les liens d'affiliation sont identifiés visuellement par la mention « lien partenaire » et portent l'attribut HTML rel="sponsored". Notre traitement éditorial (scores, classements, avis) est totalement indépendant de cette relation commerciale.`,
   },
@@ -106,7 +106,7 @@ Nous ne vendons jamais vos données. Nous ne les partageons jamais avec des cour
     title: "10. Mise à jour de la politique",
     content: `Nous pouvons mettre à jour cette politique pour refléter des évolutions techniques, légales ou éditoriales. Toute modification substantielle (nouvelle catégorie de donnée, nouveau sous-traitant, nouvelle finalité) sera signalée en haut de cette page pendant au moins 30 jours.
 
-Dernière mise à jour : 22 décembre 2026.`,
+Dernière mise à jour : 23 décembre 2026.`,
   },
 ];
 

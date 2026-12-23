@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { BookingCTA } from "@/components/BookingCTA";
 import { PartnerOffers } from "@/components/PartnerOffers";
+import { TicketOffer } from "@/components/TicketOffer";
 import { CITIES_SEED } from "@/data/cities-seed";
 import {
   MONTHS_SHORT,
@@ -336,7 +337,8 @@ export default async function VilleVacancesPage({ params }: Props) {
         <BookingCTA cityName={city.name} variant="full" />
       </section>
 
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-2">
+      <div className="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 py-2">
+        <TicketOffer citySlug={city.slug} cityName={city.name} placement="vacances" />
         <PartnerOffers
           placement="vacances"
           clickref={`vacances-${city.slug}`}

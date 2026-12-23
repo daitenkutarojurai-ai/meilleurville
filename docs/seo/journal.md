@@ -1,7 +1,7 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
 - 2026-12-22 · session manuelle (propriétaire + Claude) · audit SEO + fidélisation
   - Titres/descriptions/chapôs refaits (ne pas y revenir avant le 2027-01-19) : 14 guides, /classements, budget, /depuis, /depuis-paris, /departements, /leaderboard, /vivre-avec, /statistiques. 404 et données structurées corrigées ; accueil, /avis et /villes allégés.
-  - Fidélisation : « Reprendre où vous en étiez », « Suivre » sans compte, suite proposée après un duel, offre e-mail. Awin : HomeServe actif, Tiqets, Camping and Co et Viator en attente.
+  - Fidélisation : « Reprendre où vous en étiez », « Suivre » sans compte, suite proposée après un duel, offre e-mail. Awin : HomeServe, Tiqets (23/12, 24 villes) et SeDomicilier (23/12, 6 guides) actifs, Viator en attente, Camping and Co refusé.
   - Bug corrigé (197 endroits, 81 fichiers) : espace perdue après {variable} ou une balise quand le texte JSX tient sur plusieurs lignes et contient une entité (&apos;) → écrire {" "}.
   - Mesure : comparer le CTR à position égale à l'export de janvier.
 - 2026-12-05 · routine 4/4 Rotation (samedi, design au service du clic)
