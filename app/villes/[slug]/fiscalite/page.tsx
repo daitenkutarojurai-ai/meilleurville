@@ -304,6 +304,10 @@ export default async function FiscalitePage({ params }: Props) {
                   <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0" />
                   <span>Demander au notaire un devis détaillé des frais d&apos;acquisition.</span>
                 </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0" />
+                  <span>Compter la hausse de 3,1 % des bases en 2027 : <Link href="/guides/taxe-fonciere-2027-hausse-des-bases-ce-qui-change" className="font-semibold text-[var(--accent)] hover:underline">ce que cela change en euros</Link>.</span>
+                </li>
               </ul>
             </div>
           </div>

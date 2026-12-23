@@ -69356,9 +69356,9 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "📋",
     readMinutes: 6,
     publishedAt: "2026-11-08",
-    updatedAt: "2026-11-08",
+    updatedAt: "2026-12-23",
     intro:
-      "Rent control in France (encadrement des loyers) caps the rent on new leases and renewals in a list of high-demand cities. It is not a freeze: each flat gets a reference rent from a prefectoral table, and the landlord may charge at most that figure plus 20 percent. Which cities are covered has changed several times since 2019 and the legal status of the scheme is still tied to renewals by Parliament, so check the current list before you sign or buy.",
+      "Rent control in France (encadrement des loyers) caps the rent on new leases and renewals in a list of high-demand cities. It is not a freeze: each flat gets a reference rent from a prefectoral table, and the landlord may charge at most that figure plus 20 percent. A law of 21 November 2026 extended the scheme to November 2028 in the nine areas that already had it, with no new cities, and gave tenants one year to challenge a rent.",
     sections: [
       {
         heading: "The mechanism in one paragraph",
@@ -69366,15 +69366,15 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Where it applies",
-        body: "The scheme started in Paris in 2019 and was then opened to other cities on request, among them Lille, Lyon and Villeurbanne, Bordeaux, Montpellier and a number of communes in the Paris inner suburbs and the Basque coast. Our city pages do not track the legal status, and the list is an administrative decision that moves; the official source is the housing ministry's list and the prefecture's rent tables. Rule of thumb: if you are renting a flat in a large, tight market, assume it might be covered and check the address, because coverage is by commune or by group of communes, not by metropolitan area."
+        body: "The scheme started in Paris in 2019 and was then opened to other cities on request, and nine areas have it in 2027: Paris; Est Ensemble and Plaine Commune, two groups of nine communes each just north and east of Paris (Montreuil, Pantin, Saint-Denis and others); Lille; Lyon and Villeurbanne; Bordeaux; Montpellier; part of the Grenoble area; and 24 communes in the Basque Country, including Bayonne, Biarritz and Anglet. Marseille, Toulouse, Nice, Nantes and Strasbourg are not on the list. Coverage is by commune, and in Grenoble by sector, so check the exact address on service-public.gouv.fr."
       },
       {
         heading: "The exception: the rent supplement",
-        body: "A landlord may add a complément de loyer exceptionnel above the ceiling if the flat has features that are rare for the zone and not counted in the reference table, such as a large terrace, a notable view or unusual fittings. It must be written in the lease with the reason. Tenants can challenge it within three months of signing, and it is the most disputed item in practice. Do not budget on the assumption that a supplement will hold."
+        body: "A landlord may add a complément de loyer exceptionnel above the ceiling if the flat has features that are rare for the zone and not counted in the reference table, such as a large terrace, a notable view or unusual fittings. It must be written in the lease with the reason. Since the law of November 2026, tenants can challenge it within one year of signing, up from three months, and it is the most disputed item in practice. Do not budget on the assumption that a supplement will hold."
       },
       {
         heading: "What a tenant can do",
-        body: "If the rent looks above the ceiling, ask the landlord to correct it in writing, then go to the local conciliation commission (commission départementale de conciliation), which is free. If that fails, the civil court can reduce the rent and order a refund of the excess. Fines for landlords exist and are decided by the prefect. Keep the lease, the advertisement and the reference table for the year the lease was signed."
+        body: "If the rent looks above the ceiling, act quickly: the time limit is now one year, down from three. Ask the landlord to correct it in writing, then go to the local conciliation commission (commission départementale de conciliation), which is free. If that fails, the civil court can reduce the rent and order a refund of the excess. Landlords can be fined up to €5,000, or €15,000 for a company. Keep the lease, the advertisement and the reference table for the year the lease was signed."
       },
       {
         heading: "What it means for an investor",
@@ -69382,7 +69382,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Limits of this guide",
-        body: "We give no ceiling figures and no list of covered communes on purpose: both change and a wrong one costs real money. Confirm the current list, the table and the end date of the scheme on service-public.fr or with a local housing advice office (ADIL) before you rely on any of it."
+        body: "We give no ceiling figures on purpose: they change every year and by sector, and a wrong one costs real money. Confirm the list and the table on service-public.gouv.fr or with a local housing advice office (ADIL) before you rely on any of it."
       }
     ],
     relatedCities: ["paris", "lille", "lyon", "bordeaux", "montpellier"],

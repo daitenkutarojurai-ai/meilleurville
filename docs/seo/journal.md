@@ -1,4 +1,9 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-23 · session manuelle (propriétaire + Claude) · premiers guides de fond 2027
+  - Décision du propriétaire : les adresses `-2026` restent, les guides neufs prennent 2027 dans leur slug. FR seulement (HQ-52).
+  - Livré : guides `demenagement-inscription-listes-electorales-presidentielle-2027` et `taxe-fonciere-2027-hausse-des-bases-ce-qui-change` ; `encadrement-loyers-france-2026-…` réécrit à la même adresse (il annonçait 28 villes dont Marseille, Toulouse, Annecy : faux), jumelle EN corrigée. Liens depuis /presidentielle-2027, pages ville présidentielle et fiscalité. FR 1 786 guides.
+  - Présidentielle avancée aux 11 et 25 avril 2027, inscription au 5 mars (info.gouv.fr, service-public, 23/12) : corrigé partout. `s-installer` ne dit plus « avant le 31 décembre ».
+  - Cibles : gabarits fiscalité (16 802 impr., CTR 2,1 %) et présidentielle-2027 (CTR 3,3 %). Suite : décret de convocation (fin janvier) ; guide PTZ après promulgation du budget 2027 ; guide ZRR/FRR (2 136 impr., pos. 9,7) à vérifier (HQ-92).
 - 2026-12-23 · session manuelle (propriétaire + Claude) · fin du passage au millésime 2027
   - Tous les libellés d’année restants passent en 2027 : gabarits FR/EN (titres, badges, FAQ, descriptions, images de partage, pied de page), les guides exclus le 2026-11-24, intertitres, introductions et tags des guides. Slugs de guides inchangés.
   - 7 pages de tags changent d’adresse (le libellé fait l’adresse) : 301 dans `public/_redirects`.

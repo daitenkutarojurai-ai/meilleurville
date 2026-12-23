@@ -90,7 +90,7 @@ export default async function EnCity2027ElectionPage({ params }: Props) {
     },
     {
       q: "When is the 2027 French presidential election?",
-      a: "The first round is on Sunday 18 April 2027 and the run-off on Sunday 2 May 2027 (one day earlier in the French Caribbean, French Guiana and some overseas territories).",
+      a: "The first round is on Sunday 11 April 2027 and the run-off on Sunday 25 April 2027 (one day earlier in the French Caribbean, French Guiana and some overseas territories).",
     },
   ];
   const breadcrumb = breadcrumbJsonLd([

@@ -28,7 +28,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Présidentielle 2027 : sondages, dates, candidats, villes",
   description:
-    `1er tour le 18 avril 2027 : moyenne des sondages, candidats, calendrier, actualité et projection du vote dans ${allPoliticalLeans().length} villes.`,
+    `1er tour le 11 avril 2027 : moyenne des sondages, candidats, calendrier, actualité et projection du vote dans ${allPoliticalLeans().length} villes.`,
   alternates: { canonical: "/presidentielle-2027" },
   openGraph: {
     images: ["/opengraph-image"],
@@ -63,7 +63,7 @@ export default function Presidentielle2027Page() {
   const faq = [
     {
       q: "Quand a lieu l'élection présidentielle 2027 ?",
-      a: "Le 1er tour est fixé au dimanche 18 avril 2027 et le second tour au dimanche 2 mai 2027. Aux Antilles, en Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et en Polynésie française, on vote la veille.",
+      a: "Le 1er tour est annoncé pour le dimanche 11 avril 2027 et le second tour pour le dimanche 25 avril 2027. Ces dates du 23 décembre 2026 remplacent le 18 avril et le 2 mai. Aux Antilles, en Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et en Polynésie française, on vote la veille.",
     },
     {
       q: "Qui est en tête des sondages pour 2027 ?",
@@ -71,7 +71,7 @@ export default function Presidentielle2027Page() {
     },
     {
       q: "Jusqu'à quand peut-on s'inscrire sur les listes électorales ?",
-      a: "Selon la règle du code électoral (6e vendredi avant le scrutin), jusqu'au vendredi 12 mars 2027 en mairie ou par courrier, et jusqu'au mercredi 10 mars en ligne. Après un déménagement, il faut s'inscrire dans sa nouvelle commune. Date à confirmer sur service-public.fr.",
+      a: "Jusqu'au vendredi 5 mars 2027, en ligne, en mairie ou par courrier (service-public.gouv.fr). Après un déménagement, il faut s'inscrire dans sa nouvelle commune ; quelques situations, comme une mutation professionnelle, permettent de le faire jusqu'au 1er avril.",
     },
     {
       q: "Comment est calculée la projection par ville ?",
@@ -98,7 +98,7 @@ export default function Presidentielle2027Page() {
       <section className="relative overflow-hidden border-b border-[var(--border)] topo-bg py-10 sm:py-14">
         <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
           <p className="plaque plaque-small mb-4">
-            <Vote className="h-3.5 w-3.5" aria-hidden />{" "}Élection présidentielle · 18 avril &amp; 2 mai 2027
+            <Vote className="h-3.5 w-3.5" aria-hidden />{" "}Élection présidentielle · 11 &amp; 25 avril 2027
           </p>
           <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
             Présidentielle 2027 : <span className="ink-underline">sondages, dates</span> et votre ville
@@ -117,6 +117,10 @@ export default function Presidentielle2027Page() {
         <section aria-labelledby="calendrier">
           <h2 id="calendrier" className="mb-3 text-xl font-bold text-[var(--text-primary)]">Le calendrier</h2>
           <ElectionCountdown builtAt={builtAt} />
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+            Vous avez déménagé ?{" "}
+            <Link href="/guides/demenagement-inscription-listes-electorales-presidentielle-2027" className="font-semibold text-[var(--accent)] hover:underline">Comment s&apos;inscrire dans sa nouvelle commune avant le 5 mars</Link>
+          </p>
         </section>
 
         <section aria-labelledby="sondages">

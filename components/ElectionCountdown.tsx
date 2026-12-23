@@ -5,7 +5,7 @@
 // servie depuis le cache ne reste pas un jour en retard.
 
 import { useEffect, useState } from "react";
-import { ELECTION_CALENDAR } from "@/data/political-news";
+import { ELECTION_CALENDAR, FIRST_ROUND_DATE } from "@/data/political-news";
 
 function daysUntil(iso: string, now: number): number {
   const target = Date.parse(iso + "T00:00:00+02:00");
@@ -16,15 +16,14 @@ export function ElectionCountdown({ builtAt }: { builtAt: number }) {
   const [now, setNow] = useState(builtAt);
   useEffect(() => setNow(Date.now()), []);
   const next = ELECTION_CALENDAR.find((e) => daysUntil(e.date, now) > 0) ?? ELECTION_CALENDAR[ELECTION_CALENDAR.length - 1];
-  const first = ELECTION_CALENDAR.find((e) => e.date === "2027-04-18")!;
-  const dFirst = daysUntil(first.date, now);
+  const dFirst = daysUntil(FIRST_ROUND_DATE, now);
 
   return (
     <div className="grid gap-3 sm:grid-cols-[auto_1fr]">
       <div className="plaque flex-col !items-start !gap-0 px-5 py-4">
         <span className="text-[11px] font-semibold uppercase tracking-wider opacity-80">1ᵉʳ tour dans</span>
         <span className="text-4xl font-bold tabular-nums leading-none">{dFirst}</span>
-        <span className="text-xs">jour{dFirst > 1 ? "s" : ""} · 18 avril 2027</span>
+        <span className="text-xs">jour{dFirst > 1 ? "s" : ""} · 11 avril 2027</span>
       </div>
       <ol className="grid gap-2 sm:grid-cols-3">
         {ELECTION_CALENDAR.map((e) => {

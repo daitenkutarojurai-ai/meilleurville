@@ -15040,7 +15040,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedCities: ["limoges", "saint-etienne", "mulhouse", "brest", "bourges"],
-    relatedGuides: [
+    relatedGuides: ["taxe-fonciere-2027-hausse-des-bases-ce-qui-change",
       "meilleures-villes-primo-accedants-france-2026",
       "investissement-locatif-moins-100000-euros-france-2026",
       "petites-villes-50000-habitants-tout-france-2026",
@@ -16050,7 +16050,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedCities: ["nantes", "montpellier", "toulouse", "strasbourg", "la-rochelle"],
-    relatedGuides: [
+    relatedGuides: ["demenagement-inscription-listes-electorales-presidentielle-2027",
       "quitter-paris-30-ans-couple-sans-enfant-2026",
       "quitter-paris-avec-enfants-primaire-france-2026",
       "expatries-retour-france-quelle-ville-2026",
@@ -16061,60 +16061,52 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "encadrement-loyers-france-2026-villes-investir-malgre-tout",
-    title: "Encadrement des loyers en France 2027 — villes concernées et comment investir",
-    metaTitle: "Encadrement des loyers 2027 : villes concernées, où investir",
-    metaDesc:
-      "Encadrement des loyers 2027 : 28 villes concernées, plafonds par zone, comment investir malgré l'encadrement, exceptions légales, alternatives.",
+    title: "Encadrement des loyers en 2027 : villes concernées, plafonds et recours",
+    metaTitle: "Encadrement des loyers 2027 : liste des villes et recours",
+    metaDesc: "Prolongé jusqu'en novembre 2028 dans neuf territoires, de Paris au Pays basque. Liste des villes, calcul du plafond, nouveaux délais d'un an, amendes.",
     category: "budget",
     emoji: "📋",
-    readMinutes: 9,
+    readMinutes: 6,
     publishedAt: "2026-05-15",
-    updatedAt: "2026-01-03",
-    intro:
-      "L'encadrement des loyers s'étend : 28 villes concernées contre 5 en 2021, plafonds revus chaque année, sanctions renforcées. Pour un investisseur locatif, la vraie question n'est plus de savoir si le dispositif existe, mais où il s'applique vraiment, comment fixer un loyer conforme et quelles alternatives permettent d'optimiser malgré lui.",
+    updatedAt: "2026-12-23",
+    intro: "L'encadrement des loyers continue en 2027. La loi du 21 novembre 2026 le prolonge de deux ans, jusqu'en novembre 2028, dans les neuf territoires qui l'appliquaient déjà : Paris, Est Ensemble, Plaine Commune, Lille, Lyon et Villeurbanne, Bordeaux, Montpellier, une partie de l'agglomération de Grenoble et 24 communes du Pays basque. Aucune nouvelle ville n'y entre. Ce qui change : le locataire a désormais un an pour contester.",
     sections: [
       {
-        heading: "Encadrement des loyers — état des lieux",
-        body: "Le dispositif vient de la loi ELAN de 2018. Il a été expérimenté de 2019 à 2024, puis généralisé depuis 2024 dans les zones tendues. Paris ouvre la marche en 2019, suivie de **Lille, Hellemmes et Lomme** en 2020. En 2021 viennent **Plaine Commune** (9 communes de Seine-Saint-Denis dont Aubervilliers, Saint-Denis et Saint-Ouen), **Lyon et Villeurbanne**, puis **Est Ensemble** (9 communes de l'est du 93, dont Montreuil et Bagnolet). **Bordeaux** suit en 2022. L'année 2023 ajoute **Montpellier**, **Annecy et Annecy-le-Vieux**, ainsi que **Grenoble et Échirolles**. **Marseille** (expérimentation) et **Toulouse** arrivent en 2024, et **Aix-en-Provence** est en cours en 2025-2026. La tendance est à une extension progressive aux 50 plus grandes agglomérations en zone tendue d'ici 2028.",
+        heading: "Quelles villes appliquent l'encadrement des loyers en 2027 ?",
+        body: "La liste officielle compte neuf territoires (source : service-public.gouv.fr).\n\n**Paris**, toute la ville.\n\n**Est Ensemble** (Seine-Saint-Denis) : Bagnolet, Bobigny, Bondy, Le Pré-Saint-Gervais, Les Lilas, Montreuil, Noisy-le-Sec, Pantin, Romainville.\n\n**Plaine Commune** (Seine-Saint-Denis) : Aubervilliers, La Courneuve, Épinay-sur-Seine, L'Île-Saint-Denis, Pierrefitte-sur-Seine, Saint-Denis, Saint-Ouen-sur-Seine, Stains, Villetaneuse.\n\n**Lille**, avec Hellemmes et Lomme. **Lyon et Villeurbanne**. **Bordeaux**. **Montpellier**.\n\n**Agglomération de Grenoble**, en partie : Bresson, Claix, Domène, Eybens, Fontanil-Cornillon, Gières, Meylan, Murianette, Poisat, La Tronche, Seyssins, Varces-Allières-et-Risset et Venon, plus certains secteurs de Grenoble, Échirolles, Fontaine, Le Pont-de-Claix, Saint-Égrève, Saint-Martin-d'Hères, Sassenage et Seyssinet-Pariset.\n\n**Pays basque** : Ahetze, Anglet, Arbonne, Arcangues, Ascain, Bassussarry, Bayonne, Biarritz, Bidart, Biriatou, Boucau, Ciboure, Guéthary, Hendaye, Jatxou, Lahonce, Larressore, Mouguerre, Saint-Jean-de-Luz, Saint-Pierre-d'Irube, Urcuit, Urrugne, Ustaritz, Villefranque.",
       },
       {
-        heading: "Comment fonctionne l'encadrement",
-        body: "Dans chaque commune encadrée, tout part du **loyer médian de référence (LMR)**, le montant médian observé pour un type de bien (T1, T2, T3 et plus) dans un secteur donné, fixé par arrêté préfectoral annuel. Le **loyer de référence majoré** vaut LMR × 1,2, soit 20 % au-dessus au maximum, et le **loyer de référence minoré** vaut LMR × 0,7. La règle est stricte : le loyer hors charges ne peut pas dépasser le loyer de référence majoré de son type de bien et de sa zone. Seul un **complément de loyer exceptionnel** peut faire exception, s'il est justifié par des caractéristiques hors norme (vue exceptionnelle, terrasse de 30 m², équipement haut de gamme) et mentionné dans le bail. En cas d'infraction, le bailleur rembourse le trop-perçu aux locataires et paie une amende de 5 000 à 10 000 €, jusqu'à 15 000 € pour une personne morale. Enfin, le loyer reste fixe pendant le bail, avec une révision annuelle à l'IRL (Indice de Référence des Loyers), calculé par l'Insee.",
+        heading: "Et Marseille, Toulouse, Nice, Nantes ou Annecy ?",
+        body: "Elles n'ont pas de plafond de loyer au mètre carré en 2027. La loi de novembre 2026 réserve le dispositif aux territoires déjà engagés, et l'idée d'un régime permanent ouvert à d'autres communes a été abandonnée pendant le débat.\n\nUne autre règle peut s'y appliquer, souvent confondue avec la première. Dans les communes en « zone tendue », le propriétaire ne peut pas augmenter librement le loyer entre deux locataires ou au renouvellement du bail. Un décret du 20 juillet 2026 l'a reconduite jusqu'au 31 juillet 2027. Elle limite la hausse, pas le niveau du loyer. Le simulateur de service-public.gouv.fr dit si votre commune est en zone tendue.",
       },
       {
-        heading: "Plafonds — exemples concrets par zone",
-        body: "Prenons un T2 de 35 m² ancien meublé, et regardons le loyer majoré, c'est-à-dire le maximum applicable hors charges. À **Paris 1er-7e**, il faut compter 40-46 €/m², soit 1 400-1 610 € par mois. Dans le **Paris 11e-12e**, 32-36 €/m² donnent 1 120-1 260 €, et dans le **19e-20e**, 27-30 €/m² donnent 945-1 050 €. En province, **Lille centre** plafonne à 22-25 €/m² (770-875 €), **Bordeaux centre** à 21-24 €/m² (735-840 €), **Lyon 1er-2e** à 23-26 €/m² (805-910 €), **Lyon 7e-8e** à 19-22 €/m² (665-770 €), **Montpellier centre** à 18-21 €/m² (630-735 €) et **Annecy** à 22-26 €/m² (770-910 €). Face au loyer du marché libre de 2018, avant l'encadrement, ces plafonds représentent souvent 10 à 25 % de moins dans les quartiers premium. L'impact sur la rentabilité brute se situe entre -0,5 et -1,5 % selon la zone.",
+        heading: "Comment se calcule le loyer maximum ?",
+        body: "Chaque année, le préfet publie un loyer de référence au mètre carré, selon le secteur, le nombre de pièces, l'époque de construction et le type de location, vide ou meublée. Le plafond, appelé loyer de référence majoré, se situe 20 % au-dessus.\n\nUn exemple avec des chiffres ronds : pour un loyer de référence de 20 € le m², le plafond est de 24 € le m². Un deux-pièces de 40 m² ne peut donc pas dépasser 960 € hors charges. Le montant à retenir est celui en vigueur le jour de la signature du bail.\n\nLa règle vise les logements loués comme résidence principale et ceux loués en bail mobilité. Elle ne s'applique pas aux HLM, aux logements conventionnés par l'Anah, à ceux de la loi de 1948, aux meublés de tourisme ni aux sous-locations.",
       },
       {
-        heading: "Stratégies d'investissement légales malgré l'encadrement",
-        body: "Premier levier : cibler des biens dont le **complément de loyer est justifié**. Une terrasse de 20 m² ou plus, une vue exceptionnelle (Tour Eiffel, fleuve, parc) ou des prestations haut de gamme (douche à l'italienne, parquet massif, double exposition) autorisent un dépassement de 10 à 25 % du loyer majoré. Le **meublé haut de gamme** offre un deuxième levier : un meublé de tourisme classé 4-5 étoiles, s'il est saisonnier, échappe à l'encadrement et bénéficie d'un abattement micro-BIC de 71 % au lieu de 50 %, mais la durée est limitée à 120 jours par an s'il s'agit d'une résidence principale. Le **bail mobilité** (1 à 10 mois) est exempt d'encadrement strict, avec un loyer libre ; il vise les étudiants, les mutations et les missions. La **location à des professionnels** (médecins, dentistes, avocats) permet un bail commercial, hors encadrement. La **colocation** fonctionne autrement : chaque chambre louée séparément peut atteindre 95 à 110 €/m² selon la ville, ce qui améliore la rentabilité de 1 à 2 % par rapport à une location simple. Dernière option, **investir hors encadrement** : Strasbourg, Nantes, Rennes, Reims, Tours, Caen et Brest ne sont pas encadrées à date 2026, avec une rentabilité supérieure de 0,5 à 1 % à celle des villes encadrées.",
+        heading: "Le propriétaire peut-il dépasser le plafond ?",
+        body: "Oui, avec un complément de loyer, si le logement a une caractéristique de confort ou d'emplacement que le loyer de référence ne prend pas déjà en compte. Le montant et sa justification doivent figurer dans le bail.\n\nIl est interdit quand le logement a l'un des défauts listés par la loi, par exemple une étiquette énergie F ou G.",
       },
       {
-        heading: "Recours et contrôle locataire",
-        body: "Le locataire qui soupçonne un loyer supérieur au plafond peut saisir gratuitement la **commission de conciliation** dans les 3 ans. Si aucune entente n'est trouvée, l'affaire va au Tribunal Judiciaire, avec une audience sous 3 à 6 mois. Les sanctions ne sont pas théoriques : depuis 2023, Paris poursuit activement (plus de 1 200 procédures en 2024), avec des amendes moyennes de 4 500 € et un remboursement rétroactif du trop-perçu sur 36 mois. À cela s'ajoutent deux risques plus discrets. Les locataires comparent les loyers affichés sur les sites publics comme SeLoger ou Le Bon Coin, et l'assurance loyers impayés refuse parfois de couvrir un loyer supérieur au plafond avéré. Pour se protéger, trois réflexes : toujours documenter le complément de loyer dans le bail, ne pas pousser le loyer au plafond (viser 5 à 10 % en dessous pour garder une marge de sécurité), et conserver les factures de travaux et d'équipements qui justifient le complément.",
+        heading: "Quels sont les délais pour contester en 2027 ?",
+        body: "C'est le vrai changement de la loi de novembre 2026.\n\n**Le loyer dépasse le plafond** : le délai pour demander une baisse passe de trois ans à un an.\n\n**Le complément de loyer paraît injustifié** : le délai passe de trois mois à un an après la signature du bail.\n\nLa première étape est la commission départementale de conciliation, gratuite. Si elle n'aboutit pas sur un complément de loyer, il reste trois mois après son avis pour saisir le juge. Pour un bail signé avant le 23 novembre 2026, le passage d'un délai à l'autre n'est pas détaillé par la loi : n'attendez pas, et faites vérifier votre date par l'Adil de votre département.",
       },
       {
-        heading: "Alternatives — villes sans encadrement à fort potentiel",
-        body: "Investir dans une ville non encadrée en 2026 donne plus de liberté et, souvent, une meilleure rentabilité. **Strasbourg** affiche un brut de 5-6 %, avec un marché stable, une métropole européenne et une université. **Nantes** (4,5-5,5 %) mise sur la French Tech et une dynamique soutenue, **Rennes** (5-6 %) sur les étudiants et un bon marché. **Reims** (5,5-6,5 %) est à 45 min de Paris en TGV et en croissance, **Tours** (5,5-6,5 %) à 1 h avec une université. **Caen** (5,5-7 %) joue le rôle de métropole secondaire, **Brest** (6-7 %) cumule université et marché stable. Plus haut dans la fourchette, **Limoges** (6-8 %) offre des prix bas mais une démographie en baisse, **Saint-Étienne** (7-9 %) des prix très bas, avec la même réserve sur la démographie, et **Mulhouse** (6-8 %) profite de la frontière suisse et d'un marché en redressement. Ces villes pourraient être encadrées à terme (étude HCFEA prévue en 2027). Investir avant l'encadrement fige les gains de loyer, car les baux en cours ne sont pas encadrés rétroactivement.",
+        heading: "Que risque le propriétaire ?",
+        body: "Une amende allant jusqu'à 5 000 € pour un particulier et 15 000 € pour une société, en plus du remboursement du trop-perçu au locataire.\n\nLe bail doit indiquer le loyer de référence et le loyer de référence majoré. S'ils n'y sont pas, le locataire a un mois après le début de la location pour les réclamer par lettre recommandée. Sans réponse sous un mois, il a trois mois pour saisir le juge.",
       },
       {
-        heading: "Pièges classiques 2027",
-        body: "Le premier piège est d'**ignorer l'encadrement** : 35 % des annonces parisiennes affichaient en 2024 des loyers supérieurs au plafond, ce qui expose à des sanctions probables. Le deuxième est de **sous-estimer l'impact sur la rentabilité** : le calcul doit partir du loyer encadré, pas du loyer « libre marché » (l'écart typique est de 15 %). Le troisième est de **surévaluer le complément de loyer**, qui sera contesté en commission s'il n'a pas de justification réelle. Viennent ensuite les erreurs de stratégie. Choisir Paris pour la rentabilité n'a guère de sens, puisque le net après encadrement tombe sous 3 % et que Lille, Reims ou Tours offrent un meilleur rapport. Acheter « parce que c'est Paris » se défend sur la valeur patrimoniale, pas sur la rentabilité courante : il faut distinguer les deux projets. Le **bail mobilité abusif** est un autre écueil : signé sans justifier de mobilité (formation, mutation, mission), il risque une requalification en bail standard, avec un encadrement applicable rétroactivement. Enfin, pour les communes en cours d'extension, comme Aix-en-Provence ou Toulouse, il faut vérifier le statut avant d'acheter, car l'encadrement peut être déclenché 6 à 18 mois après la signature.",
+        heading: "Quels sont les loyers dans les villes encadrées ?",
+        body: "Voici le loyer moyen d'un deux-pièces selon notre estimation des loyers. Ce ne sont pas les plafonds légaux, qui dépendent du quartier et du logement.\n\nÎle-de-France : Paris 1 800 €, Saint-Ouen-sur-Seine 1 180 €, Montreuil, Pantin et Bagnolet 1 050 €, Aubervilliers 980 €, Saint-Denis 950 €, Bobigny 850 €, Stains 740 €.\n\nAilleurs : Lyon, Biarritz et Saint-Jean-de-Luz 1 000 €, Bordeaux et Bayonne 900 €, Anglet 890 €, Villeurbanne 870 €, Montpellier 850 €, Hendaye 840 €, Lille 800 €, Grenoble 750 €, Échirolles et Saint-Martin-d'Hères 670 €.",
       },
       {
-        heading: "Le calcul honnête : adapter sa stratégie à la nouvelle réalité",
-        body: "L'encadrement des loyers est durable et il s'étend. Pour investir intelligemment, il faut d'abord **connaître les plafonds** avant tout achat dans une ville encadrée. Ensuite, viser des biens avec un complément légitime, ou sortir du champ de l'encadrement (bail mobilité, colocation, meublé de tourisme classé). La **diversification géographique** aide : un bien à Paris et un bien en province non encadrée donnent un équilibre entre patrimoine et rendement. Côté fiscalité, le LMNP au régime réel est quasi systématique pour compenser la baisse des loyers. Reste la vision de long terme : Paris, Lyon et Bordeaux restent des valeurs refuges malgré un rendement faible, c'est un pari sur la plus-value patrimoniale, alors que la province non encadrée est un pari sur le rendement immédiat, avec la plus-value en second. Le bon dosage 2026 serait 60 % d'investissement en province non encadrée (rendement) et 40 % en métropole encadrée (patrimoine, valeur refuge). À éviter : le tout-Paris, dans un contexte d'encadrement strict et de cycle baissier 2022-2025.",
+        heading: "Faut-il éviter d'investir dans une ville encadrée ?",
+        body: "Pas forcément, mais le calcul doit partir du plafond, jamais du loyer affiché dans les annonces voisines. Avant d'acheter, cherchez le loyer de référence majoré exact du logement sur le simulateur de la ville ou de la préfecture, puis comptez les charges, la taxe foncière et les mois vides. Si le projet ne tient qu'avec un complément de loyer, il est fragile : le locataire a maintenant un an pour le contester.\n\nLe dispositif reste une expérimentation, avec une fin prévue en novembre 2028, et la loi permet aux collectivités de demander à en sortir plus tôt. Un achat sur vingt ans ne doit donc parier ni sur sa disparition, ni sur son maintien.",
       },
     ],
-    relatedCities: ["paris", "lille", "lyon", "bordeaux", "montpellier"],
-    relatedGuides: [
-      "investir-lmnp-par-ville-france-2026",
-      "acheter-studio-paris-2026-premier-achat-investissement",
-      "scpi-vs-locatif-direct-france-2026-quel-choix",
-      "investissement-locatif-moins-100000-euros-france-2026",
-      "meilleures-villes-investissement-locatif-colocation-2025",
-    ],
-    tags: ["encadrement loyers", "loi ELAN", "loyer plafond", "complément loyer", "bail mobilité", "Paris", "Lyon", "2027"],
+    relatedCities: ["paris", "lille", "lyon", "villeurbanne", "bordeaux", "montpellier", "grenoble", "bayonne", "montreuil", "saint-denis"],
+    relatedGuides: ["ou-louer-pas-cher-en-2027-villes-t2-a-moins-de-550-euros", "trois-fois-le-loyer-revenu-requis-t2-villes-2026", "garantie-loyers-impayes-gli-visale-france-2026", "investir-lmnp-par-ville-france-2026", "taxe-fonciere-2027-hausse-des-bases-ce-qui-change"],
+    tags: ["encadrement loyers", "loyer plafond", "complément loyer", "zone tendue", "Paris", "Lyon", "2027"],
   },
   {
     slug: "vivre-en-zrr-aides-fiscales-zones-rurales-france-2026",
@@ -16343,11 +16335,11 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Le calcul honnête : le bas de cycle est plutôt une bonne fenêtre",
-        body: "Pour la majorité des acheteurs, la fenêtre est plutôt bonne. Le marché est en bas de cycle, donc la négociation reste possible. Les taux de 3,4 à 4 %, en baisse projetée, ne sont pas optimaux mais restent acceptables. Les stocks de DPE F et G nombreux ouvrent des opportunités de rénovation, et la tension équilibrée entre acheteurs et vendeurs laisse du temps pour réfléchir.\n\nLa recommandation varie selon le profil. Le primo-accédant prêt a intérêt à ne pas attendre, pour cumuler PTZ et correction des prix. La famille dont le déménagement est nécessaire achète en négociant ferme, de -5 à -8 %. L'investisseur locatif en quête de rendement profite d'un plancher probable en visant les villes hors encadrement comme Lille, Reims, Tours ou Strasbourg. L'acheteur sans urgence et flexible peut attendre de meilleurs taux, mais avec une marge limitée. Le spéculateur visant une revente à 10 ans et plus fait une entrée intelligente. Le mantra reste valable : le meilleur moment pour acheter de l'immobilier était il y a 5 ans, le deuxième meilleur moment, c'est maintenant. L'inertie de l'immobilier français fait qu'une stratégie de long terme bat presque toujours le timing de court terme.",
+        body: "Pour la majorité des acheteurs, la fenêtre est plutôt bonne. Le marché est en bas de cycle, donc la négociation reste possible. Les taux de 3,4 à 4 %, en baisse projetée, ne sont pas optimaux mais restent acceptables. Les stocks de DPE F et G nombreux ouvrent des opportunités de rénovation, et la tension équilibrée entre acheteurs et vendeurs laisse du temps pour réfléchir.\n\nLa recommandation varie selon le profil. Le primo-accédant prêt a intérêt à ne pas attendre, pour cumuler PTZ et correction des prix. La famille dont le déménagement est nécessaire achète en négociant ferme, de -5 à -8 %. L'investisseur locatif en quête de rendement profite d'un plancher probable en visant les villes hors encadrement comme Reims, Tours ou Strasbourg. L'acheteur sans urgence et flexible peut attendre de meilleurs taux, mais avec une marge limitée. Le spéculateur visant une revente à 10 ans et plus fait une entrée intelligente. Le mantra reste valable : le meilleur moment pour acheter de l'immobilier était il y a 5 ans, le deuxième meilleur moment, c'est maintenant. L'inertie de l'immobilier français fait qu'une stratégie de long terme bat presque toujours le timing de court terme.",
       },
     ],
     relatedCities: ["lyon", "bordeaux", "nantes", "toulouse", "rennes"],
-    relatedGuides: [
+    relatedGuides: ["taxe-fonciere-2027-hausse-des-bases-ce-qui-change",
       "acheter-avant-40-ans-strategie-france-2026",
       "acheter-moins-200000-euros-france-quelles-villes-2026",
       "meilleures-villes-primo-accedants-france-2026",
@@ -18490,7 +18482,7 @@ export const GUIDES: Guide[] = [
       }
     ],
     relatedCities: ["rennes", "nantes", "angers", "tours", "la-rochelle"],
-    relatedGuides: [
+    relatedGuides: ["demenagement-inscription-listes-electorales-presidentielle-2027",
       "demenager-sintegrer-province-sans-reseau-2026",
       "securite-ressentie-vs-reelle-ville-france-2026",
       "petites-villes-50000-habitants-tout-france-2026",
@@ -19092,7 +19084,7 @@ export const GUIDES: Guide[] = [
       }
     ],
     relatedCities: ["rennes", "nantes", "angers", "bordeaux", "strasbourg", "lyon"],
-    relatedGuides: [
+    relatedGuides: ["demenagement-inscription-listes-electorales-presidentielle-2027",
       "meilleures-villes-familles-ecoles-securite-france-2025",
       "meilleure-ville-famille-france",
       "meilleures-villes-primo-accedants-france-2026",
@@ -25848,7 +25840,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedCities: ["limoges", "bourges", "saint-quentin", "cahors", "roanne"],
-    relatedGuides: [
+    relatedGuides: ["taxe-fonciere-2027-hausse-des-bases-ce-qui-change",
       "budget-vivre-en-france-comparatif",
       "budget-mensuel-realiste-paris-2026",
       "acheter-a-limoges-quel-quartier-budget-2026",
@@ -85554,7 +85546,7 @@ export const GUIDES: Guide[] = [
       }
     ],
     relatedCities: ["paris", "aubervilliers", "nice", "montpellier", "aurillac", "millau", "limoges", "brest", "saint-etienne", "lyon"],
-    relatedGuides: ["garantie-loyers-impayes-gli-visale-france-2026", "loyer-reel-france-charges-estimees-villes-2026", "loyer-studio-t3-ecart-villes-2026"],
+    relatedGuides: ["encadrement-loyers-france-2026-villes-investir-malgre-tout", "garantie-loyers-impayes-gli-visale-france-2026", "loyer-reel-france-charges-estimees-villes-2026", "loyer-studio-t3-ecart-villes-2026"],
     tags: ["règle des trois fois le loyer", "revenu pour louer", "dossier de location", "loyer et revenu par ville", "salaire pour louer un T2", "garant location"],
   },
   {
@@ -86461,7 +86453,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedCities: ["obernai", "fontainebleau", "amboise", "autun", "strasbourg", "rennes", "annecy", "biarritz"],
-    relatedGuides: ["grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux", "villes-moyennes-ou-il-fait-bon-vivre-2027", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2", "tresors-caches-villes-sous-estimees-france-2025"],
+    relatedGuides: ["demenagement-inscription-listes-electorales-presidentielle-2027", "grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux", "villes-moyennes-ou-il-fait-bon-vivre-2027", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2", "tresors-caches-villes-sous-estimees-france-2025"],
     tags: ["où vivre", "classement 2027", "qualité de vie", "meilleures villes", "grandes villes"],
   },
   {
@@ -86551,7 +86543,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedCities: ["saint-die-des-vosges", "laon", "saumur", "brive-la-gaillarde", "dole", "chaumont", "dieppe", "cholet"],
-    relatedGuides: ["meilleures-villes-primo-accedants-france-2026", "immobilier-sous-cote-france-2026-villes", "villes-moyennes-ou-il-fait-bon-vivre-2027"],
+    relatedGuides: ["taxe-fonciere-2027-hausse-des-bases-ce-qui-change", "meilleures-villes-primo-accedants-france-2026", "immobilier-sous-cote-france-2026-villes", "villes-moyennes-ou-il-fait-bon-vivre-2027"],
     tags: ["acheter", "immobilier 2027", "prix au m²", "primo-accédant", "villes pas chères"],
   },
   {
@@ -86731,7 +86723,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     relatedCities: ["lens", "castres", "roanne", "chatellerault", "saint-quentin", "laval", "auxerre", "brest"],
-    relatedGuides: ["villes-france-moins-cheres-2026-top-10", "vivre-smic-quelle-ville-france-2026", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2"],
+    relatedGuides: ["encadrement-loyers-france-2026-villes-investir-malgre-tout", "villes-france-moins-cheres-2026-top-10", "vivre-smic-quelle-ville-france-2026", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2"],
     tags: ["louer", "loyers 2027", "T2", "villes pas chères", "budget"],
   },
   {
@@ -88858,6 +88850,96 @@ export const GUIDES: Guide[] = [
     relatedCities: ["montbeliard","guingamp","marseille","montlucon","cannes","paris","la-chapelle-sur-erdre","tournefeuille","perpignan","toulouse","nice"],
     relatedGuides: ["prix-appartement-m2-par-ville-552-villes-dvf-2026","prix-maison-m2-par-ville-560-villes-dvf-2026","villes-maison-moins-chere-que-appartement-m2-dvf-2026","villes-france-moins-cheres-2026-top-10","annees-de-niveau-de-vie-pour-acheter-50-m2-409-villes-2026"],
     tags: ["écart de prix au m²","prix des appartements","DVF 2024-2025","quartile de prix","prix médian","marché immobilier par ville"],
+  },
+  {
+    slug: "demenagement-inscription-listes-electorales-presidentielle-2027",
+    title: "Déménagement et présidentielle 2027 : s'inscrire dans sa nouvelle commune avant le 5 mars",
+    metaTitle: "Déménagement et vote 2027 : s'inscrire avant le 5 mars",
+    metaDesc: "Présidentielle les 11 et 25 avril 2027. Vous avez déménagé ? Inscription avant le 5 mars, cas acceptés jusqu'au 1er avril, justificatifs et procuration.",
+    category: "lifestyle",
+    emoji: "🗳️",
+    readMinutes: 5,
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    intro: "Si vous avez déménagé, vous avez jusqu'au vendredi 5 mars 2027 pour vous inscrire dans votre nouvelle commune et y voter à la présidentielle. L'inscription ne suit pas votre changement d'adresse : c'est à vous de la demander. Attention aux dates qui circulent : le scrutin a été avancé aux 11 et 25 avril 2027 le 23 décembre 2026, et beaucoup de pages affichent encore le 18 avril et l'ancienne limite du 12 mars.",
+    sections: [
+      {
+        heading: "Quelles sont les dates à retenir ?",
+        body: "**Vendredi 5 mars 2027** : dernier jour pour s'inscrire, en ligne, en mairie ou par courrier. Un courrier doit être arrivé à la mairie ce jour-là.\n\n**Jeudi 1er avril 2027** : limite pour quelques situations particulières, détaillées plus bas.\n\n**Dimanche 11 avril 2027** : premier tour. **Dimanche 25 avril 2027** : second tour. En Guadeloupe, en Martinique, en Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et en Polynésie française, on vote la veille, les samedis 10 et 24 avril.\n\nCes dates ont été annoncées par la présidence de la République le 23 décembre 2026. Le décret qui convoque les électeurs est attendu fin janvier 2027 (sources : info.gouv.fr et service-public.gouv.fr).",
+      },
+      {
+        heading: "Comment s'inscrire après un déménagement ?",
+        body: "La démarche est gratuite. En ligne, elle se fait sur service-public.gouv.fr avec des copies numérisées. En mairie ou par courrier, il faut remplir le formulaire Cerfa n° 12669.\n\nDeux documents sont demandés : une pièce d'identité et un justificatif de domicile de moins de trois mois, à votre nom. Une facture d'eau, d'électricité ou de gaz, une attestation d'assurance habitation, une quittance de loyer non manuscrite ou un bulletin de salaire conviennent.\n\nSi vous êtes hébergé, ajoutez une attestation d'hébergement, une copie de la pièce d'identité de la personne qui vous loge et une preuve de votre lien avec la commune.",
+      },
+      {
+        heading: "Faut-il se désinscrire de son ancienne commune ?",
+        body: "Non. L'inscription dans la nouvelle commune entraîne la radiation de l'ancienne liste.\n\nVérifiez tout de même le résultat quelques semaines plus tard, avec le service « Vérifier votre inscription électorale et votre bureau de vote » de service-public.gouv.fr. Il indique la commune, le bureau de vote et les procurations enregistrées.",
+      },
+      {
+        heading: "Dans quelle commune peut-on s'inscrire ?",
+        body: "Celle de votre domicile, le cas le plus courant. Ou celle où vous résidez de façon continue depuis au moins six mois. Ou encore celle où vous payez des impôts locaux, comme la taxe foncière, depuis au moins deux ans.\n\nTravailler dans une commune ne suffit pas. Y avoir une résidence secondaire non plus, sauf si vous y payez des impôts locaux depuis deux ans. Un propriétaire dans ce cas peut donc choisir entre ses deux communes, mais il ne vote que dans une seule.",
+      },
+      {
+        heading: "Et si je déménage après le 5 mars 2027 ?",
+        body: "En règle générale, vous ne pourrez pas voter dans votre nouvelle commune à cette élection. Quelques situations permettent encore de s'inscrire jusqu'au 1er avril 2027 :\n\nUn déménagement pour raison professionnelle après le 5 mars, y compris la mutation d'un agent public. Un départ à la retraite, pour un agent public. Un retour à la vie civile, pour un militaire. L'acquisition de la nationalité française après le 5 mars.\n\nLa règle vaut aussi pour la famille qui vit avec la personne concernée. Ces demandes se font en mairie ou par courrier, avec un justificatif de la situation. Les jeunes qui ont 18 ans entre la date limite et le scrutin ont leurs propres règles : la mairie renseigne.",
+      },
+      {
+        heading: "Trop tard : comment voter quand même ?",
+        body: "Si vous êtes encore inscrit dans votre ancienne commune, vous y gardez votre droit de vote. Vous pouvez y retourner le jour du scrutin ou donner une procuration.\n\nLa personne choisie peut être inscrite dans une autre commune que la vôtre, mais elle doit aller voter dans votre bureau de vote. Prenez donc quelqu'un qui habite près de votre ancienne adresse. Le jour du vote, elle ne peut porter qu'une seule procuration établie en France.\n\nPour cette élection, la procuration doit être demandée au plus tard le vendredi qui précède chaque tour, à minuit : le 9 avril pour le premier tour, le 23 avril pour le second.",
+      },
+      {
+        heading: "Que faire si vous déménagez cet hiver ?",
+        body: "Faites la demande dès que vous avez un premier justificatif à votre nouvelle adresse. L'attestation d'assurance habitation est souvent la plus rapide à obtenir, puisqu'un locataire en a besoin dès la remise des clés.\n\nSi vous signez un bail ou un achat qui commence en mars, regardez la date d'emménagement : quelques jours après le 5 mars suffisent à vous faire voter dans votre ancienne commune. Dans ce cas, préparez la procuration avant de partir.\n\nPour savoir comment votre future ville a voté en 2022, chaque fiche ville a une page « Présidentielle 2027 » avec les résultats de la commune.",
+      },
+    ],
+    relatedCities: ["paris", "lyon", "marseille", "toulouse", "nantes", "rennes", "bordeaux", "lille"],
+    relatedGuides: ["demenager-avec-enfants-france-guide-2026", "tester-une-ville-avant-de-demenager-week-end-reperage-2026", "demenager-sintegrer-province-sans-reseau-2026", "ou-vivre-en-france-2027-villes-les-mieux-notees"],
+    tags: ["présidentielle 2027", "listes électorales", "déménagement", "procuration", "démarches"],
+  },
+  {
+    slug: "taxe-fonciere-2027-hausse-des-bases-ce-qui-change",
+    title: "Taxe foncière 2027 : +3,1 % sur les bases, ce que cela change selon la ville",
+    metaTitle: "Taxe foncière 2027 : +3,1 % sur les bases, combien en plus ?",
+    metaDesc: "Les bases de la taxe foncière montent de 3,1 % en 2027, contre 0,8 % en 2026. Calcul, estimation en euros par ville, éléments de confort et recours.",
+    category: "budget",
+    emoji: "🧾",
+    readMinutes: 5,
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    intro: "En 2027, la base de calcul de la taxe foncière des logements augmente de 3,1 %, contre 0,8 % en 2026. Pour un appartement de trois pièces, cela représente environ 17 à 74 € de plus par an selon le département, si votre commune ne touche pas à son taux. La facture définitive dépendra ensuite du vote de la commune et de l'intercommunalité, au printemps.",
+    sections: [
+      {
+        heading: "Pourquoi 3,1 % en 2027 ?",
+        body: "La taxe foncière part de la valeur locative cadastrale, un loyer théorique que l'administration attribue à chaque logement. L'article 1518 bis du Code général des impôts la fait évoluer chaque année comme l'inflation : on compare l'indice des prix harmonisé (IPCH) de novembre à celui de novembre précédent.\n\nL'Insee a publié la valeur définitive le 11 décembre 2026 : +3,1 % sur un an. Vous lirez parfois 3,2 % : c'était l'estimation provisoire de fin novembre, revue à la baisse depuis. Les 2,9 % ou 3,4 % annoncés à l'automne étaient des prévisions.",
+      },
+      {
+        heading: "Comment le calcul se fait-il ?",
+        body: "La base imposable est la moitié de la valeur locative. On la multiplie par les taux votés localement.\n\nPrenons un logement dont la valeur locative est de 3 600 €. Sa base est de 1 800 € en 2026. Avec 3,1 % de plus, elle passe à 1 855,80 € en 2027. Avec un taux total de 42 %, la taxe passe de 756 € à 779,44 €, soit 23 € de plus sans que personne n'ait voté de hausse.\n\nLa taxe d'enlèvement des ordures ménagères et la taxe d'habitation sur les résidences secondaires utilisent la même valeur locative : elles augmentent aussi.",
+      },
+      {
+        heading: "Combien en plus dans votre ville ?",
+        body: "Nos fiches ville estiment la taxe foncière d'un trois-pièces ancien à partir des moyennes de chaque département. Voici ce que 3,1 % ajoute, à taux inchangé :\n\n**550 à 900 € par an** (départements ruraux comme la Creuse, le Cantal, la Nièvre ou les Vosges) : 17 à 28 € de plus.\n\n**900 à 1 300 €** (Lyon, Lille, Strasbourg, Angers, Dijon, Brest, Limoges, Narbonne) : 28 à 40 € de plus.\n\n**1 300 à 1 800 €** (Nantes, Rennes, Bordeaux, Toulouse, Montpellier, Marseille) : 40 à 56 € de plus.\n\n**1 700 à 2 400 €** (Nice, par exemple) : 53 à 74 € de plus.\n\nÀ Paris, l'estimation est de 1 100 à 1 600 €, soit 34 à 50 € de plus. Deux communes voisines peuvent être loin l'une de l'autre : avant d'acheter, demandez toujours le dernier avis de taxe foncière au vendeur.",
+      },
+      {
+        heading: "De combien la base a-t-elle augmenté ces dernières années ?",
+        body: "+7,1 % en 2023, +3,9 % en 2024, +1,7 % en 2025, +0,8 % en 2026, puis +3,1 % en 2027. Mises bout à bout, ces cinq hausses font 17,6 % : une taxe de 1 000 € en 2022 serait à 1 176 € en 2027, même avec un taux local jamais modifié.",
+      },
+      {
+        heading: "Votre commune peut-elle augmenter la taxe en plus ?",
+        body: "Oui. La commune et l'intercommunalité votent leurs taux au printemps, et leur décision s'ajoute aux 3,1 %. Elles peuvent aussi baisser leur taux pour compenser. Le résultat est visible sur l'avis d'impôt de l'automne 2027.\n\nPour savoir ce qui se prépare chez vous, regardez l'ordre du jour du conseil municipal entre février et avril.",
+      },
+      {
+        heading: "Que se passe-t-il avec les « éléments de confort » ?",
+        body: "C'est une mise à jour à part. L'administration veut compléter les fiches des logements qui, sur le papier, n'ont toujours pas l'eau, l'électricité, des toilettes, un lavabo, une douche ou le chauffage. Chaque équipement ajouté augmente la surface prise en compte : 4 m² pour une douche, 3 m² pour un lavabo ou des toilettes, 2 m² par pièce pour le chauffage central.\n\nPour 2027, elle ne concerne que les communes et intercommunalités volontaires, qui devaient donner leur accord avant la fin septembre 2026. La liste n'a pas été publiée : votre mairie peut vous répondre. Le projet national de 2025, qui visait 7,4 millions de logements avec 63 € de hausse en moyenne, a été abandonné sous cette forme.\n\nSi la hausse atteint 50 € ou plus, un courrier est prévu fin 2026 dans votre espace sur impots.gouv.fr. En dessous, elle apparaît directement sur l'avis de 2027.",
+      },
+      {
+        heading: "Comment vérifier et contester ?",
+        body: "Demandez au service des impôts fonciers la fiche d'évaluation de votre logement (formulaire 6675-M). Elle liste la surface, les équipements comptés et la catégorie retenue. Vérifiez surtout les pièces ou les équipements qui n'existent pas ou plus.\n\nEn cas d'erreur, demandez la correction depuis votre espace sur impots.gouv.fr, avec des preuves : photos, factures, attestation du syndic. Une réclamation sur la taxe de 2027 est possible jusqu'au 31 décembre 2028. Pour l'avis de 2026, la limite est le 31 décembre 2027.",
+      },
+    ],
+    relatedCities: ["nantes", "rennes", "narbonne", "vannes", "nice", "lyon", "bordeaux", "paris"],
+    relatedGuides: ["ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2", "quand-acheter-immobilier-france-2026-timing-marche", "villes-france-moins-cheres-2026-top-10", "encadrement-loyers-france-2026-villes-investir-malgre-tout"],
+    tags: ["taxe foncière", "taxe foncière 2027", "valeur locative", "impôts locaux", "propriétaire"],
   },
 ];
 

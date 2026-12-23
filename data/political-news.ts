@@ -46,16 +46,26 @@ export const POLITICAL_NEWS_KIND_LABEL: Record<PoliticalNewsKind, string> = {
   parlement: "Parlement",
 };
 
-export const POLITICAL_NEWS_AS_OF = "2026-11-11";
+export const POLITICAL_NEWS_AS_OF = "2026-12-23";
 
 export const POLITICAL_NEWS: PoliticalNews[] = [
+  {
+    id: "dates-presidentielle-avancees-2026-12-23",
+    date: "2026-12-23",
+    kind: "calendrier",
+    title: "La présidentielle avancée d'une semaine : 11 et 25 avril 2027",
+    summary:
+      "La présidence de la République a annoncé le 23 décembre 2026 de nouvelles dates, après consultation des forces politiques : premier tour le dimanche 11 avril 2027, second tour le dimanche 25 avril. Elles remplacent le 18 avril et le 2 mai. Le décret de convocation des électeurs est attendu fin janvier. La limite d'inscription sur les listes électorales passe au 5 mars.",
+    source: "info.gouv.fr",
+    sourceUrl: "https://www.info.gouv.fr/actualite/presidentielle-2027-les-dates-officielles",
+  },
   {
     id: "riner-candidat-2026-11-09",
     date: "2026-11-09",
     kind: "candidature",
     title: "Teddy Riner annonce sa candidature à l'élection présidentielle de 2027",
     summary:
-      "Le judoka Teddy Riner a déclaré sa candidature le 9 novembre 2026, dans une vidéo publiée sur ses réseaux sociaux et un entretien au Parisien. Il se présente comme « ni de droite ni de gauche ». Comme tout candidat, il doit réunir 500 parrainages d'élus, à transmettre au Conseil constitutionnel au plus tard le 12 mars 2027.",
+      "Le judoka Teddy Riner a déclaré sa candidature le 9 novembre 2026, dans une vidéo publiée sur ses réseaux sociaux et un entretien au Parisien. Il se présente comme « ni de droite ni de gauche ». Comme tout candidat, il doit réunir 500 parrainages d'élus, à transmettre au Conseil constitutionnel avant la date limite fixée pour le premier tour.",
     source: "LCP – Assemblée nationale",
     sourceUrl:
       "https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920",
@@ -140,9 +150,9 @@ export const POLITICAL_NEWS: PoliticalNews[] = [
     id: "dates-presidentielle-fixees-2026-07",
     date: "2026-07-01",
     kind: "calendrier",
-    title: "Les dates de la présidentielle sont fixées : 18 avril et 2 mai 2027",
+    title: "Premières dates annoncées pour la présidentielle : 18 avril et 2 mai 2027 (modifiées depuis)",
     summary:
-      "Premier tour le dimanche 18 avril 2027, second tour le dimanche 2 mai. En Guadeloupe, Martinique, Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et en Polynésie française, on vote la veille (17 avril et 1er mai).",
+      "Dates remplacées le 23 décembre 2026 par le 11 et le 25 avril. Annonce de juillet : premier tour le dimanche 18 avril 2027, second tour le dimanche 2 mai. En Guadeloupe, Martinique, Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et en Polynésie française, on vote la veille (17 avril et 1er mai).",
     source: "Service-public.fr",
     sourceUrl: "https://www.service-public.gouv.fr/particuliers/actualites/A15053?lang=fr",
   },
@@ -169,21 +179,21 @@ export interface ElectionDate {
 
 export const ELECTION_CALENDAR: ElectionDate[] = [
   {
-    date: "2027-03-12",
+    date: "2027-03-05",
     label: "Fin des inscriptions sur les listes électorales",
-    detail: "Dernier jour pour s'inscrire (ou signaler un déménagement) et voter au 1er tour, en mairie ou par courrier ; en ligne, jusqu'au mercredi 10 mars.",
-    rule: "Code électoral : jusqu'au 6e vendredi précédant le scrutin (6e mercredi en ligne). Date calculée, à confirmer sur service-public.fr.",
+    detail: "Dernier jour pour s'inscrire (ou signaler un déménagement) et voter au 1er tour, en ligne, en mairie ou par courrier (reçu ce jour-là).",
+    rule: "6e vendredi avant le scrutin, même date en ligne et en mairie (source : service-public.gouv.fr).",
   },
   {
-    date: "2027-04-18",
+    date: "2027-04-11",
     label: "1er tour de la présidentielle",
-    detail: "Dimanche 18 avril 2027 (samedi 17 avril aux Antilles, en Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et en Polynésie).",
+    detail: "Dimanche 11 avril 2027 (samedi 10 avril aux Antilles, en Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et en Polynésie).",
   },
   {
-    date: "2027-05-02",
+    date: "2027-04-25",
     label: "2nd tour de la présidentielle",
-    detail: "Dimanche 2 mai 2027 (samedi 1er mai dans les mêmes territoires).",
+    detail: "Dimanche 25 avril 2027 (samedi 24 avril dans les mêmes territoires).",
   },
 ];
 
-export const FIRST_ROUND_DATE = "2027-04-18";
+export const FIRST_ROUND_DATE = "2027-04-11";

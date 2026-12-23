@@ -80,7 +80,7 @@ export default async function SInstallerPage({ params }: Props) {
     },
     {
       q: `Quelles démarches administratives faire en arrivant à ${city.name} ?`,
-      a: `À votre arrivée à ${city.name}, les démarches prioritaires sont : (1) signaler votre changement d'adresse sur service-public.fr (diffusion automatique vers CAF, CPAM, impôts), (2) vous inscrire sur les listes électorales si vous arrivez avant le 31 décembre, (3) mettre à jour votre carte vitale auprès de la CPAM de ${city.department}, (4) transférer vos contrats d'énergie et internet.`,
+      a: `À votre arrivée à ${city.name}, les démarches prioritaires sont : (1) signaler votre changement d'adresse sur service-public.fr (diffusion automatique vers CAF, CPAM, impôts), (2) vous inscrire sur les listes électorales de la commune (avant le 5 mars 2027 pour voter à la présidentielle), (3) mettre à jour votre carte vitale auprès de la CPAM de ${city.department}, (4) transférer vos contrats d'énergie et internet.`,
     },
   ]);
 
@@ -104,8 +104,8 @@ export default async function SInstallerPage({ params }: Props) {
     {
       num: "2",
       title: "Inscription sur les listes électorales",
-      body: `Si vous emménagez avant le 31 décembre, inscrivez-vous à la mairie de ${city.name} ou sur mon.service-public.fr avant cette date pour voter l'année suivante.`,
-      href: "https://www.service-public.fr/particuliers/vosdroits/F1970",
+      body: `Inscrivez-vous à la mairie de ${city.name} ou sur service-public.gouv.fr dès que vous avez un justificatif de domicile. Pour voter à la présidentielle des 11 et 25 avril 2027, la limite est le 5 mars 2027.`,
+      href: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34240",
     },
     {
       num: "3",

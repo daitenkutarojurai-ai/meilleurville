@@ -71,7 +71,7 @@ export default async function GetSettledPage({ params }: Props) {
     },
     {
       q: `What administrative steps are needed when moving to ${city.name}?`,
-      a: `On arrival in ${city.name}: (1) update your address on service-public.fr — it cascades automatically to CAF, CPAM, tax authority, and La Poste; (2) register on the electoral roll at the town hall before 31 December if you want to vote the following year; (3) transfer your health-insurance file to the CPAM of ${city.department}; (4) update energy and broadband contracts at least 30 days before moving in; (5) take out home insurance — mandatory for tenants.`,
+      a: `On arrival in ${city.name}: (1) update your address on service-public.fr — it cascades automatically to CAF, CPAM, tax authority, and La Poste; (2) register on the electoral roll at the town hall if you are entitled to vote in France (by 5 March 2027 for the presidential election); (3) transfer your health-insurance file to the CPAM of ${city.department}; (4) update energy and broadband contracts at least 30 days before moving in; (5) take out home insurance — mandatory for tenants.`,
     },
   ]);
 
@@ -94,8 +94,8 @@ export default async function GetSettledPage({ params }: Props) {
     {
       num: "2",
       title: "Electoral roll registration",
-      body: `If you move before 31 December, register at the ${city.name} town hall or on mon.service-public.fr before that date to be able to vote the following year.`,
-      href: "https://www.service-public.fr/particuliers/vosdroits/F1970",
+      body: `If you are entitled to vote in France, register at the ${city.name} town hall or on service-public.gouv.fr as soon as you have proof of address. The deadline for the April 2027 presidential election is 5 March 2027.`,
+      href: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34240",
     },
     {
       num: "3",
