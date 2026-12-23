@@ -258,7 +258,7 @@ export const RANKING_EN: Record<string, RankingEn> = {
       "Fibre coverage > 90% and coworking density (ARCEP)",
       "Cultural scene, nightlife, restaurants, festivals",
       "T2 rent compatible with a first cadre salary (OLL)",
-      "Direct TGV link to at least one major metro (SNCF Connect 2026)",
+      "Direct TGV link to at least one major metro (SNCF Connect)",
     ],
   },
   gastronomie: {

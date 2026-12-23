@@ -341,7 +341,7 @@ export const RANKING_META = {
       "Couverture fibre optique > 90 % et nombre de coworkings (ARCEP, observatoires locaux)",
       "Scène culturelle et vie nocturne : bars, salles, festivals, restaurants",
       "Loyer T2 compatible avec un premier salaire cadre (Observatoires Locaux des Loyers)",
-      "Connexion TGV directe à au moins une métropole majeure (SNCF Connect 2026)",
+      "Connexion TGV directe à au moins une métropole majeure (SNCF Connect)",
     ],
   },
   gastronomie: {
@@ -434,7 +434,7 @@ export const RANKING_META = {
       "Patrimoine maritime : remparts, forts Vauban, phares, quartiers de pêcheurs",
       "Pression touristique en juillet-août (Insee — résidences secondaires, population estivale)",
       "Loyer T2 à l'année (Observatoires Locaux des Loyers — hors marché de location saisonnière)",
-      "Connexion ferroviaire ou autoroutière (SNCF Connect, Bison Futé 2026)",
+      "Connexion ferroviaire ou autoroutière (SNCF Connect, Bison Futé)",
     ],
   },
 } as const;

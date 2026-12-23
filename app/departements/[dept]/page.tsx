@@ -293,7 +293,7 @@ export default async function DeptPage({ params }: Props) {
                     Fiscalité du département {deptName}
                   </p>
                   <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                    Taxe foncière, THRS, droits de mutation — estimation départementale 2026 + fiche par commune.
+                    Taxe foncière, THRS, droits de mutation — estimation départementale (édition 2027) + fiche par commune.
                   </p>
                 </div>
                 <span className="inline-flex items-center rounded-full grad-head-0 px-3 py-1 text-xs font-semibold shrink-0">Voir →</span>

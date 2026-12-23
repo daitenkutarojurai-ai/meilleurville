@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export const metadata: Metadata = {
   title: "Rent or buy in France 2027 · Price-to-rent ratio by city",
   description:
-    "Ranking of French cities by price-to-rent ratio (PER). Cities where buying pays off quickly vs where renting stays rational. 2026 medians + benchmarks.",
+    "Ranking of French cities by price-to-rent ratio (PER). Cities where buying pays off quickly vs where renting stays rational. Medians + benchmarks, 2027 edition.",
   alternates: pathAlternatesEn("/louer-ou-acheter", "/own-vs-rent"),
   openGraph: {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "Rent or buy in France 2027 · Price-to-rent ratio by city",
     description:
-      "Ranking of French cities by price-to-rent ratio (PER). Cities where buying pays off quickly vs where renting stays rational. 2026 medians + benchmarks.",
+      "Ranking of French cities by price-to-rent ratio (PER). Cities where buying pays off quickly vs where renting stays rational. Medians + benchmarks, 2027 edition.",
   },
 };
 
@@ -74,7 +74,7 @@ export default function OwnVsRentIndexPage() {
         <div className="mt-4 flex flex-wrap gap-2 text-xs">
           <span className="grad-head-0 rounded-full px-3 py-1 font-semibold">{all.length} cities</span>
           <span className="rounded-full bg-white/85 px-3 py-1 font-medium text-[#4338CA] ring-1 ring-[#C7D2FE]">DVF + rent observatory medians</span>
-          <span className="rounded-full bg-white/85 px-3 py-1 font-medium text-[#4338CA] ring-1 ring-[#C7D2FE]">2026 benchmarks</span>
+          <span className="rounded-full bg-white/85 px-3 py-1 font-medium text-[#4338CA] ring-1 ring-[#C7D2FE]">2027 edition</span>
         </div>
         </div>
       </section>

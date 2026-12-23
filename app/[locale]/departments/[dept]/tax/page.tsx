@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: fitTitle(`Property tax in ${dept} — 2027 guide`),
     description: clampMeta(
-      `2026 property-tax estimate for the ${dept} department: taxe foncière (${en.taxeFonciere}), second-home tax, transfer duties. ${cityCount} cit${cityCount > 1 ? "ies" : "y"} covered. DGFiP data.`,
+      `2027 edition: property-tax estimate for the ${dept} department: taxe foncière (${en.taxeFonciere}), second-home tax, transfer duties. ${cityCount} cit${cityCount > 1 ? "ies" : "y"} covered. DGFiP data.`,
     ),
     alternates: pathAlternatesEn(`/departements/${deptSlug}/fiscalite`, `/departments/${deptSlug}/tax`),
     openGraph: {
@@ -84,7 +84,7 @@ export default async function EnDeptTaxPage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `How much is property tax in the ${dept} department?`,
-      a: `2026 estimate for an older two-bedroom flat in ${dept}: ${en.taxeFonciere}. ${en.label}. The exact figure swings by up to ±30% between communes, because the municipal rate is voted locally and the cadastral rental base differs from one property to the next.`,
+      a: `Estimate (2027 edition) for an older two-bedroom flat in ${dept}: ${en.taxeFonciere}. ${en.label}. The exact figure swings by up to ±30% between communes, because the municipal rate is voted locally and the cadastral rental base differs from one property to the next.`,
     },
     {
       q: `What are the closing costs when buying in ${dept}?`,
@@ -133,7 +133,7 @@ export default async function EnDeptTaxPage({ params }: Props) {
             Property tax in <span className="font-display gradient-text-anim italic">{dept}</span>
           </h1>
           <p className="mt-3 max-w-3xl text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            A 2026 estimate for the {dept} department ({region}): the annual property tax an owner
+            An estimate (2027 edition) for the {dept} department ({region}): the annual property tax an owner
             pays, the second-home surcharge, and the duties due on the day you buy.{" "}
             {citiesInDept.length} cit{citiesInDept.length > 1 ? "ies" : "y"} profiled.
           </p>

@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cityCount = CITIES_SEED.filter((c) => c.department === dept).length;
   return {
     title: fitTitle(`Fiscalité immobilière ${dept} · Taxe foncière, THRS, DMTO 2027`),
-    description: `Estimation fiscale 2026 dans le département ${dept} : taxe foncière (${f.taxeFonciereT3}), THRS, droits de mutation. ${cityCount} ville${cityCount > 1 ? "s" : ""} couverte${cityCount > 1 ? "s" : ""}. Données DGFiP.`,
+    description: `Estimation fiscale, édition 2027, dans le département ${dept} : taxe foncière (${f.taxeFonciereT3}), THRS, droits de mutation. ${cityCount} ville${cityCount > 1 ? "s" : ""} couverte${cityCount > 1 ? "s" : ""}. Données DGFiP.`,
     // Tête ET queue traduites (`departements/…/fiscalite` ↔ `departments/…/tax`),
     // donc `hreflangLanguages` ne suffit pas : elle ne traduit que la tête.
     alternates: pathAlternates(`/departements/${deptSlug}/fiscalite`, `/departments/${deptSlug}/tax`),
@@ -75,7 +75,7 @@ export default async function DeptFiscalitePage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `Quelle est la taxe foncière moyenne dans le département ${dept} ?`,
-      a: `Estimation 2026 pour un T3 ancien dans le département ${dept} : ${f.taxeFonciereT3}. ${f.tierLabel}. La valeur exacte varie de ±30 % selon la commune et la base locative cadastrale du bien.`,
+      a: `Estimation (édition 2027) pour un T3 ancien dans le département ${dept} : ${f.taxeFonciereT3}. ${f.tierLabel}. La valeur exacte varie de ±30 % selon la commune et la base locative cadastrale du bien.`,
     },
     {
       q: `Quels frais de notaire prévoir pour un achat dans ${dept} ?`,
@@ -123,7 +123,7 @@ export default async function DeptFiscalitePage({ params }: Props) {
             Fiscalité immobilière — <span className="font-display gradient-text-anim italic">{dept}</span>
           </h1>
           <p className="mt-3 max-w-3xl text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            Estimation départementale 2026. Taxe foncière, THRS, droits de mutation pour acheter dans le département {dept} ({region}). {citiesInDept.length} ville{citiesInDept.length > 1 ? "s" : ""} profilée{citiesInDept.length > 1 ? "s" : ""}.
+            Estimation départementale, édition 2027. Taxe foncière, THRS, droits de mutation pour acheter dans le département {dept} ({region}). {citiesInDept.length} ville{citiesInDept.length > 1 ? "s" : ""} profilée{citiesInDept.length > 1 ? "s" : ""}.
           </p>
         </div>
       </section>

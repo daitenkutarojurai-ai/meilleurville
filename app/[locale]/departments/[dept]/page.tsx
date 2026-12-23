@@ -151,7 +151,7 @@ export default async function EnDepartmentDetail({ params }: Props) {
                   Property tax in {name}
                 </p>
                 <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                  Taxe foncière, second-home tax and transfer duties — 2026 department estimate, plus a
+                  Taxe foncière, second-home tax and transfer duties — 2027 edition of the department estimate, plus a
                   page per city.
                 </p>
               </div>

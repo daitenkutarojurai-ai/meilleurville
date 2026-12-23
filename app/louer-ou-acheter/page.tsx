@@ -9,7 +9,7 @@ import { pathAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Louer ou acheter en France 2027 · Ratio prix/loyer par ville",
-  description: "Ratio prix/loyer par ville : où acheter s'amortit vite vs où louer reste rationnel. PER immobilier + médians 2026.",
+  description: "Ratio prix/loyer par ville : où acheter s'amortit vite vs où louer reste rationnel. PER immobilier + médians, édition 2027.",
   alternates: pathAlternates("/louer-ou-acheter", "/own-vs-rent"),
   openGraph: {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -51,7 +51,7 @@ export default function LouerOuAcheterIndexPage() {
         <div className="mt-4 flex flex-wrap gap-2 text-xs">
           <span className="grad-head-0 rounded-full px-3 py-1 font-semibold">{all.length} villes</span>
           <span className="rounded-full bg-white/85 px-3 py-1 font-medium text-[#4338CA] ring-1 ring-[#C7D2FE]">Médians DVF + observatoires loyers</span>
-          <span className="rounded-full bg-white/85 px-3 py-1 font-medium text-[#4338CA] ring-1 ring-[#C7D2FE]">Barème 2026</span>
+          <span className="rounded-full bg-white/85 px-3 py-1 font-medium text-[#4338CA] ring-1 ring-[#C7D2FE]">Édition 2027</span>
         </div>
         </div>
       </section>

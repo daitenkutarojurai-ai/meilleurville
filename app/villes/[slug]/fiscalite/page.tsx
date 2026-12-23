@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     // Ouvre sur « taxe foncière » : c'est la requête qui amène les clics (CTR 3,7 %).
     title: fitTitle(`Taxe foncière à ${city.name} 2027 · Taux, THRS, DMTO`),
-    description: `Estimation départementale 2026 pour ${city.name} (${city.department}) : taxe foncière (${f.taxeFonciereT3}), THRS, droits de mutation. Données DGFiP.`,
+    description: `Estimation départementale, édition 2027, pour ${city.name} (${city.department}) : taxe foncière (${f.taxeFonciereT3}), THRS, droits de mutation. Données DGFiP.`,
     alternates: cityAlternates("fiscalite", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -60,7 +60,7 @@ export default async function FiscalitePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `Fiscalité immobilière à ${city.name} — Taxe foncière, THRS, DMTO 2027`,
-    description: `Estimation départementale 2026 pour ${city.name} (${city.department}) basée sur les données DGFiP.`,
+    description: `Estimation départementale, édition 2027, pour ${city.name} (${city.department}) basée sur les données DGFiP.`,
     inLanguage: "fr-FR",
     isPartOf: { "@type": "WebSite", name: "MaVilleIdéale" },
   };
@@ -75,7 +75,7 @@ export default async function FiscalitePage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `Quelle est la taxe foncière à ${city.name} ?`,
-      a: `Estimation départementale 2026 pour un T3 ancien à ${city.name} (${city.department}) : ${f.taxeFonciereT3}. La valeur exacte dépend du taux communal voté chaque année et de la base locative cadastrale du bien — vérifier sur le dernier avis de taxe foncière du vendeur. ${f.tierLabel}.`,
+      a: `Estimation départementale, édition 2027, pour un T3 ancien à ${city.name} (${city.department}) : ${f.taxeFonciereT3}. La valeur exacte dépend du taux communal voté chaque année et de la base locative cadastrale du bien — vérifier sur le dernier avis de taxe foncière du vendeur. ${f.tierLabel}.`,
     },
     {
       q: `${city.name} est-elle en zone tendue pour la THRS ?`,
@@ -121,7 +121,7 @@ export default async function FiscalitePage({ params }: Props) {
             </h1>
           </div>
           <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
-            Estimation départementale 2026 ({city.department}). Taxe foncière, THRS (résidence secondaire) et droits de mutation à anticiper avant achat.
+            Estimation départementale, édition 2027 ({city.department}). Taxe foncière, THRS (résidence secondaire) et droits de mutation à anticiper avant achat.
           </p>
         </div>
       </section>

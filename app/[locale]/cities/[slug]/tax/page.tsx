@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const en = FISC_EN[stateFor(city)];
   return {
     title: fitTitle(`Property tax in ${city.name} — taxe foncière, second-home tax, transfer duties (2027)`),
-    description: clampMeta(`Department-level 2026 estimate for ${city.name} (${city.department}): annual property tax (${en.taxeFonciere}), second-home tax, transfer duties. Based on DGFiP data.`),
+    description: clampMeta(`Department-level estimate, 2027 edition, for ${city.name} (${city.department}): annual property tax (${en.taxeFonciere}), second-home tax, transfer duties. Based on DGFiP data.`),
     alternates: cityAlternatesEn("tax", slug),
   };
 }
@@ -71,7 +71,7 @@ export default async function EnCityTax({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `How much is property tax in ${city.name}?`,
-      a: `Department-level 2026 estimate for an older T3 (2-bed) flat in ${city.name} (${city.department}): ${en.taxeFonciere}. The exact figure depends on the municipal rate voted each year and the property's cadastral rental base — check the seller's latest taxe foncière notice. ${en.label}.`,
+      a: `Department-level estimate, 2027 edition, for an older T3 (2-bed) flat in ${city.name} (${city.department}): ${en.taxeFonciere}. The exact figure depends on the municipal rate voted each year and the property's cadastral rental base — check the seller's latest taxe foncière notice. ${en.label}.`,
     },
     {
       q: `Is ${city.name} in a "zone tendue" for the second-home tax?`,
@@ -113,7 +113,7 @@ export default async function EnCityTax({ params }: Props) {
           </h1>
         </div>
         <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">
-          Department-level 2026 estimate ({city.department}). Annual property tax, the
+          Department-level estimate, 2027 edition ({city.department}). Annual property tax, the
           second-home tax and the transfer duties to budget for before buying.
         </p>
         </div>

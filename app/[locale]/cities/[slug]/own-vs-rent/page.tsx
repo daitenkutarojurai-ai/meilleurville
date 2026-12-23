@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `Renting vs buying in ${city.name} 2027`,
     description: clampMeta(
       data
-        ? `Should you rent or buy in ${city.name}? Price-to-rent ratio ${data.rentToPriceRatio}, T3 mortgage ${data.monthlyMortgage} €/mo, deposit payback ${data.paybackYears ? data.paybackYears + " years" : "n/a"}. Built on rent/price medians + 2026 lending rates.`
+        ? `Should you rent or buy in ${city.name}? Price-to-rent ratio ${data.rentToPriceRatio}, T3 mortgage ${data.monthlyMortgage} €/mo, deposit payback ${data.paybackYears ? data.paybackYears + " years" : "n/a"}. Built on rent/price medians + January 2026 lending rates.`
         : `Should you rent or buy in ${city.name}? Rent and price-per-m² data plus a 25-year mortgage simulation.`,
     ),
     alternates: cityAlternatesEn("own-vs-rent", slug),
