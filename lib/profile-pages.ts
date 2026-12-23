@@ -1314,7 +1314,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "dit, l'incitation financière à l'installation en zone sous-dotée a été divisée par cinq, en échange d'un " +
       "versement plus rapide et d'une paperasse plus légère : c'est une prime, pas un plan de financement, et " +
       "choisir une commune pour elle serait une erreur d'arithmétique. Le cumul reste possible avec les " +
-      "exonérations d'impôt sur les bénéfices des zones France Ruralités Revitalisation, qui couvrent 17 700 " +
+      "exonérations d'impôt sur les bénéfices des zones France Ruralités Revitalisation, qui couvrent 17 800 " +
       "communes depuis le 1ᵉʳ juillet 2024, treize départements en totalité, avec un niveau renforcé dit « FRR plus " +
       "» pour le quart le plus en difficulté — mais ce zonage-là est indépendant du zonage santé et se lit commune " +
       "par commune. Trois vérifications, enfin, qu'aucun modèle ne remplace, et qui sont l'objet réel de la " +

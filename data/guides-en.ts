@@ -50358,7 +50358,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Moving day: the arena, the tram and the emissions zone",
-        body: "Three particularities. One: Paris La Défense Arena, a 40,000-seat venue on the far side of the southern boundary, hosts stadium concerts and Racing 92 rugby, and on those evenings the southern approaches, the tram and the parking are all saturated. Check its calendar before you fix a date, and check it again before you sign a lease in the south of the commune, because what is an inconvenience on moving day is a recurring fact of life afterwards. Two: the T2 tram shares the carriageway along the southern avenues, so those are not lorry parking. Three: the low-emission zone bars Crit'Air 3 and worse inside the A86, with enforcement informative through 2026 and fines not expected before 2027, though hire firms apply the sticker rule regardless. Ask the city for an autorisation d'occupation temporaire, the kerb permit, one to two weeks ahead. Best slot: Saturday morning or a weekday before 10am, avoiding market days and event nights.",
+        body: "Three particularities. One: Plenitude Arena (formerly Paris La Défense Arena), a 40,000-seat venue in neighbouring Nanterre, hosts stadium concerts, and on those evenings the southern approaches, the tram and the parking are all saturated. Check its calendar before you fix a date, and check it again before you sign a lease in the south of the commune, because what is an inconvenience on moving day is a recurring fact of life afterwards. Two: the T2 tram shares the carriageway along the southern avenues, so those are not lorry parking. Three: the low-emission zone bars Crit'Air 3 and worse inside the A86, with enforcement informative through 2026 and fines not expected before 2027, though hire firms apply the sticker rule regardless. Ask the city for an autorisation d'occupation temporaire, the kerb permit, one to two weeks ahead. Best slot: Saturday morning or a weekday before 10am, avoiding market days and event nights.",
       },
       {
         heading: "The metro that is coming in 2031, not in 2027",
@@ -64967,17 +64967,17 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     slug: "things-to-do-in-nanterre-2026",
-    title: "Things to do in Nanterre: La Défense Arena, a big park and a theatre that matters",
+    title: "Things to do in Nanterre: Plenitude Arena, a big park and a theatre that matters",
     metaTitle: "Things to Do in Nanterre",
-    metaDesc: "Paris La Défense Arena, Parc André-Malraux and the Nanterre-Amandiers theatre: what to do in Nanterre, west of La Défense.",
+    metaDesc: "Plenitude Arena (formerly Paris La Défense Arena), Parc André-Malraux and the Nanterre-Amandiers theatre: what to do in Nanterre, west of La Défense.",
     category: "city-guide",
     emoji: "🎭",
     readMinutes: 4,
     publishedAt: "2026-11-22",
-    updatedAt: "2026-11-22",
+    updatedAt: "2026-12-23",
     intro: "Nanterre has about 96,000 residents in our profile. It is the prefecture (administrative seat) of the Hauts-de-Seine département, a university, cultural and industrial city just west of La Défense, and it is better in its parks and theatres than its reputation suggests. This guide covers what to do there.",
     sections: [
-      { heading: "Paris La Défense Arena", body: "This large indoor arena hosts concerts and rugby matches. The programme changes every week, so check it before you come." },
+      { heading: "Plenitude Arena (formerly Paris La Défense Arena)", body: "This large indoor arena mainly hosts concerts and shows. It changed its name on 1 July 2026. The Racing 92 rugby club, which had played there since 2017, leaves at the end of December 2026 and is due back at the Yves-du-Manoir stadium in Colombes in spring 2027.\n\nGetting there: La Défense (metro line 1, RER A and E, tram T2) or Nanterre-Préfecture (RER A), then about ten minutes on foot. The programme changes every week, so check it before you come." },
       { heading: "Parc André-Malraux", body: "This is the city's big park, with paths, lawns and ponds. It suits a walk or a picnic." },
       { heading: "The Nanterre-Amandiers theatre", body: "This drama centre is one of the best-known theatre venues in the Paris suburbs. Check the programme before you come." },
       { heading: "The Maison de la musique", body: "This cultural venue puts on concerts and shows. Prices are generally moderate; check them before you come." },
@@ -64989,7 +64989,7 @@ export const EN_GUIDES: EnGuide[] = [
       { heading: "Getting there, and how long to stay", body: "Half a day is enough. RER A (the Paris regional express line) links Nanterre to Paris and La Défense in a few minutes." },
     ],
     relatedCities: ["nanterre","puteaux","colombes"],
-    tags: ["things to do in nanterre","nanterre","paris la defense arena","travel","city guide","ile-de-france"],
+    tags: ["things to do in nanterre","nanterre","plenitude arena","travel","city guide","ile-de-france"],
   },
   {
     slug: "things-to-do-in-ivry-sur-seine-2026",
@@ -67962,7 +67962,7 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
-      "Nanterre is the prefecture of the Hauts-de-Seine, 98,119 residents (INSEE, 2022), up 4.1 percent since 2016, bordering La Défense and served by three RER A stations (Nanterre-Université, Nanterre-Ville and Nanterre-Préfecture). A two-room flat averages €1,050 and buying about €5,000 per square metre, against €1,400 and €7,200 in neighbouring Boulogne-Billancourt. It scores 4.7/10 on our site, with a median income of €21,620 and a 22 percent poverty rate: the town is varied and best read district by district. It has a large university, a famous theatre, and the Paris La Défense Arena, which fills with up to about 40,000 people for concerts.",
+      "Nanterre is the prefecture of the Hauts-de-Seine, 98,119 residents (INSEE, 2022), up 4.1 percent since 2016, bordering La Défense and served by three RER A stations (Nanterre-Université, Nanterre-Ville and Nanterre-Préfecture). A two-room flat averages €1,050 and buying about €5,000 per square metre, against €1,400 and €7,200 in neighbouring Boulogne-Billancourt. It scores 4.7/10 on our site, with a median income of €21,620 and a 22 percent poverty rate: the town is varied and best read district by district. It has a large university, a famous theatre, and the Plenitude Arena (formerly Paris La Défense Arena), which fills with up to about 40,000 people for concerts.",
     sections: [
       {
         heading: "The rental market you are landing in",
@@ -67978,7 +67978,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Moving day: a stadium, a RER and strict co-ownership rules",
-        body: "Nanterre logistics have three quirks. Paris La Défense Arena, home to Racing 92 rugby and a major concert venue, saturates the RER A and the surrounding streets on event evenings: check the calendar before fixing a date. The new buildings in the Terrasses have strict co-ownership rules on removal slots, usually booked through the building manager (syndic) about two weeks ahead. The narrow streets of Vieux-Pont need a temporary occupancy permit from the town hall, requested one to two weeks ahead. Check the low-emission zone rules for older vans. Best slot: Saturday morning or a weekday before 10 am, outside event days.",
+        body: "Nanterre logistics have three quirks. Plenitude Arena, a major concert venue, saturates the RER A and the surrounding streets on event evenings: check the calendar before fixing a date. The new buildings in the Terrasses have strict co-ownership rules on removal slots, usually booked through the building manager (syndic) about two weeks ahead. The narrow streets of Vieux-Pont need a temporary occupancy permit from the town hall, requested one to two weeks ahead. Check the low-emission zone rules for older vans. Best slot: Saturday morning or a weekday before 10 am, outside event days.",
       },
       {
         heading: "Shipping your things in from abroad",
@@ -69398,17 +69398,17 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "🌾",
     readMinutes: 6,
     publishedAt: "2026-11-08",
-    updatedAt: "2026-11-08",
+    updatedAt: "2026-12-23",
     intro:
       "If you plan to start a business, practise as a doctor or take over a farm in rural France, one acronym can change the maths: FRR, France Ruralités Revitalisation. It replaced the older ZRR (zones de revitalisation rurale) in July 2024. The benefits are aimed at people who work in the zone, not at people who merely live there, and the commune list is set by decree, so verify any address before you plan around it.",
     sections: [
       {
         heading: "What changed from ZRR to FRR",
-        body: "The ZRR was a long-standing label for sparsely populated rural areas, and its benefits had become a patchwork. The 2024 reform created the FRR label with new criteria based on population density and income, and a stronger tier called FRR+ for the most fragile areas. Communes that lost the old status were given a transition period, and some measures were extended. The practical consequence is simple: do not trust an old list or an estate agent's memory."
+        body: "The ZRR was a long-standing label for sparsely populated rural areas, and its benefits had become a patchwork. The 2024 reform created the FRR label with new criteria based on population density and income, and a stronger tier called FRR+ for the most fragile areas. About 2,100 communes that lost the old status keep the FRR benefits, until 31 December 2029 since the 2026 budget law (older articles still say 2027). The practical consequence is simple: do not trust an old list or an estate agent's memory."
       },
       {
         heading: "Who benefits",
-        body: "The core of the scheme is a business tax relief. A business created or taken over in an FRR commune can be exempt from income or corporate tax on profits for the first five years, then on a sliding scale over the following three, within EU limits on state aid. Health professionals settling in under-served rural areas have separate incentives. Employers hiring there may get relief on part of their social contributions, with conditions. Retirees and remote workers who simply move to an FRR commune do not receive an income tax break for living there."
+        body: "The core of the scheme is a business tax relief. A business created or taken over in an FRR commune by 31 December 2029 can be exempt from income or corporate tax on profits for the first five years. The exemption then falls to 75%, 50% and 25% over the following three, within EU limits on state aid. One trap: a micro-entreprise does not qualify in a standard FRR commune, where you must choose a standard accounts-based tax regime (régime réel) from the start. It does qualify in an FRR+ commune. Health professionals settling in under-served rural areas have separate incentives. Employers hiring there may get relief on part of their social contributions, with conditions. Retirees and remote workers who simply move to an FRR commune do not receive an income tax break for living there."
       },
       {
         heading: "The conditions that catch people out",
@@ -69424,7 +69424,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Limits of this guide",
-        body: "This guide gives no commune counts, income thresholds or percentages beyond the principle, because they depend on the decree in force. Check the current list and rules on the economy ministry and tax office sites, or with an accountant who knows the zone."
+        body: "This guide does not list the communes or the income thresholds, because they depend on the decree in force. Check the current list and rules on the economy ministry and tax office sites, or with an accountant who knows the zone."
       }
     ],
     relatedCities: ["cahors", "aurillac", "mende", "tulle", "gueret"],

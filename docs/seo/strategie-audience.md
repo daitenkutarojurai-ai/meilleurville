@@ -130,8 +130,9 @@ apparaît plus souvent, plus bas, et le CTR baisse.
 - [x] Présidentielle 2027 : `/villes/[slug]/presidentielle-2027` rouverte le 2026-11-24 avec du contenu
       local (second tour 2022 par commune, écarts au national, rang département/région, voisines ;
       `lib/presidential-local.ts`). Similarité 0,87 → 0,76. À relire sur l'export de décembre.
-- [ ] Liste « communes ZRR 2026 » (647 impressions, position 9,7) et « top 20 des villes
-      les moins chères » (375 impressions, position 8,1) : en faire des pages dédiées et à jour.
+- [x] Liste « communes ZRR 2026 » (647 impressions, position 9,7) : guide ZRR/FRR réécrit le 2026-12-23
+      avec la liste de nos 100 villes concernées (même adresse). À relire sur l'export de janvier.
+- [ ] « Top 20 des villes les moins chères » (375 impressions, position 8,1) : liste à jour (HQ-75).
 - [ ] Jumelles EN seulement pour les pages FR qui ont de la traction.
 
 ### Plus tard (2027)

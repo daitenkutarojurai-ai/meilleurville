@@ -1,4 +1,11 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-23 · retour de lecteur (AnyEvents.io) · Paris La Défense Arena devient Plenitude Arena
+  - Nom corrigé dans 8 guides FR/EN et l'événement Rolex Paris Masters (ancien nom gardé une fois entre parenthèses, encore recherché).
+  - Aussi : le Racing 92 quitte la salle fin décembre 2026 et revient à Colombes au printemps 2027 ; la salle est à Nanterre, pas à Colombes. À relire en mai 2027.
+- 2026-12-23 · session manuelle (propriétaire + Claude) · guide ZRR/FRR (HQ-92)
+  - `/guides/vivre-en-zrr-aides-fiscales-zones-rurales-france-2026` réécrit à la même adresse : 100 de nos villes classées (76 FRR, 8 FRR+, 6 ex-ZRR, 10 en partie), fichier DGCL du 10/07/2025.
+  - Corrigé : fin au 31/12/2029 (LF 2026, art. 48 ; BOFiP du 29/07/2026), micro-entreprise exclue en FRR mais admise en FRR+, dégressivité, plafond 300 000 €. Aussi : glossaire, profil médecin, guide EN.
+  - Cible : « liste des communes zrr 2026 » (647 impr., pos. 9,7), « zrr 2026 carte » (126). Relire en janvier.
 - 2026-12-23 · session manuelle (propriétaire + Claude) · palmarès 2027 par département
   - Livré : tableau des 102 départements sur `/departements#palmares-2027` (titre et description inchangés), communiqué et 2 CSV 2027 sur `/presse`, kit et 102 paragraphes locaux (`docs/seo/kits-presse/2027-*`).
   - Calcul unique `lib/palmares-departements.ts`, ex æquo partagés à une décimale ; `npx tsx scripts/export-presse-palmares.ts` après toute retouche de notes.
