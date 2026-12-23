@@ -676,7 +676,7 @@ export default async function BiodiversityPage({ params }: Props) {
 
           {overall == null && (
             <p className="text-xs text-[var(--text-tertiary)] mt-3 leading-relaxed max-w-3xl">
-              <strong className="text-[var(--text-secondary)]">No overall score yet.</strong> It
+              <strong className="text-[var(--text-secondary)]">No overall score yet.</strong> It{" "}
               {/* Each absent component says WHY it is absent. "Still missing"
                   fitted while all three were being collected; it is wrong for
                   richness, whose measurement exists and whose RANK was withdrawn

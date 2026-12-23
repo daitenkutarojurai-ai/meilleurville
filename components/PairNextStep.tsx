@@ -8,6 +8,9 @@ export function PairNextStep({ cities, locale = "fr" }: { cities: Side[]; locale
   const en = locale === "en";
   const ranked = [...cities].sort((a, b) => b.scores.global - a.scores.global);
   const lead = ranked[0].scores.global > ranked[1].scores.global ? ranked[0] : null;
+  // Trois villes : les deux premières peuvent être à égalité devant la troisième.
+  const allLevel = ranked.every((c) => c.scores.global === ranked[0].scores.global);
+  const tied = ranked.filter((c) => c.scores.global === ranked[0].scores.global).map((c) => c.name);
   const href = (slug: string) => (en ? `/cities/${slug}/neighbourhoods` : `/villes/${slug}/quartiers`);
 
   return (
@@ -21,9 +24,13 @@ export function PairNextStep({ cities, locale = "fr" }: { cities: Side[]; locale
             ? en
               ? `${lead.name} leads on the overall score, but daily life depends on the area you pick.`
               : `${lead.name} est devant au score global, mais le quotidien dépend du quartier où vous vous installez.`
-            : en
-              ? "The overall scores are level: the area you pick may settle it."
-              : "Les scores globaux sont à égalité : le quartier peut faire la différence."}
+            : allLevel
+              ? en
+                ? "The overall scores are level: the area you pick may settle it."
+                : "Les scores globaux sont à égalité : le quartier peut faire la différence."
+              : en
+                ? `${tied.join(" and ")} are level at the top on the overall score: the area you pick may settle it.`
+                : `${tied.join(" et ")} sont à égalité en tête au score global : le quartier peut faire la différence.`}
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
           {ranked.map((c) => (
