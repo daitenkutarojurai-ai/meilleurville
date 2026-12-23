@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-23 · session manuelle (propriétaire + Claude) · palmarès 2027 par département
+  - Livré : tableau des 102 départements sur `/departements#palmares-2027` (titre et description inchangés), communiqué et 2 CSV 2027 sur `/presse`, kit et 102 paragraphes locaux (`docs/seo/kits-presse/2027-*`).
+  - Calcul unique `lib/palmares-departements.ts`, ex æquo partagés à une décimale ; `npx tsx scripts/export-presse-palmares.ts` après toute retouche de notes.
+  - Cible : autorité (7 domaines référents), `/departements` (1 116 impr., pos. 12,2). Suite : envoi par le propriétaire du 11 au 20 janvier.
 - 2026-12-23 · session manuelle (propriétaire + Claude) · premiers guides de fond 2027
   - Décision du propriétaire : les adresses `-2026` restent, les guides neufs prennent 2027 dans leur slug. FR seulement (HQ-52).
   - Livré : guides `demenagement-inscription-listes-electorales-presidentielle-2027` et `taxe-fonciere-2027-hausse-des-bases-ce-qui-change` ; `encadrement-loyers-france-2026-…` réécrit à la même adresse (il annonçait 28 villes dont Marseille, Toulouse, Annecy : faux), jumelle EN corrigée. Liens depuis /presidentielle-2027, pages ville présidentielle et fiscalité. FR 1 786 guides.

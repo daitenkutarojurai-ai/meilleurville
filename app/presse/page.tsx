@@ -10,6 +10,8 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { CITIES_COUNT, GUIDES_COUNT, RANKINGS_COUNT, DEPARTMENTS_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { palmaresDepartements } from "@/lib/palmares-departements";
+import { fr1, joinFr } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: "Espace presse · Données et classements des villes françaises",
@@ -26,6 +28,14 @@ const presseBreadcrumb = breadcrumbJsonLd([
 const TOP_CITIES = [...CITIES_SEED]
   .sort((a, b) => b.scores.global - a.scores.global)
   .slice(0, 10);
+
+const PALMARES = palmaresDepartements();
+const LEADERS = PALMARES.flatMap((d) => d.leaders.map((c) => ({ ...c, dept: d.dept })));
+const LEADERS_SMALL = LEADERS.filter((c) => c.population < 20_000).length;
+const DEPTS_BIG_CITY = PALMARES.filter((d) => d.leaders.some((c) => c.population >= 100_000)).length;
+const DEPTS_SHARED = PALMARES.filter((d) => d.leaders.length > 1).length;
+const LEADERS_WEAK_TRANSPORT = LEADERS.filter((c) => c.worst.label === "transports").length;
+const BEST_LEADERS = [...LEADERS].sort((a, b) => b.score - a.score).filter((c) => c.score >= 7.8);
 
 const ANGLES = [
   {
@@ -131,13 +141,39 @@ export default function PressePage() {
         </Card>
 
         <a
-          href="/presse/classement-mavilleideale-2026.csv"
+          href="/presse/classement-mavilleideale-2027.csv"
           download
           className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] text-white font-semibold px-5 py-3 text-sm hover:opacity-90 transition-opacity mb-12"
         >
           <Download className="h-4 w-4" />
           Télécharger le classement complet ({CITIES_COUNT} villes, CSV)
         </a>
+
+        <h2 id="palmares-2027" className="scroll-mt-24 text-xl font-bold text-[var(--text-primary)] mb-4">
+          Communiqué : palmarès 2027, la ville en tête de chaque département
+        </h2>
+        <Card className="p-5 mb-6 text-sm text-[var(--text-secondary)] leading-relaxed space-y-3">
+          <p className="font-bold text-[var(--text-primary)]">
+            Les petites villes devant : une ville de plus de 100 000 habitants n&apos;arrive en tête que dans {DEPTS_BIG_CITY} départements sur {PALMARES.length}
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Sur {LEADERS.length} villes en tête de leur département, {LEADERS_SMALL} ont moins de 20 000 habitants. La première place est partagée dans {DEPTS_SHARED} départements.</li>
+            <li>Les mieux notées : {joinFr(BEST_LEADERS.map((c) => `${c.name} (${c.dept}, ${fr1(c.score)}/10)`))}.</li>
+            <li>Le revers : pour {LEADERS_WEAK_TRANSPORT} de ces {LEADERS.length} villes, la note la plus basse est celle des transports.</li>
+          </ul>
+          <p>
+            Méthode : note globale sur 10 à partir de huit critères, établie à partir de données publiques et d&apos;une calibration éditoriale. Le palmarès compare les{" "}
+            {CITIES_COUNT} villes que nous suivons, souvent trois ou quatre par département : il ne dit rien des communes non suivies. À note égale, la place est partagée.
+          </p>
+          <p className="flex flex-wrap gap-3">
+            <a href="/presse/palmares-2027-par-departement-mavilleideale.csv" download className="text-[var(--accent)] underline underline-offset-2">
+              Palmarès par département (CSV)
+            </a>
+            <Link href="/departements#palmares-2027" className="text-[var(--accent)] underline underline-offset-2">
+              Le tableau en ligne
+            </Link>
+          </p>
+        </Card>
 
         <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
           Communiqué : loyers, les villes les moins chères de France

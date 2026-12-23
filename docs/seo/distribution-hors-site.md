@@ -106,7 +106,8 @@ guide officiel conseille l'organisation plutôt que le compte personnel pour un 
   https://www.mavilleideale.fr/methode. Loyers : estimations T1, T2, T3 et prix d'achat au m² calés sur les
   observatoires locaux des loyers (ce ne sont pas des médianes de transactions). »
 - **Ressources** (URL distantes, mises à jour par le dépôt) :
-  - `https://www.mavilleideale.fr/presse/classement-mavilleideale-2026.csv` (notes, 593 villes)
+  - `https://www.mavilleideale.fr/presse/classement-mavilleideale-2027.csv` (notes et rangs, 593 villes)
+  - `https://www.mavilleideale.fr/presse/palmares-2027-par-departement-mavilleideale.csv` (102 départements)
   - `https://www.mavilleideale.fr/presse/loyers-villes-mavilleideale-2026.csv` (loyers et prix au m²)
   - `https://www.mavilleideale.fr/presse/loyers-par-departement-mavilleideale-2026.csv` (102 départements)
 - **Mots-clés** : qualité de vie, villes, communes, loyers, logement, classement, déménagement
@@ -140,7 +141,7 @@ tableau téléchargeable, et un angle local par département. SeLoger seul en a 
 **Calendrier** :
 - Maintenant : kit « loyers, villes les moins chères » (`kits-presse/2026-11-24-…`), pas encore envoyé.
 - Mi-janvier 2027 : **palmarès annuel 2027 décliné par département**, au moment où la presse locale reprend
-  le palmarès de l'association. C'est le kit à soigner (routine 4 du mardi, à préparer dès le 15 décembre).
+  le palmarès de l'association. Kit prêt : `kits-presse/2027-01-palmares-par-departement.md`, à envoyer entre le 11 et le 20 janvier.
 - Février 2027 : « la note des habitants » si au moins 30 villes ont 10 votes ou plus.
 
 **Cibles par angle** (contact « rédaction web », « service société » ou « immobilier » sur le site de

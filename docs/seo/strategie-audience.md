@@ -116,7 +116,7 @@ apparaît plus souvent, plus bas, et le CTR baisse.
 ### Ce trimestre (décembre à février)
 - [ ] Note des habitants en HTML statique : instantané `/api/ratings/summary` → `data/city-ratings.json` (data-runner),
       rendu dans la fiche et la FAQ ; classement des villes notées par leurs habitants à partir de 10 votes.
-- [ ] **Palmarès annuel 2027 décliné par département**, kit presse prêt le 15 décembre, envoi mi-janvier
+- [x] **Palmarès annuel 2027 décliné par département**, kit presse prêt le 2026-12-23 (`kits-presse/2027-01-palmares-par-departement.md`), envoi par le propriétaire mi-janvier
       (moment où la presse reprend le palmarès « Villes et villages où il fait bon vivre »).
 - [ ] Classements par taille de ville (grandes, moyennes, petites) : « ville moyenne » 263 impr., pos. 10,9.
 - [ ] Newsletter : vérifier la confirmation (double opt-in), puis inscription après une note, un quiz, une comparaison.

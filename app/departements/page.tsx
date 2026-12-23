@@ -11,6 +11,8 @@ import { DepartementMap, type DeptMapEntry } from "@/components/DepartementMap";
 import { deptNumber } from "@/lib/dept-slug";
 import { hubTitle } from "@/lib/brand";
 import { pathAlternates } from "@/lib/i18n";
+import { palmaresDepartements } from "@/lib/palmares-departements";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: hubTitle("Villes par département · France"),
@@ -66,6 +68,8 @@ export default function DepartementsPage() {
     cities.map((c) => [c.name, num] as [string, string])
   );
 
+  const palmares = palmaresDepartements();
+
   const breadcrumb = breadcrumbJsonLd([
     { name: "Accueil", path: "/" },
     { name: "Départements", path: "/departements" },
@@ -107,6 +111,61 @@ export default function DepartementsPage() {
       <section className="band band-sky py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <DepartementFinder depts={deptEntries} cityIndex={cityIndex} />
+        </div>
+      </section>
+
+      <section id="palmares-2027" className="band band-white scroll-mt-20 py-10 sm:py-12">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            Palmarès 2027 : la ville la mieux notée de chaque département
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            Le classement porte sur les {CITIES_SEED.length} villes que nous suivons, pas sur toutes les communes : le
+            nombre de villes comparées est indiqué pour chaque département. À note égale, la place est partagée.
+          </p>
+          <div className="mt-5 max-h-[34rem] overflow-auto rounded-2xl ring-1 ring-[var(--border)]" tabIndex={0} role="region" aria-label="Palmarès 2027 par département">
+            <table className="w-full text-left text-sm">
+              <thead className="sticky top-0 bg-[#EEF2FF] text-xs text-[#3730A3]">
+                <tr>
+                  <th scope="col" className="px-3 py-2">Département</th>
+                  <th scope="col" className="px-3 py-2">En tête</th>
+                  <th scope="col" className="px-3 py-2 text-right">Note</th>
+                  <th scope="col" className="hidden px-3 py-2 sm:table-cell">Ensuite</th>
+                  <th scope="col" className="hidden px-3 py-2 text-right sm:table-cell">Villes suivies</th>
+                </tr>
+              </thead>
+              <tbody>
+                {palmares.map((d) => (
+                  <tr key={d.dept} className="border-t border-[var(--border)] align-top">
+                    <th scope="row" className="px-3 py-2 font-medium">
+                      <span className="mr-1.5 font-mono-data text-xs text-[var(--text-tertiary)]">{d.num}</span>
+                      <Link href={`/departements/${d.slug}`} className="text-[var(--text-primary)] hover:underline">{d.dept}</Link>
+                    </th>
+                    <td className="px-3 py-2">
+                      {d.leaders.map((c, i) => (
+                        <span key={c.slug}>
+                          {i > 0 && ", "}
+                          <Link href={`/villes/${c.slug}`} className="font-semibold text-[var(--accent)] hover:underline">{c.name}</Link>
+                        </span>
+                      ))}
+                    </td>
+                    <td className="px-3 py-2 text-right font-bold tabular-nums">{fr1(d.leaders[0].score)}</td>
+                    <td className="hidden px-3 py-2 text-xs text-[var(--text-secondary)] sm:table-cell">
+                      {d.next.map((c) => `${c.name} ${fr1(c.score)}`).join(" · ")}
+                    </td>
+                    <td className="hidden px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] sm:table-cell">{d.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/presse/palmares-2027-par-departement-mavilleideale.csv" download className="text-[var(--accent)] underline underline-offset-2">
+              Télécharger le tableau (CSV)
+            </a>
+            <Link href="/presse" className="text-[var(--accent)] underline underline-offset-2">Reprendre ces chiffres</Link>
+            <Link href="/methode" className="text-[var(--accent)] underline underline-offset-2">Comment les notes sont calculées</Link>
+          </p>
         </div>
       </section>
 
