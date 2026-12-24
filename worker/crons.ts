@@ -10,6 +10,7 @@ import type { Locale } from "@/lib/i18n";
 import { buildNewsletter } from "@/lib/newsletter-content";
 import { createAndSendCampaign, sendBrevoEmail, type BrevoSender } from "@/lib/brevo";
 import { getAllAlertes, updateLastNotified } from "@/lib/alertes-store";
+import { NEWSLETTER_REPLY_TO } from "@/lib/newsletter-store";
 import { purgeExpiredRateLimits } from "@/lib/rate-limit";
 import { listComments } from "@/lib/comments-store";
 import { CITIES_SEED } from "@/data/cities-seed";
@@ -29,13 +30,15 @@ export async function runCronNewsletter(): Promise<void> {
     const listId = Number(process.env[LIST_ENV[locale]]);
     if (!Number.isFinite(listId)) continue;
     const { subject, html } = buildNewsletter(locale);
-    await createAndSendCampaign({
+    const result = await createAndSendCampaign({
       name: `Lettre ${locale.toUpperCase()} — ${today}`,
       subject,
       sender: NEWSLETTER_SENDER[locale],
       htmlContent: html,
       listId,
+      replyTo: NEWSLETTER_REPLY_TO[locale],
     });
+    if (!result.ok) console.error(`[newsletter] lettre ${locale} non envoyée : ${result.error}`);
   }
 }
 
@@ -63,7 +66,11 @@ export async function runCronAlertes(): Promise<void> {
     }
     if (alerte.types.includes("comments") && currentCount > alerte.lastNotifiedCommentCount) {
       const newCount = currentCount - alerte.lastNotifiedCommentCount;
-      triggers.push(`${newCount} nouveau${newCount > 1 ? "x" : ""} commentaire${newCount > 1 ? "s" : ""}`);
+      triggers.push(
+        alerte.locale === "fr"
+          ? `${newCount} nouveau${newCount > 1 ? "x" : ""} commentaire${newCount > 1 ? "s" : ""}`
+          : `${newCount} new comment${newCount > 1 ? "s" : ""}`,
+      );
     }
     if (triggers.length === 0) continue;
 

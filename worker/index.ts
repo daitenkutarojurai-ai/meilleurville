@@ -38,7 +38,7 @@ import {
   purgePendingAlertes,
 } from "@/lib/alertes-store";
 import { sendBrevoEmail } from "@/lib/brevo";
-import { rateLimit, rateLimitD1, getClientIp } from "@/lib/rate-limit";
+import { rateLimit, rateLimitD1, refundRateLimitD1, getClientIp } from "@/lib/rate-limit";
 import { checkContent } from "@/lib/spam-filter";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { FR_TO_EN_CITY_SUB, hreflangLanguagesEn } from "@/lib/i18n";
@@ -237,10 +237,14 @@ async function handleAuthRequestLink(request: Request, fallbackLocale: string): 
   const text = locale === "fr"
     ? `Bonjour,\n\nCliquez sur ce lien pour vous connecter à MaVilleIdéale :\n${link}\n\nCe lien expire dans 30 minutes et ne fonctionne qu'une fois. Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.\n\n— L'équipe MaVilleIdéale`
     : `Hello,\n\nClick this link to sign in to Best Cities in France:\n${link}\n\nThe link expires in 30 minutes and works only once. If you didn't request it, ignore this email.\n\n— Best Cities in France`;
-  await sendBrevoEmail({
+  const sent = await sendBrevoEmail({
     sender: { email: locale === "fr" ? "bonjour@mavilleideale.fr" : "hello@bestcitiesinfrance.com", name: locale === "fr" ? "MaVilleIdéale" : "Best Cities in France" },
     to: email, subject, text,
   });
+  if (!sent) {
+    await refundRateLimitD1(`auth:req:e:${email.toLowerCase()}`, 10 * 60_000);
+    return emailFailed(locale);
+  }
 
   return json({ ok: true });
 }
@@ -542,6 +546,17 @@ async function handleRatingSummary(): Promise<Response> {
   return json({ cities, total: cities.reduce((s, c) => s + c.n, 0) }, { headers: { "cache-control": "public, max-age=300" } });
 }
 
+/** Nothing left Brevo: say so instead of « vérifiez votre boîte mail ». */
+const emailFailed = (locale: "fr" | "en") =>
+  json(
+    {
+      error: locale === "fr"
+        ? "L'email n'a pas pu être envoyé. Réessayez dans quelques minutes."
+        : "We couldn't send the email. Please try again in a few minutes.",
+    },
+    { status: 503 },
+  );
+
 async function handleNewsletter(request: Request): Promise<Response> {
   const ip = getClientIp(request.headers);
   const burst = rateLimit(`nl:${ip}`, 5, 10 * 60_000);
@@ -565,11 +580,14 @@ async function handleNewsletter(request: Request): Promise<Response> {
   const { subscriber, alreadySubscribed } = await addSubscriber({ email, locale: parsed.data.locale });
   // Double opt-in: pending row only — Brevo sync + welcome happen on confirm.
   // Already-confirmed addresses get NO email (re-subscribe is not a mail vector).
-  if (!alreadySubscribed) await sendNewsletterConfirmEmail(subscriber.email, parsed.data.locale, subscriber.confirmToken!);
+  if (!alreadySubscribed && !(await sendNewsletterConfirmEmail(subscriber.email, parsed.data.locale, subscriber.confirmToken!))) {
+    await refundRateLimitD1(`nl:e:${email.toLowerCase()}`, DAY_MS);
+    return emailFailed(parsed.data.locale);
+  }
   return json({ success: true, alreadySubscribed }, { status: 201 });
 }
 
-async function sendNewsletterConfirmEmail(email: string, locale: "fr" | "en", token: string, vacances = false): Promise<void> {
+async function sendNewsletterConfirmEmail(email: string, locale: "fr" | "en", token: string, vacances = false): Promise<boolean> {
   const origin = ORIGIN_BY_LOCALE[locale];
   const link = `${origin}/api/newsletter/confirm?token=${token}`;
   const subject = locale === "fr"
@@ -579,7 +597,7 @@ async function sendNewsletterConfirmEmail(email: string, locale: "fr" | "en", to
   const text = locale === "fr"
     ? `Bonjour,\n\nPour confirmer votre inscription à ${what}, cliquez sur ce lien :\n${link}\n\nCe lien expire dans 7 jours. Si vous n'êtes pas à l'origine de cette demande, ignorez cet email — vous ne recevrez rien.\n\n— L'équipe MaVilleIdéale`
     : `Hello,\n\nTo confirm your subscription to the Best Cities in France newsletter, click this link:\n${link}\n\nThe link expires in 7 days. If you didn't request this, ignore this email — you won't receive anything.\n\n— Best Cities in France`;
-  await sendBrevoEmail({
+  return sendBrevoEmail({
     sender: { email: locale === "fr" ? "bonjour@mavilleideale.fr" : "hello@bestcitiesinfrance.com", name: locale === "fr" ? "MaVilleIdéale" : "Best Cities in France" },
     to: email, subject, text,
   });
@@ -600,7 +618,10 @@ async function handleVacancesNewsletter(request: Request): Promise<Response> {
   // is pinned on the row and honoured by maybeSyncList on confirm.
   await purgePendingSubscribers();
   const { subscriber, alreadySubscribed } = await addSubscriber({ email, locale: "fr", listId: 4 });
-  if (!alreadySubscribed) await sendNewsletterConfirmEmail(subscriber.email, "fr", subscriber.confirmToken!, true);
+  if (!alreadySubscribed && !(await sendNewsletterConfirmEmail(subscriber.email, "fr", subscriber.confirmToken!, true))) {
+    await refundRateLimitD1(`vnl:e:${email.toLowerCase()}`, DAY_MS);
+    return emailFailed("fr");
+  }
   return json({ ok: true });
 }
 
@@ -636,7 +657,7 @@ async function handleAlertesSubscribe(request: Request): Promise<Response> {
 
   let body: unknown;
   try { body = await request.json(); } catch { return json({ error: "JSON invalide." }, { status: 400 }); }
-  const { email, citySlug, types, scoreThreshold } = body as { email?: string; citySlug?: string; types?: string[]; scoreThreshold?: number };
+  const { email, citySlug, types, scoreThreshold, locale: asked } = body as { email?: string; citySlug?: string; types?: string[]; scoreThreshold?: number; locale?: string };
   if (!email || !EMAIL_RE.test(email)) return json({ error: "Adresse email invalide." }, { status: 400 });
   // Per-target cap — each subscribe sends a confirmation email to the address.
   if (!(await rateLimitD1(`al:e:${email.toLowerCase()}`, 4, DAY_MS)).allowed)
@@ -650,7 +671,9 @@ async function handleAlertesSubscribe(request: Request): Promise<Response> {
 
   const comments = await listComments(`city:${citySlug}`);
   const referer = request.headers.get("referer") ?? "";
-  const locale: "fr" | "en" = referer.includes("bestcitiesinfrance") ? "en" : "fr";
+  // The form says which language it is in; the referer is only a fallback.
+  const locale: "fr" | "en" =
+    asked === "fr" || asked === "en" ? asked : referer.includes("bestcitiesinfrance") ? "en" : "fr";
   const baseUrl = locale === "fr" ? "https://www.mavilleideale.fr" : "https://bestcitiesinfrance.com";
   const sender = { email: locale === "fr" ? "bonjour@mavilleideale.fr" : "hello@bestcitiesinfrance.com", name: locale === "fr" ? "MaVilleIdéale" : "Best Cities in France" };
 
@@ -672,12 +695,13 @@ async function handleAlertesSubscribe(request: Request): Promise<Response> {
     const text = locale === "fr"
       ? `Bonjour,\n\nVotre alerte pour ${city.name} est activée.\n\nVous serez notifié·e quand :\n${watchTypes.includes("score") ? `- Le score de ${city.name} change${scoreThreshold ? ` et atteint ${scoreThreshold}/10` : ""}\n` : ""}${watchTypes.includes("comments") ? `- De nouveaux commentaires sont postés sur ${city.name}\n` : ""}\nPour vous désabonner : ${unsubUrl}\n\n— L'équipe MaVilleIdéale`
       : `Hello,\n\nYour alert for ${city.name} is now active.\n\nYou'll be notified when:\n${watchTypes.includes("score") ? `- ${city.name}'s score changes${scoreThreshold ? ` and reaches ${scoreThreshold}/10` : ""}\n` : ""}${watchTypes.includes("comments") ? `- New comments are posted about ${city.name}\n` : ""}\nTo unsubscribe: ${unsubUrl}\n\n— Best Cities in France`;
-    await sendBrevoEmail({ sender, to: email, subject, text });
+    // The alert is active whether or not this courtesy email leaves.
+    const sent = await sendBrevoEmail({ sender, to: email, subject, text });
     return json({
       ok: true, updated: !!existing,
       message: locale === "fr"
-        ? (existing ? `Alerte mise à jour pour ${city.name}.` : `Alerte activée pour ${city.name}. Un email de confirmation vous a été envoyé.`)
-        : (existing ? `Alert updated for ${city.name}.` : `Alert activated for ${city.name}. A confirmation email is on its way.`),
+        ? (existing ? `Alerte mise à jour pour ${city.name}.` : `Alerte activée pour ${city.name}.${sent ? " Un email de confirmation vous a été envoyé." : ""}`)
+        : (existing ? `Alert updated for ${city.name}.` : `Alert activated for ${city.name}.${sent ? " A confirmation email is on its way." : ""}`),
     });
   }
 
@@ -708,7 +732,10 @@ async function handleAlertesSubscribe(request: Request): Promise<Response> {
   const text = locale === "fr"
     ? `Bonjour,\n\nPour activer votre alerte pour ${city.name}, cliquez sur ce lien :\n${confirmUrl}\n\nVous serez ensuite notifié·e quand :\n${watchTypes.includes("score") ? `- Le score de ${city.name} change${scoreThreshold ? ` et atteint ${scoreThreshold}/10` : ""}\n` : ""}${watchTypes.includes("comments") ? `- De nouveaux commentaires sont postés sur ${city.name}\n` : ""}\nCe lien expire dans 7 jours. Si vous n'êtes pas à l'origine de cette demande, ignorez cet email — l'alerte ne sera jamais activée.\n\n— L'équipe MaVilleIdéale`
     : `Hello,\n\nTo activate your alert for ${city.name}, click this link:\n${confirmUrl}\n\nYou'll then be notified when:\n${watchTypes.includes("score") ? `- ${city.name}'s score changes${scoreThreshold ? ` and reaches ${scoreThreshold}/10` : ""}\n` : ""}${watchTypes.includes("comments") ? `- New comments are posted about ${city.name}\n` : ""}\nThe link expires in 7 days. If you didn't request this, ignore this email — the alert will never be activated.\n\n— Best Cities in France`;
-  await sendBrevoEmail({ sender, to: email, subject, text });
+  if (!(await sendBrevoEmail({ sender, to: email, subject, text }))) {
+    await refundRateLimitD1(`al:e:${email.toLowerCase()}`, DAY_MS);
+    return emailFailed(locale);
+  }
 
   return okResponse;
 }
@@ -739,14 +766,16 @@ async function handleAlertesConfirm(url: URL): Promise<Response> {
 
 async function handleAlertesUnsubscribe(url: URL): Promise<Response> {
   const token = url.searchParams.get("token");
-  if (!token) return html(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Lien invalide</title></head><body><p>Lien de désabonnement invalide ou expiré.</p></body></html>`, { status: 400 });
+  if (!token) return html(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Lien invalide</title></head><body><p>Lien de désabonnement invalide ou expiré. / Invalid or expired unsubscribe link.</p></body></html>`, { status: 400 });
   const alerte = await findByUnsubscribeToken(token);
   if (!alerte || !alerte.active)
-    return html(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Déjà désabonné</title></head><body><p>Cette alerte est déjà désactivée ou le lien est invalide.</p></body></html>`);
+    return html(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Déjà désabonné</title></head><body><p>Cette alerte est déjà désactivée ou le lien est invalide. / This alert is already off, or the link is invalid.</p></body></html>`);
   await deactivateAlerte(token);
   const cityPath = alerte.locale === "fr" ? `/villes/${alerte.citySlug}` : `/cities/${alerte.citySlug}`;
   const origin = alerte.locale === "fr" ? "https://www.mavilleideale.fr" : "https://bestcitiesinfrance.com";
-  return html(`<!DOCTYPE html><html lang="${alerte.locale}"><head><meta charset="utf-8"><meta http-equiv="refresh" content="4;url=${origin}${cityPath}"><title>Désabonné</title></head><body><p>Vous avez été désabonné·e des alertes pour <strong>${alerte.cityName}</strong>.</p><p>Redirection dans 4 secondes...</p><p><a href="${origin}${cityPath}">Retour à la fiche de ${alerte.cityName}</a></p></body></html>`);
+  if (alerte.locale === "en")
+    return html(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="4;url=${origin}${cityPath}"><title>Unsubscribed</title></head><body><p>You will no longer receive alerts for <strong>${alerte.cityName}</strong>.</p><p>Redirecting in 4 seconds...</p><p><a href="${origin}${cityPath}">Back to ${alerte.cityName}'s profile</a></p></body></html>`);
+  return html(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="refresh" content="4;url=${origin}${cityPath}"><title>Désabonné</title></head><body><p>Vous avez été désabonné·e des alertes pour <strong>${alerte.cityName}</strong>.</p><p>Redirection dans 4 secondes...</p><p><a href="${origin}${cityPath}">Retour à la fiche de ${alerte.cityName}</a></p></body></html>`);
 }
 
 // Authenticated: returns the JWT owner's alertes. Tokens are included — they

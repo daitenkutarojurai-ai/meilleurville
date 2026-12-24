@@ -195,6 +195,16 @@ const SENDER_BY_LOCALE: Record<NewsletterLocale, BrevoSender> = {
   },
 };
 
+/**
+ * lettre@ and newsletter@ are send-only: no mailbox behind them. Replies (the
+ * welcome email says « répondez à cet email » to unsubscribe) must go to the
+ * addresses that Cloudflare forwards to the owner.
+ */
+export const NEWSLETTER_REPLY_TO: Record<NewsletterLocale, string> = {
+  fr: "bonjour@mavilleideale.fr",
+  en: "hello@bestcitiesinfrance.com",
+};
+
 const WELCOME: Record<NewsletterLocale, { subject: string; text: string }> = {
   fr: {
     subject: "Bienvenue dans la lettre du dimanche",
@@ -232,5 +242,6 @@ export async function maybeSendWelcome(sub: Subscriber): Promise<boolean> {
     to: sub.email,
     subject: copy.subject,
     text: copy.text,
+    replyTo: NEWSLETTER_REPLY_TO[sub.locale],
   });
 }

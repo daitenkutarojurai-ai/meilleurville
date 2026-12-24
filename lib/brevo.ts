@@ -26,7 +26,13 @@ export interface BrevoSender {
   name: string;
 }
 
-/** Send one transactional email via Brevo. Returns true on a 2xx response. */
+/** Log a refused send without the recipient: Brevo's code only (its message can quote the address). */
+async function logRefusal(what: string, res: Response): Promise<void> {
+  const body = (await res.json().catch(() => ({}))) as { code?: string };
+  console.error(`[brevo] ${what} refusé : ${res.status} ${body.code ?? ""}`.trim());
+}
+
+/** Send one transactional email via Brevo. Returns true on a 2xx response; a failure is logged. */
 export async function sendBrevoEmail(opts: {
   sender: BrevoSender;
   to: string;
@@ -35,7 +41,10 @@ export async function sendBrevoEmail(opts: {
   replyTo?: string;
 }): Promise<boolean> {
   const key = process.env.BREVO_API_KEY;
-  if (!key) return false;
+  if (!key) {
+    console.error("[brevo] email non envoyé : BREVO_API_KEY absente");
+    return false;
+  }
   try {
     const res = await fetch(`${BREVO_BASE}/smtp/email`, {
       method: "POST",
@@ -48,8 +57,10 @@ export async function sendBrevoEmail(opts: {
         ...(opts.replyTo ? { replyTo: { email: opts.replyTo } } : {}),
       }),
     });
+    if (!res.ok) await logRefusal("email", res);
     return res.ok;
-  } catch {
+  } catch (e) {
+    console.error(`[brevo] email non envoyé : ${e instanceof Error ? e.message : "erreur réseau"}`);
     return false;
   }
 }
@@ -75,6 +86,7 @@ export async function addBrevoContact(opts: {
         updateEnabled: true,
       }),
     });
+    if (!res.ok) await logRefusal(`ajout à la liste ${opts.listId}`, res);
     return res.ok;
   } catch {
     return false;
@@ -98,6 +110,7 @@ export async function createAndSendCampaign(opts: {
   sender: BrevoSender;
   htmlContent: string;
   listId: number;
+  replyTo?: string;
 }): Promise<CampaignResult> {
   const key = process.env.BREVO_API_KEY;
   if (!key) return { ok: false, error: "BREVO_API_KEY not set" };
@@ -112,6 +125,7 @@ export async function createAndSendCampaign(opts: {
         type: "classic",
         htmlContent: opts.htmlContent,
         recipients: { listIds: [opts.listId] },
+        ...(opts.replyTo ? { replyTo: opts.replyTo } : {}),
       }),
     });
     if (!createRes.ok) {

@@ -89,6 +89,23 @@ export async function rateLimitD1(key: string, max: number, windowMs: number): P
   }
 }
 
+/**
+ * Give one hit back, for a request that ended up sending nothing: a visitor who
+ * retries after a failed email must not hit the per-address cap.
+ */
+export async function refundRateLimitD1(key: string, windowMs: number): Promise<void> {
+  try {
+    const { getDB } = await import("@/lib/db");
+    const db = await getDB();
+    await db
+      .prepare("UPDATE rate_limits SET count = count - 1 WHERE bucket = ?1 AND count > 0")
+      .bind(`${key}:${Math.floor(Date.now() / windowMs)}`)
+      .run();
+  } catch {
+    /* best-effort */
+  }
+}
+
 export async function purgeExpiredRateLimits(): Promise<void> {
   try {
     const { getDB } = await import("@/lib/db");
