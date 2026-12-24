@@ -2,6 +2,7 @@
 //   npx tsx scripts/send-reply.ts <destinataire> "<objet>" <message.txt>          → aperçu
 //   npx tsx scripts/send-reply.ts <destinataire> "<objet>" <message.txt> --raw    → message brut, sans envoi
 //   npx tsx scripts/send-reply.ts <destinataire> "<objet>" <message.txt> --send   → envoi
+// Ajouter --en pour répondre au nom du site anglais, depuis hello@bestcitiesinfrance.com.
 // Identifiants hors dépôt, communs à tous les projets : ~/.config/brevo/env (BREVO_SMTP_LOGIN, BREVO_SMTP_KEY).
 // Le dépôt est public : garder les messages et les adresses hors du dépôt, et ne pas en faire un workflow GitHub.
 import { spawnSync } from "node:child_process";
@@ -10,11 +11,14 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 
-const SENDER = { email: "bonjour@mavilleideale.fr", name: "MaVilleIdéale" };
 const ENV_FILE = join(homedir(), ".config/brevo/env");
-const [to, subject, file, flag] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const SENDER = args.includes("--en")
+  ? { email: "hello@bestcitiesinfrance.com", name: "Best Cities in France" }
+  : { email: "bonjour@mavilleideale.fr", name: "MaVilleIdéale" };
+const [to, subject, file, flag] = args.filter((a) => a !== "--en");
 if (!/^[^\s<>"@]+@[^\s<>"@]+$/.test(to ?? "") || !subject || /[\r\n]/.test(subject) || !file) {
-  console.error('Usage : send-reply.ts <destinataire> "<objet>" <message.txt> [--raw|--send]');
+  console.error('Usage : send-reply.ts <destinataire> "<objet>" <message.txt> [--en] [--raw|--send]');
   process.exit(2);
 }
 
@@ -24,7 +28,7 @@ const header = (s: string) =>
   (s.match(/.{1,15}/gu) ?? []).map((part) => `=?UTF-8?B?${b64(part)}?=`).join("\r\n ");
 
 const text = readFileSync(file, "utf8").trim();
-const messageId = `<${randomUUID()}@mavilleideale.fr>`;
+const messageId = `<${randomUUID()}@${SENDER.email.split("@")[1]}>`;
 const raw = [
   `From: ${header(SENDER.name)} <${SENDER.email}>`,
   `To: <${to}>`,
