@@ -1969,18 +1969,26 @@
       ]
     },
     "apt": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "9 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "9 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "1 procédure collective publiée au BODACC en décembre 2026",
+          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -1988,8 +1996,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
+          "title": "12 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "12 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -2022,15 +2030,6 @@
           "licence": "Licence Ouverte / Etalab"
         },
         {
-          "date": "2026-10-27",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 19 octobre 2026 au 20 octobre 2026)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 19 October 2026 to 20 October 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2628736A",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
           "date": "2026-10-01",
           "kind": "entreprises",
           "title": "21 créations d'entreprises publiées au BODACC en octobre 2026",
@@ -2051,18 +2050,17 @@
       ]
     },
     "arcachon": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "11 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -2070,8 +2068,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -2079,8 +2077,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -2869,18 +2867,17 @@
       ]
     },
     "aubenas": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "13 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "13 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -2888,8 +2885,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "5 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "5 insolvency proceedings published in the BODACC in December 2026",
+          "title": "13 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "13 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -2897,8 +2894,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "11 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -3360,18 +3357,17 @@
       ]
     },
     "autun": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -3379,8 +3375,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "4 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "4 insolvency proceedings published in the BODACC in December 2026",
+          "title": "7 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "7 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -3388,8 +3384,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -3606,18 +3602,17 @@
       ]
     },
     "bagneres-de-bigorre": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "6 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -3625,8 +3620,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -3634,8 +3629,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
+          "title": "4 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -4832,18 +4827,17 @@
       ]
     },
     "berck": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -4851,8 +4845,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
+          "title": "6 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "6 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -4860,8 +4854,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -6878,18 +6872,26 @@
       ]
     },
     "briancon": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "12 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "12 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "1 procédure collective publiée au BODACC en décembre 2026",
+          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -6897,8 +6899,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -6944,15 +6946,6 @@
           "kind": "procedures",
           "title": "1 procédure collective publiée au BODACC en octobre 2026",
           "titleEn": "1 insolvency proceeding published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "4 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "4 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -8599,18 +8592,26 @@
       ]
     },
     "castelsarrasin": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "5 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -8618,8 +8619,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "6 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -8667,15 +8668,6 @@
           "titleEn": "1 insolvency proceeding published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-02-24",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 9 février 2026 au 24 février 2026)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 9 February 2026 to 24 February 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2605429A",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
@@ -8927,18 +8919,17 @@
       ]
     },
     "ceret": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -8948,6 +8939,15 @@
           "kind": "procedures",
           "title": "1 procédure collective publiée au BODACC en décembre 2026",
           "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
+          "titleEn": "1 business deregistration published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -8993,15 +8993,6 @@
           "kind": "procedures",
           "title": "2 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -9091,18 +9082,26 @@
       ]
     },
     "cernay": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "12 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "12 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "4 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "4 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -9110,8 +9109,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -9157,15 +9156,6 @@
           "kind": "procedures",
           "title": "2 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "12 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "12 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -9664,18 +9654,26 @@
       ]
     },
     "chantilly": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "5 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "5 business registrations published in the BODACC in December 2026",
+          "title": "11 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "4 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "4 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -9683,8 +9681,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "4 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business deregistrations published in the BODACC in December 2026",
+          "title": "8 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -9730,15 +9728,6 @@
           "kind": "procedures",
           "title": "4 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "4 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "7 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "7 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -10073,18 +10062,17 @@
       ]
     },
     "chateaudun": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "8 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -10727,18 +10715,17 @@
       ]
     },
     "chenove": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "7 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "7 business registrations published in the BODACC in December 2026",
+          "title": "15 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "15 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -10746,8 +10733,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "4 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "4 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -10755,8 +10742,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "8 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -10973,18 +10960,35 @@
       ]
     },
     "chinon": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "5 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "1 procédure collective publiée au BODACC en décembre 2026",
+          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
+          "titleEn": "1 business deregistration published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -11032,24 +11036,6 @@
           "titleEn": "4 insolvency proceedings published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "6 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "6 business deregistrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-09-11",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — mouvement de terrain (événement du 14 juillet 2023)",
-          "titleEn": "Natural-disaster order — mouvement de terrain (event of 14 July 2023)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2623922A",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
@@ -11465,18 +11451,17 @@
       ]
     },
     "clermont-herault": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "7 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "7 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -11484,8 +11469,17 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -11528,20 +11522,11 @@
         },
         {
           "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "10 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "10 business deregistrations published in the BODACC in October 2026",
+          "kind": "procedures",
+          "title": "6 procédures collectives publiées au BODACC en octobre 2026",
+          "titleEn": "6 insolvency proceedings published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-03-13",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 15 décembre 2025 au 26 décembre 2025)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 15 December 2025 to 26 December 2025)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2606207A",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
@@ -12937,18 +12922,17 @@
       ]
     },
     "cosne-cours-sur-loire": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "6 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -12956,8 +12940,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -12965,8 +12949,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -14088,18 +14072,17 @@
       "entries": []
     },
     "dinard": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "6 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -14107,8 +14090,17 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "10 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "10 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -14154,15 +14146,6 @@
           "kind": "procedures",
           "title": "2 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "9 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "9 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -15644,18 +15627,17 @@
       ]
     },
     "evian-les-bains": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "5 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "5 business registrations published in the BODACC in December 2026",
+          "title": "9 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "9 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -15665,6 +15647,15 @@
           "kind": "procedures",
           "title": "1 procédure collective publiée au BODACC en décembre 2026",
           "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
+          "titleEn": "1 business deregistration published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -15710,15 +15701,6 @@
           "kind": "procedures",
           "title": "1 procédure collective publiée au BODACC en octobre 2026",
           "titleEn": "1 insolvency proceeding published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -15972,13 +15954,21 @@
       ]
     },
     "figeac": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
+        {
+          "date": "2026-12-01",
+          "kind": "entreprises",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
         {
           "date": "2026-12-01",
           "kind": "procedures",
@@ -15991,8 +15981,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -16038,15 +16028,6 @@
           "kind": "procedures",
           "title": "2 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "5 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "5 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -16461,11 +16442,10 @@
       ]
     },
     "foix": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
@@ -16480,8 +16460,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
+          "title": "6 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "6 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -16532,12 +16512,12 @@
           "licence": "Licence Ouverte / Etalab"
         },
         {
-          "date": "2026-09-11",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — sécheresse (événement du 1 janvier 2025 au 31 décembre 2025)",
-          "titleEn": "Natural-disaster order — sécheresse (event from 1 January 2025 to 31 December 2025)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2623922A",
+          "date": "2026-10-01",
+          "kind": "procedures",
+          "title": "15 procédures collectives publiées au BODACC en octobre 2026",
+          "titleEn": "15 insolvency proceedings published in the BODACC in October 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
@@ -17851,18 +17831,35 @@
       ]
     },
     "gerardmer": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "4 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "4 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "6 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -17911,40 +17908,21 @@
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "11 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "11 business deregistrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-09-01",
-          "kind": "procedures",
-          "title": "3 procédures collectives publiées au BODACC en septembre 2026",
-          "titleEn": "3 insolvency proceedings published in the BODACC in September 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
         }
       ]
     },
     "gex": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "6 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "6 business registrations published in the BODACC in December 2026",
+          "title": "11 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -17952,8 +17930,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -18587,18 +18565,17 @@
       ]
     },
     "granville": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -18606,8 +18583,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
+          "title": "5 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "5 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -18615,8 +18592,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "4 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -18915,18 +18892,26 @@
       ]
     },
     "guebwiller": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "5 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -18934,8 +18919,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "6 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "6 business deregistrations published in the BODACC in December 2026",
+          "title": "8 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -18984,24 +18969,14 @@
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "5 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "5 business deregistrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
         }
       ]
     },
     "gueret": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
@@ -19032,15 +19007,6 @@
           "licence": "Licence Ouverte / Etalab"
         },
         {
-          "date": "2026-11-13",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — sécheresse (événement du 1 janvier 2026 au 31 décembre 2026)",
-          "titleEn": "Natural-disaster order — sécheresse (event from 1 January 2026 to 31 December 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2630374A",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
           "date": "2026-11-01",
           "kind": "entreprises",
           "title": "15 créations d'entreprises publiées au BODACC en novembre 2026",
@@ -19068,29 +19034,37 @@
           "licence": "Licence Ouverte / Etalab"
         },
         {
-          "date": "2026-02-13",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — sécheresse (événement du 1 janvier 2025 au 31 décembre 2025)",
-          "titleEn": "Natural-disaster order — sécheresse (event from 1 January 2025 to 31 December 2025)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2604313A",
+          "date": "2026-10-01",
+          "kind": "entreprises",
+          "title": "7 créations d'entreprises publiées au BODACC en octobre 2026",
+          "titleEn": "7 business registrations published in the BODACC in October 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-10-01",
+          "kind": "procedures",
+          "title": "3 procédures collectives publiées au BODACC en octobre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in October 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
     },
     "guingamp": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -19098,8 +19072,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -19107,8 +19081,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "4 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -20394,18 +20368,17 @@
       ]
     },
     "issoudun": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -20426,15 +20399,6 @@
           "titleEn": "3 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-11-13",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — sécheresse (événement du 1 janvier 2026 au 31 décembre 2026)",
-          "titleEn": "Natural-disaster order — sécheresse (event from 1 January 2026 to 31 December 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2630374A",
           "licence": "Licence Ouverte / Etalab"
         },
         {
@@ -20469,6 +20433,15 @@
           "kind": "entreprises",
           "title": "1 création d'entreprise publiée au BODACC en octobre 2026",
           "titleEn": "1 business registration published in the BODACC in October 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-10-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en octobre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -20804,18 +20777,26 @@
       ]
     },
     "joigny": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
+          "kind": "entreprises",
+          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
           "kind": "procedures",
-          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
+          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -20823,8 +20804,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "6 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -20870,15 +20851,6 @@
           "kind": "procedures",
           "title": "5 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "5 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "7 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "7 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -21049,18 +21021,26 @@
       ]
     },
     "kingersheim": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "11 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -21115,15 +21095,6 @@
           "kind": "procedures",
           "title": "2 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "25 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "25 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -24075,18 +24046,26 @@
       ]
     },
     "les-andelys": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
+          "kind": "entreprises",
+          "title": "5 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "4 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -24132,15 +24111,6 @@
           "kind": "radiations",
           "title": "2 radiations d'entreprises publiées au BODACC en octobre 2026",
           "titleEn": "2 business deregistrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-09-01",
-          "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en septembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in September 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -24731,11 +24701,10 @@
       ]
     },
     "limoux": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
@@ -24750,8 +24719,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -24759,8 +24728,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -25463,11 +25432,10 @@
       ]
     },
     "lure": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
@@ -25482,8 +25450,17 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
+          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
+          "titleEn": "1 business deregistration published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -25529,15 +25506,6 @@
           "kind": "procedures",
           "title": "1 procédure collective publiée au BODACC en octobre 2026",
           "titleEn": "1 insolvency proceeding published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -26935,18 +26903,26 @@
       ]
     },
     "mayenne": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "6 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "5 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "5 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -26954,8 +26930,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "7 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "7 business deregistrations published in the BODACC in December 2026",
+          "title": "12 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "12 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -27001,15 +26977,6 @@
           "kind": "procedures",
           "title": "6 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "6 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "52 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "52 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -27181,11 +27148,10 @@
       ]
     },
     "mende": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
@@ -27199,9 +27165,18 @@
         },
         {
           "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "8 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "8 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
           "kind": "radiations",
-          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
+          "title": "9 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "9 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -27249,15 +27224,6 @@
           "titleEn": "1 insolvency proceeding published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-03-13",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 19 décembre 2025 au 25 décembre 2025)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 19 December 2025 to 25 December 2025)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2606207A",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
@@ -27427,18 +27393,26 @@
       ]
     },
     "meru": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "7 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "7 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -27493,15 +27467,6 @@
           "kind": "procedures",
           "title": "2 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "3 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "3 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -27836,18 +27801,26 @@
       ]
     },
     "moissac": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "9 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "9 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "5 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "5 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -27855,8 +27828,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "4 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -27905,26 +27878,25 @@
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-03-03",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 9 février 2026 au 24 février 2026)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 9 February 2026 to 24 February 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2606204A",
-          "licence": "Licence Ouverte / Etalab"
         }
       ]
     },
     "monistrol-sur-loire": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
+        {
+          "date": "2026-12-01",
+          "kind": "entreprises",
+          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
         {
           "date": "2026-12-01",
           "kind": "procedures",
@@ -27937,8 +27909,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -27984,15 +27956,6 @@
           "kind": "procedures",
           "title": "6 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "6 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "5 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "5 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -31144,18 +31107,17 @@
       ]
     },
     "obernai": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "9 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "9 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -31163,8 +31125,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
+          "title": "6 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "6 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32126,18 +32088,26 @@
       ]
     },
     "paray-le-monial": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "6 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "1 procédure collective publiée au BODACC en décembre 2026",
+          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32145,8 +32115,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32183,15 +32153,6 @@
           "kind": "procedures",
           "title": "4 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "4 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32290,18 +32251,26 @@
       ]
     },
     "parthenay": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32309,8 +32278,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32358,15 +32327,6 @@
           "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-05-11",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — sécheresse (événement du 1 janvier 2025 au 31 décembre 2025)",
-          "titleEn": "Natural-disaster order — sécheresse (event from 1 January 2025 to 31 December 2025)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2612297A",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
@@ -32536,18 +32496,35 @@
       ]
     },
     "peronne": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "1 procédure collective publiée au BODACC en décembre 2026",
+          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
+          "titleEn": "1 business deregistration published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32593,24 +32570,6 @@
           "kind": "procedures",
           "title": "2 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "4 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "4 business deregistrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-09-01",
-          "kind": "procedures",
-          "title": "2 procédures collectives publiées au BODACC en septembre 2026",
-          "titleEn": "2 insolvency proceedings published in the BODACC in September 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32863,13 +32822,21 @@
       ]
     },
     "pezenas": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
+        {
+          "date": "2026-12-01",
+          "kind": "entreprises",
+          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
         {
           "date": "2026-12-01",
           "kind": "procedures",
@@ -32882,8 +32849,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "4 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -32931,15 +32898,6 @@
           "titleEn": "3 insolvency proceedings published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-01-19",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 19 décembre 2025 au 28 décembre 2025)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 19 December 2025 to 28 December 2025)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2601369A",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
@@ -33354,18 +33312,17 @@
       ]
     },
     "pont-a-mousson": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "11 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33375,6 +33332,15 @@
           "kind": "procedures",
           "title": "4 procédures collectives publiées au BODACC en décembre 2026",
           "titleEn": "4 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33420,15 +33386,6 @@
           "kind": "procedures",
           "title": "7 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "7 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "5 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "5 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33681,18 +33638,17 @@
       ]
     },
     "porto-vecchio": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "12 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "12 business registrations published in the BODACC in December 2026",
+          "title": "19 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "19 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33700,8 +33656,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "5 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "5 insolvency proceedings published in the BODACC in December 2026",
+          "title": "15 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "15 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33709,19 +33665,10 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "6 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "6 business deregistrations published in the BODACC in December 2026",
+          "title": "8 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-11-13",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 4 novembre 2026 au 6 novembre 2026)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 4 November 2026 to 6 November 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2630374A",
           "licence": "Licence Ouverte / Etalab"
         },
         {
@@ -33759,22 +33706,30 @@
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-10-01",
+          "kind": "procedures",
+          "title": "16 procédures collectives publiées au BODACC en octobre 2026",
+          "titleEn": "16 insolvency proceedings published in the BODACC in October 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
         }
       ]
     },
     "privas": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "11 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33782,8 +33737,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "5 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "5 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33791,8 +33746,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "8 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33845,18 +33800,17 @@
       ]
     },
     "provins": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "9 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "9 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33864,8 +33818,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
+          "title": "8 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "8 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -33873,8 +33827,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
+          "title": "11 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -34419,29 +34373,37 @@
       ]
     },
     "rethel": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
         },
         {
-          "date": "2026-11-13",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — sécheresse (événement du 1 janvier 2026 au 31 décembre 2026)",
-          "titleEn": "Natural-disaster order — sécheresse (event from 1 January 2026 to 31 December 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2630374A",
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
         },
         {
@@ -34485,15 +34447,6 @@
           "kind": "procedures",
           "title": "6 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "6 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -34665,18 +34618,26 @@
       ]
     },
     "riedisheim": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "7 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "7 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "1 procédure collective publiée au BODACC en décembre 2026",
+          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -34684,8 +34645,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -34722,15 +34683,6 @@
           "kind": "entreprises",
           "title": "12 créations d'entreprises publiées au BODACC en octobre 2026",
           "titleEn": "12 business registrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "16 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "16 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -36136,18 +36088,26 @@
       ]
     },
     "sable-sur-sarthe": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -36155,8 +36115,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -36205,31 +36165,21 @@
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "7 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "7 business deregistrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
         }
       ]
     },
     "saint-amand-montrond": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "6 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "6 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -36237,8 +36187,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -36246,8 +36196,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -36791,18 +36741,35 @@
       ]
     },
     "saint-claude": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "8 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -36848,24 +36815,6 @@
           "kind": "procedures",
           "title": "5 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "5 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "4 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "4 business deregistrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-09-01",
-          "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en septembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in September 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -37526,18 +37475,17 @@
       ]
     },
     "saint-gaudens": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "8 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -37545,8 +37493,17 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "radiations",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -37592,15 +37549,6 @@
           "kind": "procedures",
           "title": "6 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "6 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "7 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "7 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -38016,18 +37964,17 @@
       ]
     },
     "saint-jean-de-luz": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "7 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "7 business registrations published in the BODACC in December 2026",
+          "title": "16 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "16 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -38035,8 +37982,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "7 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "7 insolvency proceedings published in the BODACC in December 2026",
+          "title": "8 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "8 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -38044,8 +37991,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "52 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "52 business deregistrations published in the BODACC in December 2026",
+          "title": "94 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "94 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -39160,18 +39107,35 @@
       ]
     },
     "saint-omer": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
+          "kind": "entreprises",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "9 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "9 insolvency proceedings published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "10 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "10 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -39217,24 +39181,6 @@
           "kind": "procedures",
           "title": "1 procédure collective publiée au BODACC en octobre 2026",
           "titleEn": "1 insolvency proceeding published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "32 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "32 business deregistrations published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-09-01",
-          "kind": "entreprises",
-          "title": "13 créations d'entreprises publiées au BODACC en septembre 2026",
-          "titleEn": "13 business registrations published in the BODACC in September 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -39816,18 +39762,17 @@
       ]
     },
     "saint-remy-de-provence": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "7 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "7 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -39835,8 +39780,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "3 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -39844,8 +39789,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "11 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "11 business deregistrations published in the BODACC in December 2026",
+          "title": "19 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "19 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -39878,19 +39823,19 @@
           "licence": "Licence Ouverte / Etalab"
         },
         {
-          "date": "2026-10-27",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 19 octobre 2026 au 20 octobre 2026)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 19 October 2026 to 20 October 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2628736A",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
           "date": "2026-10-01",
           "kind": "entreprises",
           "title": "14 créations d'entreprises publiées au BODACC en octobre 2026",
           "titleEn": "14 business registrations published in the BODACC in October 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-10-01",
+          "kind": "procedures",
+          "title": "3 procédures collectives publiées au BODACC en octobre 2026",
+          "titleEn": "3 insolvency proceedings published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -41042,18 +40987,17 @@
       ]
     },
     "sarlat-la-caneda": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "2 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business registrations published in the BODACC in December 2026",
+          "title": "11 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -41061,8 +41005,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "5 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "5 insolvency proceedings published in the BODACC in December 2026",
+          "title": "7 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "7 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -41070,8 +41014,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -41113,29 +41057,28 @@
           "licence": "Licence Ouverte / Etalab"
         },
         {
-          "date": "2026-06-12",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — sécheresse (événement du 1 janvier 2025 au 31 décembre 2025)",
-          "titleEn": "Natural-disaster order — sécheresse (event from 1 January 2025 to 31 December 2025)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2615534A",
+          "date": "2026-10-01",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en octobre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in October 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
     },
     "sarrebourg": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business registrations published in the BODACC in December 2026",
+          "title": "8 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -41143,8 +41086,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -41533,18 +41476,26 @@
       ]
     },
     "saverne": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "5 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "5 business registrations published in the BODACC in December 2026",
+          "title": "11 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "11 business registrations published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "1 procédure collective publiée au BODACC en décembre 2026",
+          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -41552,8 +41503,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -41599,15 +41550,6 @@
           "kind": "procedures",
           "title": "1 procédure collective publiée au BODACC en octobre 2026",
           "titleEn": "1 insolvency proceeding published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "15 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "15 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -42522,11 +42464,10 @@
       ]
     },
     "sisteron": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
@@ -42540,9 +42481,18 @@
         },
         {
           "date": "2026-12-01",
+          "kind": "procedures",
+          "title": "1 procédure collective publiée au BODACC en décembre 2026",
+          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
+        {
+          "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -42588,15 +42538,6 @@
           "kind": "procedures",
           "title": "3 procédures collectives publiées au BODACC en octobre 2026",
           "titleEn": "3 insolvency proceedings published in the BODACC in October 2026",
-          "source": "BODACC",
-          "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-10-01",
-          "kind": "radiations",
-          "title": "4 radiations d'entreprises publiées au BODACC en octobre 2026",
-          "titleEn": "4 business deregistrations published in the BODACC in October 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -43587,18 +43528,17 @@
       ]
     },
     "thiers": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "title": "4 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "4 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -43606,8 +43546,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "2 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -43615,8 +43555,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "3 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business deregistrations published in the BODACC in December 2026",
+          "title": "8 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "8 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -44733,18 +44673,17 @@
       ]
     },
     "ussel": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "3 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "3 business registrations published in the BODACC in December 2026",
+          "title": "5 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -44761,8 +44700,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -44897,18 +44836,17 @@
       ]
     },
     "valbonne": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "12 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "12 business registrations published in the BODACC in December 2026",
+          "title": "19 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "19 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -44916,8 +44854,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "1 procédure collective publiée au BODACC en décembre 2026",
-          "titleEn": "1 insolvency proceeding published in the BODACC in December 2026",
+          "title": "4 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "4 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -44925,8 +44863,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "1 radiation d'entreprise publiée au BODACC en décembre 2026",
-          "titleEn": "1 business deregistration published in the BODACC in December 2026",
+          "title": "7 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "7 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -46533,13 +46471,21 @@
       ]
     },
     "villefranche-de-rouergue": {
-      "refreshedAt": "2026-12-10",
+      "refreshedAt": "2026-12-25",
       "queryVersion": 3,
       "sources": [
-        "bodacc",
-        "georisques"
+        "bodacc"
       ],
       "entries": [
+        {
+          "date": "2026-12-01",
+          "kind": "entreprises",
+          "title": "1 création d'entreprise publiée au BODACC en décembre 2026",
+          "titleEn": "1 business registration published in the BODACC in December 2026",
+          "source": "BODACC",
+          "sourceUrl": "https://www.bodacc.fr/",
+          "licence": "Licence Ouverte / Etalab"
+        },
         {
           "date": "2026-11-01",
           "kind": "entreprises",
@@ -46596,20 +46542,11 @@
         },
         {
           "date": "2026-09-01",
-          "kind": "entreprises",
-          "title": "9 créations d'entreprises publiées au BODACC en septembre 2026",
-          "titleEn": "9 business registrations published in the BODACC in September 2026",
+          "kind": "procedures",
+          "title": "2 procédures collectives publiées au BODACC en septembre 2026",
+          "titleEn": "2 insolvency proceedings published in the BODACC in September 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
-          "licence": "Licence Ouverte / Etalab"
-        },
-        {
-          "date": "2026-03-03",
-          "kind": "catnat",
-          "title": "Arrêté de catastrophe naturelle — inondations et/ou coulées de boue (événement du 9 février 2026 au 24 février 2026)",
-          "titleEn": "Natural-disaster order — inondations et/ou coulées de boue (event from 9 February 2026 to 24 February 2026)",
-          "source": "Géorisques (GASPAR)",
-          "sourceUrl": "https://www.georisques.gouv.fr/risques/catnat/donnees?codeNational=INTE2606204A",
           "licence": "Licence Ouverte / Etalab"
         }
       ]
