@@ -1,6 +1,6 @@
 {
   "meta": {
-    "refreshedAt": "2026-12-27",
+    "refreshedAt": "2026-12-28",
     "queryVersion": 3,
     "windowMonths": 12,
     "maxEntriesPerCity": 8
@@ -40208,7 +40208,7 @@
       ]
     },
     "sainte-marie-reunion": {
-      "refreshedAt": "2026-12-13",
+      "refreshedAt": "2026-12-28",
       "queryVersion": 3,
       "sources": [
         "bodacc",
@@ -40218,8 +40218,8 @@
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "10 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "10 business registrations published in the BODACC in December 2026",
+          "title": "13 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "13 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -40227,8 +40227,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "11 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "11 insolvency proceedings published in the BODACC in December 2026",
+          "title": "27 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "27 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -40236,8 +40236,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "4 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "4 business deregistrations published in the BODACC in December 2026",
+          "title": "12 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "12 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -40371,7 +40371,7 @@
       ]
     },
     "sainte-suzanne-reunion": {
-      "refreshedAt": "2026-12-13",
+      "refreshedAt": "2026-12-28",
       "queryVersion": 3,
       "sources": [
         "bodacc",
@@ -40381,8 +40381,8 @@
         {
           "date": "2026-12-01",
           "kind": "entreprises",
-          "title": "8 créations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "8 business registrations published in the BODACC in December 2026",
+          "title": "14 créations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "14 business registrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -40390,8 +40390,8 @@
         {
           "date": "2026-12-01",
           "kind": "procedures",
-          "title": "9 procédures collectives publiées au BODACC en décembre 2026",
-          "titleEn": "9 insolvency proceedings published in the BODACC in December 2026",
+          "title": "18 procédures collectives publiées au BODACC en décembre 2026",
+          "titleEn": "18 insolvency proceedings published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
@@ -40399,8 +40399,8 @@
         {
           "date": "2026-12-01",
           "kind": "radiations",
-          "title": "2 radiations d'entreprises publiées au BODACC en décembre 2026",
-          "titleEn": "2 business deregistrations published in the BODACC in December 2026",
+          "title": "5 radiations d'entreprises publiées au BODACC en décembre 2026",
+          "titleEn": "5 business deregistrations published in the BODACC in December 2026",
           "source": "BODACC",
           "sourceUrl": "https://www.bodacc.fr/",
           "licence": "Licence Ouverte / Etalab"
