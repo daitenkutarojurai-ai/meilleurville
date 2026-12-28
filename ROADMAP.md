@@ -6,6 +6,44 @@ Roadmap des features SSG-first, sans backend lourd, sans chiffres inventés.
 
 ---
 
+## Vague 8 — Actualités des villes (ouverte 2026-12-28)
+
+### F71 — Rubrique « Actualités » publiée automatiquement (P1, L) — 🔜 à faire
+
+**Demande utilisateur (2026-12-28)** : une rubrique d'actualités où des articles sur ce qui se passe dans les
+villes de France (événements, faits d'actualité, politique, etc.) sont publiés automatiquement.
+
+Différence avec F64 : F64 affiche des signaux chiffrés dans la fiche ville, sans URL propre. F71 publie de
+vrais articles, avec leur URL, une page `/actualites` et un bloc sur chaque ville concernée.
+
+**Périmètre**
+- Événements (agendas publics DATAtourisme, OpenAgenda), alertes et risques (Vigilance Météo-France,
+  Géorisques), vie municipale (élus, résultats d'élections, communiqués de mairies et préfectures),
+  économie et équipements (BODACC, INSEE, transports).
+- Licence à vérifier source par source avant branchement ; chaque article cite ses sources avec un lien.
+
+**Garde-fous**
+- Pas de reprise ni de réécriture d'articles de presse sans accord ou avis juridique (droit voisin,
+  loi 2019-775) : même verrou que F64.
+- Politique : faits officiels seulement (votes, élections, nominations), aucun commentaire ; aucune mise en
+  cause d'une personne sans relecture humaine ; respect de la période de réserve des scrutins.
+- Article généré par IA : mention visible (AI Act, art. 50), et vérification automatique que chaque nom,
+  date et chiffre figure dans la source. En cas d'échec, rien n'est publié.
+- Pas d'article creux : sans matière suffisante, pas de page. Volume plafonné au départ (quelques articles
+  par jour) pour ne pas tomber dans le « contenu généré à grande échelle » de Google.
+- Coût IA plafonné (`AI_DAILY_BUDGET` ou budget dédié).
+
+**Phases**
+1. Sources et licences ; choix du stockage (D1 servi par le Worker, pour publier sans rebuild de l'export).
+2. Pipeline collecte → rédaction → vérification → publication, d'abord en brouillons relus à la main.
+3. `/actualites`, pages article, bloc ville, sitemap, flux RSS, retrait en un geste d'un article erroné.
+4. Publication automatique pour les types sans risque (événements, alertes) ; la politique reste relue.
+5. Mesure à 8 semaines (indexation, clics Search Console) avant d'augmenter le volume.
+
+FR seulement : pas de miroir EN tant que HQ-52 est ouvert (prévoir l'exception `parity`).
+
+---
+
 ## Vague 6 — parents solo, parcs, navigation départements (ouverte 2026-07-22)
 
 Demande utilisateur directe. F58 / F60 / F61 livrées le jour même ; **F59 livrée le
