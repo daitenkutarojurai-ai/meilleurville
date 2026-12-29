@@ -44,6 +44,7 @@ import type { CityProfileData } from "@/lib/city-profile-data";
 import type { CityPhoto } from "@/lib/city-images";
 import type { FaqItem } from "@/lib/city-faq";
 import { cityLocalFacts } from "@/lib/city-local-facts";
+import { luxSisterUrl } from "@/lib/lux-sister-site";
 
 const SCORE_LABELS: Array<{ key: keyof CitySeed["scores"]; label: string; icon: React.ElementType }> = [
   { key: "life", label: "Qualité de vie", icon: Star },
@@ -85,6 +86,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
   const L = (fr: string, en: string) => (locale === "en" ? en : fr);
   const sub = (fr: string, en: string) => `/${locale === "en" ? "cities" : "villes"}/${city.slug}/${locale === "en" ? en : fr}`;
   const { neighborhoods, housing } = data;
+  const luxUrl = luxSisterUrl(city.slug, locale === "en" ? "en" : "fr");
 
   const narrative = buildCityNarrative(city, housing, locale);
   const niche = computeNicheScores(city);
@@ -519,6 +521,25 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                     ))}
                   </div>
                   <p className="text-xs text-[var(--text-tertiary)] mt-3">{L("Médiane indicative · DVF 2024", "Indicative median · DVF 2024")}</p>
+                </Card>
+              )}
+
+              {/* Border towns that also have a page on meilleurville.lu */}
+              {luxUrl && (
+                <Card>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-2 flex items-center gap-2">
+                    <Bus className="h-4 w-4 text-[var(--text-secondary)]" />
+                    {L("Travailler au Luxembourg", "Working in Luxembourg")}
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] mb-3">
+                    {L(
+                      `Le trajet, les loyers et le nombre d'habitants qui y travaillent sont détaillés sur LuxMeilleurVille, notre site consacré au Grand-Duché.`,
+                      `The commute, the rents and how many residents work there are covered on LuxMeilleurVille, our site about the Grand Duchy.`,
+                    )}
+                  </p>
+                  <a href={luxUrl} className="text-sm font-medium text-[var(--accent)] hover:underline">
+                    {L(`Vivre à ${city.name} et travailler au Luxembourg →`, `Living in ${city.name}, working in Luxembourg →`)}
+                  </a>
                 </Card>
               )}
 
