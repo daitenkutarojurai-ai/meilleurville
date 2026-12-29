@@ -988,7 +988,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Chartres : petite ville, grand patrimoine",
-        body: "Chartres (7.0/10) est une ville à taille humaine de 40 000 habitants dominée par l'une des plus belles cathédrales gothiques du monde. À 1h15 de Paris Montparnasse, elle est choisie par des familles parisiennes cherchant la maison avec jardin sans se couper de la capitale. L'Eure-et-Loir offre un immobilier parmi les moins chers d'Île-de-France élargie, avec un vrai sentiment de « ville de province » à 80km de Paris.",
+        body: "Chartres (7.0/10) est une ville à taille humaine de 38 000 habitants dominée par l'une des plus belles cathédrales gothiques du monde. À 1h15 de Paris Montparnasse, elle est choisie par des familles parisiennes cherchant la maison avec jardin sans se couper de la capitale. L'Eure-et-Loir offre un immobilier parmi les moins chers d'Île-de-France élargie, avec un vrai sentiment de « ville de province » à 80km de Paris.",
       },
       {
         heading: "Blois et la vallée des châteaux",
@@ -2455,7 +2455,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Villeurbanne : la banlieue qui ne se ressent pas comme une banlieue",
-        body: "Villeurbanne est la commune la plus peuplée autour de Lyon (149 000 hab) et la plus intégrée. Les Gratte-Ciel, son quartier signature avec ses tours Art déco des années 1930, ont une vraie identité architecturale et une vie de quartier dense. L'INSA Lyon, plusieurs IUT et écoles d'ingénieurs créent une forte population étudiante animée. Métro A direct vers la Part-Dieu en 5 min. T2 à 870€/mois vs 1 100€ à Lyon 3e voisin.",
+        body: "Villeurbanne est la commune la plus peuplée autour de Lyon (162 000 hab) et la plus intégrée. Les Gratte-Ciel, son quartier signature avec ses tours Art déco des années 1930, ont une vraie identité architecturale et une vie de quartier dense. L'INSA Lyon, plusieurs IUT et écoles d'ingénieurs créent une forte population étudiante animée. Métro A direct vers la Part-Dieu en 5 min. T2 à 870€/mois vs 1 100€ à Lyon 3e voisin.",
       },
       {
         heading: "Caluire-et-Cuire : le choix résidentiel et familial",
@@ -3293,7 +3293,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Biscarrosse : le grand lac dans la pinède, pour les kite-surfeurs",
-        body: "Biscarrosse (score MaVilleIdéale : 7.4/10) est une ville de 14 000 habitants avec deux faces : Biscarrosse Plage (océan et dunes) et Biscarrosse Lac (kite, véliplanche, wakeboard). Moins cher qu'Hossegor (achat : 2 500-3 500€/m²), plus familial, avec un tissu économique local plus développé (mairie, lycée, commerces complets). À privilégier pour les familles et les adeptes de sports nautiques non-surf.",
+        body: "Biscarrosse (score MaVilleIdéale : 7.4/10) est une ville de 15 400 habitants avec deux faces : Biscarrosse Plage (océan et dunes) et Biscarrosse Lac (kite, véliplanche, wakeboard). Moins cher qu'Hossegor (achat : 2 500-3 500€/m²), plus familial, avec un tissu économique local plus développé (mairie, lycée, commerces complets). À privilégier pour les familles et les adeptes de sports nautiques non-surf.",
       },
       {
         heading: "Mimizan : la dernière aubaine de la côte landaise",
@@ -3570,7 +3570,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Tulle : la capitale de l'accordéon et des cascades",
-        body: "Tulle et ses 15 000 habitants forment la préfecture de la Corrèze, dans un site géographique saisissant : une vallée encaissée bordée de maisons à encorbellement. On y trouve un festival d'accordéon mondialement connu, une cathédrale gothique et un accès aux gorges de la Truyère et de la Dordogne. Les prix immobiliers touchent le plancher, entre 800 et 1 500 €/m², avec des loyers T2 de 400 à 550 €. Pour les retraités et artistes qui cherchent l'authenticité corrézienne la plus brute.",
+        body: "Tulle et ses 13 600 habitants forment la préfecture de la Corrèze, dans un site géographique saisissant : une vallée encaissée bordée de maisons à encorbellement. On y trouve un festival d'accordéon mondialement connu, une cathédrale gothique et un accès aux gorges de la Truyère et de la Dordogne. Les prix immobiliers touchent le plancher, entre 800 et 1 500 €/m², avec des loyers T2 de 400 à 550 €. Pour les retraités et artistes qui cherchent l'authenticité corrézienne la plus brute.",
       },
       {
         heading: "Limoges : réhabilitation d'une capitale porcelainière",
@@ -5049,7 +5049,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Aubusson (23) : la ville la plus abordable de France",
-        body: "Aubusson est régulièrement citée comme la ville française avec les prix immobiliers les plus bas : T3 à partir de 35 000€, maisons 4 pièces entre 40 000€ et 90 000€. La ville est petite (4 000 hab.) mais historiquement importante pour la tapisserie (UNESCO). Internet fibre disponible. Pour les télétravailleurs complets qui veulent le maximum de liberté financière dans un cadre naturel de Creuse.",
+        body: "Aubusson est régulièrement citée comme la ville française avec les prix immobiliers les plus bas : T3 à partir de 35 000€, maisons 4 pièces entre 40 000€ et 90 000€. La ville est petite (3 000 hab.) mais historiquement importante pour la tapisserie (UNESCO). Internet fibre disponible. Pour les télétravailleurs complets qui veulent le maximum de liberté financière dans un cadre naturel de Creuse.",
       },
       {
         heading: "Guéret (23) et Mende (48) : les capitales rurales préservées",
@@ -7154,7 +7154,7 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         heading: "Hossegor-Capbreton : la mecque du surf européen",
-        body: "Hossegor reste l'épicentre du surf français, et même européen. La qualité des vagues, sculptées par le Capbreton Canyon, produit des houles régulières toute l'année, avec des pics automne-hiver qui attirent le Quiksilver Pro depuis des décennies. La communauté surf est intense, les shops et les écoles de surf foisonnent. Le revers est brutal : Hossegor est une petite station balnéaire (4 000 habitants à l'année) avec des prix qui ont explosé, entre 6 000 et 8 000 €/m². Capbreton voisine est plus accessible (autour de 4 500 €/m²) et possède un port de plaisance actif. Pour un surfeur sérieux qui accepte ces prix, c'est tout simplement sans équivalent en France.",
+        body: "Hossegor reste l'épicentre du surf français, et même européen. La qualité des vagues, sculptées par le Capbreton Canyon, produit des houles régulières toute l'année, avec des pics automne-hiver qui attirent le Quiksilver Pro depuis des décennies. La communauté surf est intense, les shops et les écoles de surf foisonnent. Le revers est brutal : Hossegor est une petite station balnéaire (3 700 habitants à l'année) avec des prix qui ont explosé, entre 6 000 et 8 000 €/m². Capbreton voisine est plus accessible (autour de 4 500 €/m²) et possède un port de plaisance actif. Pour un surfeur sérieux qui accepte ces prix, c'est tout simplement sans équivalent en France.",
       },
       {
         heading: "Biarritz : le cadre, la communauté, la facture",
@@ -8503,7 +8503,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-11-24",
     updatedAt: "2026-11-24",
-    intro: "Vannes ou Lorient : prenez Vannes si vous voulez la ville la mieux notée du Morbihan (6,9/10 contre 6,1) et pouvez payer environ 170 € de loyer en plus par mois pour un T2, prenez Lorient si le budget passe avant le cadre. Vannes pèse environ 60 000 habitants et Lorient environ 58 000 : la taille ne départage pas, le prix et le profil oui.\n\nLes deux villes sont à une trentaine de minutes de train l'une de l'autre, ce qui permet de tester les deux avant de signer un bail. Tous les chiffres ci-dessous sont ceux de nos fiches ville, notes rendues sur 10 (10 = meilleur).",
+    intro: "Vannes ou Lorient : prenez Vannes si vous voulez la ville la mieux notée du Morbihan (6,9/10 contre 6,1) et pouvez payer environ 170 € de loyer en plus par mois pour un T2, prenez Lorient si le budget passe avant le cadre. Vannes pèse environ 55 000 habitants et Lorient environ 58 000 : la taille ne départage pas, le prix et le profil oui.\n\nLes deux villes sont à une trentaine de minutes de train l'une de l'autre, ce qui permet de tester les deux avant de signer un bail. Tous les chiffres ci-dessous sont ceux de nos fiches ville, notes rendues sur 10 (10 = meilleur).",
     sections: [
       {
         heading: "Quel est le budget logement à Vannes et à Lorient ?",
@@ -8649,7 +8649,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-11-25",
     updatedAt: "2026-11-25",
-    intro: "Sète ou Montpellier : prenez Sète si le budget et la mer passent avant les services (T2 à 680 € contre 850 €, achat à 2 600 € contre 3 900 €/m²), prenez Montpellier si vous avez besoin de transports, d'écoles et d'un marché de l'emploi à distance (7,8/10 de télétravail contre 4,8). Les notes globales sont proches : 5,6 pour Montpellier, 5,4 pour Sète.\n\nMontpellier compte environ 285 000 habitants, Sète environ 46 000, à une trentaine de kilomètres de distance. Tous les chiffres viennent de nos fiches ville : notes rendues sur 10 (10 = meilleur), loyers et prix de notre estimation.",
+    intro: "Sète ou Montpellier : prenez Sète si le budget et la mer passent avant les services (T2 à 680 € contre 850 €, achat à 2 600 € contre 3 900 €/m²), prenez Montpellier si vous avez besoin de transports, d'écoles et d'un marché de l'emploi à distance (7,8/10 de télétravail contre 4,8). Les notes globales sont proches : 5,6 pour Montpellier, 5,4 pour Sète.\n\nMontpellier compte environ 307 000 habitants, Sète environ 46 000, à une trentaine de kilomètres de distance. Tous les chiffres viennent de nos fiches ville : notes rendues sur 10 (10 = meilleur), loyers et prix de notre estimation.",
     sections: [
       {
         heading: "Quel est le budget logement à Sète et à Montpellier ?",
@@ -10101,11 +10101,11 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Chartres : l\'orbite Paris hors Île-de-France",
-        body: "Chartres (40 000 habitants, Eure-et-Loir) est techniquement hors Île-de-France mais fonctionnellement dans son orbite. La cathédrale (classée UNESCO) domine une ville aux prix immobiliers étonnamment bas : 1 800–2 600 €/m² en achat, 10–12 €/m² en location. La liaison Paris-Montparnasse prend 1h05 par Intercités direct. C'est trop long pour tous les jours mais excellent pour un rythme de 2 jours par semaine à Paris.\n\nChartres est propre, bien gérée, avec un centre-ville actif et des écoles correctes. Le tissu économique local est dominé par le cosmétique (LVMH Beauty a une usine de fabrication) et la pharmacie. Pour un télétravailleur qui cherche à maximiser l'espace (maison, jardin) tout en restant accessible à Paris, Chartres offre l'un des meilleurs accès à ce prix en France.",
+        body: "Chartres (38 000 habitants, Eure-et-Loir) est techniquement hors Île-de-France mais fonctionnellement dans son orbite. La cathédrale (classée UNESCO) domine une ville aux prix immobiliers étonnamment bas : 1 800–2 600 €/m² en achat, 10–12 €/m² en location. La liaison Paris-Montparnasse prend 1h05 par Intercités direct. C'est trop long pour tous les jours mais excellent pour un rythme de 2 jours par semaine à Paris.\n\nChartres est propre, bien gérée, avec un centre-ville actif et des écoles correctes. Le tissu économique local est dominé par le cosmétique (LVMH Beauty a une usine de fabrication) et la pharmacie. Pour un télétravailleur qui cherche à maximiser l'espace (maison, jardin) tout en restant accessible à Paris, Chartres offre l'un des meilleurs accès à ce prix en France.",
       },
       {
         heading: "Rambouillet, Étampes et le sud Yvelines / Essonne",
-        body: "Rambouillet (26 000 habitants, Yvelines) est dans la forêt domaniale de Rambouillet (20 000 ha), à 50 min de Paris-Montparnasse par Transilien N. L'immobilier va de 2 800 à 3 800 €/m². C'est plus cher que Chartres mais la forêt est directement accessible depuis la gare. Étampes (24 000 habitants, Essonne) est moins connue : 1h05 de Paris-Austerlitz ou Paris-Montparnasse, immobilier à 1 900–2 700 €/m², lycée historique (Lycée Jean-Hyppolite), aérodrome pour les pilotes privés. Pour une famille qui veut un grand jardin sans dépasser 250 000 € d'achat, la zone Étampes–La Ferté-Alais–Milly-la-Forêt mérite d'être explorée.\n\nUne valeur d'alerte : les lignes R, N et T du Transilien ont des taux de ponctualité variables (autour de 85–88 % selon les lignes en 2024–2025 selon SNCF). Sur 3 jours de présence hebdomadaire, 1 ou 2 incidents de retard par mois sont à anticiper.",
+        body: "Rambouillet (26 000 habitants, Yvelines) est dans la forêt domaniale de Rambouillet (20 000 ha), à 50 min de Paris-Montparnasse par Transilien N. L'immobilier va de 2 800 à 3 800 €/m². C'est plus cher que Chartres mais la forêt est directement accessible depuis la gare. Étampes (26 600 habitants, Essonne) est moins connue : 1h05 de Paris-Austerlitz ou Paris-Montparnasse, immobilier à 1 900–2 700 €/m², lycée historique (Lycée Jean-Hyppolite), aérodrome pour les pilotes privés. Pour une famille qui veut un grand jardin sans dépasser 250 000 € d'achat, la zone Étampes–La Ferté-Alais–Milly-la-Forêt mérite d'être explorée.\n\nUne valeur d'alerte : les lignes R, N et T du Transilien ont des taux de ponctualité variables (autour de 85–88 % selon les lignes en 2024–2025 selon SNCF). Sur 3 jours de présence hebdomadaire, 1 ou 2 incidents de retard par mois sont à anticiper.",
       },
       {
         heading: "Évreux et la Norman frontier : l\'option hors radar",
@@ -10764,7 +10764,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Aix-les-Bains et Évian : les villes thermales du lac",
-        body: "Aix-les-Bains (30 000 habitants, Savoie) est posée au bord du lac du Bourget, le plus grand lac naturel de France, et dispose de thermes parmi les plus fréquentés de l'arc alpin : 39 000 curistes par an aux Thermes Chevalley et Pelisson. La rando dans le Massif du Revard démarre à 20 minutes. Immobilier abordable pour la région : 2 500 à 3 200 €/m². Évian-les-Bains (Haute-Savoie, lac Léman) est connue pour ses eaux mais aussi pour l'Évian Resort (casino, thermes, hôtel 5 étoiles) et les activités nautiques sur le Léman. À garder en tête : la ville thermale typique attire les retraités mais offre peu d'emplois jeunes, donc l'équilibre est à anticiper selon le profil.",
+        body: "Aix-les-Bains (32 000 habitants, Savoie) est posée au bord du lac du Bourget, le plus grand lac naturel de France, et dispose de thermes parmi les plus fréquentés de l'arc alpin : 39 000 curistes par an aux Thermes Chevalley et Pelisson. La rando dans le Massif du Revard démarre à 20 minutes. Immobilier abordable pour la région : 2 500 à 3 200 €/m². Évian-les-Bains (Haute-Savoie, lac Léman) est connue pour ses eaux mais aussi pour l'Évian Resort (casino, thermes, hôtel 5 étoiles) et les activités nautiques sur le Léman. À garder en tête : la ville thermale typique attire les retraités mais offre peu d'emplois jeunes, donc l'équilibre est à anticiper selon le profil.",
       },
       {
         heading: "Villes émergentes : Dax et Bagnoles-de-l'Orne",
@@ -15904,7 +15904,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Côte basque — saturé, communauté forte",
-        body: "Climat océanique très doux (12-16 °C hiver), surf à l'année, communauté basque tissée. (1) **Bayonne** (~50 000 hab) : vraie ville, services métropole, vivable toute l'année. (2) **Anglet** (~38 000) : résidentiel familial, plages, accessibilité. (3) **Biarritz** (~25 000) : touristique mais centre vivant hors saison, communauté solide. (4) **Saint-Jean-de-Luz** (~13 000) : port actif, vivable mais saturation estivale. (5) **Hendaye** (~16 000) : frontière espagnole, vivable. Foncier : très cher (5 500-8 500 €/m²). Climat 2040 : tempéré préservé. Communauté : forte appartenance basque, intégration possible mais qui demande de l'engagement.",
+        body: "Climat océanique très doux (12-16 °C hiver), surf à l'année, communauté basque tissée. (1) **Bayonne** (~50 000 hab) : vraie ville, services métropole, vivable toute l'année. (2) **Anglet** (~42 000) : résidentiel familial, plages, accessibilité. (3) **Biarritz** (~25 000) : touristique mais centre vivant hors saison, communauté solide. (4) **Saint-Jean-de-Luz** (~13 000) : port actif, vivable mais saturation estivale. (5) **Hendaye** (~16 000) : frontière espagnole, vivable. Foncier : très cher (5 500-8 500 €/m²). Climat 2040 : tempéré préservé. Communauté : forte appartenance basque, intégration possible mais qui demande de l'engagement.",
       },
       {
         heading: "Côte atlantique sud — sweet spot 2027",
@@ -23898,7 +23898,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    intro: "Vannes (60 000 habitants, agglomération 110 000) est la capitale du Morbihan et l'une des villes les plus prisées de Bretagne pour la qualité de vie. On y trouve des remparts médiévaux intacts, un accès direct au Golfe du Morbihan (le « golfe fermé » aux quelque 300 îles), deux lignes de BHNS en cours d'évolution, et une dynamique démographique positive nourrie par l'attractivité résidentielle. Le prix à payer est précisément le prix : les tarifs immobiliers se sont fortement appréciés depuis 2018 (accélération post-Covid) et le marché est désormais tendu.",
+    intro: "Vannes (55 000 habitants, agglomération 110 000) est la capitale du Morbihan et l'une des villes les plus prisées de Bretagne pour la qualité de vie. On y trouve des remparts médiévaux intacts, un accès direct au Golfe du Morbihan (le « golfe fermé » aux quelque 300 îles), deux lignes de BHNS en cours d'évolution, et une dynamique démographique positive nourrie par l'attractivité résidentielle. Le prix à payer est précisément le prix : les tarifs immobiliers se sont fortement appréciés depuis 2018 (accélération post-Covid) et le marché est désormais tendu.",
     sections: [
       {
         heading: "Le centre médiéval et Ville close",
@@ -24319,7 +24319,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Sens : l'alternative calme",
-        body: "Sens (26 000 hab.) à 60 km au nord-ouest de Troyes est une petite ville historique (cathédrale gothique, musée), à 55 minutes de Paris-Bercy par Transilien: ce qui en fait une option de résidence pour les Parisiens ou navetteurs à la recherche de calme et de prix très bas (1 200–1 700 €/m²). Pour quelqu'un qui quitte Troyes pour encore plus de tranquillité et un accès Paris facilité, Sens est une option.",
+        body: "Sens (27 000 hab.) à 60 km au nord-ouest de Troyes est une petite ville historique (cathédrale gothique, musée), à 55 minutes de Paris-Bercy par Transilien: ce qui en fait une option de résidence pour les Parisiens ou navetteurs à la recherche de calme et de prix très bas (1 200–1 700 €/m²). Pour quelqu'un qui quitte Troyes pour encore plus de tranquillité et un accès Paris facilité, Sens est une option.",
       },
       {
         heading: "Paris : la fuite classique",
@@ -24528,7 +24528,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 8,
     publishedAt: "2026-05-01",
     updatedAt: "2026-05-26",
-    intro: "Chartres, 40 000 habitants, 1h08 de Paris-Montparnasse par Intercités, est l'une des villes les mieux placées d'Île-de-France élargie pour un premier achat. Avec des prix entre 2 000 et 3 200 €/m², on achète environ 40 % moins cher qu'à Orléans. La cathédrale UNESCO et le bassin de l'Eure sont les atouts patrimoniaux. En contrepartie : un marché de l'emploi local limité, une dépendance au train, et une ville qui manque encore de dynamisme économique propre.",
+    intro: "Chartres, 38 000 habitants, 1h08 de Paris-Montparnasse par Intercités, est l'une des villes les mieux placées d'Île-de-France élargie pour un premier achat. Avec des prix entre 2 000 et 3 200 €/m², on achète environ 40 % moins cher qu'à Orléans. La cathédrale UNESCO et le bassin de l'Eure sont les atouts patrimoniaux. En contrepartie : un marché de l'emploi local limité, une dépendance au train, et une ville qui manque encore de dynamisme économique propre.",
     sections: [
       {
         heading: "Prix par quartier : où en est le marché ?",
@@ -24628,7 +24628,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Alternatives si Chambéry ne convient pas",
-        body: "Aix-les-Bains (30 000 hab., 15 km nord), sur le lac du Bourget, plus balnéaire, légèrement plus cher (2 500–3 800 €/m²). Albertville (19 000 hab., 40 km est), porte des Alpes, marché très abordable (1 800–2 800 €/m²), mais ville fonctionnelle sans grand charme. Grenoble (165 000 hab., 55 km sud), plus grande ville alpine, prix comparables, meilleur bassin d'emploi tech/recherche. Annecy (130 000 hab., 45 km nord): le prestige, mais 50 % plus cher.",
+        body: "Aix-les-Bains (32 000 hab., 15 km nord), sur le lac du Bourget, plus balnéaire, légèrement plus cher (2 500–3 800 €/m²). Albertville (19 000 hab., 40 km est), porte des Alpes, marché très abordable (1 800–2 800 €/m²), mais ville fonctionnelle sans grand charme. Grenoble (165 000 hab., 55 km sud), plus grande ville alpine, prix comparables, meilleur bassin d'emploi tech/recherche. Annecy (130 000 hab., 45 km nord): le prestige, mais 50 % plus cher.",
       },
     ],
     relatedCities: ["chambery", "annecy", "grenoble", "aix-les-bains", "albertville"],
@@ -24954,7 +24954,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Aix-les-Bains (15 km) : l'alternative balnéaire locale",
-        body: "Aix-les-Bains (30 000 hab.), sur le lac du Bourget, est l'option de proximité pour les Chambériens qui veulent un environnement balnéaire sans faire un grand saut. Comptez 2 500–3 800 €/m². On y trouve le lac du Bourget (plus grand lac naturel de France entièrement en France), des thermes et des plages. L'économie tournée vers le thermalisme et le tourisme laisse cependant un marché de l'emploi local limité. Pour les télétravailleurs ou les retraités, c'est une option sérieuse à seulement 15 km de Chambéry.",
+        body: "Aix-les-Bains (32 000 hab.), sur le lac du Bourget, est l'option de proximité pour les Chambériens qui veulent un environnement balnéaire sans faire un grand saut. Comptez 2 500–3 800 €/m². On y trouve le lac du Bourget (plus grand lac naturel de France entièrement en France), des thermes et des plages. L'économie tournée vers le thermalisme et le tourisme laisse cependant un marché de l'emploi local limité. Pour les télétravailleurs ou les retraités, c'est une option sérieuse à seulement 15 km de Chambéry.",
       },
     ],
     relatedCities: ["chambery", "grenoble", "lyon", "annecy", "aix-les-bains"],
@@ -25846,7 +25846,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "5–10 : Épinal, Roanne, Alençon, Guéret, Tulle, Cahors",
-        body: "Épinal (30 000 hab., Vosges) : 1 000–1 700 €/m², préfecture vosgienne entre forêts et industrie textile. Roanne (35 000 hab., Loire) : 900–1 600 €/m², gastronomie (les frères Troisgros, 3 étoiles Michelin à 5 km), à 1h de Lyon. Alençon (26 000 hab., Orne) : 1 000–1 700 €/m², dentelle, proche Normandie. Guéret (13 000 hab., Creuse) : 700–1 200 €/m², l'une des moins chères de France préfecture. Tulle (15 000 hab., Corrèze) : 700–1 300 €/m², capitale de l'accordéon, miel, cadre de moyenne montagne. Cahors (20 000 hab., Lot) : 1 200–2 200 €/m², cité médiévale sur le Lot, vin de Cahors, Quercy.",
+        body: "Épinal (30 000 hab., Vosges) : 1 000–1 700 €/m², préfecture vosgienne entre forêts et industrie textile. Roanne (35 000 hab., Loire) : 900–1 600 €/m², gastronomie (les frères Troisgros, 3 étoiles Michelin à 5 km), à 1h de Lyon. Alençon (26 000 hab., Orne) : 1 000–1 700 €/m², dentelle, proche Normandie. Guéret (13 000 hab., Creuse) : 700–1 200 €/m², l'une des moins chères de France préfecture. Tulle (13 600 hab., Corrèze) : 700–1 300 €/m², capitale de l'accordéon, miel, cadre de moyenne montagne. Cahors (20 000 hab., Lot) : 1 200–2 200 €/m², cité médiévale sur le Lot, vin de Cahors, Quercy.",
       },
     ],
     relatedCities: ["limoges", "bourges", "saint-quentin", "cahors", "roanne"],
@@ -30316,7 +30316,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Clermont-l'Hérault est une petite ville de 8 500 habitants au cœur de l'Hérault, posée entre les terres rouges du Salagou, les ruffes volcaniques et les contreforts du Larzac. Modeste en taille, elle est le point de départ idéal pour explorer l'un des concentrés de paysages les plus spectaculaires de France : un parc régional minéral, deux sites UNESCO, des grottes karstiques et des vignes mythiques. Montpellier est à 45 minutes par l'A75.",
+    intro: "Clermont-l'Hérault est une petite ville de 9 400 habitants au cœur de l'Hérault, posée entre les terres rouges du Salagou, les ruffes volcaniques et les contreforts du Larzac. Modeste en taille, elle est le point de départ idéal pour explorer l'un des concentrés de paysages les plus spectaculaires de France : un parc régional minéral, deux sites UNESCO, des grottes karstiques et des vignes mythiques. Montpellier est à 45 minutes par l'A75.",
     sections: [
       {
         heading: "1. Le lac du Salagou — la mer rouge intérieure",
@@ -30556,7 +30556,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Laval est la préfecture de la Mayenne, 52 000 habitants traversés par la rivière éponyme et célèbres pour deux choses : être le berceau du Douanier Rousseau (Henri Rousseau, 1844-1910) et abriter le premier musée français d'art naïf. Ville de marché et de commerce médiéval, elle est à 1h10 de Paris en TGV, l'une des préfectures les mieux desservies pour son coût immobilier dramatiquement bas.",
+    intro: "Laval est la préfecture de la Mayenne, 49 500 habitants traversés par la rivière éponyme et célèbres pour deux choses : être le berceau du Douanier Rousseau (Henri Rousseau, 1844-1910) et abriter le premier musée français d'art naïf. Ville de marché et de commerce médiéval, elle est à 1h10 de Paris en TGV, l'une des préfectures les mieux desservies pour son coût immobilier dramatiquement bas.",
     sections: [
       {
         heading: "1. Le château de Laval — l'ensemble Renaissance et roman",
@@ -33703,7 +33703,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Ajaccio est la préfecture de la Corse-du-Sud et la « Cité Impériale » — ville natale de Napoléon Bonaparte (1769). 70 000 habitants au fond du golfe d'Ajaccio (l'un des plus beaux golfes du monde selon le National Geographic), capitale de l'île de Beauté avec Bastia. Climat méditerranéen doux, palmeraies, plages urbaines, marché coloré quotidien. Porte d'entrée du Sartenais (au sud — Filitosa, mégalithes corses), du Liamone (à l'ouest — calanques de Piana), et de l'arrière-pays montagneux.",
+    intro: "Ajaccio est la préfecture de la Corse-du-Sud et la « Cité Impériale » — ville natale de Napoléon Bonaparte (1769). 75 000 habitants au fond du golfe d'Ajaccio (l'un des plus beaux golfes du monde selon le National Geographic), capitale de l'île de Beauté avec Bastia. Climat méditerranéen doux, palmeraies, plages urbaines, marché coloré quotidien. Porte d'entrée du Sartenais (au sud — Filitosa, mégalithes corses), du Liamone (à l'ouest — calanques de Piana), et de l'arrière-pays montagneux.",
     sections: [
       {
         heading: "1. La maison Bonaparte — la naissance de Napoléon",
@@ -33880,7 +33880,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Collioure est un village de pêche catalan de 3 000 habitants, à 25 km au sud de Perpignan, et l'une des perles de la Côte Vermeille, cette côte rocheuse entre les Pyrénées et la Méditerranée. C'est le berceau de la peinture fauve : Matisse et Derain y peignirent l'été 1905, signant le manifeste fauviste exposé dès l'automne au Salon d'Automne de Paris. Capitale française de l'anchois, avec une production artisanale depuis le Moyen Âge (Maison Roque, Maison Desclaux), Collioure est aussi la porte d'entrée des vignobles Banyuls et Collioure AOC.",
+    intro: "Collioure est un village de pêche catalan de 2 600 habitants, à 25 km au sud de Perpignan, et l'une des perles de la Côte Vermeille, cette côte rocheuse entre les Pyrénées et la Méditerranée. C'est le berceau de la peinture fauve : Matisse et Derain y peignirent l'été 1905, signant le manifeste fauviste exposé dès l'automne au Salon d'Automne de Paris. Capitale française de l'anchois, avec une production artisanale depuis le Moyen Âge (Maison Roque, Maison Desclaux), Collioure est aussi la porte d'entrée des vignobles Banyuls et Collioure AOC.",
     sections: [
       {
         heading: "1. L'église Notre-Dame-des-Anges — la pointe au phare",
@@ -35604,7 +35604,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Une commune de 8 500 habitants qui aligne 70 hôtels particuliers Renaissance et XVIIe siècle, cela ne s'explique que par son passé. Pézenas, dans l'Hérault, à 22 km au nord-est de Béziers, a été la capitale du Languedoc historique des États provinciaux du XVIe-XVIIIe siècles : les rois de France y réunissaient les états du Languedoc. On l'appelle la « Versailles du Languedoc ». Molière y a vécu et joué pendant 7 ans, de 1650 à 1657, et il en a tiré l'inspiration de plusieurs personnages, du Médecin malgré lui à Tartuffe.",
+    intro: "Une commune de 7 800 habitants qui aligne 70 hôtels particuliers Renaissance et XVIIe siècle, cela ne s'explique que par son passé. Pézenas, dans l'Hérault, à 22 km au nord-est de Béziers, a été la capitale du Languedoc historique des États provinciaux du XVIe-XVIIIe siècles : les rois de France y réunissaient les états du Languedoc. On l'appelle la « Versailles du Languedoc ». Molière y a vécu et joué pendant 7 ans, de 1650 à 1657, et il en a tiré l'inspiration de plusieurs personnages, du Médecin malgré lui à Tartuffe.",
     sections: [
       {
         heading: "1. Le centre historique — 70 hôtels particuliers",
@@ -46536,7 +46536,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Le top 20 d'octobre 2026",
-        body: "1. Aurillac : T3 à 560 € pour un niveau de vie de 21 860 €, soit 17,1 % du revenu du ménage, le meilleur taux d'effort de France. 2. Cahors : 590 € pour 21 750 €, soit 18,1 %. 3. Millau : 600 € pour 21 240 €, soit 18,8 %. 4. Chaumont : 630 € pour 21 490 €, soit 19,5 %. 5. Auch : 640 € pour 21 800 €, soit 19,6 %. 6. Laval : 660 € pour 21 660 €, soit 20,3 %, et 52 000 habitants, la plus grande ville du top 10. 7. Rodez : 680 € pour 22 210 €, le niveau de vie le plus élevé du top 20, soit 20,4 %. 8. Châteauroux : 640 € pour 20 300 €, soit 21,0 %. 9. Vichy : 640 € pour 20 190 €, soit 21,1 %. 10. Châtellerault : 640 € pour 19 940 €, soit 21,4 %. 11. Saintes : 700 € pour 21 770 €, soit 21,4 %. 12. Alençon : 620 € pour 19 220 €, soit 21,5 %, première du palmarès de septembre. 13. Rochefort : 660 € pour 20 380 €, soit 21,6 %. 14. Auxerre : 660 € pour 20 340 €, soit 21,6 %. 15. Valenciennes : 660 € pour 20 250 €, soit 21,7 %. 16. Cambrai : 640 € pour 19 620 €, soit 21,7 %. 17. Épinal : 660 € pour 20 140 €, soit 21,8 %. 18. Bergerac : 660 € pour 20 040 €, soit 22,0 %. 19. Castres : 700 € pour 20 940 €, soit 22,3 %. 20. Montluçon : 650 € pour 19 420 €, soit 22,3 %. Les régions qui tiennent les meilleures médianes ne sont pas celles qu'on attend d'un classement de prix : Hauts-de-France 25,7 %, Bourgogne-Franche-Comté 25,8 %, Pays de la Loire 25,9 %, Centre-Val de Loire 26,6 %. Suivent le Grand Est à 27,4 %, la Bretagne à 27,6 %, la Nouvelle-Aquitaine à 27,8 %, l'Occitanie à 28,4 % et la Normandie à 28,9 %. Auvergne-Rhône-Alpes passe à 30,7 %, Provence-Alpes-Côte d'Azur à 33,4 %, et l'Île-de-France ferme la marche à 37,0 %.",
+        body: "1. Aurillac : T3 à 560 € pour un niveau de vie de 21 860 €, soit 17,1 % du revenu du ménage, le meilleur taux d'effort de France. 2. Cahors : 590 € pour 21 750 €, soit 18,1 %. 3. Millau : 600 € pour 21 240 €, soit 18,8 %. 4. Chaumont : 630 € pour 21 490 €, soit 19,5 %. 5. Auch : 640 € pour 21 800 €, soit 19,6 %. 6. Laval : 660 € pour 21 660 €, soit 20,3 %, et 49 500 habitants, la plus grande ville du top 10. 7. Rodez : 680 € pour 22 210 €, le niveau de vie le plus élevé du top 20, soit 20,4 %. 8. Châteauroux : 640 € pour 20 300 €, soit 21,0 %. 9. Vichy : 640 € pour 20 190 €, soit 21,1 %. 10. Châtellerault : 640 € pour 19 940 €, soit 21,4 %. 11. Saintes : 700 € pour 21 770 €, soit 21,4 %. 12. Alençon : 620 € pour 19 220 €, soit 21,5 %, première du palmarès de septembre. 13. Rochefort : 660 € pour 20 380 €, soit 21,6 %. 14. Auxerre : 660 € pour 20 340 €, soit 21,6 %. 15. Valenciennes : 660 € pour 20 250 €, soit 21,7 %. 16. Cambrai : 640 € pour 19 620 €, soit 21,7 %. 17. Épinal : 660 € pour 20 140 €, soit 21,8 %. 18. Bergerac : 660 € pour 20 040 €, soit 22,0 %. 19. Castres : 700 € pour 20 940 €, soit 22,3 %. 20. Montluçon : 650 € pour 19 420 €, soit 22,3 %. Les régions qui tiennent les meilleures médianes ne sont pas celles qu'on attend d'un classement de prix : Hauts-de-France 25,7 %, Bourgogne-Franche-Comté 25,8 %, Pays de la Loire 25,9 %, Centre-Val de Loire 26,6 %. Suivent le Grand Est à 27,4 %, la Bretagne à 27,6 %, la Nouvelle-Aquitaine à 27,8 %, l'Occitanie à 28,4 % et la Normandie à 28,9 %. Auvergne-Rhône-Alpes passe à 30,7 %, Provence-Alpes-Côte d'Azur à 33,4 %, et l'Île-de-France ferme la marche à 37,0 %.",
       },
       {
         heading: "Un loyer bas ne fait pas un logement abordable",
@@ -46923,7 +46923,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-07-14",
     updatedAt: "2026-07-14",
-    intro: "Anglet est le choix des retraités qui veulent la côte basque sans le tumulte de Biarritz : les mêmes plages océanes, la pinède de Chiberta pour marcher à l'ombre, et une ville résidentielle de 38 000 habitants calée entre Bayonne et Biarritz, avec l'hôpital de la Côte Basque en voisin immédiat. Le climat est l'un des plus doux de France (9 °C en janvier) et le score transport (7,7/10) est exceptionnel pour la côte. Tout cela se paie : 4 300 €/m² et un T2 à 890 €. Ce guide vous aide à décider si l'addition vaut la vie qu'elle achète.",
+    intro: "Anglet est le choix des retraités qui veulent la côte basque sans le tumulte de Biarritz : les mêmes plages océanes, la pinède de Chiberta pour marcher à l'ombre, et une ville résidentielle de 42 000 habitants calée entre Bayonne et Biarritz, avec l'hôpital de la Côte Basque en voisin immédiat. Le climat est l'un des plus doux de France (9 °C en janvier) et le score transport (7,7/10) est exceptionnel pour la côte. Tout cela se paie : 4 300 €/m² et un T2 à 890 €. Ce guide vous aide à décider si l'addition vaut la vie qu'elle achète.",
     sections: [
       {
         heading: "Pourquoi choisir Anglet pour sa retraite",
@@ -47069,7 +47069,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Santé : soins et hôpitaux au quotidien",
-        body: "Le centre hospitalier de Fontainebleau (groupe hospitalier Sud Île-de-France) assure sur place urgences, médecine, chirurgie et un éventail de spécialités correct pour une ville de 25 000 habitants. Mais l'argument santé bellifontain est ailleurs : à 40 minutes de train, c'est tout l'appareil hospitalier parisien (la Pitié-Salpêtrière est à quinze minutes de métro de la gare de Lyon) qui reste accessible sans voiture, une profondeur de recours qu'aucune ville de province de ce guide ne peut approcher. Pour les suivis lourds ou les pathologies rares, cela n'a tout simplement pas d'équivalent. La médecine de ville est dans la moyenne francilienne : sous tension, mais dense en valeur absolue, avec un secteur libéral fourni (attention aux dépassements d'honoraires, plus fréquents qu'en province, la complémentaire doit être calibrée en conséquence).",
+        body: "Le centre hospitalier de Fontainebleau (groupe hospitalier Sud Île-de-France) assure sur place urgences, médecine, chirurgie et un éventail de spécialités correct pour une ville de 16 000 habitants. Mais l'argument santé bellifontain est ailleurs : à 40 minutes de train, c'est tout l'appareil hospitalier parisien (la Pitié-Salpêtrière est à quinze minutes de métro de la gare de Lyon) qui reste accessible sans voiture, une profondeur de recours qu'aucune ville de province de ce guide ne peut approcher. Pour les suivis lourds ou les pathologies rares, cela n'a tout simplement pas d'équivalent. La médecine de ville est dans la moyenne francilienne : sous tension, mais dense en valeur absolue, avec un secteur libéral fourni (attention aux dépassements d'honoraires, plus fréquents qu'en province, la complémentaire doit être calibrée en conséquence).",
       },
       {
         heading: "Se loger : louer ou acheter",
@@ -51775,7 +51775,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 8,
     publishedAt: "2026-07-18",
     updatedAt: "2026-07-18",
-    intro: "Saint-Denis est la grande préfecture nord-francilienne : 111 000 habitants, basilique royale nécropole des rois de France, Stade de France de 80 000 places, marché populaire de référence, et un legs post-Jeux 2024 tangible (village olympique reconverti à Pleyel, métro 14 étendu jusqu'à Saint-Denis-Pleyel, lignes M16 et M17 du Grand-Paris-Express qui montent en régime). Côté prix : T2 moyen à 950 €, soit 30 à 40 % sous les niveaux de Paris intra-muros pour une desserte RER B et D, tram T1-T5-T8, métro 13. En face, une ville en zone tendue depuis 2013, un tissu urbain contrasté (secteurs rénovés côté La Plaine et Pleyel, quartiers plus fragiles côté Franc-Moisin ou Floréal), et une réputation à trier au cas par cas — rue par rue, pas quartier par quartier. Ce guide organise votre installation.",
+    intro: "Saint-Denis est la grande préfecture nord-francilienne : 149 000 habitants, basilique royale nécropole des rois de France, Stade de France de 80 000 places, marché populaire de référence, et un legs post-Jeux 2024 tangible (village olympique reconverti à Pleyel, métro 14 étendu jusqu'à Saint-Denis-Pleyel, lignes M16 et M17 du Grand-Paris-Express qui montent en régime). Côté prix : T2 moyen à 950 €, soit 30 à 40 % sous les niveaux de Paris intra-muros pour une desserte RER B et D, tram T1-T5-T8, métro 13. En face, une ville en zone tendue depuis 2013, un tissu urbain contrasté (secteurs rénovés côté La Plaine et Pleyel, quartiers plus fragiles côté Franc-Moisin ou Floréal), et une réputation à trier au cas par cas — rue par rue, pas quartier par quartier. Ce guide organise votre installation.",
     sections: [
       {
         heading: "Le marché locatif à l'arrivée : ce qui vous attend",
@@ -52195,7 +52195,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-07-18",
     updatedAt: "2026-07-18",
-    intro: "Vitry-sur-Seine est la deuxième plus grande commune du Val-de-Marne (88 000 habitants), historiquement industrielle et ouvrière, aujourd'hui connue pour son musée d'art contemporain MAC/VAL, son riche parcours de fresques street art (Vitry est l'une des capitales européennes du muralisme depuis les années 2000 grâce notamment à C215), et une transformation urbaine massive du quartier des Ardoines (renouvellement urbain d'ampleur portée par la SEMAPA et l'EPA ORSA, gare RER C, future gare Grand-Paris-Express M15 Sud à horizon fin 2025-2026). Côté prix : T2 moyen à 980 €, achat à 4 500 €/m² en moyenne. En face, une commune étirée entre Seine et Belleville-de-Vitry (coteau ouest, 90 m d'altitude), une desserte transports en transition (RER C sur les quais, métro 7 accessible à Villejuif-Louis-Aragon à la frontière, tram T9 le long de la RD5, Grand-Paris-Express M15 à venir), et un tissu urbain contrasté à connaître. Ce guide organise votre installation.",
+    intro: "Vitry-sur-Seine est la plus grande commune du Val-de-Marne (95 000 habitants), historiquement industrielle et ouvrière, aujourd'hui connue pour son musée d'art contemporain MAC/VAL, son riche parcours de fresques street art (Vitry est l'une des capitales européennes du muralisme depuis les années 2000 grâce notamment à C215), et une transformation urbaine massive du quartier des Ardoines (renouvellement urbain d'ampleur portée par la SEMAPA et l'EPA ORSA, gare RER C, future gare Grand-Paris-Express M15 Sud à horizon fin 2025-2026). Côté prix : T2 moyen à 980 €, achat à 4 500 €/m² en moyenne. En face, une commune étirée entre Seine et Belleville-de-Vitry (coteau ouest, 90 m d'altitude), une desserte transports en transition (RER C sur les quais, métro 7 accessible à Villejuif-Louis-Aragon à la frontière, tram T9 le long de la RD5, Grand-Paris-Express M15 à venir), et un tissu urbain contrasté à connaître. Ce guide organise votre installation.",
     sections: [
       {
         heading: "Le marché locatif à l'arrivée : ce qui vous attend",
@@ -55785,7 +55785,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-08-04",
     updatedAt: "2026-08-04",
-    intro: "Saint-Denis est une commune de Seine-Saint-Denis d'environ 111 000 habitants, à la porte nord de Paris, desservie par la ligne 13 du métro et le RER B et D. C'est l'une des villes les plus mal comprises de France : on l'associe au Stade de France et à sa réputation de banlieue, rarement à la basilique où sont enterrés presque tous les rois de France, qui est aussi le premier édifice gothique du monde. Les deux coexistent à quinze minutes de marche l'un de l'autre. Depuis les Jeux de 2024, la ville a hérité d'équipements et d'un quartier neuf qui ont changé sa géographie. À noter d'entrée : ne pas confondre avec Saint-Denis de La Réunion, qui a son propre guide.",
+    intro: "Saint-Denis est une commune de Seine-Saint-Denis d'environ 149 000 habitants, à la porte nord de Paris, desservie par la ligne 13 du métro et le RER B et D. C'est l'une des villes les plus mal comprises de France : on l'associe au Stade de France et à sa réputation de banlieue, rarement à la basilique où sont enterrés presque tous les rois de France, qui est aussi le premier édifice gothique du monde. Les deux coexistent à quinze minutes de marche l'un de l'autre. Depuis les Jeux de 2024, la ville a hérité d'équipements et d'un quartier neuf qui ont changé sa géographie. À noter d'entrée : ne pas confondre avec Saint-Denis de La Réunion, qui a son propre guide.",
     sections: [
       {
         heading: "1. La basilique cathédrale — la naissance du gothique",
@@ -56031,7 +56031,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-08-04",
     updatedAt: "2026-08-04",
-    intro: "Villeurbanne est une commune de la métropole de Lyon d'environ 149 000 habitants — la plus peuplée de France qui ne soit pas une préfecture. Collée à Lyon au point qu'on passe de l'une à l'autre sans s'en apercevoir, elle a toujours revendiqué son autonomie, et cela se voit dans son urbanisme : au début des années 1930, une municipalité socialiste a fait bâtir en plein centre un ensemble de tours de logement social qui n'avait aucun équivalent en Europe, doublé d'un palais du Travail regroupant théâtre, dispensaire, piscine et bourse du travail. Villeurbanne se visite pour ça, pour son théâtre national et pour une scène d'art contemporain qui pèse au niveau national. Capitale française de la culture en 2022, elle est à dix minutes du centre de Lyon en métro.",
+    intro: "Villeurbanne est une commune de la métropole de Lyon d'environ 162 000 habitants — la plus peuplée de France qui ne soit pas une préfecture. Collée à Lyon au point qu'on passe de l'une à l'autre sans s'en apercevoir, elle a toujours revendiqué son autonomie, et cela se voit dans son urbanisme : au début des années 1930, une municipalité socialiste a fait bâtir en plein centre un ensemble de tours de logement social qui n'avait aucun équivalent en Europe, doublé d'un palais du Travail regroupant théâtre, dispensaire, piscine et bourse du travail. Villeurbanne se visite pour ça, pour son théâtre national et pour une scène d'art contemporain qui pèse au niveau national. Capitale française de la culture en 2022, elle est à dix minutes du centre de Lyon en métro.",
     sections: [
       {
         heading: "1. Les Gratte-Ciel",
@@ -60849,7 +60849,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-08-06",
     updatedAt: "2026-08-06",
-    intro: "Vitry-sur-Seine est une commune du Val-de-Marne d'environ 88 000 habitants, sur la rive gauche de la Seine au sud de Paris. Elle a la particularité d'être devenue une destination d'art contemporain sans musée-vitrine ni quartier historique : d'un côté le MAC VAL, le musée d'art contemporain construit par le département et ouvert au milieu des années 2000, de l'autre plusieurs centaines d'œuvres peintes à même les murs, les portes de garage et les armoires électriques de la ville. Vitry se visite à pied, en levant les yeux, et c'est une visite gratuite. Le reste — les berges, le parc des Lilas, l'Exploradôme — complète une journée qui ne ressemble à aucune autre en petite couronne.",
+    intro: "Vitry-sur-Seine est une commune du Val-de-Marne d'environ 95 000 habitants, sur la rive gauche de la Seine au sud de Paris. Elle a la particularité d'être devenue une destination d'art contemporain sans musée-vitrine ni quartier historique : d'un côté le MAC VAL, le musée d'art contemporain construit par le département et ouvert au milieu des années 2000, de l'autre plusieurs centaines d'œuvres peintes à même les murs, les portes de garage et les armoires électriques de la ville. Vitry se visite à pied, en levant les yeux, et c'est une visite gratuite. Le reste — les berges, le parc des Lilas, l'Exploradôme — complète une journée qui ne ressemble à aucune autre en petite couronne.",
     sections: [
       {
         heading: "1. Le MAC VAL",
@@ -61093,7 +61093,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-08-06",
     updatedAt: "2026-08-06",
-    intro: "Pantin est une commune de Seine-Saint-Denis d'environ 57 000 habitants, immédiatement au nord-est de Paris, traversée par le canal de l'Ourcq. Elle a connu en une quinzaine d'années l'une des transformations les plus rapides de la petite couronne : usines et entrepôts des berges reconvertis en sièges d'entreprises, galeries d'art contemporain de dimension internationale installées dans d'anciennes halles, maisons de luxe venues y implanter leurs ateliers. Le résultat est une ville où l'on visite surtout de l'architecture industrielle recyclée, le long d'un canal qu'on rejoint à pied depuis le bassin de la Villette. C'est court, dense et presque entièrement gratuit.",
+    intro: "Pantin est une commune de Seine-Saint-Denis d'environ 61 000 habitants, immédiatement au nord-est de Paris, traversée par le canal de l'Ourcq. Elle a connu en une quinzaine d'années l'une des transformations les plus rapides de la petite couronne : usines et entrepôts des berges reconvertis en sièges d'entreprises, galeries d'art contemporain de dimension internationale installées dans d'anciennes halles, maisons de luxe venues y implanter leurs ateliers. Le résultat est une ville où l'on visite surtout de l'architecture industrielle recyclée, le long d'un canal qu'on rejoint à pied depuis le bassin de la Villette. C'est court, dense et presque entièrement gratuit.",
     sections: [
       {
         heading: "1. Le canal de l'Ourcq à pied ou à vélo",
@@ -63469,7 +63469,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Les alternatives à moins de 40 kilomètres",
-        body: "C'est là que le classement devient utile, parce qu'il compare des villes qu'un habitant du Vaucluse considère naturellement ensemble. Orange sort à 6,1 de fit avec un T3 à 920 €, Carpentras à 6,0 avec un T3 à 920 € également : deux communes du même département qui battent Avignon de près d'un point sur le composite, pour 80 € de loyer en moins par mois. Leur avantage se lit surtout sur l'axe écoles, où elles marquent 6,6/10 contre 5,3 à Avignon. Leur inconvénient est ailleurs et il faut le dire aussi : ce sont des villes plus petites, moins bien reliées, et l'accès à l'emploi y est plus étroit. De l'autre côté du Rhône, Nîmes affiche exactement le même fit de 5,3, un T3 à 960 € et le même score d'écoles, avec une sécurité un peu plus basse à 3,9 — le dossier est jumeau, l'arbitrage se fait sur autre chose. Arles, plus au sud, tombe à 4,8. Autrement dit, un parent solo qui vise le bassin avignonnais n'a pas à choisir entre Avignon et rien : deux communes proches font mieux sur les critères exacts qui l'intéressent, à condition d'accepter une ville plus petite.",
+        body: "C'est là que le classement devient utile, parce qu'il compare des villes qu'un habitant du Vaucluse considère naturellement ensemble. Orange sort à 6,1 de fit avec un T3 à 920 €, Carpentras à 5,9 avec un T3 à 920 € également : deux communes du même département qui battent Avignon de près d'un point sur le composite, pour 80 € de loyer en moins par mois. Leur avantage se lit surtout sur l'axe écoles, où elles marquent 6,6/10 contre 5,3 à Avignon. Leur inconvénient est ailleurs et il faut le dire aussi : ce sont des villes plus petites, moins bien reliées, et l'accès à l'emploi y est plus étroit. De l'autre côté du Rhône, Nîmes affiche exactement le même fit de 5,3, un T3 à 960 € et le même score d'écoles, avec une sécurité un peu plus basse à 3,9 — le dossier est jumeau, l'arbitrage se fait sur autre chose. Arles, plus au sud, tombe à 4,8. Autrement dit, un parent solo qui vise le bassin avignonnais n'a pas à choisir entre Avignon et rien : deux communes proches font mieux sur les critères exacts qui l'intéressent, à condition d'accepter une ville plus petite.",
       },
       {
         heading: "Le verdict : pour qui Avignon fonctionne",
@@ -66379,7 +66379,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Deux nombres de population, et pourquoi ils coexistent",
-        body: "Le recensement 2022 donne 60 251 habitants à Chambéry, contre 59 183 en 2016 et 58 437 en 2011 : une hausse régulière de 3,1 % sur onze ans (source : Insee, recensements). Le seed du site, lui, porte une population approximative de 68 000 habitants, et l'écart de près de huit mille personnes mérite une explication plutôt qu'un silence. Les deux nombres ne mesurent pas la même chose et coexistent volontairement : la valeur du seed sert au seuil des 20 000 habitants qui définit l'éligibilité au classement et aux tris qui en dérivent, tandis que le recensement Insee sert à publier un chiffre juste. Chaque fois que ce guide cite une population, c'est le recensement. Ce qu'un parent solo doit retenir de la trajectoire : une croissance de 3,1 % sur onze ans tend modérément les dispositifs qui remplacent le second adulte absent, crèche, périscolaire, restauration scolaire et dérogations, sans produire la saturation qu'on peut attendre à Pessac, qui gagne 13,8 % sur la même période. Là encore, la question se pose au service scolaire de la mairie, avec l'âge des enfants et le secteur envisagé, et pas à un score.",
+        body: "Le recensement 2022 donne 60 251 habitants à Chambéry, contre 59 183 en 2016 et 58 437 en 2011 : une hausse régulière de 3,1 % sur onze ans (source : Insee, recensements). C'est ce chiffre que porte notre fiche ville, et chaque fois que ce guide cite une population, c'est le recensement. Ce qu'un parent solo doit retenir de la trajectoire : une croissance de 3,1 % sur onze ans tend modérément les dispositifs qui remplacent le second adulte absent, crèche, périscolaire, restauration scolaire et dérogations, sans produire la saturation qu'on peut attendre à Pessac, qui gagne 13,8 % sur la même période. Là encore, la question se pose au service scolaire de la mairie, avec l'âge des enfants et le secteur envisagé, et pas à un score.",
       },
       {
         heading: "Le verdict : pour qui Chambéry fonctionne",
@@ -66477,7 +66477,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Bordeaux Métropole à loyer comparable : le tableau complet",
-        body: "Pessac est 19e des 28 communes éligibles de Nouvelle-Aquitaine, et la comparaison utile se joue à l'intérieur de la métropole bordelaise, où plusieurs communes proposent des loyers proches pour des dossiers différents. Talence, mitoyenne, affiche 5,9 de fit avec un T3 à 1 150 €, des écoles à 7,7/10 et des transports à 8,1/10, mais un coût de la vie à 3,6/10 : meilleur dossier, 70 € de loyer mensuel supplémentaire, et un seuil d'entrée plus élevé. Bègles sort à 5,4 avec un T3 identique à 1 080 € mais des écoles à 5,5/10, soit un rapport de 196 € par point contre 164 € à Pessac. Villenave-d'Ornon tombe à 5,0 avec un T3 à 1 010 €. Et Bordeaux elle-même affiche 6,0 avec un T3 à 1 200 € et un seuil d'entrée de 3 450 € : 350 € de revenu minimum mensuel de plus qu'à Pessac pour des écoles à 7,4/10 et un rapport de 162 €, quasiment le même que Pessac. Parmi les six communes citées ici, le classement pour ce profil se lit donc ainsi : Bordeaux, Talence, Pessac, Bègles, Mérignac, Villenave-d'Ornon. Pessac est la meilleure des communes périphériques au loyer de 1 080 €, ce qui est exactement la place que ce guide lui reconnaît.",
+        body: "Pessac est 19e des 28 communes éligibles de Nouvelle-Aquitaine, et la comparaison utile se joue à l'intérieur de la métropole bordelaise, où plusieurs communes proposent des loyers proches pour des dossiers différents. Talence, mitoyenne, affiche 5,9 de fit avec un T3 à 1 150 €, des écoles à 7,7/10 et des transports à 8,1/10, mais un coût de la vie à 3,6/10 : meilleur dossier, 70 € de loyer mensuel supplémentaire, et un seuil d'entrée plus élevé. Bègles sort à 5,3 avec un T3 identique à 1 080 € mais des écoles à 5,5/10, soit un rapport de 196 € par point contre 164 € à Pessac. Villenave-d'Ornon tombe à 5,0 avec un T3 à 1 010 €. Et Bordeaux elle-même affiche 6,0 avec un T3 à 1 200 € et un seuil d'entrée de 3 450 € : 350 € de revenu minimum mensuel de plus qu'à Pessac pour des écoles à 7,4/10 et un rapport de 162 €, quasiment le même que Pessac. Parmi les six communes citées ici, le classement pour ce profil se lit donc ainsi : Bordeaux, Talence, Pessac, Bègles, Mérignac, Villenave-d'Ornon. Pessac est la meilleure des communes périphériques au loyer de 1 080 €, ce qui est exactement la place que ce guide lui reconnaît.",
       },
       {
         heading: "Le verdict : pour qui Pessac fonctionne",
@@ -68386,20 +68386,20 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "parent-solo-a-fontainebleau-2026",
-    title: "Parent solo à Fontainebleau en 2027 : première d'Île-de-France, et 15 787 habitants",
+    title: "Parent solo à Fontainebleau en 2027 : 6,9/10, mais trop petite pour le classement",
     metaTitle: "Parent solo à Fontainebleau 2027 — seuil 3 450 €",
     metaDesc:
-      "Fit 6,9/10, palier de 5 communes et 1re des 115 communes franciliennes classées. T3 à 1 200 €, seuil 3 450 €, écoles 8,7/10 sans le prix des Hauts-de-Seine.",
+      "Fit 6,9/10, hors classement depuis décembre 2026 : 15 787 habitants, sous le seuil de 20 000. T3 à 1 200 €, seuil 3 450 €, écoles 8,7/10 sans le prix des Hauts-de-Seine.",
     category: "famille",
     emoji: "🧑‍🍼",
     readMinutes: 8,
     publishedAt: "2026-09-04",
-    updatedAt: "2026-09-04",
+    updatedAt: "2026-12-29",
     intro:
-      "Fontainebleau sort à 6,9/10 au composite parent solo, dans un palier de 5 communes sur les 363 françaises retenues au classement, très au-dessus de la médiane fixée à 5,5/10. Le détail : écoles 8,7/10, sécurité 8,1/10, transports 6,4/10, coût de la vie 4,6/10 (source : notre fiche ville). Le T3 moyen est à 1 200 € et le mètre carré à l'achat à 3 800 € (source : notre estimation des loyers), pour un revenu net minimum estimé à 3 450 € par mois. La commune compte 15 787 habitants au recensement 2022 contre 14 708 en 2011 et 14 907 en 2016 (source : Insee, recensements). Le fait qui structure ce dossier tient en une ligne : c'est la première commune d'Île-de-France de ce classement, sur 115 éligibles, et elle y arrive sans le mètre carré des Hauts-de-Seine. Le fait qui l'ébrèche tient en une autre : le seed du site lui prête 25 000 habitants, le recensement en compte 15 787, et c'est le premier chiffre qui la fait entrer au classement.",
+      "Fontainebleau sort à 6,9/10 au composite parent solo, dans un palier de 5 communes sur les 363 françaises retenues au classement, très au-dessus de la médiane fixée à 5,5/10. Le détail : écoles 8,7/10, sécurité 8,1/10, transports 6,4/10, coût de la vie 4,6/10 (source : notre fiche ville). Le T3 moyen est à 1 200 € et le mètre carré à l'achat à 3 800 € (source : notre estimation des loyers), pour un revenu net minimum estimé à 3 450 € par mois. La commune compte 15 787 habitants au recensement 2022 contre 14 708 en 2011 et 14 907 en 2016 (source : Insee, recensements). Le fait qui structure ce dossier tient en une ligne : c'est la première commune d'Île-de-France de ce classement, sur 115 éligibles, et elle y arrive sans le mètre carré des Hauts-de-Seine. Le fait qui l'ébrèche tient en une autre : la commune est sous le seuil des 20 000 habitants. Notre fiche lui en prêtait 25 000 jusqu'en décembre 2026 ; elle suit maintenant le recensement, et Fontainebleau ne figure donc plus au classement. Les rangs donnés ici sont ceux de septembre 2026.",
     sections: [
       {
-        heading: "Première des 115 communes franciliennes, et de loin",
+        heading: "En septembre 2026, première des 115 communes franciliennes, et de loin",
         body: "Sur les 115 communes d'Île-de-France que le classement retient, Fontainebleau est la seule à dépasser 6,8/10. La deuxième, Étampes, est à 6,7 ; la troisième, Issy-les-Moulineaux, à 6,5. L'écart n'est pas dans les écoles, où plusieurs communes des Hauts-de-Seine marquent 9,0/10 contre 8,7 ici, ni dans les transports, où Fontainebleau est franchement derrière avec 6,4/10 face aux 9,0/10 de Levallois-Perret, Neuilly-sur-Seine ou Vincennes. Il est dans les deux axes que le composite parent solo pondère le plus lourdement après les écoles : le coût de la vie, où Fontainebleau marque 4,6/10 quand les communes de la boucle nord des Hauts-de-Seine tombent à 2,2/10, et la sécurité, où elle marque 8,1/10. Cette note de sécurité mérite d'être située : sur les 363 communes classées, six seulement atteignent 8,0/10, et Fontainebleau est troisième, à égalité avec Beaune, derrière Challans à 8,3 et Lannion à 8,2. Le rapport entre le loyer et l'offre scolaire dit la même chose autrement. À 1 200 € de T3 pour 8,7/10 d'écoles, Fontainebleau affiche 138 € de loyer par point d'offre scolaire, le meilleur des 115 communes franciliennes classées, devant Étampes à 145 € et Sceaux à 167 €. Neuilly-sur-Seine est à 278 €.",
       },
       {
@@ -68411,8 +68411,8 @@ export const GUIDES: Guide[] = [
         body: "La note d'écoles de 8,7/10 place Fontainebleau au niveau de Strasbourg, d'Annecy et de Villefranche-sur-Saône : dix communes des 363 atteignent exactement ce chiffre. Ce qui la distingue est ce qu'il faut gagner pour y accéder. Rueil-Malmaison et Saint-Germain-en-Laye marquent 9,0/10 d'écoles pour un seuil de 4 550 €, Versailles 9,0/10 pour 4 850 €, Issy-les-Moulineaux 9,0/10 pour 5 150 €, Neuilly-sur-Seine 9,0/10 pour 7 150 €. Fontainebleau demande 3 450 € pour 8,7/10. Un parent solo qui vise l'offre scolaire francilienne paie donc entre 1 100 € et 3 700 € de revenu mensuel de plus, dans ces cinq communes, pour trois dixièmes de point. Le contre-argument existe et il est sérieux : ces communes marquent 8,4 à 9,0/10 de transports quand Fontainebleau est à 6,4/10, et le réseau est ce qui absorbe l'imprévu quand personne d'autre ne peut faire le trajet. La portée de la mesure reste la même partout : l'axe écoles décrit l'offre communale, la densité d'établissements et l'éventail des filières, pas la réussite des élèves ni la qualité du travail des enseignants.",
       },
       {
-        heading: "15 787 habitants au recensement, 25 000 dans le seed",
-        body: "Le classement retient les communes de plus de 20 000 habitants, et il applique ce seuil à la population approximative du seed, pas à la population municipale publiée par l'Insee. Les deux nombres coexistent volontairement sur ce site, mais ici l'écart change la lecture du rang : le seed prête 25 000 habitants à Fontainebleau, le recensement 2022 en compte 15 787. Quatre autres communes classées sont sous le seuil au recensement, Saint-Dié-des-Vosges, Sélestat, Pertuis et Cahors, mais toutes à moins de 700 habitants de la barre ; Fontainebleau en est à 4 213. Ce n'est pas une raison de jeter le dossier, parce que les quatre axes, le loyer et le mètre carré ne dépendent pas de ce chiffre. C'en est une de lire le rang pour ce qu'il est, un rang parmi les communes que le site classe, et de retenir surtout la conséquence pratique : le bassin d'emploi communal est celui d'une ville de quinze mille habitants, pas de vingt-cinq mille, et un parent solo qui ne peut pas déménager pour suivre un poste a besoin de le savoir avant de signer. La trajectoire, elle, est bonne et mesurée sur la même base : 14 708 habitants en 2011, 14 907 en 2016, 15 787 en 2022, soit 7,3 % de plus en onze ans et 5,9 % depuis 2016. Une commune qui gagne des habitants tend ses dispositifs de garde, et le périscolaire est précisément ce qui remplace le second adulte.",
+        heading: "15 787 habitants : pourquoi Fontainebleau est sortie du classement",
+        body: "Le classement retient les communes de plus de 20 000 habitants. Jusqu'en décembre 2026, notre fiche donnait à Fontainebleau une population approximative de 25 000 habitants, et la ville y figurait. Le recensement 2022 en compte 15 787 : nous avons aligné la fiche, et la commune, à 4 213 habitants de la barre, n'est plus classée. Ce n'est pas une raison de jeter le dossier, parce que les quatre axes, le loyer et le mètre carré ne dépendent pas de ce chiffre : la note reste 6,9/10. Les rangs cités dans ce guide sont ceux de septembre 2026, parmi les communes classées à cette date. Retenez surtout la conséquence pratique : le bassin d'emploi communal est celui d'une ville de quinze mille habitants, pas de vingt-cinq mille, et un parent solo qui ne peut pas déménager pour suivre un poste a besoin de le savoir avant de signer. La trajectoire, elle, est bonne et mesurée sur la même base : 14 708 habitants en 2011, 14 907 en 2016, 15 787 en 2022, soit 7,3 % de plus en onze ans et 5,9 % depuis 2016. Une commune qui gagne des habitants tend ses dispositifs de garde, et le périscolaire est précisément ce qui remplace le second adulte.",
       },
       {
         heading: "Où Fontainebleau se situe en Île-de-France",
@@ -68420,7 +68420,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Le verdict : pour qui Fontainebleau fonctionne",
-        body: "Fontainebleau fonctionne à partir de 3 450 € net par mois, pour un parent solo qui a besoin de l'offre scolaire et du niveau de sécurité franciliens sans pouvoir payer le mètre carré des Hauts-de-Seine, et qui travaille sur place ou peut organiser un trajet quotidien vers Paris. C'est la première commune d'Île-de-France de ce classement, la seule de la région à dépasser 6,8/10, et elle affiche le meilleur rapport loyer sur offre scolaire des 115 communes franciliennes classées. Elle fonctionne moins bien pour qui compte sur le réseau pour absorber les imprévus : 6,4/10 de transports, c'est deux points et demi de moins que la petite couronne, et cela se paie en temps le jour où l'école appelle à quinze heures. Elle ne fonctionne pas pour qui cherche un marché de l'emploi local large : la commune compte 15 787 habitants, pas les 25 000 que suggère son rang, et aucun classement ne compense l'absence d'employeurs. Le seuil affiché est enfin le calcul indulgent des deux : compter 3 650 € plutôt que 3 450 € est une prudence raisonnable. Le détail axe par axe est sur /villes/fontainebleau/parent-solo.",
+        body: "Fontainebleau fonctionne à partir de 3 450 € net par mois, pour un parent solo qui a besoin de l'offre scolaire et du niveau de sécurité franciliens sans pouvoir payer le mètre carré des Hauts-de-Seine, et qui travaille sur place ou peut organiser un trajet quotidien vers Paris. En septembre 2026, c'était la première commune d'Île-de-France de ce classement, la seule de la région à dépasser 6,8/10, et elle affichait le meilleur rapport loyer sur offre scolaire des 115 communes franciliennes classées. Elle fonctionne moins bien pour qui compte sur le réseau pour absorber les imprévus : 6,4/10 de transports, c'est deux points et demi de moins que la petite couronne, et cela se paie en temps le jour où l'école appelle à quinze heures. Elle ne fonctionne pas pour qui cherche un marché de l'emploi local large : la commune compte 15 787 habitants, et aucun classement ne compense l'absence d'employeurs. Le seuil affiché est enfin le calcul indulgent des deux : compter 3 650 € plutôt que 3 450 € est une prudence raisonnable. Le détail axe par axe est sur /villes/fontainebleau/parent-solo.",
       },
     ],
     relatedCities: ["fontainebleau", "etampes", "melun", "rambouillet", "versailles"],
@@ -68804,7 +68804,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Une croissance de 8,5 % en onze ans",
-        body: "Sens compte 25 146 habitants en 2011, 25 913 en 2016 et 27 275 en 2022 (source : Insee, recensements). Sur onze ans, la commune gagne 2 129 habitants, soit 8,5 % ; sur les six dernières années, 1 362, soit 5,3 %. La croissance est régulière et soutenue, et elle a la même conséquence ici que partout ailleurs dans cette série : elle tend les dispositifs qui remplacent le second adulte, crèche, périscolaire, restauration scolaire, dérogations de carte scolaire, et aucun des quatre axes du composite ne les mesure. Elle a aussi une conséquence favorable, celle d'un marché de l'emploi et de services qui s'épaissit plutôt que de se contracter, ce qui n'est pas rien pour un foyer dont un seul revenu porte tout. Une part de cette croissance tient à la position de la ville sur l'axe ferroviaire qui relie Paris au sud de l'Yonne, et cela a un corollaire qu'il faut nommer : une partie du marché locatif sénonais est en concurrence avec une demande de navetteurs franciliens, ce qui explique en partie un T3 à 920 € pour une note de coût de la vie de 7,6/10. La question à poser à la mairie avant de signer un bail n'est pas le score d'écoles mais le délai réel d'obtention d'une place en périscolaire dans le secteur visé. Le statut de famille monoparentale ouvre un critère de priorité sur ces dossiers, à condition d'être déclaré explicitement. À noter que le seed du site porte 25 500 habitants pour Sens quand le recensement en compte 27 275 ; les deux nombres coexistent volontairement, le premier sert aux seuils et aux tris, le second est la mesure.",
+        body: "Sens compte 25 146 habitants en 2011, 25 913 en 2016 et 27 275 en 2022 (source : Insee, recensements). Sur onze ans, la commune gagne 2 129 habitants, soit 8,5 % ; sur les six dernières années, 1 362, soit 5,3 %. La croissance est régulière et soutenue, et elle a la même conséquence ici que partout ailleurs dans cette série : elle tend les dispositifs qui remplacent le second adulte, crèche, périscolaire, restauration scolaire, dérogations de carte scolaire, et aucun des quatre axes du composite ne les mesure. Elle a aussi une conséquence favorable, celle d'un marché de l'emploi et de services qui s'épaissit plutôt que de se contracter, ce qui n'est pas rien pour un foyer dont un seul revenu porte tout. Une part de cette croissance tient à la position de la ville sur l'axe ferroviaire qui relie Paris au sud de l'Yonne, et cela a un corollaire qu'il faut nommer : une partie du marché locatif sénonais est en concurrence avec une demande de navetteurs franciliens, ce qui explique en partie un T3 à 920 € pour une note de coût de la vie de 7,6/10. La question à poser à la mairie avant de signer un bail n'est pas le score d'écoles mais le délai réel d'obtention d'une place en périscolaire dans le secteur visé. Le statut de famille monoparentale ouvre un critère de priorité sur ces dossiers, à condition d'être déclaré explicitement.",
       },
       {
         heading: "Où Sens se situe en Bourgogne-Franche-Comté",
@@ -68935,11 +68935,11 @@ export const GUIDES: Guide[] = [
     publishedAt: "2026-09-06",
     updatedAt: "2026-09-06",
     intro:
-      "Étampes sort à 6,7/10 au composite parent solo, dans un palier de 5 communes sur les 363 retenues au classement et deuxième des 115 communes franciliennes classées, derrière Fontainebleau. Le détail : écoles 7,7/10, coût de la vie 6,7/10, transports 6,4/10, sécurité 6,1/10 (source : notre fiche ville). Le T3 moyen est à 1 120 € et le mètre carré à l'achat à 2 500 € (source : notre estimation des loyers), pour un revenu net minimum estimé à 3 400 € par mois, le plus élevé des dix villes de ce lot de guides. La commune compte 26 601 habitants au recensement 2022 contre 24 422 en 2016 et 24 013 en 2011 (source : Insee, recensements), soit 10,8 % de plus en onze ans. C'est la seule commune de ce lot dont la population augmente franchement, et la seule dont le dossier se juge d'abord sur ce qu'il coûte.",
+      "Étampes sort à 6,7/10 au composite parent solo, dans un palier de 5 communes sur les 363 retenues au classement et deuxième des 115 communes franciliennes classées à la date de ce guide, derrière Fontainebleau. Depuis décembre 2026, Fontainebleau (15 787 habitants) est sortie du classement, réservé aux communes de plus de 20 000 habitants : Étampes y est donc première de la région. Le détail : écoles 7,7/10, coût de la vie 6,7/10, transports 6,4/10, sécurité 6,1/10 (source : notre fiche ville). Le T3 moyen est à 1 120 € et le mètre carré à l'achat à 2 500 € (source : notre estimation des loyers), pour un revenu net minimum estimé à 3 400 € par mois, le plus élevé des dix villes de ce lot de guides. La commune compte 26 601 habitants au recensement 2022 contre 24 422 en 2016 et 24 013 en 2011 (source : Insee, recensements), soit 10,8 % de plus en onze ans. C'est la seule commune de ce lot dont la population augmente franchement, et la seule dont le dossier se juge d'abord sur ce qu'il coûte.",
     sections: [
       {
         heading: "Deuxième d'Île-de-France, et l'écart avec l'Essonne est le fait",
-        body: "Le classement retient 115 communes franciliennes, et Étampes en est deuxième à 6,7/10, derrière Fontainebleau à 6,9 et devant Issy-les-Moulineaux et Levallois-Perret à 6,5, puis Neuilly-sur-Seine à 6,4. Le chiffre qui donne sa mesure au dossier n'est pas ce rang régional mais l'écart départemental. Douze communes de l'Essonne figurent au classement, et la deuxième après Étampes est Massy à 6,0/10, soit sept dixièmes de point plus bas ; suivent Palaiseau à 5,8, Brunoy et Yerres à 5,5, Évry-Courcouronnes à 5,2. Autrement dit, Étampes n'est pas en tête d'un peloton serré, elle est détachée. La raison est lisible dans le détail des axes : les communes de l'Essonne les mieux desservies sont aussi les plus chères, Massy marquant 9,0/10 de transports pour 4,6/10 de coût de la vie et un T3 à 1 650 €, quand Étampes tient 6,4/10 de transports pour 6,7/10 de coût et un T3 à 1 120 €. Le composite pondère le coût à 0,30 et les transports à 0,20 : dans ce profil précis, cinq cents euros de loyer mensuel pèsent plus lourd que 2,6 points de desserte. C'est une position de bout de ligne, au sud de l'Essonne, et c'est ce qui la rend abordable pour la région. Ce n'est pas un défaut du modèle, c'est ce qu'il est fait pour dire.",
+        body: "Le classement retient 115 communes franciliennes, et Étampes en est deuxième à 6,7/10, derrière Fontainebleau à 6,9 et devant Issy-les-Moulineaux et Levallois-Perret à 6,5, puis Neuilly-sur-Seine à 6,4. Le chiffre qui donne sa mesure au dossier n'est pas ce rang régional mais l'écart départemental. Douze communes de l'Essonne figurent au classement, et la deuxième après Étampes est Massy à 6,0/10, soit sept dixièmes de point plus bas ; suivent Palaiseau à 5,8, Yerres à 5,6, Brunoy à 5,5, Évry-Courcouronnes à 5,2. Autrement dit, Étampes n'est pas en tête d'un peloton serré, elle est détachée. La raison est lisible dans le détail des axes : les communes de l'Essonne les mieux desservies sont aussi les plus chères, Massy marquant 9,0/10 de transports pour 4,6/10 de coût de la vie et un T3 à 1 650 €, quand Étampes tient 6,4/10 de transports pour 6,7/10 de coût et un T3 à 1 120 €. Le composite pondère le coût à 0,30 et les transports à 0,20 : dans ce profil précis, cinq cents euros de loyer mensuel pèsent plus lourd que 2,6 points de desserte. C'est une position de bout de ligne, au sud de l'Essonne, et c'est ce qui la rend abordable pour la région. Ce n'est pas un défaut du modèle, c'est ce qu'il est fait pour dire.",
       },
       {
         heading: "3 400 € de seuil d'entrée : le plus élevé du lot",
@@ -68951,7 +68951,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "10,8 % d'habitants en plus : la commune qui grossit",
-        body: "Étampes compte 24 013 habitants en 2011, 24 422 en 2016 et 26 601 en 2022 (source : Insee, recensements). Sur onze ans, la commune gagne 2 588 habitants, soit 10,8 % ; sur les six dernières années, 2 179, soit 8,9 %, à un rythme de 1,43 % par an. La croissance s'est donc accélérée, et Étampes est la seule des dix communes de ce lot dans ce cas : sept des dix perdent des habitants sur onze ans, et le contraste est le fil de ce lot de guides. La conséquence pour un foyer à un adulte est l'inverse exact de celle qu'on lit dans les guides d'Alençon, de Dieppe ou de Beaune. Une commune qui gagne des habitants ne ferme pas de classes, ce qui est rassurant sur la stabilité de la carte scolaire, mais elle sature ses dispositifs : crèche, périscolaire, restauration scolaire, dérogations, c'est-à-dire précisément les services qui remplacent le second adulte. Elle tend aussi son marché locatif, et le T3 à 1 120 € pour un score de coût de la vie de 6,7/10 s'explique en partie ainsi. La part des 60 ans et plus n'est ici que de 18,6 %, très en dessous de la médiane nationale et la plus faible des dix villes de ce lot : c'est une commune jeune, avec ce que cela suppose de concurrence sur les places de garde. À noter que le seed du site porte 24 000 habitants pour Étampes quand le recensement en compte 26 601 ; les deux nombres coexistent volontairement, le premier sert aux seuils et aux tris, le second est la mesure.",
+        body: "Étampes compte 24 013 habitants en 2011, 24 422 en 2016 et 26 601 en 2022 (source : Insee, recensements). Sur onze ans, la commune gagne 2 588 habitants, soit 10,8 % ; sur les six dernières années, 2 179, soit 8,9 %, à un rythme de 1,43 % par an. La croissance s'est donc accélérée, et Étampes est la seule des dix communes de ce lot dans ce cas : sept des dix perdent des habitants sur onze ans, et le contraste est le fil de ce lot de guides. La conséquence pour un foyer à un adulte est l'inverse exact de celle qu'on lit dans les guides d'Alençon, de Dieppe ou de Beaune. Une commune qui gagne des habitants ne ferme pas de classes, ce qui est rassurant sur la stabilité de la carte scolaire, mais elle sature ses dispositifs : crèche, périscolaire, restauration scolaire, dérogations, c'est-à-dire précisément les services qui remplacent le second adulte. Elle tend aussi son marché locatif, et le T3 à 1 120 € pour un score de coût de la vie de 6,7/10 s'explique en partie ainsi. La part des 60 ans et plus n'est ici que de 18,6 %, très en dessous de la médiane nationale et la plus faible des dix villes de ce lot : c'est une commune jeune, avec ce que cela suppose de concurrence sur les places de garde.",
       },
       {
         heading: "Sécurité 6,1/10 : l'axe faible, et ce qu'il ne dit pas",
@@ -69004,7 +69004,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Une courbe en V, et le duo de l'Allier",
-        body: "Vichy compte 24 992 habitants en 2011, 24 383 en 2016 et 25 702 en 2022 (source : Insee, recensements). La commune perd donc des habitants sur la première période puis en regagne nettement sur la seconde : 1 319 habitants en six ans, soit 5,4 % et 0,88 % par an, ce qui la classe en hausse. Sur onze ans, le solde reste positif de 710 habitants, soit 2,8 %. C'est une courbe en V, et Vichy partage cette forme avec Roanne, traitée dans ce même lot. Sept des dix communes de ce lot perdent des habitants sur onze ans : Vichy fait partie des trois exceptions, avec Étampes et Dreux. Pour un parent solo, une reprise démographique signifie des effectifs scolaires qui se stabilisent, donc un risque de fermeture de classe plus faible, mais aussi une demande qui remonte sur les places de garde et sur le marché locatif. Le classement retient deux communes de l'Allier et Vichy en est première à 6,7/10, devant Montluçon à 6,1. La comparaison est nette sur trois axes : Montluçon marque 8,5/10 de coût de la vie contre 8,2 ici, donc légèrement mieux, mais 4,9/10 d'écoles contre 6,6 et 5,7/10 de sécurité contre 7,0, pour un T3 de 650 € contre 640 €. Autrement dit Vichy est moins chère et meilleure sur les deux axes que le composite pondère à 0,25 chacun. À noter que le seed du site porte 24 400 habitants pour Vichy quand le recensement en compte 25 702 ; les deux nombres coexistent volontairement, le premier sert aux seuils et aux tris, le second est la mesure.",
+        body: "Vichy compte 24 992 habitants en 2011, 24 383 en 2016 et 25 702 en 2022 (source : Insee, recensements). La commune perd donc des habitants sur la première période puis en regagne nettement sur la seconde : 1 319 habitants en six ans, soit 5,4 % et 0,88 % par an, ce qui la classe en hausse. Sur onze ans, le solde reste positif de 710 habitants, soit 2,8 %. C'est une courbe en V, et Vichy partage cette forme avec Roanne, traitée dans ce même lot. Sept des dix communes de ce lot perdent des habitants sur onze ans : Vichy fait partie des trois exceptions, avec Étampes et Dreux. Pour un parent solo, une reprise démographique signifie des effectifs scolaires qui se stabilisent, donc un risque de fermeture de classe plus faible, mais aussi une demande qui remonte sur les places de garde et sur le marché locatif. Le classement retient deux communes de l'Allier et Vichy en est première à 6,7/10, devant Montluçon à 6,1. La comparaison est nette sur trois axes : Montluçon marque 8,5/10 de coût de la vie contre 8,2 ici, donc légèrement mieux, mais 4,9/10 d'écoles contre 6,6 et 5,7/10 de sécurité contre 7,0, pour un T3 de 650 € contre 640 €. Autrement dit Vichy est moins chère et meilleure sur les deux axes que le composite pondère à 0,25 chacun.",
       },
       {
         heading: "Le verdict : pour qui Vichy fonctionne",
@@ -69196,7 +69196,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Une population qui a cessé de baisser",
-        body: "Laval compte 50 843 habitants en 2011, 49 492 en 2016 et 49 474 en 2022 (source : Insee, recensements). Sur onze ans, la commune perd 1 369 habitants, soit 2,7 %. Mais la totalité de cette perte est antérieure à 2016 : entre 2016 et 2022, le solde est de 18 habitants en moins, c'est-à-dire une stabilité stricte, et le site classe la trajectoire comme stable parce que sous 0,15 % par an le recensement ne distingue plus un mouvement d'un aléa d'échantillon. C'est une configuration favorable et il faut la distinguer de celle de la plupart des communes de ce lot. Sept des dix perdent des habitants sur onze ans, et pour cinq d'entre elles la baisse se poursuit ; Laval fait partie des deux dont elle s'est arrêtée, avec Brive-la-Gaillarde. Pour un parent solo, cela signifie le meilleur des deux régimes : un marché locatif détendu, hérité de la décennie précédente, qui permet de faire accepter un dossier avec un seul revenu, sans la contraction scolaire qui accompagne d'ordinaire une commune en recul. La mesure faite sur l'ensemble du classement montre que cette combinaison est rare : parmi les trente communes au meilleur rapport entre loyer et offre scolaire, vingt perdent des habitants sur onze ans, alors que cent des 361 communes classées mesurées sont dans ce cas. Laval appartient au premier groupe par son rapport et au second par sa trajectoire récente. À noter que le seed du site porte 52 000 habitants quand le recensement en compte 49 474 ; les deux nombres coexistent volontairement, le premier sert aux seuils et aux tris, le second est la mesure.",
+        body: "Laval compte 50 843 habitants en 2011, 49 492 en 2016 et 49 474 en 2022 (source : Insee, recensements). Sur onze ans, la commune perd 1 369 habitants, soit 2,7 %. Mais la totalité de cette perte est antérieure à 2016 : entre 2016 et 2022, le solde est de 18 habitants en moins, c'est-à-dire une stabilité stricte, et le site classe la trajectoire comme stable parce que sous 0,15 % par an le recensement ne distingue plus un mouvement d'un aléa d'échantillon. C'est une configuration favorable et il faut la distinguer de celle de la plupart des communes de ce lot. Sept des dix perdent des habitants sur onze ans, et pour cinq d'entre elles la baisse se poursuit ; Laval fait partie des deux dont elle s'est arrêtée, avec Brive-la-Gaillarde. Pour un parent solo, cela signifie le meilleur des deux régimes : un marché locatif détendu, hérité de la décennie précédente, qui permet de faire accepter un dossier avec un seul revenu, sans la contraction scolaire qui accompagne d'ordinaire une commune en recul. La mesure faite sur l'ensemble du classement montre que cette combinaison est rare : parmi les trente communes au meilleur rapport entre loyer et offre scolaire, vingt perdent des habitants sur onze ans, alors que cent des 361 communes classées mesurées sont dans ce cas. Laval appartient au premier groupe par son rapport et au second par sa trajectoire récente.",
       },
       {
         heading: "Transports 5,5/10 : l'axe faible, et sa portée réelle",
@@ -71021,7 +71021,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Libourne face à Bordeaux et à Brive, et le verdict",
-        body: "Libourne marque 6,2/10, au-dessus des huit communes girondines que nous comparons ici : Bordeaux à 6,0, Talence à 5,9, Le Bouscat à 5,8, Pessac à 5,6, Bègles à 5,4, Mérignac et Saint-Médard-en-Jalles à 5,3, Villenave-d'Ornon à 5,0. Le détail de chacune est dans son propre guide pour celles qui en ont un. À l'échelle de la région Nouvelle-Aquitaine, la comparaison est moins flatteuse. Brive-la-Gaillarde marque 6,7 avec un T3 à 780 €, soit 180 € de moins qu'à Libourne, des écoles à 6,6 et une sécurité à 6,7. Villeneuve-sur-Lot marque 6,5 avec un T3 à 810 €, des écoles à 6,6 et une sécurité à 7,0. Poitiers marque 6,5 avec des écoles à 7,4, mais une sécurité à 5,7 et un T3 à 880 €. Sur ces trois villes, Libourne fait moins bien sur le composite et paie son loyer plus cher, ce qui est un résultat net et qu'il faut publier tel quel. Anglet, à 6,9, est au-dessus avec des écoles à 8,7 et une sécurité à 7,2, mais pour un T3 à 1 200 €. Le verdict est donc nuancé. Libourne fonctionne à partir de 2 900 € net par mois, plus le coût complet d'une voiture que le seuil ne compte pas. Elle convient à un parent solo dont le revenu est déjà assis, qui cherche une sécurité à 6,3/10 et un loyer sous la médiane, et qui n'a pas besoin des transports. Elle fonctionne mal pour un parent solo au revenu médian local, à qui il manque 640 € par mois, pour un parent sans voiture. Un parent solo libre de son lieu de vie devrait lire en parallèle les guides de Brive-la-Gaillarde et de Villeneuve-sur-Lot avant de décider. Le détail axe par axe est sur /villes/libourne/parent-solo.",
+        body: "Libourne marque 6,2/10, au-dessus des huit communes girondines que nous comparons ici : Bordeaux à 6,0, Talence à 5,9, Le Bouscat à 5,8, Pessac à 5,6, Bègles, Mérignac et Saint-Médard-en-Jalles à 5,3, Villenave-d'Ornon à 5,0. Le détail de chacune est dans son propre guide pour celles qui en ont un. À l'échelle de la région Nouvelle-Aquitaine, la comparaison est moins flatteuse. Brive-la-Gaillarde marque 6,7 avec un T3 à 780 €, soit 180 € de moins qu'à Libourne, des écoles à 6,6 et une sécurité à 6,7. Villeneuve-sur-Lot marque 6,5 avec un T3 à 810 €, des écoles à 6,6 et une sécurité à 7,0. Poitiers marque 6,5 avec des écoles à 7,4, mais une sécurité à 5,7 et un T3 à 880 €. Sur ces trois villes, Libourne fait moins bien sur le composite et paie son loyer plus cher, ce qui est un résultat net et qu'il faut publier tel quel. Anglet, à 6,9, est au-dessus avec des écoles à 8,7 et une sécurité à 7,2, mais pour un T3 à 1 200 €. Le verdict est donc nuancé. Libourne fonctionne à partir de 2 900 € net par mois, plus le coût complet d'une voiture que le seuil ne compte pas. Elle convient à un parent solo dont le revenu est déjà assis, qui cherche une sécurité à 6,3/10 et un loyer sous la médiane, et qui n'a pas besoin des transports. Elle fonctionne mal pour un parent solo au revenu médian local, à qui il manque 640 € par mois, pour un parent sans voiture. Un parent solo libre de son lieu de vie devrait lire en parallèle les guides de Brive-la-Gaillarde et de Villeneuve-sur-Lot avant de décider. Le détail axe par axe est sur /villes/libourne/parent-solo.",
       },
     ],
     relatedCities: ["libourne", "bordeaux", "pessac", "brive-la-gaillarde", "villeneuve-sur-lot"],
@@ -71487,7 +71487,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Orange face à ses voisines du Vaucluse",
-        body: "Le classement retient 5 communes du Vaucluse, dont Orange. Parmi les 4 autres, 0 a un fit plus élevé que 6,1/10, 0 est au même fit et 4 ont un fit plus bas. Les voisines les mieux notées : Carpentras (fit 6, T3 920 €) ; Avignon (fit 5,3, T3 1 000 €) ; Pertuis (fit 4,8, T3 1 010 €) ; Cavaillon (fit 4,4, T3 860 €). 1 des 4 autres communes ont un T3 moins cher que 920 €. La médiane des T3 de ces communes, Orange comprise, est de 920 €. Sur la région Provence-Alpes-Côte d'Azur, 34 communes sont classées ; 3 ont un T3 moins cher que Orange. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
+        body: "Le classement retient 5 communes du Vaucluse, dont Orange. Parmi les 4 autres, 0 a un fit plus élevé que 6,1/10, 0 est au même fit et 4 ont un fit plus bas. Les voisines les mieux notées : Carpentras (fit 5,9, T3 920 €) ; Avignon (fit 5,3, T3 1 000 €) ; Pertuis (fit 4,8, T3 1 010 €) ; Cavaillon (fit 4,4, T3 860 €). 1 des 4 autres communes ont un T3 moins cher que 920 €. La médiane des T3 de ces communes, Orange comprise, est de 920 €. Sur la région Provence-Alpes-Côte d'Azur, 34 communes sont classées ; 3 ont un T3 moins cher que Orange. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
       },
       {
         heading: "Une population stable, 30,5 % de 60 ans et plus",
@@ -71712,37 +71712,37 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "parent-solo-a-carpentras-2026",
-    title: "Parent solo à Carpentras en 2027 : un seuil à 2 800 €, 3 axes sur 4 au-dessus de la médiane et 1,8 points d'amplitude",
+    title: "Parent solo à Carpentras en 2027 : un seuil à 2 800 €, 3 axes sur 4 au-dessus de la médiane et 1,5 point d'amplitude",
     metaTitle: "Parent solo à Carpentras 2027 : seuil 2 800 €",
     metaDesc:
-      "Fit 6,0/10, T3 920 €, seuil 2 800 € par mois, 765 € qui manquent au ménage médian local : le détail par axe et ce que la note recouvre.",
+      "Fit 5,9/10, T3 920 €, seuil 2 800 € par mois, 765 € qui manquent au ménage médian local : le détail par axe et ce que la note recouvre.",
     category: "famille",
     emoji: "🧑‍🍼",
     readMinutes: 7,
     publishedAt: "2026-10-21",
-    updatedAt: "2026-10-21",
+    updatedAt: "2026-12-29",
     intro:
-      "Carpentras sort à 6,0/10 au composite parent solo, dans un palier de 12 communes à 6,0/10 que rien dans notre barème ne départage (4 d'entre elles ont déjà leur guide : Bordeaux, Le Mans, Rouen, Saint-Étienne ; les autres sont traitées dans le même lot). Le détail : coût de la vie 6,7/10, transports 4,9/10, écoles 6,6/10, sécurité 5,4/10 (source : notre fiche ville). Le T3 est à 920 € et le mètre carré à l'achat à 2 200 € (source : notre estimation des loyers), pour un revenu net minimum estimé à 2 800 € par mois. La commune compte 30 854 habitants au recensement 2022 contre 28 554 en 2016 (source : Insee, recensements). Le dossier tient en une phrase : coût de la vie comme point fort (6,7/10), transports comme point faible (4,9/10). À note égale, les communes du palier ont un T3 qui va de 590 € à 1 650 € : ce guide dit ce que cette note recouvre ici, sans la classer face aux autres.",
+      "Carpentras sort à 5,9/10 au composite parent solo, dans un palier de 21 communes à 5,9/10 que rien dans notre barème ne départage (Reims, Amiens, Mulhouse et Aix-en-Provence en font partie). Le détail : coût de la vie 6,3/10, transports 5,5/10, écoles 6,6/10, sécurité 5,1/10 (source : notre fiche ville). Le T3 est à 920 € et le mètre carré à l'achat à 2 200 € (source : notre estimation des loyers), pour un revenu net minimum estimé à 2 800 € par mois. La commune compte 30 854 habitants au recensement 2022 contre 28 554 en 2016 (source : Insee, recensements). Le dossier tient en une phrase : écoles et coût de la vie comme points forts (6,6 et 6,3/10), sécurité comme note la plus basse (5,1/10). À note égale, les communes du palier ont un T3 qui va de 660 € à 1 980 € : ce guide dit ce que cette note recouvre ici, sans la classer face aux autres.",
     sections: [
       {
         heading: "Un seuil à 2 800 € : 3 axes sur 4 au-dessus de la médiane",
-        body: "Le revenu net minimum de 2 800 € par mois vient de la règle des 33 % appliquée au T3 de 920 €. Dans le palier de 12 communes, 3 ont un seuil plus bas et 8 un seuil plus haut ; la médiane des 416 communes classées est à 3 200 €, soit 400 € de moins ici. Le coût de la vie est noté 6,7/10, contre une médiane à 5,2 : c'est l'axe le plus lourd du composite, avec un poids de 0,30, devant les écoles et la sécurité à 0,25 chacune et les transports à 0,20. Le seuil n'intègre ni transport, ni garde, ni charges : c'est un ordre de grandeur pour un T3 loué sur le marché, pas un budget.",
+        body: "Le revenu net minimum de 2 800 € par mois vient de la règle des 33 % appliquée au T3 de 920 €. Dans le palier de 21 communes, 9 ont un seuil plus bas et 11 un seuil plus haut ; la médiane des 418 communes classées est à 3 200 €, soit 400 € de moins ici. Le coût de la vie est noté 6,3/10, contre une médiane à 5,2 : c'est l'axe le plus lourd du composite, avec un poids de 0,30, devant les écoles et la sécurité à 0,25 chacune et les transports à 0,20. Le seuil n'intègre ni transport, ni garde, ni charges : c'est un ordre de grandeur pour un T3 loué sur le marché, pas un budget.",
       },
       {
         heading: "765 € qui manquent au ménage médian local",
-        body: "Le niveau de vie médian de la commune est de 18 780 € par an et par unité de consommation, contre 21 675 € pour la médiane des communes classées, soit 13 % de moins (source : Insee, Filosofi 2021). Le taux de pauvreté est de 28 %. Pour un parent solo avec un enfant de moins de 14 ans, soit 1,3 unité de consommation sur l'échelle OCDE modifiée, un revenu disponible au niveau de vie médian local représente environ 2 035 € par mois, contre un seuil de 2 800 € : il manque 765 €. Le ménage médian local couvre ainsi 73 % du seuil ; dans le palier, la couverture va de 57 % (Massy) à 104 % (Lens). Le niveau de vie est un revenu disponible, prestations comprises, rapporté à l'unité de consommation : ce n'est pas un salaire, et les chiffres de 2021 ne disent rien des loyers de 2026.",
+        body: "Le niveau de vie médian de la commune est de 18 780 € par an et par unité de consommation, contre 21 675 € pour la médiane des communes classées, soit 13 % de moins (source : Insee, Filosofi 2021). Le taux de pauvreté est de 28 %. Pour un parent solo avec un enfant de moins de 14 ans, soit 1,3 unité de consommation sur l'échelle OCDE modifiée, un revenu disponible au niveau de vie médian local représente environ 2 035 € par mois, contre un seuil de 2 800 € : il manque 765 €. Le ménage médian local couvre ainsi 73 % du seuil ; dans le palier, la couverture va de 53 % (Vitry-sur-Seine) à 112 % (Saintes). Le niveau de vie est un revenu disponible, prestations comprises, rapporté à l'unité de consommation : ce n'est pas un salaire, et les chiffres de 2021 ne disent rien des loyers de 2026.",
       },
       {
-        heading: "Ce que mesure chaque axe : coût de la vie 6,7/10, transports 4,9/10, écoles 6,6/10, sécurité 5,4/10",
-        body: "Coût de la vie : 6,7/10, contre une médiane à 5,2 (1,5 point de plus). Transports : 4,9/10, contre une médiane à 6,4 (1,5 point de moins). Écoles : 6,6/10, contre une médiane à 5,5 (1,1 point de plus). Sécurité : 5,4/10, contre une médiane à 5,0 (0,4 point de plus). Il faut dire ce que chaque chiffre mesure. Le score d'écoles décrit une offre communale, la densité d'établissements et de services rapportée à la population, et non la réussite des élèves ni le travail des équipes. Le score de sécurité est un indicateur communal : il ne dit rien d'un quartier ni d'une rue. Le score de transports décrit l'accès aux réseaux et aux gares de la commune, pas la fréquence d'une ligne précise ni l'horaire du dernier train. Au-dessus de la médiane : coût de la vie, écoles, sécurité. En dessous : transports.",
+        heading: "Ce que mesure chaque axe : coût de la vie 6,3/10, transports 5,5/10, écoles 6,6/10, sécurité 5,1/10",
+        body: "Coût de la vie : 6,3/10, contre une médiane à 5,2 (1,1 point de plus). Transports : 5,5/10, contre une médiane à 6,4 (0,9 point de moins). Écoles : 6,6/10, contre une médiane à 5,5 (1,1 point de plus). Sécurité : 5,1/10, contre une médiane à 5,0 (0,1 point de plus). Il faut dire ce que chaque chiffre mesure. Le score d'écoles décrit une offre communale, la densité d'établissements et de services rapportée à la population, et non la réussite des élèves ni le travail des équipes. Le score de sécurité est un indicateur communal : il ne dit rien d'un quartier ni d'une rue. Le score de transports décrit l'accès aux réseaux et aux gares de la commune, pas la fréquence d'une ligne précise ni l'horaire du dernier train. Au-dessus de la médiane : coût de la vie, écoles, sécurité. En dessous : transports.",
       },
       {
-        heading: "1,8 points d'amplitude, et la limite du composite",
-        body: "L'amplitude entre le meilleur axe (coût de la vie, 6,7) et le pire (transports, 4,9) vaut 1,8 points, contre une médiane à 2,7 sur les 416 communes classées. Dans le palier, l'amplitude va de 1,1 à 6,8 : une même note de 6,0 recouvre des profils très différents. Limite de la méthode : ce composite est une moyenne pondérée de quatre axes, sans la pénalité de pire axe que le score global du site applique quand un axe passe sous 4,5. Ici, aucun axe n'est sous 4,5, donc la limite ne joue pas. On publie la limite, on ne repondère pas.",
+        heading: "1,5 point d'amplitude, et la limite du composite",
+        body: "L'amplitude entre le meilleur axe (écoles, 6,6) et le pire (sécurité, 5,1) vaut 1,5 point, contre une médiane à 2,7 sur les 418 communes classées. Dans le palier, l'amplitude va de 1,1 à 6,5 : une même note de 5,9 recouvre des profils très différents. Limite de la méthode : ce composite est une moyenne pondérée de quatre axes, sans la pénalité de pire axe que le score global du site applique quand un axe passe sous 4,5. Ici, aucun axe n'est sous 4,5, donc la limite ne joue pas. On publie la limite, on ne repondère pas.",
       },
       {
         heading: "Carpentras face aux autres communes classées du département (Vaucluse)",
-        body: "Le classement retient 5 communes du département (Vaucluse), dont Carpentras. Les autres : Orange (fit 6,1, T3 920 €) ; Avignon (fit 5,3, T3 1 000 €) ; Pertuis (fit 4,8, T3 1 010 €) ; Cavaillon (fit 4,4, T3 860 €). À l'échelle de la région Provence-Alpes-Côte d'Azur, 34 communes sont classées ; 3 ont un T3 moins cher que 920 €. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
+        body: "Le classement retient 4 communes du département (Vaucluse), dont Carpentras. Les autres : Orange (fit 6,1, T3 920 €) ; Avignon (fit 5,3, T3 1 000 €) ; Cavaillon (fit 4,4, T3 860 €). À l'échelle de la région Provence-Alpes-Côte d'Azur, 33 communes sont classées ; 3 ont un T3 moins cher que 920 €. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
       },
       {
         heading: "Une commune qui gagne des habitants, 30,2 % de 60 ans et plus",
@@ -71750,7 +71750,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Le verdict : pour qui Carpentras fonctionne",
-        body: "Carpentras fonctionne à partir de 2 800 € net par mois, un seuil sous la médiane du classement (3 200 €). Elle convient mieux à un parent solo qui privilégie coût de la vie (6,7/10) et accepte de composer avec transports (4,9/10). Elle fonctionne moins bien pour un ménage au niveau de vie médian local, à qui il manque 765 € par mois pour atteindre le seuil. Deux points à garder en tête : le fit de 6,0 est une moyenne pondérée de quatre axes, il ne dit rien des quartiers, de la garde d'enfants ni de la disponibilité réelle d'un logement ; et à note égale, Carpentras se compare aux autres communes du palier sur le seuil et sur l'axe qui vous importe, pas sur la note.",
+        body: "Carpentras fonctionne à partir de 2 800 € net par mois, un seuil sous la médiane du classement (3 200 €). Elle convient mieux à un parent solo qui privilégie les écoles (6,6/10) et le coût de la vie (6,3/10), et accepte de composer avec des transports sous la médiane (5,5/10). Elle fonctionne moins bien pour un ménage au niveau de vie médian local, à qui il manque 765 € par mois pour atteindre le seuil. Deux points à garder en tête : le fit de 5,9 est une moyenne pondérée de quatre axes, il ne dit rien des quartiers, de la garde d'enfants ni de la disponibilité réelle d'un logement ; et à note égale, Carpentras se compare aux autres communes du palier sur le seuil et sur l'axe qui vous importe, pas sur la note.",
       },
     ],
     relatedCities: ["carpentras","orange","avignon","pertuis","cavaillon"],
@@ -71794,7 +71794,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Massy face aux autres communes classées du département (Essonne)",
-        body: "Le classement retient 20 communes du département (Essonne), dont Massy. Les autres : Étampes (fit 6,7, T3 1 120 €) ; Palaiseau (fit 5,8, T3 1 410 €) ; Chilly-Mazarin (fit 5,6, T3 1 390 €) ; Brunoy (fit 5,5, T3 1 410 €) ; Yerres (fit 5,5, T3 1 540 €), et 14 de plus. À l'échelle de la région Île-de-France, 156 communes sont classées ; 136 ont un T3 moins cher que 1 650 €. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
+        body: "Le classement retient 20 communes du département (Essonne), dont Massy. Les autres : Étampes (fit 6,7, T3 1 120 €) ; Palaiseau (fit 5,8, T3 1 410 €) ; Chilly-Mazarin (fit 5,6, T3 1 390 €) ; Brunoy (fit 5,5, T3 1 410 €) ; Yerres (fit 5,6, T3 1 540 €), et 14 de plus. À l'échelle de la région Île-de-France, 156 communes sont classées ; 136 ont un T3 moins cher que 1 650 €. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
       },
       {
         heading: "Une commune qui gagne des habitants, 17,4 % de 60 ans et plus",
@@ -73430,7 +73430,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Palaiseau face aux autres communes classées du département (Essonne)",
-        body: "Le classement retient 20 communes du département (Essonne) dont Palaiseau. Les plus proches par la taille ou la note : Étampes (fit 6,7, T3 1 120 €) ; Massy (fit 6,0, T3 1 650 €) ; Chilly-Mazarin (fit 5,6, T3 1 390 €) ; Yerres (fit 5,5, T3 1 540 €) ; Brunoy (fit 5,5, T3 1 410 €). À l'échelle de la région Île-de-France, 156 communes sont classées ; 108 ont un T3 moins cher que 1 410 €. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
+        body: "Le classement retient 20 communes du département (Essonne) dont Palaiseau. Les plus proches par la taille ou la note : Étampes (fit 6,7, T3 1 120 €) ; Massy (fit 6,0, T3 1 650 €) ; Chilly-Mazarin (fit 5,6, T3 1 390 €) ; Yerres (fit 5,6, T3 1 540 €) ; Brunoy (fit 5,5, T3 1 410 €). À l'échelle de la région Île-de-France, 156 communes sont classées ; 108 ont un T3 moins cher que 1 410 €. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
       },
       {
         heading: "3,6 points d'amplitude, et la limite du composite",
@@ -74810,7 +74810,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Gradignan face aux autres communes classées du département (Gironde)",
-        body: "Le classement retient 11 communes du département (Gironde) dont Gradignan. Les plus proches par la taille : Libourne (fit 6,2, T3 960 €) ; Bègles (fit 5,4, T3 1 080 €) ; Eysines (fit 5,7, T3 1 080 €). À l'échelle de la région Nouvelle-Aquitaine, 30 communes sont classées ; 17 ont un T3 moins cher que 1 080 €. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
+        body: "Le classement retient 11 communes du département (Gironde) dont Gradignan. Les plus proches par la taille : Libourne (fit 6,2, T3 960 €) ; Bègles (fit 5,3, T3 1 080 €) ; Eysines (fit 5,7, T3 1 080 €). À l'échelle de la région Nouvelle-Aquitaine, 30 communes sont classées ; 17 ont un T3 moins cher que 1 080 €. Sur les quartiers, le site ne publie aucun verdict par secteur : notre fiche quartiers documente un nombre restreint de quartiers, sur une échelle propre qui ne se compare pas au score communal.",
       },
       {
         heading: "Une commune qui gagne des habitants, 27,4 % de 60 ans et plus",
@@ -82842,7 +82842,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
-    intro: "Hossegor tient entre un lac d'eau salée d'environ 600 hectares et l'océan, et reste l'une des capitales européennes du surf. Notre fiche lui prête environ 4 000 habitants. Ce guide dit quoi faire sur place, du spot de la Gravière aux balades sur le lac.",
+    intro: "Hossegor tient entre un lac d'eau salée d'environ 600 hectares et l'océan, et reste l'une des capitales européennes du surf. Notre fiche lui prête environ 3 700 habitants. Ce guide dit quoi faire sur place, du spot de la Gravière aux balades sur le lac.",
     sections: [
       {
         heading: "1. Le lac marin",
@@ -83662,7 +83662,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
-    intro: "Saint-Amand-Montrond compte environ 10 500 habitants dans notre fiche. Sous-préfecture du Cher, proche du centre géographique revendiqué de la France, elle sert de base pour l'abbaye de Noirlac et les châteaux du sud du Berry. Ce guide dit quoi voir en une journée.",
+    intro: "Saint-Amand-Montrond compte environ 9 700 habitants dans notre fiche. Sous-préfecture du Cher, proche du centre géographique revendiqué de la France, elle sert de base pour l'abbaye de Noirlac et les châteaux du sud du Berry. Ce guide dit quoi voir en une journée.",
     sections: [
       {
         heading: "1. L'abbaye de Noirlac",
@@ -86561,22 +86561,22 @@ export const GUIDES: Guide[] = [
     title: "Où prendre sa retraite en France en 2027 ? Les villes les mieux notées",
     metaTitle: "Où prendre sa retraite en France en 2027 : le classement",
     metaDesc:
-      "Score retraite 2027 sur 535 villes : Fontenay-le-Comte 8,6, puis Lannion, Dinan et Mende. Loyers, sécurité, et pourquoi Nice n'est qu'à 5,0.",
+      "Score retraite 2027 sur 530 villes : Fontenay-le-Comte 8,6, puis Lannion, Dinan et Mende. Loyers, sécurité, et pourquoi Nice n'est qu'à 5,0.",
     category: "lifestyle",
     emoji: "🌅",
     readMinutes: 3,
     publishedAt: "2026-11-11",
-    updatedAt: "2026-11-11",
+    updatedAt: "2026-12-29",
     intro:
-      "Fontenay-le-Comte, en Vendée, obtient le meilleur score retraite pour 2027 : 8,6/10, avec un T2 à 560 € et 8,8 en sécurité. Suivent Lannion, Dinan et Mende (8,4), puis Biscarrosse et Ussel (8,3). Sur 535 villes de plus de 10 000 habitants, 76 atteignent 7,5 ou plus. Les grandes villes du soleil sont loin : Nice est à 5,0, Perpignan et Montpellier à 5,6.",
+      "Fontenay-le-Comte, en Vendée, obtient le meilleur score retraite pour 2027 : 8,6/10, avec un T2 à 560 € et 8,8 en sécurité. Suivent Lannion, Dinan et Mende (8,4), puis Biscarrosse (8,3). Sur 530 villes de 10 000 habitants ou plus, 72 atteignent 7,5 ou plus. Les grandes villes du soleil sont loin : Nice est à 5,0, Perpignan à 5,6, Montpellier à 4,8.",
     sections: [
       {
         heading: "Comment est calculé le score retraite ?",
         body: "Le score retraite pondère cinq axes de la fiche ville : la sécurité pour 30 %, le coût de la vie pour 25 %, la nature pour 20 %, la qualité de vie pour 15 % et le transport pour 10 %. S'y ajoutent 0,6 point pour une ville de moins de 50 000 habitants, plus calme, et 0,4 point quand la température moyenne de janvier atteint 6 °C. Une ville de plus de 300 000 habitants perd 0,8 point. L'accès aux soins n'entre pas dans le calcul : voir plus bas.",
       },
       {
-        heading: "Quelles sont les six villes en tête pour 2027 ?",
-        body: "Fontenay-le-Comte (8,6) : T2 à 560 €, 1 700 € le m², sécurité 8,8, nature 7,8. Lannion (8,4) : 600 € et 2 100 € le m², sécurité 8,2. Dinan (8,4) : 600 € et 2 300 € le m², sécurité et culture à 8,7. Mende (8,4) : 480 € et 1 300 € le m², nature 8,5, sécurité 8,8. Biscarrosse (8,3) : 780 € et 2 900 € le m², nature 8,5, qualité de vie 8,7. Ussel (8,3) : 460 € et 900 € le m².\n\nLe palier suivant, 8,2, réunit neuf villes ex æquo : Les Sables-d'Olonne, Le Puy-en-Velay, Dinard, Obernai, Challans, Lourdes, Limoux, Guéret et Autun (source : notre estimation des loyers et des prix).",
+        heading: "Quelles sont les cinq villes en tête pour 2027 ?",
+        body: "Fontenay-le-Comte (8,6) : T2 à 560 €, 1 700 € le m², sécurité 8,8, nature 7,8. Lannion (8,4) : 600 € et 2 100 € le m², sécurité 8,2. Dinan (8,4) : 600 € et 2 300 € le m², sécurité et culture à 8,7. Mende (8,4) : 480 € et 1 300 € le m², nature 8,5, sécurité 8,8. Biscarrosse (8,3) : 780 € et 2 900 € le m², nature 8,5, qualité de vie 8,7. Juste sous la barre des 10 000 habitants (9 174 au recensement 2022), Ussel obtient aussi 8,3 : 460 € et 900 € le m².\n\nLe palier suivant, 8,2, réunit neuf villes ex æquo : Les Sables-d'Olonne, Le Puy-en-Velay, Dinard, Obernai, Challans, Lourdes, Limoux, Guéret et Autun (source : notre estimation des loyers et des prix).",
       },
       {
         heading: "Et pour une retraite dans une vraie ville ?",
@@ -86584,7 +86584,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Pourquoi les villes du Sud sont-elles mal classées ?",
-        body: "Parce que le soleil ne pèse que 0,4 point, face à la sécurité et au coût qui font 55 % du score. Nice paie son coût (3,3, T2 à 1 100 €). Perpignan et Montpellier paient leur sécurité, notée 3,7 dans les deux villes. Marseille tombe à 4,4 avec 2,7 en sécurité. Biarritz s'en sort mieux, à 6,7, malgré un coût noté 2,9 : la sécurité (6,1) et la nature (7,5) compensent.",
+        body: "Parce que le soleil ne pèse que 0,4 point, face à la sécurité et au coût qui font 55 % du score. Nice paie son coût (3,3, T2 à 1 100 €). Perpignan et Montpellier paient leur sécurité, notée 3,7 dans les deux villes, et Montpellier, passée au-dessus de 300 000 habitants, perd aussi 0,8 point. Marseille tombe à 4,4 avec 2,7 en sécurité. Biarritz s'en sort mieux, à 6,7, malgré un coût noté 2,9 : la sécurité (6,1) et la nature (7,5) compensent.",
       },
       {
         heading: "Que ne mesure pas ce score ?",
@@ -86627,7 +86627,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Où loger une famille pour 800 € par mois ?",
-        body: "81 villes de plus de 20 000 habitants ont un T3 à 800 € ou moins dans notre estimation. Les mieux notées pour une famille : Lannion (7,4, sécurité 8,2) et La Roche-sur-Yon (7,4, sécurité 8,0, transport 7,0), toutes deux à 800 €. Saint-Dié-des-Vosges : 7,3, T3 à 670 €. Dole : 7,1, T3 à 780 €, écoles 7,7. Cholet : 6,9, 800 €. À 6,8 : Laon (740 €) et Auch (640 €). À 6,7 : Chaumont (630 €) et Vichy (640 €). Le palier suivant, 6,6, réunit Brive-la-Gaillarde et Saumur.",
+        body: "82 villes de plus de 20 000 habitants ont un T3 à 800 € ou moins dans notre estimation. Les mieux notées pour une famille : Lannion (7,4, sécurité 8,2) et La Roche-sur-Yon (7,4, sécurité 8,0, transport 7,0), toutes deux à 800 €. Saint-Dié-des-Vosges : 7,3, T3 à 670 €. Dole : 7,1, T3 à 780 €, écoles 7,7. Cholet : 6,9, 800 €. À 6,8 : Laon (740 €) et Auch (640 €). À 6,7 : Chaumont (630 €) et Vichy (640 €). Le palier suivant, 6,6, réunit Brive-la-Gaillarde et Saumur.",
       },
       {
         heading: "Que ne mesure pas le score famille ?",
@@ -87831,7 +87831,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
-    intro: "Joigny compte environ 10 100 habitants dans notre fiche et un loyer T3 de 680 € par mois, quasiment le même qu'à Auxerre (660 €), contre 920 € à Sens. Cette ville de l'Yonne descend en terrasses vers la rivière et garde un centre ancien à pans de bois. Ce guide dit quoi y faire.",
+    intro: "Joigny compte environ 9 100 habitants dans notre fiche et un loyer T3 de 680 € par mois, quasiment le même qu'à Auxerre (660 €), contre 920 € à Sens. Cette ville de l'Yonne descend en terrasses vers la rivière et garde un centre ancien à pans de bois. Ce guide dit quoi y faire.",
     sections: [
       {
         heading: "1. Les quais de l'Yonne",
@@ -88458,7 +88458,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
-    intro: "Biscarrosse compte environ 14 000 habitants (notre fiche ville) et un loyer T3 de 1 050 € par mois dans notre estimation, contre 1 500 € à Arcachon. Biscarrosse est une station de la côte landaise : océan d'un côté, grands lacs de l'autre, forêt de pins entre les deux. Ce guide dit ce qu'on y fait, de la plage à l'histoire de l'hydraviation.",
+    intro: "Biscarrosse compte environ 15 400 habitants (notre fiche ville) et un loyer T3 de 1 050 € par mois dans notre estimation, contre 1 500 € à Arcachon. Biscarrosse est une station de la côte landaise : océan d'un côté, grands lacs de l'autre, forêt de pins entre les deux. Ce guide dit ce qu'on y fait, de la plage à l'histoire de l'hydraviation.",
     sections: [
       {
         heading: "1. Les plages de l'océan Atlantique",
@@ -88629,7 +88629,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
-    intro: "Jarnac compte environ 5 500 habitants (notre fiche ville) et un loyer T3 de 600 € par mois dans notre estimation, contre 620 € à Cognac. Jarnac est une petite ville de la Charente, au cœur du pays du cognac. Elle a donné son nom à l'expression « un coup de Jarnac » et c'est la ville natale de François Mitterrand. Ce guide dit ce qu'on y fait.",
+    intro: "Jarnac compte environ 4 500 habitants (notre fiche ville) et un loyer T3 de 600 € par mois dans notre estimation, contre 620 € à Cognac. Jarnac est une petite ville de la Charente, au cœur du pays du cognac. Elle a donné son nom à l'expression « un coup de Jarnac » et c'est la ville natale de François Mitterrand. Ce guide dit ce qu'on y fait.",
     sections: [
       {
         heading: "1. Les maisons de cognac : Courvoisier et Hine",
