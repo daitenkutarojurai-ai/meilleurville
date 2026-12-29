@@ -5,8 +5,7 @@ import { Footer } from "@/components/Footer";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { CITIES_SEED } from "@/data/cities-seed";
-import { HOUSING } from "@/data/housing";
+import { CHEAP_T2_MAX, CHEAPEST_CITIES as rows, MEDIAN_CITY_T2 } from "@/lib/cheapest-rents";
 import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
@@ -15,7 +14,7 @@ import { clampMeta } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "Villes les moins chères de France 2027 · Loyer T2",
   description:
-    clampMeta("Top 50 des villes françaises où se loger coûte le moins cher, édition 2027, classées par loyer T2 médian. Sources : observatoires des loyers (ANIL), DVF."),
+    clampMeta(`Les ${rows.length} villes de France où un T2 se loue ${CHEAP_T2_MAX} € par mois ou moins, édition 2027. Loyers estimés d'après les observatoires des loyers.`),
   alternates: pathAlternates("/classements/villes-moins-cheres", "/cheapest-cities"),
   openGraph: {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "Villes les moins chères de France 2027",
     description:
-      "Top 50 des villes où le loyer T2 est le plus bas. Le coût du logement, sans le filtre marketing.",
+      `Les ${rows.length} villes où un T2 se loue ${CHEAP_T2_MAX} € par mois ou moins.`,
     type: "website",
   },
 };
@@ -35,30 +34,6 @@ const breadcrumb = breadcrumbJsonLd([
 ]);
 
 export default function VillesMoinsCheresPage() {
-  const rows = CITIES_SEED
-    .map((city) => {
-      const housing = HOUSING[city.slug];
-      if (!housing) return null;
-      return {
-        city,
-        rentT1: housing.avgRentT1,
-        rentT2: housing.avgRentT2,
-        rentT3: housing.avgRentT3,
-        priceM2: housing.avgBuyPriceM2,
-      };
-    })
-    .filter((r): r is NonNullable<typeof r> => r != null)
-    .sort((a, b) => a.rentT2 - b.rentT2 || a.priceM2 - b.priceM2)
-    .slice(0, 50);
-
-  // Repère national : loyer T2 médian sur l'ensemble des villes documentées.
-  const medianT2 = (() => {
-    const all = Object.values(HOUSING)
-      .map((h) => h.avgRentT2)
-      .sort((a, b) => a - b);
-    return all[Math.floor(all.length / 2)] ?? 700;
-  })();
-
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://www.mavilleideale.fr";
 
   return (
@@ -94,8 +69,8 @@ export default function VillesMoinsCheresPage() {
             Villes les moins chères de France
           </h1>
           <p className="text-[var(--text-secondary)] text-base max-w-2xl mx-auto">
-            Les 50 villes où se loger coûte le moins cher, édition 2027. Un seul critère de
-            tri : le loyer T2 médian. Le prix nu, sans le filtre marketing.
+            Les {rows.length} villes où un T2 se loue {CHEAP_T2_MAX} € par mois ou moins, édition 2027.
+            Un seul critère de tri : notre estimation du loyer d&apos;un T2.
           </p>
         </div>
       </section>
@@ -107,12 +82,12 @@ export default function VillesMoinsCheresPage() {
             range les villes par loyer T2 croissant. Sans surprise, la tête de liste est
             occupée par des communes de la diagonale des faibles densités — Creuse, Cantal,
             Haute-Vienne — où un deux-pièces se loue souvent sous les 450 €/mois, soit
-            largement en dessous du loyer T2 médian national ({medianT2.toLocaleString("fr-FR")}{" "}€).
+            largement en dessous de la ville médiane de notre base ({MEDIAN_CITY_T2.toLocaleString("fr-FR")}{" "}€).
             Loyer bas et marché de l&apos;emploi tendu vont souvent de pair : à confronter
             impérativement au score de qualité de vie affiché à droite de chaque ligne.
           </p>
           <p className="text-xs text-[var(--text-tertiary)] mt-2">
-            Tri : loyer T2 médian croissant, puis prix au m² croissant en cas d&apos;égalité.
+            Tri : loyer T2 estimé croissant, puis prix au m² croissant en cas d&apos;égalité.
             Le chiffre vert/orange à droite est la note de qualité de vie (sur 10), pas le loyer.
           </p>
         </Card>
@@ -165,9 +140,9 @@ export default function VillesMoinsCheresPage() {
             Limites du classement
           </h3>
           <ul className="text-xs text-[var(--text-secondary)] space-y-1">
-            <li>• Le loyer T2 affiché est un médian par ville — les écarts interquartier atteignent facilement ±25 %.</li>
+            <li>• Les loyers sont des estimations éditoriales par ville, calées sur les observatoires locaux des loyers, pas des médianes de transactions. D&apos;un quartier à l&apos;autre, l&apos;écart atteint facilement 25 %.</li>
             <li>• Un loyer bas n&apos;est pas un bon plan en soi : il reflète souvent une demande faible (population qui décline, peu d&apos;emplois). Croiser avec la note de qualité de vie et la fiche complète de la ville.</li>
-            <li>• Le classement ne couvre que les villes pour lesquelles un loyer médian est documenté ; les communes hors index sont absentes.</li>
+            <li>• Le classement ne couvre que les villes pour lesquelles un loyer est documenté ; les communes hors index sont absentes.</li>
             <li>• Pour un raisonnement achat plutôt que location, voir le classement rapport qualité/prix ci-dessous.</li>
           </ul>
         </Card>

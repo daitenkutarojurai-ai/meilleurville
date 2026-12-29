@@ -83,9 +83,20 @@ async function igWait(id: string) {
   throw new Error("Instagram : traitement trop long");
 }
 
+/** `voice` (voix de synthèse, posé par shorts-video.ts) ou `ai` (calendrier des reels) : étiquette IA d'Instagram.
+ * `coverMs` : image de couverture, en millisecondes. */
+type ReelOptions = { voice?: boolean; ai?: boolean; coverMs?: number };
+
+// `is_ai_generated` : API Instagram, juin 2026, à poser à la création du conteneur (impossible après). Pas
+// d'équivalent documenté pour les Reels Facebook : l'étiquette s'y met à la main (HQ-77).
+const igOptions = (o: ReelOptions): Record<string, string> => ({
+  thumb_offset: String(o.coverMs ?? 1500),
+  ...((o.ai ?? o.voice) ? { is_ai_generated: "true" } : {}),
+});
+
 // Envoi direct du fichier : conteneur prêt à publier (status_code FINISHED), dont on rend l'id.
-async function instagramContainer(file: string, caption: string): Promise<string> {
-  const c = await graph(`${ig}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true", thumb_offset: "1500" });
+async function instagramContainer(file: string, caption: string, opts: ReelOptions): Promise<string> {
+  const c = await graph(`${ig}/media`, { media_type: "REELS", upload_type: "resumable", caption, share_to_feed: "true", ...igOptions(opts) });
   await upload(c.uri ?? `https://rupload.facebook.com/ig-api-upload/v21.0/${c.id}`, file);
   await igWait(c.id);
   return c.id;
@@ -116,14 +127,14 @@ function unstage(file: string) {
   } catch {}
 }
 
-async function instagramReel(file: string, caption: string, videoUrl?: string): Promise<string> {
+async function instagramReel(file: string, caption: string, opts: ReelOptions, videoUrl?: string): Promise<string> {
   const errors: string[] = [];
   let id: string | undefined;
   const staged = videoUrl ? null : stagePublic(file);
   const url = videoUrl ?? staged;
   if (url) {
     try {
-      const c = await graph(`${ig}/media`, { media_type: "REELS", video_url: url, caption, share_to_feed: "true", thumb_offset: "1500" });
+      const c = await graph(`${ig}/media`, { media_type: "REELS", video_url: url, caption, share_to_feed: "true", ...igOptions(opts) });
       await igWait(c.id);
       id = c.id;
     } catch (e) {
@@ -134,7 +145,7 @@ async function instagramReel(file: string, caption: string, videoUrl?: string): 
   if (staged) unstage(file);
   if (!id) {
     try {
-      id = await instagramContainer(file, caption);
+      id = await instagramContainer(file, caption, opts);
     } catch (e) {
       errors.push(`envoi direct : ${String(e).slice(0, 160)}`);
     }
@@ -143,7 +154,7 @@ async function instagramReel(file: string, caption: string, videoUrl?: string): 
     // Dernier recours : l'URL de la vidéo déjà publiée sur Facebook.
     try {
       console.warn(`Instagram : repli sur la vidéo Facebook ${lastFbVideo}`);
-      const c = await graph(`${ig}/media`, { media_type: "REELS", video_url: await fbVideoSource(lastFbVideo), caption, share_to_feed: "true", thumb_offset: "1500" });
+      const c = await graph(`${ig}/media`, { media_type: "REELS", video_url: await fbVideoSource(lastFbVideo), caption, share_to_feed: "true", ...igOptions(opts) });
       await igWait(c.id);
       id = c.id;
     } catch (e) {
@@ -175,7 +186,7 @@ async function main() {
     return;
   }
   const dir = resolve(arg("dir") ?? "shorts-out");
-  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")) as { file: string; link: string; linkOk: boolean; title: string; slot: string | null; videoUrl?: string }[];
+  const manifest = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8")) as ({ file: string; link: string; linkOk: boolean; title: string; slot: string | null; videoUrl?: string } & ReelOptions)[];
   let failures = 0;
   // Résultat par plateforme, relu par scripts/shorts-notify.ts pour le mail de confirmation.
   const published: { file: string; title: string; slot: string | null; skipped?: string; results: Record<string, { ok: boolean; url?: string; error?: string }> }[] = [];
@@ -192,7 +203,7 @@ async function main() {
     if (IG_TEST) {
       entry.skipped = "ig-test";
       try {
-        summary(`Instagram (essai, rien de publié) : ${v.file} accepté, conteneur ${await instagramContainer(file, cap)} prêt`);
+        summary(`Instagram (essai, rien de publié) : ${v.file} accepté, conteneur ${await instagramContainer(file, cap, v)} prêt`);
       } catch (e) {
         failures++;
         summary(`Instagram (essai) : ÉCHEC ${v.file} : ${String(e).slice(0, 400)}`);
@@ -201,14 +212,15 @@ async function main() {
     }
     if (DRY) {
       entry.skipped = "dry-run";
-      summary(`dry-run ${v.file} (${(statSync(file).size / 1e6).toFixed(1)} Mo)\n\n${cap}\n`);
+      summary(`dry-run ${v.file} (${(statSync(file).size / 1e6).toFixed(1)} Mo) · Instagram ${JSON.stringify(igOptions(v))}\n\n${cap}\n`);
       continue;
     }
     summary(`## ${v.title}`);
+    if (v.ai ?? v.voice) summary("- Facebook : étiquette IA à ajouter à la main (l'API ne la propose pas)");
     for (const [key, name] of [["fb", "Facebook"], ["ig", "Instagram"]] as const) {
       if (ONLY && ONLY !== key) continue;
       try {
-        const url = key === "ig" ? await instagramReel(file, cap, v.videoUrl) : await facebookReel(file, cap);
+        const url = key === "ig" ? await instagramReel(file, cap, v, v.videoUrl) : await facebookReel(file, cap);
         entry.results[key] = { ok: true, url };
         summary(`- ${name} : ${url}`);
       } catch (e) {

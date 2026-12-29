@@ -8065,7 +8065,7 @@ export const NEIGHBORHOODS: CityNeighborhoods[] = [
         scores: { global: 7.3, safety: 9.0, transport: 6.5, nature: 8.5, cost: 9.0, nightlife: 6.0 },
         avgRentT2: 520,
         tags: ["romain", "cathédrale", "Morvan", "art roman", "musée Rolin", "abordable"],
-        summary: "Autun est une ville de 14 000 habitants avec des vestiges romains exceptionnels : théâtre antique (le plus grand de Gaule), temple de Janus, portes romaines. La cathédrale Saint-Lazare (XIIe s.) est un chef-d'œuvre de l'art roman avec les tympans de Gislebertus. Prix très bas (1 100-1 600€/m²). Pour les passionnés d'histoire et d'art roman qui cherchent la Bourgogne profonde.",
+        summary: "Autun est une ville de 13 000 habitants avec des vestiges romains exceptionnels : théâtre antique (le plus grand de Gaule), temple de Janus, portes romaines. La cathédrale Saint-Lazare (XIIe s.) est un chef-d'œuvre de l'art roman avec les tympans de Gislebertus. Prix très bas (1 100-1 600€/m²). Pour les passionnés d'histoire et d'art roman qui cherchent la Bourgogne profonde.",
       },
       {
         slug: "morvan-autun",

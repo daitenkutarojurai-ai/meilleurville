@@ -8,7 +8,7 @@ import {
   type PoliticalLean as PoliticalLeanData,
 } from "@/lib/political-lean-meta";
 import { project2027, BLOC_FIGURES } from "@/lib/presidential-2027";
-import { POLLS_2027 } from "@/data/presidential-2027-polls";
+import { POLLS_2027, POLLS_2027_PERIOD } from "@/data/presidential-2027-polls";
 
 // Indicative political-lean metric for a city, from the 2022 presidential
 // 1st-round commune result. Pure display: the lean is computed by the caller
@@ -60,7 +60,7 @@ export function PoliticalLean({
           lead: `If ${cityName} moved like the national polls since 2022, the first round would put ahead`,
           close: `Close race: ${proj.margin} pts ahead of ${THE[proj.second]}.`,
           clear: `${proj.margin} pts ahead of ${THE[proj.second]}.`,
-          caption: `Mechanical projection, not a local poll: 2022 commune result × national swing of the average of ${POLLS_2027.length} polls (Sept.–Oct. 2026).`,
+          caption: `Mechanical projection, not a local poll: 2022 commune result × national swing of the average of ${POLLS_2027.length} polls (${POLLS_2027_PERIOD.en}).`,
           past: "In 2022",
         }
       : {
@@ -68,7 +68,7 @@ export function PoliticalLean({
           lead: `Si ${cityName} évoluait comme les sondages nationaux depuis 2022, le 1ᵉʳ tour placerait en tête`,
           close: `Match serré : ${proj.margin} pts d'avance sur ${THE[proj.second]}.`,
           clear: `${proj.margin} pts d'avance sur ${THE[proj.second]}.`,
-          caption: `Projection mécanique, pas un sondage local : résultat communal 2022 × évolution nationale de la moyenne de ${POLLS_2027.length} sondages (sept.-oct. 2026).`,
+          caption: `Projection mécanique, pas un sondage local : résultat communal 2022 × évolution nationale de la moyenne de ${POLLS_2027.length} sondages (${POLLS_2027_PERIOD.fr}).`,
           past: "En 2022",
         };
 

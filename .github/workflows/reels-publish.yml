@@ -1,5 +1,5 @@
 # Publication des reels faits à la main (projet Remotion ~/mavilleideale-reels) en Reels Facebook + Instagram.
-# Calendrier : social/reels-schedule.json ; vidéos : assets de la release GitHub « reels-assets ».
+# Calendrier : social/reels-schedule.json (`ai: true` = étiquette IA Instagram, `coverMs` = couverture) ; vidéos : assets de la release GitHub « reels-assets ».
 # Les jours libres du calendrier automatique (shorts-publish = lun/mer/ven/dim) : mardi, jeudi, samedi à 18h Paris.
 # Réutilise scripts/shorts-publish.ts (mêmes secrets, même envoi direct). Manuel : check / dry-run / publish.
 name: reels-publish
@@ -64,7 +64,7 @@ jobs:
             const day = process.argv[1];
             const r = JSON.parse(fs.readFileSync("social/reels-schedule.json", "utf8")).reels.find((x) => x.date === day);
             if (!r) { console.log(`Aucun reel prévu le ${day}`); process.exit(0); }
-            fs.writeFileSync("reels-out/manifest.json", JSON.stringify([{ file: r.file, link: r.link, linkOk: true, title: r.title, slot: r.date, videoUrl: "https://github.com/" + process.env.GITHUB_REPOSITORY + "/releases/download/reels-assets/" + encodeURIComponent(r.file) }], null, 2));
+            fs.writeFileSync("reels-out/manifest.json", JSON.stringify([{ file: r.file, link: r.link, linkOk: true, title: r.title, slot: r.date, ai: r.ai, coverMs: r.coverMs, videoUrl: "https://github.com/" + process.env.GITHUB_REPOSITORY + "/releases/download/reels-assets/" + encodeURIComponent(r.file) }], null, 2));
             fs.writeFileSync("reels-out/" + r.file.replace(/\.mp4$/, ".txt"), "=== Instagram Reels / Facebook ===\n" + r.caption + "\n");
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `file=${r.file}\nlink=${r.link}\n`);
           ' "$DAY"

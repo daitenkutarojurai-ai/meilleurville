@@ -2447,7 +2447,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Gap and Briançon: further up, thinner infrastructure",
-        body: "Gap (40,000 people, 735m altitude) is the capital of the Hautes-Alpes and offers the purest mountain-town experience below the alpine resort level. Property prices are €1,600-2,200/m² — the cheapest of any mountain city in France. The Écrins National Park begins nearby. The trade-off: the job market is thin, specialist healthcare requires a drive to Grenoble (1h30), and winter can bring significant snowfall and road closures. Briançon (12,000 people, 1,326m altitude) is Europe's highest city — genuinely alpine, with a UNESCO-listed Vauban citadel. Beautiful for mountain-focused living; not a career destination. Both suit people with established remote income or pensions rather than job-seekers.",
+        body: "Gap (40,000 people, 735m altitude) is the capital of the Hautes-Alpes and offers the purest mountain-town experience below the alpine resort level. Property prices are €1,600-2,200/m² — the cheapest of any mountain city in France. The Écrins National Park begins nearby. The trade-off: the job market is thin, specialist healthcare requires a drive to Grenoble (1h30), and winter can bring significant snowfall and road closures. Briançon (10,500 people, 1,326m altitude) is Europe's highest city — genuinely alpine, with a UNESCO-listed Vauban citadel. Beautiful for mountain-focused living; not a career destination. Both suit people with established remote income or pensions rather than job-seekers.",
       },
       {
         heading: "What to watch for: the ski resort trap",
@@ -3213,7 +3213,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Burgundy (Bourgogne): the Côte d'Or question",
-        body: "The Burgundy wine heartland (Côte de Nuits, Côte de Beaune) runs south of Dijon along a narrow band of hills. Dijon (160,000 people) is the regional capital — a complete city with a university, good TGV connection (1h40 to Paris), and property at €2,200-3,000/m². The wine villages themselves (Gevrey-Chambertin, Nuits-Saint-Georges, Meursault, Puligny-Montrachet) are small, expensive by village standards (the prestige of the appellations drives up property prices), and lacking in urban infrastructure. For the wine lifestyle, the practical base is Dijon or Beaune (22,000 people, deeply embedded in the wine world, charming, but small). Chablis and the Mâconnais are cheaper and more accessible alternatives for wine immersion without Côte d'Or prices.",
+        body: "The Burgundy wine heartland (Côte de Nuits, Côte de Beaune) runs south of Dijon along a narrow band of hills. Dijon (160,000 people) is the regional capital — a complete city with a university, good TGV connection (1h40 to Paris), and property at €2,200-3,000/m². The wine villages themselves (Gevrey-Chambertin, Nuits-Saint-Georges, Meursault, Puligny-Montrachet) are small, expensive by village standards (the prestige of the appellations drives up property prices), and lacking in urban infrastructure. For the wine lifestyle, the practical base is Dijon or Beaune (20,000 people, deeply embedded in the wine world, charming, but small). Chablis and the Mâconnais are cheaper and more accessible alternatives for wine immersion without Côte d'Or prices.",
       },
       {
         heading: "Alsace: wine with Germany next door",
@@ -23410,7 +23410,7 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-08-12",
     updatedAt: "2026-08-12",
     intro:
-      "Cergy is the prefecture of the Val-d'Oise department, about 65,000 people, and one of the five villes nouvelles — planned new towns built from scratch around Paris from the 1960s onwards to absorb the region's growth. That matters for a visitor, because it sets expectations correctly: there is no medieval core here in the way a provincial prefecture would have one. What there is instead is rarer. A 3.2 km work of land art designed by one sculptor and laid out at the scale of a whole district, a marina dug from nothing into a bend of the river Oise, a wine-growers' village left standing inside the perimeter, and a watersports lake with two facilities you will not find anywhere else in the Paris region. Cergy is the north-western terminus of the RER A, the regional express line, which puts it about 45 minutes from central Paris.",
+      "Cergy is the prefecture of the Val-d'Oise department, about 69,500 people, and one of the five villes nouvelles — planned new towns built from scratch around Paris from the 1960s onwards to absorb the region's growth. That matters for a visitor, because it sets expectations correctly: there is no medieval core here in the way a provincial prefecture would have one. What there is instead is rarer. A 3.2 km work of land art designed by one sculptor and laid out at the scale of a whole district, a marina dug from nothing into a bend of the river Oise, a wine-growers' village left standing inside the perimeter, and a watersports lake with two facilities you will not find anywhere else in the Paris region. Cergy is the north-western terminus of the RER A, the regional express line, which puts it about 45 minutes from central Paris.",
     sections: [
       {
         heading: "The Axe Majeur",
@@ -30383,7 +30383,7 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
-      "Les Sables-d'Olonne is the reference seaside town of the Vendée, around 46,000 residents year-round and a great many more in summer. Since 1 January 2019 it has been a commune nouvelle, merged with Château-d'Olonne and Olonne-sur-Mer, which is why a single administrative territory now carries a large town beach, a rocky coast, a state forest and salt marshes. It also has an identity few resorts can claim: the Vendée Globe, the solo round-the-world race sailed non-stop and without assistance, starts from its channel every four years. The rest of the time the town lives on fishing, on tourism, and on a centre that is not merely a set.",
+      "Les Sables-d'Olonne is the reference seaside town of the Vendée, around 48,500 residents year-round and a great many more in summer. Since 1 January 2019 it has been a commune nouvelle, merged with Château-d'Olonne and Olonne-sur-Mer, which is why a single administrative territory now carries a large town beach, a rocky coast, a state forest and salt marshes. It also has an identity few resorts can claim: the Vendée Globe, the solo round-the-world race sailed non-stop and without assistance, starts from its channel every four years. The rest of the time the town lives on fishing, on tourism, and on a centre that is not merely a set.",
     sections: [
       {
         heading: "The Remblai and the Grande Plage",
@@ -30535,7 +30535,7 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-08-16",
     updatedAt: "2026-08-16",
     intro:
-      "Les Sables-d'Olonne is probably France's unofficial capital of seaside retirement: a long beach in the middle of town, a flat promenade you can walk at any age, a station with direct trains to Paris, and 46,000 residents who keep the place alive all year. That popularity has a price, €3,500/m² on average, and a cost, a saturated August. This guide separates the postcard from the weekday: care, housing, the real budget, and the questions worth asking before you join the town the Vendée Globe leaves from.",
+      "Les Sables-d'Olonne is probably France's unofficial capital of seaside retirement: a long beach in the middle of town, a flat promenade you can walk at any age, a station with direct trains to Paris, and 48,500 residents who keep the place alive all year. That popularity has a price, €3,500/m² on average, and a cost, a saturated August. This guide separates the postcard from the weekday: care, housing, the real budget, and the questions worth asking before you join the town the Vendée Globe leaves from.",
     sections: [
       {
         heading: "Why Les Sables works, and who it works for",
@@ -31003,11 +31003,11 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
-      "Challans is the clever play on the Vendée coast: the beaches of Saint-Jean-de-Monts and Notre-Dame-de-Monts twenty minutes away, the Marais Breton wetlands on the doorstep, a legendary Tuesday market, and 21,000 inhabitants keeping the town alive all year rather than for ten weeks of summer. Against Les Sables-d'Olonne or Saint-Jean-de-Monts, the price gap runs to hundreds of euros per square metre with little sacrifice in quality of life. Safety scores 8.3/10, cost 7.2/10, and the climate is bright at 2,100 hours of sunshine. This guide covers what matters at 62: care, housing, the real monthly budget and the limits worth knowing first.",
+      "Challans is the clever play on the Vendée coast: the beaches of Saint-Jean-de-Monts and Notre-Dame-de-Monts twenty minutes away, the Marais Breton wetlands on the doorstep, a legendary Tuesday market, and 23,000 inhabitants keeping the town alive all year rather than for ten weeks of summer. Against Les Sables-d'Olonne or Saint-Jean-de-Monts, the price gap runs to hundreds of euros per square metre with little sacrifice in quality of life. Safety scores 8.3/10, cost 7.2/10, and the climate is bright at 2,100 hours of sunshine. This guide covers what matters at 62: care, housing, the real monthly budget and the limits worth knowing first.",
     sections: [
       {
         heading: "Why Challans works, and who it works for",
-        body: "The town adds up three things a single Vendée commune rarely concentrates. A useful size: 21,000 inhabitants who keep shops, doctors and associations running twelve months a year, which no resort does. Direct access to the ocean: Saint-Jean-de-Monts twenty minutes away, Noirmoutier thirty, Saint-Gilles-Croix-de-Vie twenty-five. And inland pricing, because the town itself is not on the water. The Tuesday market is one of the largest in western France and concentrates a good part of the social life of the northern half of the department. Our figures confirm what daily life shows: safety 8.3/10, cost 7.2/10, nature 7.1/10, with a bright Vendée climate, 2,100 hours of sunshine and 6°C in January. It is a town where you feel neither at the end of the world nor crushed by tourism, which is the balance most coastal retirements fail to strike.",
+        body: "The town adds up three things a single Vendée commune rarely concentrates. A useful size: 23,000 inhabitants who keep shops, doctors and associations running twelve months a year, which no resort does. Direct access to the ocean: Saint-Jean-de-Monts twenty minutes away, Noirmoutier thirty, Saint-Gilles-Croix-de-Vie twenty-five. And inland pricing, because the town itself is not on the water. The Tuesday market is one of the largest in western France and concentrates a good part of the social life of the northern half of the department. Our figures confirm what daily life shows: safety 8.3/10, cost 7.2/10, nature 7.1/10, with a bright Vendée climate, 2,100 hours of sunshine and 6°C in January. It is a town where you feel neither at the end of the world nor crushed by tourism, which is the balance most coastal retirements fail to strike.",
       },
       {
         heading: "Healthcare: the chain of care you would actually use",
@@ -31367,7 +31367,7 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
-      "Vendôme is probably the best Paris-province compromise in this series: 17,000 inhabitants on the banks of the Loir, an intact medieval heritage with the Trinité abbey and its detached eleventh-century bell tower, and a high-speed rail station putting Paris 45 minutes away, one of the fastest provincial connections in France. For a couple leaving the Paris region without cutting the cord to children and grandchildren who stayed, Vendôme is one of only three or four choices that really hold. Transport scores 7.1/10, exceptional for a town this size, and property runs at €1,500/m². Care, housing, the real budget and the honest limits.",
+      "Vendôme is probably the best Paris-province compromise in this series: 15,500 inhabitants on the banks of the Loir, an intact medieval heritage with the Trinité abbey and its detached eleventh-century bell tower, and a high-speed rail station putting Paris 45 minutes away, one of the fastest provincial connections in France. For a couple leaving the Paris region without cutting the cord to children and grandchildren who stayed, Vendôme is one of only three or four choices that really hold. Transport scores 7.1/10, exceptional for a town this size, and property runs at €1,500/m². Care, housing, the real budget and the honest limits.",
     sections: [
       {
         heading: "Why Vendôme works, and who it works for",
@@ -41700,7 +41700,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Condom and Lectoure: armagnac, pilgrims and €1,000/m²",
-        body: "Condom, in the north of the department, is the armagnac town: cellars, producers, a cathedral and seventeenth-century townhouses. It is also a stage on the GR65, the Via Podiensis branch of the Camino de Santiago, so from spring to autumn there is a steady traffic of walkers from all over the world through a town of 6,800 people. Property runs roughly €1,000 to €1,500/m², our reference rent for a T2 is €510, and Condom scores 8.6 out of 10 on safety, one of the highest figures on this site. Lectoure sits on a ridge with a 360-degree view over the Gascon hills and, on a clear day, the Pyrenees; it has thermal baths, a Gallo-Roman museum, and property from about €900/m². Both are beautiful, both are quiet in a way that is either the point or the problem, and neither has a train.",
+        body: "Condom, in the north of the department, is the armagnac town: cellars, producers, a cathedral and seventeenth-century townhouses. It is also a stage on the GR65, the Via Podiensis branch of the Camino de Santiago, so from spring to autumn there is a steady traffic of walkers from all over the world through a town of 6,500 people. Property runs roughly €1,000 to €1,500/m², our reference rent for a T2 is €510, and Condom scores 8.6 out of 10 on safety, one of the highest figures on this site. Lectoure sits on a ridge with a 360-degree view over the Gascon hills and, on a clear day, the Pyrenees; it has thermal baths, a Gallo-Roman museum, and property from about €900/m². Both are beautiful, both are quiet in a way that is either the point or the problem, and neither has a train.",
       },
       {
         heading: "The numbers: what your money buys",
@@ -41788,7 +41788,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Challans and Fontenay-le-Comte: the affordable inland",
-        body: "Twenty-five minutes back from the sea, the arithmetic changes completely. Challans, around 21,000 people, is the market town of the northern bocage, known for its Label Rouge duck and a Tuesday market that is a social institution: our references are €640 for a T2 and about €2,100/m². It is where a lot of families end up who wanted the coast and did the maths. Fontenay-le-Comte, around 14,000, is the quiet surprise: a Renaissance town of sixteenth-century townhouses at the gateway to the Marais Poitevin, a Ramsar-listed wetland you explore by flat-bottomed boat under a canopy of pollarded ash. Prices are at the floor, €560 for a T2 and about €1,700/m², and it scores 8.8 out of 10 on safety and 7.5 overall, the strongest combination in this guide. Neither town has a beach. Both have one within half an hour, which for a main residence is usually the better trade.",
+        body: "Twenty-five minutes back from the sea, the arithmetic changes completely. Challans, around 23,000 people, is the market town of the northern bocage, known for its Label Rouge duck and a Tuesday market that is a social institution: our references are €640 for a T2 and about €2,100/m². It is where a lot of families end up who wanted the coast and did the maths. Fontenay-le-Comte, around 14,000, is the quiet surprise: a Renaissance town of sixteenth-century townhouses at the gateway to the Marais Poitevin, a Ramsar-listed wetland you explore by flat-bottomed boat under a canopy of pollarded ash. Prices are at the floor, €560 for a T2 and about €1,700/m², and it scores 8.8 out of 10 on safety and 7.5 overall, the strongest combination in this guide. Neither town has a beach. Both have one within half an hour, which for a main residence is usually the better trade.",
       },
       {
         heading: "Work, schools and the July problem",
@@ -64221,7 +64221,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
-    intro: "Hendaye has about 17,000 residents in our profile and sits on the Spanish border, on the Bidassoa. This guide covers what to see in a day or two: Abbadia castle, the corniche, the beach and the bay of Txingudi.",
+    intro: "Hendaye has about 18,000 residents in our profile and sits on the Spanish border, on the Bidassoa. This guide covers what to see in a day or two: Abbadia castle, the corniche, the beach and the bay of Txingudi.",
     sections: [
       { heading: "Abbadia castle", body: "A castle-observatory built between 1864 and 1879 by Viollet-le-Duc, listed as a historic monument and labelled Maison des Illustres. It opens to visitors in several formats (self-guided, guided or premium), some by reservation." },
       { heading: "The Abbadia estate", body: "It covers 66 hectares around the castle and belongs to the Conservatoire du littoral. You walk between heath and cliffs, with the sea below." },
@@ -64247,7 +64247,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
-    intro: "Sanary-sur-Mer has about 17,000 residents in our profile, between Bandol and Toulon. Its harbour, with around a hundred pointus, is ranked among the prettiest in France. This guide covers a day, from the Wednesday market to the chapel on the hill.",
+    intro: "Sanary-sur-Mer has about 18,000 residents in our profile, between Bandol and Toulon. Its harbour, with around a hundred pointus, is ranked among the prettiest in France. This guide covers a day, from the Wednesday market to the chapel on the hill.",
     sections: [
       { heading: "The harbour and the pointus", body: "It shelters about a hundred coloured pointus, some dating from 1895. A walk along the quays is the core of the visit." },
       { heading: "The Wednesday morning market", body: "It is held on the harbour and was named France's finest market in 2018. Arrive early: in season it fills fast." },
@@ -65339,7 +65339,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-29",
     updatedAt: "2026-11-29",
-    intro: "Gourdon has about 4,800 residents in our city profile and a three-room flat (T3) rents at €680 a month in our estimate, against €1,000 in Sarlat-la-Canéda, a short drive away. This small town in the north of the Lot département keeps a medieval old town on its hill and works as a quiet base for the Quercy and the Périgord. This guide says what to do there.",
+    intro: "Gourdon has about 4,100 residents in our city profile and a three-room flat (T3) rents at €680 a month in our estimate, against €1,000 in Sarlat-la-Canéda, a short drive away. This small town in the north of the Lot département keeps a medieval old town on its hill and works as a quiet base for the Quercy and the Périgord. This guide says what to do there.",
     sections: [
       { heading: "The old town on its hill", body: "The old quarter climbs the hill in steep lanes lined with stone façades. Allow an hour on foot." },
       { heading: "Rue du Majou", body: "This is the medieval spine of old Gourdon, lined with old houses. Locals use it as much as visitors do." },
@@ -65391,7 +65391,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-29",
     updatedAt: "2026-11-29",
-    intro: "Saint-Girons has about 6,700 residents in our city profile and a three-room flat (T3) rents at €680 a month in our estimate, against €710 in Foix and €760 in Pamiers. It is the gateway to the Couserans in the Ariège, at the foot of the Pyrenees: people come mostly for the mountains and the nearby villages. This guide says what to do there.",
+    intro: "Saint-Girons has about 6,100 residents in our city profile and a three-room flat (T3) rents at €680 a month in our estimate, against €710 in Foix and €760 in Pamiers. It is the gateway to the Couserans in the Ariège, at the foot of the Pyrenees: people come mostly for the mountains and the nearby villages. This guide says what to do there.",
     sections: [
       { heading: "The centre on the Salat", body: "The town stretches along the Salat river, with a central square and shopping streets. Plan an hour to see it." },
       { heading: "The market", body: "Saint-Girons is the market town of the Couserans, where producers and valley residents meet. Check the market days with the tourist office." },
@@ -65521,7 +65521,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
-    intro: "Clamecy has about 4,800 residents in our city profile and a three-room flat (T3) rents at €600 a month in our estimate, against €710 in Nevers and €660 in Auxerre. It is a small town in the Nièvre on the Yonne and the Nivernais canal, and it once lived off floating timber down to Paris. This guide says what to see in half a day, collegiate church and museum included.",
+    intro: "Clamecy has about 3,600 residents in our city profile and a three-room flat (T3) rents at €600 a month in our estimate, against €710 in Nevers and €660 in Auxerre. It is a small town in the Nièvre on the Yonne and the Nivernais canal, and it once lived off floating timber down to Paris. This guide says what to see in half a day, collegiate church and museum included.",
     sections: [
       { heading: "The Saint-Martin collegiate church", body: "A Gothic church overlooking the town from the centre, it is Clamecy's main monument. Its outline is visible from afar along the Yonne." },
       { heading: "The Romain Rolland art and history museum", body: "It shows the town's collections and recalls the writer Romain Rolland, born in Clamecy. Check opening days, which change with the season." },
@@ -65547,7 +65547,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
-    intro: "Montmorillon has about 6,500 residents in our city profile and a three-room flat (T3) rents at €580 a month in our estimate, against €880 in Poitiers. It is a small town in the Vienne on the Gartempe that has given itself an identity: books, with its booksellers and book-trade craftspeople. This guide says what to see in a day.",
+    intro: "Montmorillon has about 5,900 residents in our city profile and a three-room flat (T3) rents at €580 a month in our estimate, against €880 in Poitiers. It is a small town in the Vienne on the Gartempe that has given itself an identity: books, with its booksellers and book-trade craftspeople. This guide says what to see in a day.",
     sections: [
       { heading: "The Cité de l'écrit and the book trades", body: "This is the reason to come: bookshops, bookbinding workshops and other book trades have moved into the old quarter. Shop hours vary, and some are closed on weekdays." },
       { heading: "The Octagon", body: "This small octagonal funerary chapel, medieval in date, is one of the town's most singular monuments. It can be seen from outside in a few minutes." },
@@ -65573,7 +65573,7 @@ export const EN_GUIDES: EnGuide[] = [
     readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
-    intro: "Mauriac has about 3,900 residents in our city profile and a three-room flat (T3) rents at €520 a month in our estimate, against €560 in Aurillac. It is a small town in the north of the Cantal, known for its Romanesque basilica and within reach of Salers and the Dordogne. This guide says what to do there and when you need a car.",
+    intro: "Mauriac has about 3,500 residents in our city profile and a three-room flat (T3) rents at €520 a month in our estimate, against €560 in Aurillac. It is a small town in the north of the Cantal, known for its Romanesque basilica and within reach of Salers and the Dordogne. This guide says what to do there and when you need a car.",
     sections: [
       { heading: "The Notre-Dame-des-Miracles basilica", body: "A Romanesque church in dark stone, it is Mauriac's main monument. It can be visited freely during the church's opening hours." },
       { heading: "The old centre", body: "The streets around the basilica form a small group of stone houses. An hour is enough to walk round." },
@@ -67170,7 +67170,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Cherbourg, Bayeux and the coast",
-        body: "Cherbourg scores 5.6/10, with a T3 around €820 and about €1,900/m² to buy, cheaper than Caen. It is a port and naval city with a specific maritime job market. Bayeux, about 30 minutes from Caen, scores 6.1/10 with a T3 near €760 and about €2,200/m². It has UNESCO heritage and quiet, but only some 14,000 residents. Deauville and Trouville are expensive second-home towns; we publish no rent benchmark for them.",
+        body: "Cherbourg scores 5.6/10, with a T3 around €820 and about €1,900/m² to buy, cheaper than Caen. It is a port and naval city with a specific maritime job market. Bayeux, about 30 minutes from Caen, scores 6.1/10 with a T3 near €760 and about €2,200/m². It has UNESCO heritage and quiet, but only some 13,000 residents. Deauville and Trouville are expensive second-home towns; we publish no rent benchmark for them.",
       },
       {
         heading: "The Calvados countryside",
@@ -68166,7 +68166,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Vendôme: cheap, with a fast train",
-        body: "Vendôme scores 7.4/10, with a T3 around €720 and about €1,500/m² to buy, 40% below Chartres to buy. It has a TGV station and a medieval setting, but only some 17,000 residents, thin services and little local work. It suits someone who goes to Paris once a week and wants the most space for the money.",
+        body: "Vendôme scores 7.4/10, with a T3 around €720 and about €1,500/m² to buy, 40% below Chartres to buy. It has a TGV station and a medieval setting, but only some 15,500 residents, thin services and little local work. It suits someone who goes to Paris once a week and wants the most space for the money.",
       },
       {
         heading: "Who gains by leaving?",

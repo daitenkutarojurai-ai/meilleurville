@@ -14,10 +14,11 @@
  *
  * MÉTHODE
  * Natural Earth 10m ocean (domaine public, aucune clé) est rastérisé en mer /
- * terre sur une grille de 0,01° (~1,1 km). Deux transformées de distance :
- *   1. pour chaque cellule d'eau, la distance à la terre la plus proche ;
- *   2. pour chaque cellule, la distance à la première cellule d'eau dont la
- *      distance à la terre dépasse OPEN_SEA_CLEARANCE_KM.
+ * terre sur une grille de 0,01° (~1,1 km). Deux passes :
+ *   1. pour chaque cellule d'eau, la terre la plus proche ;
+ *   2. pour chaque cellule, la plus proche cellule d'eau dont la distance à la
+ *      terre dépasse OPEN_SEA_CLEARANCE_KM.
+ * La distance est orthodromique (ligne droite), jamais une somme de pas de grille.
  * Le second passage est ce qui distingue la mer d'un fleuve : la Garonne à
  * Bordeaux fait 500 m de large, la Loire à Nantes autant. Mesurer la distance
  * à l'eau salée la plus proche donnerait 7 km à Bordeaux — il est à une heure
@@ -131,43 +132,61 @@ function rasterizeWater(rings, zone) {
   return { water, rows, cols, lat0, lng0 };
 }
 
-/** Transformée de distance par chanfrein en deux passes, en km. `seed(i)` dit
- *  si la cellule est une source (distance 0). */
-function distanceTransform(grid, seed) {
-  const { rows, cols, lat0 } = grid;
-  const midLat = lat0 + (rows * STEP) / 2;
-  const dy = STEP * KM_PER_DEG_LAT;
-  const dx = STEP * KM_PER_DEG_LAT * Math.cos((midLat * Math.PI) / 180);
-  const dd = Math.hypot(dx, dy);
-  const INF = 1e9;
-  const dist = new Float32Array(rows * cols);
-  for (let i = 0; i < dist.length; i++) dist[i] = seed(i) ? 0 : INF;
+const RAD = Math.PI / 180;
 
-  const relax = (i, j, w) => {
-    const v = dist[j] + w;
-    if (v < dist[i]) dist[i] = v;
+/** Distance orthodromique (km) entre les centres de deux cellules. */
+function cellDistanceKm(grid, i, j) {
+  const { cols, lat0, lng0 } = grid;
+  const lat = (k) => (lat0 + (Math.floor(k / cols) + 0.5) * STEP) * RAD;
+  const lng = (k) => (lng0 + ((k % cols) + 0.5) * STEP) * RAD;
+  const la = lat(i), lb = lat(j);
+  const h = Math.sin((lb - la) / 2) ** 2 + Math.cos(la) * Math.cos(lb) * Math.sin((lng(j) - lng(i)) / 2) ** 2;
+  return 2 * 180 / Math.PI * KM_PER_DEG_LAT * Math.asin(Math.sqrt(h));
+}
+
+/** Pour chaque cellule, l'indice de la source la plus proche (-1 si aucune), en
+ *  deux passes. On propage la SOURCE, pas une longueur : additionner des pas sur
+ *  8 directions allongeait les trajets obliques de 8 % au plus (Colmar à 439 km
+ *  de la mer au lieu de 420, HQ-102). La distance se mesure ensuite en ligne
+ *  droite jusqu'à cette source. */
+function nearestSource(grid, seed) {
+  const { rows, cols, lat0 } = grid;
+  const near = new Int32Array(rows * cols);
+  for (let i = 0; i < near.length; i++) near[i] = seed(i) ? i : -1;
+
+  // Comparaison en plan local, à la latitude moyenne entre cellule et source :
+  // suffisant pour choisir la source, et bien moins cher que l'orthodromie.
+  const cosLat = Float64Array.from({ length: 2 * rows }, (_, k) => Math.cos((lat0 + (k / 2 + 0.5) * STEP) * RAD));
+  const d2 = (r, c, j) => {
+    const rj = (j / cols) | 0;
+    const dx = (c - (j - rj * cols)) * cosLat[r + rj];
+    return (r - rj) * (r - rj) + dx * dx;
   };
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const i = r * cols + c;
-      if (dist[i] === 0) continue;
-      if (r > 0) relax(i, i - cols, dy);
-      if (c > 0) relax(i, i - 1, dx);
-      if (r > 0 && c > 0) relax(i, i - cols - 1, dd);
-      if (r > 0 && c < cols - 1) relax(i, i - cols + 1, dd);
+  const visit = (r, c, neighbours) => {
+    const i = r * cols + c;
+    if (near[i] === i) return;
+    let best = near[i] < 0 ? Infinity : d2(r, c, near[i]);
+    for (const [dr, dc] of neighbours) {
+      const rr = r + dr, cc = c + dc;
+      if (rr < 0 || rr >= rows || cc < 0 || cc >= cols) continue;
+      const j = near[rr * cols + cc];
+      if (j < 0 || j === near[i]) continue;
+      const v = d2(r, c, j);
+      if (v < best) { best = v; near[i] = j; }
     }
+  };
+  // Chaque ligne est balayée dans les deux sens, à l'aller comme au retour.
+  const down = [[-1, -1], [-1, 0], [-1, 1], [0, -1]];
+  const up = [[1, -1], [1, 0], [1, 1], [0, 1]];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) visit(r, c, down);
+    for (let c = cols - 1; c >= 0; c--) visit(r, c, [[0, 1]]);
   }
   for (let r = rows - 1; r >= 0; r--) {
-    for (let c = cols - 1; c >= 0; c--) {
-      const i = r * cols + c;
-      if (dist[i] === 0) continue;
-      if (r < rows - 1) relax(i, i + cols, dy);
-      if (c < cols - 1) relax(i, i + 1, dx);
-      if (r < rows - 1 && c < cols - 1) relax(i, i + cols + 1, dd);
-      if (r < rows - 1 && c > 0) relax(i, i + cols - 1, dd);
-    }
+    for (let c = cols - 1; c >= 0; c--) visit(r, c, up);
+    for (let c = 0; c < cols; c++) visit(r, c, [[0, -1]]);
   }
-  return dist;
+  return near;
 }
 
 async function main() {
@@ -187,8 +206,11 @@ async function main() {
 
     const grid = rasterizeWater(rings, zone);
     const { water, rows, cols, lat0, lng0 } = grid;
-    const clearance = distanceTransform(grid, (i) => water[i] === 0);
-    const openSea = distanceTransform(grid, (i) => water[i] === 1 && clearance[i] >= OPEN_SEA_CLEARANCE_KM);
+    const land = nearestSource(grid, (i) => water[i] === 0);
+    const openSea = nearestSource(
+      grid,
+      (i) => water[i] === 1 && (land[i] < 0 || cellDistanceKm(grid, i, land[i]) >= OPEN_SEA_CLEARANCE_KM),
+    );
 
     for (const c of cities) {
       const r = Math.min(rows - 1, Math.max(0, Math.floor((c.latitude - lat0) / STEP)));
@@ -197,7 +219,9 @@ async function main() {
       // OPEN_SEA_CLEARANCE_KM du rivage : sans ce retrait, une ville les pieds
       // dans l'eau afficherait 2 km. On mesure la distance au rivage de la mer
       // ouverte, pas à son milieu.
-      const d = openSea[r * cols + col] - OPEN_SEA_CLEARANCE_KM;
+      const cell = r * cols + col;
+      if (openSea[cell] < 0) throw new Error(`aucune mer ouverte dans la zone ${zone.id}`);
+      const d = cellDistanceKm(grid, cell, openSea[cell]) - OPEN_SEA_CLEARANCE_KM;
       out[c.slug] = Math.max(0, Math.round(d * 10) / 10);
     }
     console.log(`${zone.id.padEnd(11)} ${String(cities.length).padStart(3)} villes · grille ${rows}×${cols}`);

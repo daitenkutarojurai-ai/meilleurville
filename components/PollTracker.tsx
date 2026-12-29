@@ -96,7 +96,7 @@ export function PollTracker({ showTable = true }: { showTable?: boolean }) {
         <p className="mt-3 text-[11px] leading-relaxed text-[var(--text-tertiary)]">
           Point : moyenne des enquêtes qui testent le candidat. Bande : écart entre l&apos;institut le plus bas et le plus haut.
           Un candidat absent d&apos;une enquête (hypothèse non testée) n&apos;est pas compté à zéro. Scores tels que publiés,
-          hypothèse avec la candidate RN testée par tous les instituts.
+          dans l&apos;hypothèse la plus complète de chaque enquête.
         </p>
       </div>
 

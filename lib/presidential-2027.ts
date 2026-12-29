@@ -89,6 +89,6 @@ export const BLOC_FIGURES: Record<Bloc, string> = {
   extreme_gauche: "Arthaud",
   gauche: "Mélenchon, Glucksmann…",
   centre: "Philippe, Attal",
-  droite: "Retailleau, Dupont-Aignan",
+  droite: "Lisnard, Retailleau…",
   extreme_droite: "Le Pen, Zemmour…",
 };

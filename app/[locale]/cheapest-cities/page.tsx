@@ -5,8 +5,7 @@ import { Footer } from "@/components/Footer";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { CITIES_SEED } from "@/data/cities-seed";
-import { HOUSING } from "@/data/housing";
+import { CHEAP_T2_MAX, CHEAPEST_CITIES as rows, MEDIAN_CITY_T2 } from "@/lib/cheapest-rents";
 import { scoreColor } from "@/lib/utils";
 import { pathAlternatesEn } from "@/lib/i18n";
 
@@ -19,7 +18,7 @@ export const revalidate = false;
 export const metadata: Metadata = {
   title: "Cheapest cities to live in France 2027 · Rent & buy prices",
   description:
-    "Top 50 cheapest French cities by median 2-bed rent, 2027 edition, from national rent observatories (ANIL/OLL) and DVF property transactions.",
+    `The ${rows.length} French cities where a two-room flat (T2) rents for €${CHEAP_T2_MAX} a month or less, 2027 edition. Our estimates, based on local rent observatories.`,
   alternates: pathAlternatesEn("/classements/villes-moins-cheres", "/cheapest-cities"),
   openGraph: {
     // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -27,33 +26,12 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
     title: "Cheapest cities to live in France 2027",
     description:
-      "Ranked by 2-bed median rent: 50 French cities where housing is still genuinely affordable.",
+      `${rows.length} French cities where a two-room flat rents for €${CHEAP_T2_MAX} a month or less.`,
     type: "website",
   },
 };
 
 export default function CheapestCitiesPage() {
-  const rows = CITIES_SEED
-    .map((city) => {
-      const housing = HOUSING[city.slug];
-      if (!housing) return null;
-      return {
-        city,
-        rentT1: housing.avgRentT1,
-        rentT2: housing.avgRentT2,
-        rentT3: housing.avgRentT3,
-        priceM2: housing.avgBuyPriceM2,
-      };
-    })
-    .filter((r): r is NonNullable<typeof r> => r != null)
-    .sort((a, b) => a.rentT2 - b.rentT2 || a.priceM2 - b.priceM2)
-    .slice(0, 50);
-
-  const medianT2 = (() => {
-    const all = Object.values(HOUSING).map((h) => h.avgRentT2).sort((a, b) => a - b);
-    return all[Math.floor(all.length / 2)] ?? 700;
-  })();
-
   const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://bestcitiesinfrance.com";
 
   return (
@@ -88,8 +66,8 @@ export default function CheapestCitiesPage() {
             Cheapest cities to live in France
           </h1>
           <p className="text-[var(--text-secondary)] text-base max-w-2xl mx-auto">
-            The 50 French cities with the lowest housing costs, 2027 edition. Sorted by median
-            2-bed rent — no marketing gloss, just the numbers.
+            The {rows.length} French cities where a two-room flat (T2: one bedroom plus a living room)
+            rents for €{CHEAP_T2_MAX} a month or less, 2027 edition. Sorted by our rent estimate.
           </p>
         </div>
       </section>
@@ -98,8 +76,8 @@ export default function CheapestCitiesPage() {
         <Card>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             <strong className="text-[var(--text-primary)]">How to read this:</strong> cities
-            are ranked by rising 2-bed (T2) median rent. The national median sits at{" "}
-            <strong>€{medianT2}/month</strong> — anything below that is genuinely cheap by
+            are ranked by rising T2 rent estimate. The median city in our database sits at{" "}
+            <strong>€{MEDIAN_CITY_T2}/month</strong> — anything below that is genuinely cheap by
             French standards. Most of the top entries are in the low-density interior:
             Creuse, Cantal, Haute-Vienne. Low rent and tight job markets tend to go
             together, so always cross-check the quality-of-life score on the right.
@@ -155,9 +133,9 @@ export default function CheapestCitiesPage() {
         <Card>
           <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-2">Caveats</h3>
           <ul className="text-xs text-[var(--text-secondary)] space-y-1">
-            <li>• The T2 rent shown is a city-wide median — the interquartile range can easily be ±25%.</li>
+            <li>• Rents are editorial estimates per city, based on local rent observatories, not transaction medians. They can easily differ by 25% between districts.</li>
             <li>• Low rent isn&apos;t automatically a bargain: it often signals weak demand (declining population, scarce jobs). Always check the quality-of-life score and the full city profile.</li>
-            <li>• Only cities with documented rent data are included; ~50 cities in the database are excluded.</li>
+            <li>• Only cities with documented rent data are included.</li>
             <li>• Buying instead of renting? See the value-for-money ranking below.</li>
           </ul>
         </Card>

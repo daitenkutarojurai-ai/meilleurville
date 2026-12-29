@@ -4,7 +4,7 @@
  * Généré par `scripts/city-coast.mjs` (`npm run coast`) depuis le polygone
  * océan Natural Earth 10m, rastérisé puis filtré sur la largeur du plan d'eau :
  * un fleuve de 500 m n'est pas la mer, une baie de 10 km l'est. C'est ce qui
- * sépare Bordeaux (19 km) et Nantes (26 km) de La Rochelle (0,1 km) — les trois
+ * sépare Bordeaux (20 km) et Nantes (37 km) de La Rochelle (0 km) — les trois
  * étaient « bord de mer » du temps où le test lisait les tags de caractère.
  *
  * Le fichier fait 10 Ko : il peut voyager dans un bundle client, contrairement

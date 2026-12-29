@@ -1408,7 +1408,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Les villes côtières sous pression : les éviter",
-        body: "Certaines villes côtières sont des pièges : Arcachon (saisonnière, saturée, très chère), Saint-Jean-de-Luz (prix niçois pour une ville de 13 000 habitants), Collioure (touristique à outrance). La règle générale : méfiez-vous des villes côtières de moins de 20 000 habitants où la proportion de résidences secondaires dépasse 30%. Elles manquent de services, d'emplois locaux et de vie sociale permanente.",
+        body: "Certaines villes côtières sont des pièges : Arcachon (saisonnière, saturée, très chère), Saint-Jean-de-Luz (prix niçois pour une ville de 14 500 habitants), Collioure (touristique à outrance). La règle générale : méfiez-vous des villes côtières de moins de 20 000 habitants où la proportion de résidences secondaires dépasse 30%. Elles manquent de services, d'emplois locaux et de vie sociale permanente.",
       },
       {
         heading: "Notre classement mer 2025",
@@ -2918,7 +2918,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Sanary-sur-Mer et Bandol : les ports intimistes",
-        body: "Sanary-sur-Mer (17 000 hab) est le port méditerranéen le plus intimiste et le plus coloré de la côte varoise. Port de pêche actif, terrasses de restaurants de poissons, palmiers, façades pastel — une carte postale vivante. Aldous Huxley et Thomas Mann y ont vécu. Bandol (8 000 hab) voisine est célèbre pour son vin (l'AOC Bandol, l'un des meilleurs vins de Provence) et ses plages. Ces deux villes attirent les retraités aisés et les Parisiens en résidence secondaire.",
+        body: "Sanary-sur-Mer (18 000 hab) est le port méditerranéen le plus intimiste et le plus coloré de la côte varoise. Port de pêche actif, terrasses de restaurants de poissons, palmiers, façades pastel — une carte postale vivante. Aldous Huxley et Thomas Mann y ont vécu. Bandol (8 000 hab) voisine est célèbre pour son vin (l'AOC Bandol, l'un des meilleurs vins de Provence) et ses plages. Ces deux villes attirent les retraités aisés et les Parisiens en résidence secondaire.",
       },
       {
         heading: "Draguignan et le Var intérieur",
@@ -3441,7 +3441,7 @@ export const GUIDES: Guide[] = [
     sections: [
       {
         heading: "Obernai : le meilleur équilibre entre authenticité et commodités",
-        body: "Obernai (score MaVilleIdéale : 8.2/10) est la perle de la Route des Vins. À 30 min de Strasbourg par TER ou en voiture, elle propose tous les services d'une vraie ville (11 500 habitants, lycée, hôpital, commerces) dans un cadre médiéval magnifique. Les remparts y sont intacts, la place du Marché est légendaire et les vignobles portent le Grand Cru Zotzenberg. L'achat se situe entre 2 500 et 3 500 €/m². C'est le meilleur choix pour les actifs qui travaillent à Strasbourg.",
+        body: "Obernai (score MaVilleIdéale : 8.2/10) est la perle de la Route des Vins. À 30 min de Strasbourg par TER ou en voiture, elle propose tous les services d'une vraie ville (12 500 habitants, lycée, hôpital, commerces) dans un cadre médiéval magnifique. Les remparts y sont intacts, la place du Marché est légendaire et les vignobles portent le Grand Cru Zotzenberg. L'achat se situe entre 2 500 et 3 500 €/m². C'est le meilleur choix pour les actifs qui travaillent à Strasbourg.",
       },
       {
         heading: "Ribeauvillé et Riquewihr : les joyaux touristiques pour télétravailleurs",
@@ -3689,7 +3689,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Sarlat : la plus belle ville médiévale de Dordogne",
-        body: "Sarlat-la-Canéda est un bijou médiéval de 9 500 habitants qui concentre 70 monuments classés dans un périmètre de 1 km². On y croise les marchés du foie gras, de la noix et de la truffe. La ville est très prisée des Britanniques et des Néerlandais depuis les années 1980. Les prix sont en hausse (2 500 à 4 000€/m²) mais restent inférieurs à ceux de la Provence. Elle vise les retraités aisés qui recherchent l'authenticité périgourdine absolue.",
+        body: "Sarlat-la-Canéda est un bijou médiéval de 8 800 habitants qui concentre 70 monuments classés dans un périmètre de 1 km². On y croise les marchés du foie gras, de la noix et de la truffe. La ville est très prisée des Britanniques et des Néerlandais depuis les années 1980. Les prix sont en hausse (2 500 à 4 000€/m²) mais restent inférieurs à ceux de la Provence. Elle vise les retraités aisés qui recherchent l'authenticité périgourdine absolue.",
       },
       {
         heading: "Bergerac : vins, Cyrano et accessibilité",
@@ -3738,7 +3738,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Challans : l'authenticité vendéenne au quotidien",
-        body: "Challans (21 000 hab.) est la ville du canard vendéen Label Rouge et du marché-rencontres du mardi. Posée au carrefour du bocage et du marais, elle se trouve à 25 min de la mer. Les prix y sont très accessibles (1 700 à 2 300€/m²). Elle convient aux familles qui veulent vivre comme les Vendéens, entre bocage, marché local et plage le week-end, sans subir les prix des stations.",
+        body: "Challans (23 000 hab.) est la ville du canard vendéen Label Rouge et du marché-rencontres du mardi. Posée au carrefour du bocage et du marais, elle se trouve à 25 min de la mer. Les prix y sont très accessibles (1 700 à 2 300€/m²). Elle convient aux familles qui veulent vivre comme les Vendéens, entre bocage, marché local et plage le week-end, sans subir les prix des stations.",
       },
       {
         heading: "Fontenay-le-Comte : la perle Renaissance du Bas-Poitou",
@@ -3943,7 +3943,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Vendôme : le TGV le plus proche de Paris pour ce prix",
-        body: "Vendôme (17 000 hab.) est à 44 min de Paris par TGV, un record pour une ville à ce niveau de prix (1 300 à 1 800€/m²). On y trouve l'abbaye de la Trinité flamboyante, les bords du Loir verdoyants et un marché animé. La ville s'adresse aux télétravailleurs et aux jeunes actifs parisiens qui veulent s'installer en province tout en travaillant à Paris 2 à 3 jours par semaine. C'est le meilleur rapport TGV/prix de France.",
+        body: "Vendôme (15 500 hab.) est à 44 min de Paris par TGV, un record pour une ville à ce niveau de prix (1 300 à 1 800€/m²). On y trouve l'abbaye de la Trinité flamboyante, les bords du Loir verdoyants et un marché animé. La ville s'adresse aux télétravailleurs et aux jeunes actifs parisiens qui veulent s'installer en province tout en travaillant à Paris 2 à 3 jours par semaine. C'est le meilleur rapport TGV/prix de France.",
       },
       {
         heading: "Les vignobles : Vouvray, Chinon, Bourgueil",
@@ -9080,7 +9080,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Taille, emploi et niveau de vie",
-        body: "Bayeux compte environ 14 000 habitants, Caen environ 109 000 : Caen est la préfecture, avec l'université, les grands employeurs et le réseau de tramway ; Bayeux est une petite ville patrimoniale (tapisserie, centre médiéval) où la voiture reste utile dès qu'on sort du centre.\n\nNiveau de vie médian (Insee, Filosofi 2021) : 21 430 € par an à Bayeux (environ 1 790 € par mois) contre 21 600 € à Caen (environ 1 800 €). Le taux de pauvreté est de 17 % à Bayeux contre 21 % à Caen.",
+        body: "Bayeux compte environ 13 000 habitants, Caen environ 109 000 : Caen est la préfecture, avec l'université, les grands employeurs et le réseau de tramway ; Bayeux est une petite ville patrimoniale (tapisserie, centre médiéval) où la voiture reste utile dès qu'on sort du centre.\n\nNiveau de vie médian (Insee, Filosofi 2021) : 21 430 € par an à Bayeux (environ 1 790 € par mois) contre 21 600 € à Caen (environ 1 800 €). Le taux de pauvreté est de 17 % à Bayeux contre 21 % à Caen.",
       },
       {
         heading: "Climat",
@@ -9203,7 +9203,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Taille, ambiance et quotidien",
-        body: "Dinard compte environ 11 000 habitants, Saint-Malo environ 45 000. L'écart de taille change tout au quotidien : Saint-Malo a plus de commerces, d'équipements et d'emplois, ainsi que la vie animée de l'Intra-muros ; Dinard est plus résidentielle et plus calme, avec ses villas Belle Époque. Les sources locales décrivent Dinard comme plus facile pour circuler et se garer, et un peu moins vivante hors saison.\n\nNiveau de vie médian (Insee, Filosofi 2021) : 25 920 € par an à Dinard (environ 2 160 € par mois) contre 23 490 € à Saint-Malo (environ 1 960 € par mois). Dinard est donc la commune la plus aisée des deux.",
+        body: "Dinard compte environ 10 500 habitants, Saint-Malo environ 45 000. L'écart de taille change tout au quotidien : Saint-Malo a plus de commerces, d'équipements et d'emplois, ainsi que la vie animée de l'Intra-muros ; Dinard est plus résidentielle et plus calme, avec ses villas Belle Époque. Les sources locales décrivent Dinard comme plus facile pour circuler et se garer, et un peu moins vivante hors saison.\n\nNiveau de vie médian (Insee, Filosofi 2021) : 25 920 € par an à Dinard (environ 2 160 € par mois) contre 23 490 € à Saint-Malo (environ 1 960 € par mois). Dinard est donc la commune la plus aisée des deux.",
       },
       {
         heading: "Climat",
@@ -9211,7 +9211,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Le verdict : Dinard ou Saint-Malo",
-        body: "Dinard pour le calme, la sécurité (meilleure note) et un cadre résidentiel au bord de l'eau, si vous acceptez une ville de 11 000 habitants. Saint-Malo pour l'animation, la culture, les services et un plus large choix d'emplois. Le budget ne départage pas : les loyers sont identiques, seul l'achat est plus cher à Saint-Malo. Passez une semaine hors saison dans chacune avant de signer.",
+        body: "Dinard pour le calme, la sécurité (meilleure note) et un cadre résidentiel au bord de l'eau, si vous acceptez une ville de 10 500 habitants. Saint-Malo pour l'animation, la culture, les services et un plus large choix d'emplois. Le budget ne départage pas : les loyers sont identiques, seul l'achat est plus cher à Saint-Malo. Passez une semaine hors saison dans chacune avant de signer.",
       },
       {
         heading: "FAQ : Dinard ou Saint-Malo",
@@ -11702,7 +11702,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Option 3 : la côte normande — Cherbourg, Bayeux, Deauville",
-        body: "Pour les Caennais qui veulent rester en Basse-Normandie en quittant la pression urbaine, plusieurs options se dessinent. Cherbourg (~36 000 hab., à 1h15 en train) joue le port, la marine et des loyers plus bas (T2 ~620 €/mois), avec un tissu d'emploi maritime spécifique. Bayeux (~14 000 hab., à 30 min) mise sur le patrimoine UNESCO, des prix accessibles et le calme rural. Deauville et Trouville (à 45 min) restent élitistes et chers — nous ne publions pas de loyer de référence pour ces deux communes —, faits pour les résidences secondaires ou les télétravailleurs. Saint-Lô (~19 000 hab., à 1h) est une préfecture rurale aux services réduits.",
+        body: "Pour les Caennais qui veulent rester en Basse-Normandie en quittant la pression urbaine, plusieurs options se dessinent. Cherbourg (~36 000 hab., à 1h15 en train) joue le port, la marine et des loyers plus bas (T2 ~620 €/mois), avec un tissu d'emploi maritime spécifique. Bayeux (~13 000 hab., à 30 min) mise sur le patrimoine UNESCO, des prix accessibles et le calme rural. Deauville et Trouville (à 45 min) restent élitistes et chers — nous ne publions pas de loyer de référence pour ces deux communes —, faits pour les résidences secondaires ou les télétravailleurs. Saint-Lô (~19 000 hab., à 1h) est une préfecture rurale aux services réduits.",
       },
       {
         heading: "Option 4 : la campagne du Calvados — Bessin, pays d'Auge, Suisse normande",
@@ -16996,7 +16996,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Aides à l'installation rurale 2027",
-        body: "Plusieurs aides existent pour l'installation rurale en 2027. (1) DJA (Dotation Jeunes Agriculteurs) : 8 000-50 000 € selon la zone et le projet, sous conditions (moins de 40 ans, BPREA, projet agricole viable). (2) Aide à l'installation des médecins : depuis 2026, une aide ponctuelle de l'Assurance maladie, environ 10 000 € en zone d'intervention prioritaire. Elle dépend du zonage de l'agence régionale de santé, pas du classement FRR. (3) BPI Cap Création : 20-50 k€ à taux 1-2 % pour la création d'entreprise. (4) France Active : garanties de prêts bancaires plus accompagnement (jusqu'à 80 % du crédit garanti). (5) NACRE de Pôle Emploi : accompagnement à la création d'entreprise plus prêt à taux 0 %. (6) ARCE : capitalisation des droits chômage en aide à la création (45 % du reste à percevoir). (7) Aides régionales : certaines régions sont particulièrement actives sur la création ou reprise rurale (Auvergne, Bretagne, Centre-Val de Loire, Bourgogne-FC). (8) Couveuses d'entreprises : structures locales pour tester l'activité avant l'immatriculation officielle. (9) MaPrimeRénov' et Éco-PTZ pour la rénovation du logement rural acheté en parallèle.",
+        body: "Plusieurs aides existent pour l'installation rurale en 2027. (1) Dotation jeunes agriculteurs (DJA, ou DNJA selon la région) : chaque région fixe son montant et ses conditions d'âge et de diplôme. En 2026, elle va de 18 000 à 54 000 € en Auvergne-Rhône-Alpes et atteint 30 000 € en Bretagne (source : chambres d'agriculture). (2) Aide à l'installation des médecins : depuis 2026, une aide ponctuelle de l'Assurance maladie, environ 10 000 € en zone d'intervention prioritaire. Elle dépend du zonage de l'agence régionale de santé, pas du classement FRR. (3) Prêt d'honneur Création-Reprise de Bpifrance : de 1 000 à 80 000 €, à taux zéro et sans garantie, accordé surtout par Initiative France et Réseau Entreprendre. (4) France Active : garantie du prêt bancaire, jusqu'à 80 % de son montant. (5) Accompagnement à la création d'entreprise (ex-Nacre) : il relève des régions depuis 2017, chacune a son propre dispositif. (6) ARCE de France Travail : 60 % des droits au chômage restants, versés en capital en deux fois, moins 3 % pour la retraite complémentaire. Il faut avoir obtenu l'Acre, et l'ARCE ne se cumule pas avec l'allocation mensuelle. (7) Aides régionales : elles changent d'une région à l'autre, à demander au conseil régional ou à la chambre de commerce et d'industrie. (8) Couveuses d'entreprises : structures locales pour tester l'activité avant l'immatriculation officielle. (9) MaPrimeRénov' et Éco-PTZ pour la rénovation du logement acheté en parallèle : conditions à vérifier sur france-renov.gouv.fr, elles changent souvent.",
       },
       {
         heading: "Pièges classiques quitter télétravail pour rural",
@@ -24499,7 +24499,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Saint-Jean-de-Luz : pour rester côte basque mais au sud",
-        body: "Saint-Jean-de-Luz (13 000 hab.) à 25 km au sud est une petite ville balnéaire basque avec un port de pêche actif, une Côte Basque-Landaise accessible, et des prix inférieurs à Biarritz mais quand même élevés (4 000–6 500 €/m²). C'est la destination des acheteurs qui veulent vraiment rester en Pays Basque côtier et ont les moyens. Saint-Jean est calme hors saison: plus que Biarritz.",
+        body: "Saint-Jean-de-Luz (14 500 hab.) à 25 km au sud est une petite ville balnéaire basque avec un port de pêche actif, une Côte Basque-Landaise accessible, et des prix inférieurs à Biarritz mais quand même élevés (4 000–6 500 €/m²). C'est la destination des acheteurs qui veulent vraiment rester en Pays Basque côtier et ont les moyens. Saint-Jean est calme hors saison: plus que Biarritz.",
       },
       {
         heading: "Dax et les Landes : l'option abordable",
@@ -24995,7 +24995,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Vendôme : la surprise TGV",
-        body: "Vendôme (17 000 hab., 60 km au sud-ouest) est une petite ville souvent oubliée, dotée d'une gare TGV qui permet de rejoindre Paris-Montparnasse en 45 min. Côté immobilier, comptez 1 400–2 200 €/m², parmi les moins chers pour une ville TGV en France. Le cadre médiéval est agréable (abbaye de la Trinité, Loir). Pour un télétravailleur qui va à Paris une fois par semaine et cherche à maximiser l'espace pour son budget, Vendôme est une option très sous-estimée. L'inconvénient : petite ville, services limités, vie culturelle réduite.",
+        body: "Vendôme (15 500 hab., 60 km au sud-ouest) est une petite ville souvent oubliée, dotée d'une gare TGV qui permet de rejoindre Paris-Montparnasse en 45 min. Côté immobilier, comptez 1 400–2 200 €/m², parmi les moins chers pour une ville TGV en France. Le cadre médiéval est agréable (abbaye de la Trinité, Loir). Pour un télétravailleur qui va à Paris une fois par semaine et cherche à maximiser l'espace pour son budget, Vendôme est une option très sous-estimée. L'inconvénient : petite ville, services limités, vie culturelle réduite.",
       },
     ],
     relatedCities: ["chartres", "orleans", "tours", "rennes", "caen"],
@@ -33762,7 +33762,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Bastia est la préfecture de la Haute-Corse et le principal port de l'île, avec 45 000 habitants : c'est l'autre capitale de la Corse. La cité fut fondée en 1380 par les Génois autour de la « Bastiglia », la citadelle Terra Nova restée intacte. Berceau historique de la résistance corse à Gênes (1729-1769) puis à Paris (de 1769 à aujourd'hui), Bastia donne accès au Cap Corse, ce « Doigt de la Corse » qui forme une péninsule de 40 km au nord, ainsi qu'à Saint-Florent, surnommée le « Saint-Tropez corse », et au désert des Agriates, un désert montagneux unique au monde.",
+    intro: "Bastia est la préfecture de la Haute-Corse et le principal port de l'île, avec 47 500 habitants : c'est l'autre capitale de la Corse. La cité fut fondée en 1380 par les Génois autour de la « Bastiglia », la citadelle Terra Nova restée intacte. Berceau historique de la résistance corse à Gênes (1729-1769) puis à Paris (de 1769 à aujourd'hui), Bastia donne accès au Cap Corse, ce « Doigt de la Corse » qui forme une péninsule de 40 km au nord, ainsi qu'à Saint-Florent, surnommée le « Saint-Tropez corse », et au désert des Agriates, un désert montagneux unique au monde.",
     sections: [
       {
         heading: "1. Le Vieux Port et les terrasses",
@@ -34238,7 +34238,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Beaune est la « Capitale des vins de Bourgogne », 22 000 habitants au cœur de la Côte d'Or — les vignobles les plus prestigieux du monde (Romanée-Conti, Montrachet, Meursault — les plus grands crus blancs et rouges de la planète). La ville garde un patrimoine médiéval exceptionnel (remparts intacts, Hôtel-Dieu XVe siècle aux toits de tuiles vernissées multicolores). Les Climats du vignoble de Bourgogne sont classés UNESCO depuis 2015.",
+    intro: "Beaune est la « Capitale des vins de Bourgogne », 20 000 habitants au cœur de la Côte d'Or — les vignobles les plus prestigieux du monde (Romanée-Conti, Montrachet, Meursault — les plus grands crus blancs et rouges de la planète). La ville garde un patrimoine médiéval exceptionnel (remparts intacts, Hôtel-Dieu XVe siècle aux toits de tuiles vernissées multicolores). Les Climats du vignoble de Bourgogne sont classés UNESCO depuis 2015.",
     sections: [
       {
         heading: "1. Les Hospices de Beaune — l'Hôtel-Dieu",
@@ -34357,7 +34357,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Saint-Jean-de-Luz est une station balnéaire basque de 13 000 habitants, à 15 km au sud de Bayonne. Son port a vécu de la chasse à la baleine du XVIe au XVIIIe siècle : les « luziens » comptaient parmi les Basques chasseurs de baleines de l'Atlantique nord. La ville est aussi un berceau de l'identité basque française moderne. C'est dans l'église Saint-Jean-Baptiste que Louis XIV a épousé Marie-Thérèse d'Autriche le 9 juin 1660, un événement diplomatique fondateur de la paix franco-espagnole.",
+    intro: "Saint-Jean-de-Luz est une station balnéaire basque de 14 500 habitants, à 15 km au sud de Bayonne. Son port a vécu de la chasse à la baleine du XVIe au XVIIIe siècle : les « luziens » comptaient parmi les Basques chasseurs de baleines de l'Atlantique nord. La ville est aussi un berceau de l'identité basque française moderne. C'est dans l'église Saint-Jean-Baptiste que Louis XIV a épousé Marie-Thérèse d'Autriche le 9 juin 1660, un événement diplomatique fondateur de la paix franco-espagnole.",
     sections: [
       {
         heading: "1. La Grande Plage et la baie",
@@ -35133,7 +35133,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 6,
     publishedAt: "2026-05-27",
     updatedAt: "2026-05-27",
-    intro: "Bayeux est une commune du Calvados de 14 000 habitants, et l'unique ville bas-normande non détruite en 1944 : libérée le 7 juin 1944 sans combat, ce fut le premier chef-lieu français libéré. La cité abrite deux trésors patrimoniaux exceptionnels. La Tapisserie de Bayeux (XIe siècle), une broderie de 70 m de long classée UNESCO Mémoire du Monde, représente la conquête de l'Angleterre par Guillaume le Conquérant en 1066. La cathédrale Notre-Dame (XIe siècle), gothique normand, est restée intacte. C'est aussi un point de départ idéal pour les plages du Débarquement.",
+    intro: "Bayeux est une commune du Calvados de 13 000 habitants, et l'unique ville bas-normande non détruite en 1944 : libérée le 7 juin 1944 sans combat, ce fut le premier chef-lieu français libéré. La cité abrite deux trésors patrimoniaux exceptionnels. La Tapisserie de Bayeux (XIe siècle), une broderie de 70 m de long classée UNESCO Mémoire du Monde, représente la conquête de l'Angleterre par Guillaume le Conquérant en 1066. La cathédrale Notre-Dame (XIe siècle), gothique normand, est restée intacte. C'est aussi un point de départ idéal pour les plages du Débarquement.",
     sections: [
       {
         heading: "1. La tapisserie de Bayeux — UNESCO Mémoire du Monde",
@@ -46785,7 +46785,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-07-14",
     updatedAt: "2026-07-14",
-    intro: "Les Sables-d'Olonne sont sans doute la capitale française officieuse de la retraite en bord de mer : une grande plage en plein centre, un front de mer plat qui se parcourt à pied à tout âge, une gare avec Paris en train direct, et 46 000 habitants qui font vivre la ville à l'année. Cette popularité a un prix, 3 500 €/m² en moyenne, et une contrepartie, l'été saturé. Ce guide fait le tri entre la carte postale et le quotidien : santé, logement, budget réel et les questions à se poser avant de rejoindre la ville du Vendée Globe.",
+    intro: "Les Sables-d'Olonne sont sans doute la capitale française officieuse de la retraite en bord de mer : une grande plage en plein centre, un front de mer plat qui se parcourt à pied à tout âge, une gare avec Paris en train direct, et 48 500 habitants qui font vivre la ville à l'année. Cette popularité a un prix, 3 500 €/m² en moyenne, et une contrepartie, l'été saturé. Ce guide fait le tri entre la carte postale et le quotidien : santé, logement, budget réel et les questions à se poser avant de rejoindre la ville du Vendée Globe.",
     sections: [
       {
         heading: "Pourquoi choisir Les Sables-d'Olonne pour sa retraite",
@@ -46831,7 +46831,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-07-14",
     updatedAt: "2026-07-14",
-    intro: "Royan est l'alternative atlantique rationnelle : les plages en pleine ville, la lumière de la Charente-Maritime (l'un des littoraux les plus ensoleillés de la façade ouest), et un immobilier à 2 900 €/m² quand La Rochelle et Les Sables sont partis vers d'autres sommets. Son architecture des années 50, longtemps moquée, est devenue sa signature. Reste une vraie question pour un retraité : que vaut Royan en novembre, quand les 17 000 habitants retrouvent leur ville ? Ce guide y répond poste par poste : santé, logement, budget, et les limites d'une ville très saisonnière.",
+    intro: "Royan est l'alternative atlantique rationnelle : les plages en pleine ville, la lumière de la Charente-Maritime (l'un des littoraux les plus ensoleillés de la façade ouest), et un immobilier à 2 900 €/m² quand La Rochelle et Les Sables sont partis vers d'autres sommets. Son architecture des années 50, longtemps moquée, est devenue sa signature. Reste une vraie question pour un retraité : que vaut Royan en novembre, quand les 19 500 habitants retrouvent leur ville ? Ce guide y répond poste par poste : santé, logement, budget, et les limites d'une ville très saisonnière.",
     sections: [
       {
         heading: "Pourquoi choisir Royan pour sa retraite",
@@ -47023,7 +47023,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Santé : soins et hôpitaux au quotidien",
-        body: "Le centre hospitalier Simone-Veil de Vitré couvre les urgences, la médecine polyvalente et les consultations spécialisées courantes : pour une ville de 17 000 habitants, c'est un équipement précieux et loin d'être acquis ailleurs. Le niveau supérieur est à Rennes : le CHU, l'un des grands centres hospitaliers de l'Ouest avec toutes les spécialités de pointe, est à 35-40 minutes en voiture ou en train, une proximité que seule une ville de la couronne rennaise peut offrir dans ce guide. La médecine de ville profite du dynamisme local : la tension existe, comme partout en Bretagne, mais la ville attire mieux les jeunes praticiens que les zones en déclin. En résumé, la chaîne de soins complète (généraliste, hôpital local, CHU à 40 minutes) est ici l'une des plus rassurantes du guide pour vieillir sereinement.",
+        body: "Le centre hospitalier Simone-Veil de Vitré couvre les urgences, la médecine polyvalente et les consultations spécialisées courantes : pour une ville de 19 000 habitants, c'est un équipement précieux et loin d'être acquis ailleurs. Le niveau supérieur est à Rennes : le CHU, l'un des grands centres hospitaliers de l'Ouest avec toutes les spécialités de pointe, est à 35-40 minutes en voiture ou en train, une proximité que seule une ville de la couronne rennaise peut offrir dans ce guide. La médecine de ville profite du dynamisme local : la tension existe, comme partout en Bretagne, mais la ville attire mieux les jeunes praticiens que les zones en déclin. En résumé, la chaîne de soins complète (généraliste, hôpital local, CHU à 40 minutes) est ici l'une des plus rassurantes du guide pour vieillir sereinement.",
       },
       {
         heading: "Se loger : louer ou acheter",
@@ -47154,11 +47154,11 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-07-15",
     updatedAt: "2026-07-15",
-    intro: "Challans est le vrai coup malin du littoral vendéen : les plages de Saint-Jean-de-Monts et Notre-Dame-de-Monts à vingt minutes, le Marais breton en périphérie immédiate, un marché du mardi mythique, 21 000 habitants pour tenir la ville à l'année, et des prix immobiliers encore raisonnables pour la région. À côté des Sables-d'Olonne ou de Saint-Jean-de-Monts, l'écart se compte en centaines d'euros au m² sans grand sacrifice de qualité de vie. Ce guide passe en revue ce qui compte à 62 ans : les soins, le logement, le budget réel et les limites qu'il faut connaître avant d'y poser ses valises.",
+    intro: "Challans est le vrai coup malin du littoral vendéen : les plages de Saint-Jean-de-Monts et Notre-Dame-de-Monts à vingt minutes, le Marais breton en périphérie immédiate, un marché du mardi mythique, 23 000 habitants pour tenir la ville à l'année, et des prix immobiliers encore raisonnables pour la région. À côté des Sables-d'Olonne ou de Saint-Jean-de-Monts, l'écart se compte en centaines d'euros au m² sans grand sacrifice de qualité de vie. Ce guide passe en revue ce qui compte à 62 ans : les soins, le logement, le budget réel et les limites qu'il faut connaître avant d'y poser ses valises.",
     sections: [
       {
         heading: "Pourquoi choisir Challans pour sa retraite",
-        body: "Parce que la ville additionne trois atouts que rarement une seule commune concentre en Vendée : une taille utile (21 000 habitants qui font vivre les commerces, les médecins et les associations douze mois par an), un accès direct à l'océan (Saint-Jean-de-Monts à 20 minutes, Noirmoutier à 30, Saint-Gilles-Croix-de-Vie à 25) et un tarif immobilier de ville intérieure. Le marché du mardi est l'un des plus grands du grand Ouest et concentre à lui seul une partie de la vie sociale de la moitié nord de la Vendée. Nos données confirment ce que le quotidien vérifie : sécurité 8,3/10, coût 7,2/10, nature 7,1/10, avec un climat vendéen lumineux (2 100 heures d'ensoleillement, 6 °C en janvier). C'est une ville où l'on ne se sent ni au bout du monde ni écrasé par le tourisme.",
+        body: "Parce que la ville additionne trois atouts que rarement une seule commune concentre en Vendée : une taille utile (23 000 habitants qui font vivre les commerces, les médecins et les associations douze mois par an), un accès direct à l'océan (Saint-Jean-de-Monts à 20 minutes, Noirmoutier à 30, Saint-Gilles-Croix-de-Vie à 25) et un tarif immobilier de ville intérieure. Le marché du mardi est l'un des plus grands du grand Ouest et concentre à lui seul une partie de la vie sociale de la moitié nord de la Vendée. Nos données confirment ce que le quotidien vérifie : sécurité 8,3/10, coût 7,2/10, nature 7,1/10, avec un climat vendéen lumineux (2 100 heures d'ensoleillement, 6 °C en janvier). C'est une ville où l'on ne se sent ni au bout du monde ni écrasé par le tourisme.",
       },
       {
         heading: "Santé : soins et hôpitaux au quotidien",
@@ -47476,7 +47476,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-07-15",
     updatedAt: "2026-07-15",
-    intro: "Vendôme est probablement le meilleur compromis Paris-province de ce guide : 17 000 habitants au bord du Loir, un patrimoine médiéval intact (abbaye de la Trinité, les bras de rivière qui traversent la ville, la porte Saint-Georges), une gare TGV qui met Paris à 45 minutes — l'une des connexions les plus rapides de province française. Pour un couple qui veut quitter la région parisienne sans couper le cordon avec les enfants et petits-enfants restés à Paris, Vendôme fait partie des trois ou quatre choix qui tiennent vraiment. Ce guide passe en revue soins, logement, budget réel et les vraies limites.",
+    intro: "Vendôme est probablement le meilleur compromis Paris-province de ce guide : 15 500 habitants au bord du Loir, un patrimoine médiéval intact (abbaye de la Trinité, les bras de rivière qui traversent la ville, la porte Saint-Georges), une gare TGV qui met Paris à 45 minutes — l'une des connexions les plus rapides de province française. Pour un couple qui veut quitter la région parisienne sans couper le cordon avec les enfants et petits-enfants restés à Paris, Vendôme fait partie des trois ou quatre choix qui tiennent vraiment. Ce guide passe en revue soins, logement, budget réel et les vraies limites.",
     sections: [
       {
         heading: "Pourquoi choisir Vendôme pour sa retraite",
@@ -61215,7 +61215,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
-    intro: "Cergy est la préfecture du Val-d'Oise, environ 65 000 habitants, et c'est une ville nouvelle : on n'y vient pas chercher un centre médiéval, il n'y en a pas au sens où l'entend une préfecture de province. Ce qu'on y trouve à la place est plus rare — une œuvre d'art urbaine de 3,2 km conçue par un sculpteur et déroulée à l'échelle d'un quartier entier, un port de plaisance creusé de toutes pièces dans une boucle de l'Oise, un vieux village de vignerons resté intact à l'intérieur du périmètre, et une base de loisirs qui aligne deux équipements nautiques qu'on ne trouve nulle part ailleurs en Île-de-France. Le tout à trois quarts d'heure de Paris par le RER A, dont Cergy est le terminus nord-ouest.",
+    intro: "Cergy est la préfecture du Val-d'Oise, environ 69 500 habitants, et c'est une ville nouvelle : on n'y vient pas chercher un centre médiéval, il n'y en a pas au sens où l'entend une préfecture de province. Ce qu'on y trouve à la place est plus rare — une œuvre d'art urbaine de 3,2 km conçue par un sculpteur et déroulée à l'échelle d'un quartier entier, un port de plaisance creusé de toutes pièces dans une boucle de l'Oise, un vieux village de vignerons resté intact à l'intérieur du périmètre, et une base de loisirs qui aligne deux équipements nautiques qu'on ne trouve nulle part ailleurs en Île-de-France. Le tout à trois quarts d'heure de Paris par le RER A, dont Cergy est le terminus nord-ouest.",
     sections: [
       {
         heading: "1. L'Axe majeur",
@@ -64086,7 +64086,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 7,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
-    intro: "Les Sables-d'Olonne sont la station balnéaire de référence de la Vendée, environ 46 000 habitants à l'année et bien davantage l'été. Depuis le 1er janvier 2019, la commune est une commune nouvelle : elle a fusionné avec Château-d'Olonne et Olonne-sur-Mer, ce qui explique qu'un même territoire administratif porte aujourd'hui une grande plage urbaine, une côte rocheuse, une forêt domaniale et des marais salants. La ville a par ailleurs une identité que peu de stations peuvent revendiquer : c'est de son chenal que part le Vendée Globe, le tour du monde à la voile en solitaire, sans escale et sans assistance, tous les quatre ans. Le reste de l'année, elle vit de la pêche, du tourisme et d'un centre-ville qui n'est pas qu'un décor.",
+    intro: "Les Sables-d'Olonne sont la station balnéaire de référence de la Vendée, environ 48 500 habitants à l'année et bien davantage l'été. Depuis le 1er janvier 2019, la commune est une commune nouvelle : elle a fusionné avec Château-d'Olonne et Olonne-sur-Mer, ce qui explique qu'un même territoire administratif porte aujourd'hui une grande plage urbaine, une côte rocheuse, une forêt domaniale et des marais salants. La ville a par ailleurs une identité que peu de stations peuvent revendiquer : c'est de son chenal que part le Vendée Globe, le tour du monde à la voile en solitaire, sans escale et sans assistance, tous les quatre ans. Le reste de l'année, elle vit de la pêche, du tourisme et d'un centre-ville qui n'est pas qu'un décor.",
     sections: [
       {
         heading: "1. Le Remblai et la Grande Plage",
@@ -83048,7 +83048,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
-    intro: "Hendaye compte environ 17 000 habitants dans notre fiche et touche la frontière espagnole sur la Bidassoa. Ce guide dit quoi voir en une journée ou deux : le château d'Abbadia, la corniche, la plage et la baie de Txingudi.",
+    intro: "Hendaye compte environ 18 000 habitants dans notre fiche et touche la frontière espagnole sur la Bidassoa. Ce guide dit quoi voir en une journée ou deux : le château d'Abbadia, la corniche, la plage et la baie de Txingudi.",
     sections: [
       {
         heading: "1. Le château d'Abbadia",
@@ -83116,7 +83116,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
-    intro: "Sanary-sur-Mer compte environ 17 000 habitants dans notre fiche, entre Bandol et Toulon. Son port d'une centaine de pointus est classé parmi les plus beaux de France. Ce guide dit quoi faire en une journée, du marché du mercredi à la chapelle sur la colline.",
+    intro: "Sanary-sur-Mer compte environ 18 000 habitants dans notre fiche, entre Bandol et Toulon. Son port d'une centaine de pointus est classé parmi les plus beaux de France. Ce guide dit quoi faire en une journée, du marché du mercredi à la chapelle sur la colline.",
     sections: [
       {
         heading: "1. Le port et les pointus",
@@ -83459,7 +83459,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
-    intro: "Clamecy compte environ 4 800 habitants dans notre fiche. Petite ville de la Nièvre, au bord de l'Yonne et du canal du Nivernais, elle a vécu du flottage du bois vers Paris. Ce guide dit quoi voir en une demi-journée, collégiale et musée compris.",
+    intro: "Clamecy compte environ 3 600 habitants dans notre fiche. Petite ville de la Nièvre, au bord de l'Yonne et du canal du Nivernais, elle a vécu du flottage du bois vers Paris. Ce guide dit quoi voir en une demi-journée, collégiale et musée compris.",
     sections: [
       {
         heading: "1. La collégiale Saint-Martin",
@@ -83528,7 +83528,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
-    intro: "Montmorillon compte environ 6 500 habitants dans notre fiche. Petite ville de la Vienne au bord de la Gartempe, elle s'est donné une identité : le livre, avec ses libraires et ses artisans de l'écrit. Ce guide dit quoi voir en une journée.",
+    intro: "Montmorillon compte environ 5 900 habitants dans notre fiche. Petite ville de la Vienne au bord de la Gartempe, elle s'est donné une identité : le livre, avec ses libraires et ses artisans de l'écrit. Ce guide dit quoi voir en une journée.",
     sections: [
       {
         heading: "1. La Cité de l'écrit et des métiers du livre",
@@ -83595,7 +83595,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-12-02",
     updatedAt: "2026-12-02",
-    intro: "Mauriac compte environ 3 900 habitants dans notre fiche. C'est une petite ville du nord du Cantal, connue pour sa basilique romane, à portée de Salers et de la Dordogne. Ce guide dit quoi y faire et quand la voiture devient nécessaire.",
+    intro: "Mauriac compte environ 3 500 habitants dans notre fiche. C'est une petite ville du nord du Cantal, connue pour sa basilique romane, à portée de Salers et de la Dordogne. Ce guide dit quoi y faire et quand la voiture devient nécessaire.",
     sections: [
       {
         heading: "1. La basilique Notre-Dame-des-Miracles",
@@ -87774,7 +87774,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
-    intro: "Gourdon compte environ 4 800 habitants dans notre fiche et un loyer T3 de 680 € par mois, contre 1 000 € à Sarlat-la-Canéda, à une courte route. Cette petite ville du nord du Lot garde une vieille ville médiévale sur sa colline et sert de base tranquille pour le Quercy et le Périgord. Ce guide dit quoi y faire.",
+    intro: "Gourdon compte environ 4 100 habitants dans notre fiche et un loyer T3 de 680 € par mois, contre 1 000 € à Sarlat-la-Canéda, à une courte route. Cette petite ville du nord du Lot garde une vieille ville médiévale sur sa colline et sert de base tranquille pour le Quercy et le Périgord. Ce guide dit quoi y faire.",
     sections: [
       {
         heading: "1. La vieille ville sur sa colline",
@@ -87888,7 +87888,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
-    intro: "Saint-Girons compte environ 6 700 habitants dans notre fiche et un loyer T3 de 680 € par mois, contre 710 € à Foix et 760 € à Pamiers. C'est la porte du Couserans, en Ariège, au pied des Pyrénées : on y vient surtout pour la montagne et les villages voisins. Ce guide dit quoi y faire.",
+    intro: "Saint-Girons compte environ 6 100 habitants dans notre fiche et un loyer T3 de 680 € par mois, contre 710 € à Foix et 760 € à Pamiers. C'est la porte du Couserans, en Ariège, au pied des Pyrénées : on y vient surtout pour la montagne et les villages voisins. Ce guide dit quoi y faire.",
     sections: [
       {
         heading: "1. Le centre au bord du Salat",
@@ -88515,7 +88515,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
-    intro: "Villeneuve-sur-Lot compte environ 23 500 habitants (notre fiche ville) et un loyer T3 de 810 € par mois dans notre estimation, contre 750 € à Agen. Villeneuve-sur-Lot est une bastide fondée au XIIIe siècle, posée sur la rivière Lot, entourée de vergers et de villages perchés. Ce guide dit ce qu'on y fait et ce qu'on rejoint depuis la ville.",
+    intro: "Villeneuve-sur-Lot compte environ 22 000 habitants (notre fiche ville) et un loyer T3 de 810 € par mois dans notre estimation, contre 750 € à Agen. Villeneuve-sur-Lot est une bastide fondée au XIIIe siècle, posée sur la rivière Lot, entourée de vergers et de villages perchés. Ce guide dit ce qu'on y fait et ce qu'on rejoint depuis la ville.",
     sections: [
       {
         heading: "1. La bastide et ses portes",
@@ -88572,7 +88572,7 @@ export const GUIDES: Guide[] = [
     readMinutes: 4,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
-    intro: "Condom compte environ 6 800 habitants (notre fiche ville) et un loyer T3 de 680 € par mois dans notre estimation, contre 640 € à Auch. Condom est une petite ville du Gers, capitale historique de l'Armagnac, sur le chemin de Saint-Jacques-de-Compostelle. Ce guide dit ce qu'on y fait : cathédrale, chais et villages de Gascogne.",
+    intro: "Condom compte environ 6 500 habitants (notre fiche ville) et un loyer T3 de 680 € par mois dans notre estimation, contre 640 € à Auch. Condom est une petite ville du Gers, capitale historique de l'Armagnac, sur le chemin de Saint-Jacques-de-Compostelle. Ce guide dit ce qu'on y fait : cathédrale, chais et villages de Gascogne.",
     sections: [
       {
         heading: "1. La cathédrale Saint-Pierre",
