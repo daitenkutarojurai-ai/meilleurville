@@ -1,11 +1,13 @@
 "use client";
 
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "@/components/AppLink";
 import type { CityLight, LeanMeta } from "@/lib/cities-light";
 import { DromStrip } from "@/components/DromStrip";
 import { scoreHex as scoreColor } from "@/lib/utils";
 import { regionToSlug } from "@/lib/regions";
+import { LazyFrance3D } from "@/components/france3d/LazyFrance3D";
+import type { Item3D } from "@/components/france3d/France3D";
 
 type ScoreKey = "global" | "nature" | "cost" | "safety" | "transport" | "culture" | "remoteWork" | "schools";
 
@@ -105,7 +107,7 @@ interface CarteDot {
 }
 
 // Static layers below are memoised so a hover (tooltip/highlight state only)
-// doesn't re-render the ~1,000+ SVG nodes of the dot/bar/heat layers.
+// doesn't re-render the ~1,000+ SVG nodes of the dot and heat layers.
 // One shared gradient per score-tier colour (objectBoundingBox scales to each
 // circle's bbox) — per-city userSpaceOnUse defs were ~540 nodes of prerendered
 // HTML for an identical render.
@@ -130,74 +132,6 @@ const CarteHeatLayer = memo(function CarteHeatLayer({ cities, scoreKey }: { citi
             r={Math.round(r)}
             fill={`url(#cheat-${scoreColor(c.scores[scoreKey]).slice(1)})`}
           />
-        );
-      })}
-    </g>
-  );
-});
-
-const CarteBarLayer = memo(function CarteBarLayer({
-  dots,
-  mounted,
-  onHover,
-}: {
-  dots: CarteDot[];
-  mounted: boolean;
-  onHover: (h: HoverState | null) => void;
-}) {
-  return (
-    <g>
-      {dots.map((d) => {
-        const barH = Math.max(8, d.score * 32);
-        const barW = Math.max(7, d.r * 2.2);
-        return (
-          <a
-            key={d.slug}
-            href={`/villes/${d.slug}`}
-            aria-label={`Voir ${d.name}`}
-            className="cursor-pointer carte-bar"
-            style={{
-              opacity: mounted ? 1 : 0,
-              transition: `opacity 0.4s ease ${d.delay}ms`,
-            }}
-            onMouseEnter={() => onHover({ slug: d.slug, x: d.x, y: d.y })}
-            onMouseLeave={() => onHover(null)}
-            onFocus={() => onHover({ slug: d.slug, x: d.x, y: d.y })}
-            onBlur={() => onHover(null)}
-          >
-            {/* Ground shadow */}
-            <ellipse cx={d.x} cy={d.y + 2} rx={barW * 0.75} ry={barW * 0.28} fill="#000" opacity="0.35" />
-            {/* Column body */}
-            <rect
-              x={d.x - barW / 2}
-              y={d.y - barH}
-              width={barW}
-              height={barH}
-              fill={d.color}
-              opacity="0.82"
-              rx="2"
-            />
-            {/* Left dark face (depth illusion) */}
-            <rect
-              x={d.x - barW / 2}
-              y={d.y - barH}
-              width={barW * 0.18}
-              height={barH}
-              fill="#000"
-              opacity="0.22"
-              rx="2"
-            />
-            {/* Top cap highlight */}
-            <rect
-              x={d.x - barW / 2}
-              y={d.y - barH}
-              width={barW}
-              height={Math.max(3, barH * 0.12)}
-              fill="white"
-              opacity="0.28"
-              rx="2"
-            />
-          </a>
         );
       })}
     </g>
@@ -254,7 +188,9 @@ export function CarteClient({
   const [scoreKey, setScoreKey] = useState<ScoreKey>("global");
   const [hover, setHover] = useState<HoverState | null>(null);
   const [mounted, setMounted] = useState(false);
-  const [is3D, setIs3D] = useState(false);
+  const [want3D, setWant3D] = useState(false);
+  const [has3D, setHas3D] = useState(true);
+  const is3D = want3D && has3D;
   const [view, setView] = useState<"villes" | "regions" | "departements">("villes");
   const [leanFilter, setLeanFilter] = useState<string>("");
   const mapRef = useRef<HTMLDivElement | null>(null);
@@ -290,11 +226,7 @@ export function CarteClient({
     () =>
       [...cities]
         .filter((c) => isMetropolitan(c.longitude, c.latitude) && passLean(c.slug))
-        .sort((a, b) =>
-          is3D
-            ? a.latitude - b.latitude   // 3D: south first (further from viewer)
-            : a.scores[scoreKey] - b.scores[scoreKey]   // 2D: low scores drawn first (below)
-        )
+        .sort((a, b) => a.scores[scoreKey] - b.scores[scoreKey]) // low scores drawn first (below)
         .map((c, i) => {
           const [x, y] = project(c.longitude, c.latitude);
           return {
@@ -309,7 +241,7 @@ export function CarteClient({
             delay: i * 8,
           };
         }),
-    [cities, scoreKey, is3D, leanFilter, leanMeta]
+    [cities, scoreKey, leanFilter, leanMeta]
   );
 
   // Heat-layer cities — memoised separately so hover doesn't re-filter.
@@ -365,6 +297,43 @@ export function CarteClient({
       })
       .sort((a, b) => b.r - a.r);
   }, [cities, scoreKey, leanFilter, leanMeta]);
+
+  // 3D volumes: a column per city, or the departments / regions raised to their
+  // average. Heights run from the lowest value shown to the highest: on a scale
+  // from 0 to 10 every volume would look the same.
+  const { items3D, labels3D } = useMemo(() => {
+    const metro = cities.filter((c) => isMetropolitan(c.longitude, c.latitude) && passLean(c.slug));
+    const fr = (v: number) => v.toFixed(1).replace(".", ",");
+    const count = (n: number) => `${n} ville${n > 1 ? "s" : ""}`;
+    let raw: Array<Omit<Item3D, "h" | "value" | "color"> & { v: number }>;
+    if (view === "villes") {
+      raw = metro.map((c) => ({ id: c.slug, name: c.name, sub: c.department, href: `/villes/${c.slug}`, lng: c.longitude, lat: c.latitude, v: c.scores[scoreKey] }));
+    } else {
+      const groups = new Map<string, CityLight[]>();
+      for (const c of metro) {
+        // Lyon and the Rhône are two authorities on one Insee code: one volume.
+        const key = view === "regions" ? c.region : c.inseeCode.slice(0, 2);
+        groups.set(key, [...(groups.get(key) ?? []), c]);
+      }
+      raw = [...groups].map(([key, list]) => {
+        const name = view === "regions" ? key : key === "69" ? "Rhône" : list[0].department;
+        const slug = regionToSlug(view === "regions" ? key : key === "69" && list.some((c) => c.department !== "Rhône") ? list.find((c) => c.department !== "Rhône")!.department : list[0].department);
+        return {
+          id: key, name, sub: `moyenne de ${count(list.length)}`, href: view === "regions" ? `/regions/${slug}` : `/departements/${slug}`,
+          codes: [...new Set(list.map((c) => c.inseeCode.slice(0, 2)))], v: list.reduce((s, c) => s + c.scores[scoreKey], 0) / list.length,
+        };
+      });
+    }
+    const lo = Math.min(...raw.map((r) => r.v)), hi = Math.max(...raw.map((r) => r.v));
+    const items3D: Item3D[] = raw.map(({ v, ...r }) => ({ ...r, h: hi > lo ? ((v - lo) / (hi - lo)) ** (view === "villes" ? 1.6 : 1) : 0.5, value: `${fr(v)}/10`, color: scoreColor(Math.round(v * 10) / 10) })); // the tier of the value shown
+    const order = [...raw].sort((a, b) => b.v - a.v).map((r) => r.id);
+    const landmarks = view === "villes" ? ["paris", "lyon", "marseille", "toulouse", "bordeaux", "lille", "nantes", "strasbourg", "nice", "rennes"] : [];
+    return { items3D, labels3D: [...new Set([...order.slice(0, view === "regions" ? 13 : 6), ...landmarks.filter((s) => order.includes(s))])] };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cities, scoreKey, view, leanFilter, leanMeta]);
+
+  const onActive3D = useCallback((id: string | null) => setHover(id ? { slug: id, x: 0, y: 0 } : null), []);
+  const no3D = useCallback(() => setHas3D(false), []);
 
   const hovered = hover ? cities.find((c) => c.slug === hover.slug) : null;
   const rentT2 = hovered ? rentT2BySlug[hovered.slug] : undefined;
@@ -479,19 +448,23 @@ export function CarteClient({
                     </button>
                   ))}
                 </div>
-                {view === "villes" && (
-                <button
-                  onClick={() => setIs3D((v) => !v)}
-                  className={
-                    "rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-widest transition-all border " +
-                    (is3D
-                      ? "bg-[#A5B4FC]/25 text-white border-[#A5B4FC]/50 ring-1 ring-[#A5B4FC]/30"
-                      : "bg-white/5 text-[#C7D2FE]/90 border-[#A5B4FC]/20 hover:border-[#A5B4FC]/50")
-                  }
-                  aria-label="Basculer vue 3D"
-                >
-                  {is3D ? "▲ 3D" : "◉ 2D"}
-                </button>
+                {has3D && (
+                  <div className="inline-flex rounded-full border border-[#A5B4FC]/20 bg-white/5 p-0.5 text-[10px] font-bold uppercase tracking-widest">
+                    {([false, true] as const).map((on) => (
+                      <button
+                        key={String(on)}
+                        onClick={() => { setWant3D(on); setHover(null); }}
+                        aria-pressed={want3D === on}
+                        aria-label={on ? "Vue 3D" : "Vue 2D"}
+                        className={
+                          "rounded-full px-2.5 py-1 transition-all " +
+                          (want3D === on ? "bg-gradient-to-r from-[#6366F1] to-[#DB2777] text-white" : "text-[#C7D2FE]/80 hover:text-white")
+                        }
+                      >
+                        {on ? "3D" : "2D"}
+                      </button>
+                    ))}
+                  </div>
                 )}
                 <div
                   key={scoreKey}
@@ -504,27 +477,20 @@ export function CarteClient({
               </div>
             </div>
 
-            <div
-              style={
-                is3D
-                  ? { perspective: "900px", perspectiveOrigin: "50% 5%" }
-                  : {}
-              }
-            >
+            {is3D ? (
+              <LazyFrance3D
+                items={items3D}
+                labelIds={labels3D}
+                ariaLabel={`Carte de France en 3D : ${currentLabel}. Les mêmes notes sont dans la vue 2D et dans la liste.`}
+                onActive={onActive3D}
+                onUnavailable={no3D}
+              />
+            ) : (
             <svg
               viewBox={`0 0 ${W} ${H}`}
               className="w-full h-auto"
               role="img"
               aria-label="Carte de France des villes"
-              style={
-                is3D
-                  ? {
-                      transform: "rotateX(-52deg)",
-                      transformOrigin: "50% 55%",
-                      transition: "transform 0.55s cubic-bezier(.4,0,.2,1)",
-                    }
-                  : { transition: "transform 0.55s cubic-bezier(.4,0,.2,1)" }
-              }
             >
               <defs>
                 <radialGradient id="cFranceFill" cx="50%" cy="40%" r="60%">
@@ -635,7 +601,6 @@ export function CarteClient({
                   100% { transform: scale(1); opacity: 1; }
                 }
                 .carte-dot circle { transition: fill 0.35s ease-out, r 0.45s cubic-bezier(.34,1.56,.64,1); }
-                .carte-bar rect { transition: fill 0.35s ease-out; }
               `}</style>
 
               {view === "regions"
@@ -700,14 +665,11 @@ export function CarteClient({
                       </text>
                     </a>
                   ))
-                : is3D
-                ? /* 3D column bars */
-                  <CarteBarLayer dots={dots} mounted={mounted} onHover={setHover} />
-                : /* 2D dots (original) */
+                : /* City dots */
                   <CarteDotLayer dots={dots} mounted={mounted} onHover={setHover} />}
 
-              {/* Hover label (2D only — 3D uses side panel) */}
-              {!is3D && hover && hovered && (
+              {/* Hover label */}
+              {hover && hovered && (
                 <g pointerEvents="none">
                   <circle cx={hover.x} cy={hover.y} r={14} fill="none" stroke={scoreColor(hovered.scores[scoreKey])} strokeWidth="2" opacity="0.7">
                     <animate attributeName="r" values="12;20;12" dur="1.4s" repeatCount="indefinite" />
@@ -726,7 +688,7 @@ export function CarteClient({
                 </g>
               )}
             </svg>
-            </div>{/* end perspective wrapper */}
+            )}
           </div>
 
           {/* Legend */}
@@ -746,12 +708,12 @@ export function CarteClient({
               </span>
             ))}
             <span className="ml-auto text-[#C7D2FE]">
-              {view === "regions"
+              {is3D
+                ? `Hauteur : de la note la plus basse à la plus haute, écarts accentués · couleur : note${view === "villes" ? "" : " moyenne"} · contours IGN`
+                : view === "regions"
                 ? "Vue régions — bulle = score moyen · cliquez pour ouvrir la région"
                 : view === "departements"
                 ? "Vue départements — bulle = score moyen · survolez pour le nom, cliquez pour ouvrir"
-                : is3D
-                ? "Vue 3D — hauteur = score · cliquez pour ouvrir la fiche"
                 : "Cliquez sur un point pour ouvrir la fiche"}
             </span>
           </div>
@@ -848,6 +810,12 @@ export function CarteClient({
           )}
 
           <div className="flex flex-col gap-2">
+            <Link
+              href="/departements#relief"
+              className="rounded-xl bg-gradient-to-r from-[#EDE9FE] to-[#FCE7F3] ring-1 ring-[#DDD6FE] px-4 py-2.5 text-sm text-center font-semibold text-[#6D28D9] hover:ring-[#A78BFA] transition-shadow"
+            >
+              Prix, loyers et soleil en 3D →
+            </Link>
             <Link
               href="/classements"
               className="rounded-xl bg-gradient-to-r from-[#E0F2FE] to-[#ECFEFF] ring-1 ring-[#A5F3FC] px-4 py-2.5 text-sm text-center font-semibold text-[#0E7490] hover:ring-[#22D3EE] transition-shadow"

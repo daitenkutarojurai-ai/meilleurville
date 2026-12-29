@@ -6,6 +6,8 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { deptToSlug, deptNumber } from "@/lib/dept-slug";
 import { DepartementFinder, type DeptEntry } from "@/components/DepartementFinder";
 import { DepartementMap, type DeptMapEntry } from "@/components/DepartementMap";
+import { ReliefFrance } from "@/components/ReliefFrance";
+import { RELIEF_DEPTS } from "@/lib/relief-data";
 import { pathAlternatesEn } from "@/lib/i18n";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { EmojiBadge } from "@/components/EmojiBadge";
@@ -83,6 +85,11 @@ export default function EnDepartmentsHub() {
       <section className="band band-indigo py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <DepartementMap entries={mapEntries} locale="en" />
+        </div>
+      </section>
+      <section id="relief" className="band band-lilac scroll-mt-20 py-10 sm:py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <ReliefFrance depts={RELIEF_DEPTS} locale="en" />
         </div>
       </section>
       <section className="band band-sky py-10 sm:py-12">

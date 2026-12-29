@@ -123,7 +123,7 @@ français sur bestcitiesinfrance.com.
 R9.1 (`/auth` + `/connexion`, Supabase), R9.2 (`/favoris` + `/dashboard`), R9.3 (alertes: `lib/alertes-store.ts` + `POST /api/alertes/subscribe` + cron Mon 08:00 UTC + `components/AlerteForm.tsx` in CityProfile), R9.4 (`/villes/[slug]/questions` + EN `/cities/[slug]/questions`), R9.5 (`/projection-5ans`) shipped.
 
 ### Data-visualisation (R10)
-- **R10.1** — 2D/3D toggle sur `/carte` via CSS perspective + SVG ColumnLayer. Toggle ◉ 2D / ▲ 3D. Hauteur = score, couleur = score. DROM strip séparé (DromStrip component). Filtres par axe déjà présents. **Shipped** (CSS perspective, no new deps). Note: deck.gl proper avec tuiles carte de fond reste une upgrade future.
+- **R10.1** — bascule 2D/3D sur `/carte`. **Refaite le 2026-12-29** : l'ancien effet (perspective CSS + colonnes SVG) penchait la carte à l'envers et ne montrait aucun volume. C'est maintenant un vrai rendu WebGL2 sans dépendance (`components/france3d/` : `scene.ts` moteur, `France3D.tsx` interface, `LazyFrance3D.tsx` chargé à l'approche de l'écran), avec ombres portées, rotation, zoom et zoom Île-de-France. Même composant sur `/departements` + EN `/departments` et `/map` (`ReliefFrance`, données `lib/relief-data.ts` : prix DVF, loyer T2, soleil, note) et dans `/climat-2040-timelapse`. Contours : `lib/france-mesh.json`, régénéré par `scripts/build-france-mesh.mjs <departements.geojson>`. DROM : bande séparée (DromStrip).
 
 R10.2 (`/villes/[slug]/empreinte` + `lib/city-fingerprint.ts` + `components/CityFingerprint.tsx`), R10.3 (`/climat-2040-timelapse`) shipped.
 

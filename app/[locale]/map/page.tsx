@@ -10,6 +10,8 @@ import { deptToSlug } from "@/lib/dept-slug";
 import { pathAlternatesEn } from "@/lib/i18n";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { EmojiBadge } from "@/components/EmojiBadge";
+import { ReliefFrance } from "@/components/ReliefFrance";
+import { RELIEF_DEPTS } from "@/lib/relief-data";
 
 export const metadata: Metadata = {
   title: "Map of French cities — quality of life visualised",
@@ -79,6 +81,12 @@ export default function EnMapPage() {
           {/* Full locale-aware heatmap: France mainland + Corsica outline, aurora
               backdrop, score legend and per-axis filters, EN /cities links. */}
           <FranceHeatmap locale="en" showRegionToggle cities={MAP_CITIES} departments={DEPT_BUBBLES} />
+        </div>
+      </section>
+
+      <section id="relief" className="band band-lilac scroll-mt-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
+          <ReliefFrance depts={RELIEF_DEPTS} locale="en" initial="score" />
         </div>
       </section>
 

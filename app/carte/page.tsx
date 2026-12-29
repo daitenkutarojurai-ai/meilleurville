@@ -38,7 +38,7 @@ export default function CartePage() {
                 Carte des villes françaises
               </h1>
               <p className="text-[var(--text-secondary)] max-w-2xl">
-                {CITIES_SEED.length} villes visualisées par score. La taille et la couleur de chaque point reflètent le critère sélectionné.
+                {CITIES_SEED.length} villes visualisées par score. La taille et la couleur de chaque point reflètent le critère sélectionné ; la vue 3D met les notes en relief.
               </p>
             </div>
           </div>
