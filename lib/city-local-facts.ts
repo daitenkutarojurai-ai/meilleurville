@@ -379,6 +379,222 @@ export const CITY_LOCAL_FACTS: Record<string, CityLocalFact[]> = {
       source: "Région Nouvelle-Aquitaine, Destination Limoges",
     },
   ],
+  // 2026-12-29 — /villes/lyon : 969 impressions, 14 clics ; « actualités lyon » 463 impr., pos. 5,5 ; « lyon » 386 impr., pos. 5,1.
+  lyon: [
+    {
+      fr: "La Presqu'île est une zone à trafic limité depuis juin 2025 ; depuis le 9 décembre 2026, les voitures y circulent de nouveau du lundi au vendredi de 6 h à 20 h, mais l'accès reste restreint la nuit et du vendredi 20 h au lundi 6 h.",
+      en: "The Presqu'île has been a limited-traffic zone since June 2025; since 9 December 2026 cars have been allowed back in from 6 am to 8 pm, Monday to Friday, but access is still restricted at night and from 8 pm on Friday to 6 am on Monday.",
+      source: "LyonMag, Le Bonbon Lyon",
+    },
+    {
+      fr: "Les voitures Crit'Air 3, 4, 5 et non classées sont interdites, sauf dérogation, dans la zone à faibles émissions depuis le 1er janvier 2025 ; la suppression des ZFE votée en 2026 a été censurée par le Conseil constitutionnel le 21 mai, et la règle s'applique toujours.",
+      en: "Cars rated Crit'Air 3, 4, 5 or unrated have been banned from the low-emission zone, barring exemptions, since 1 January 2025; the 2026 vote to scrap such zones was struck down by the Constitutional Council on 21 May, so the rule still applies.",
+      source: "L'Argus, Selectra",
+    },
+    {
+      fr: "Le tramway T9, qui reliera Vaulx-en-Velin La Soie à Charpennes par le campus de La Doua, a pris du retard : sa mise en service est désormais attendue en juin 2027.",
+      en: "Tram line T9, which will link Vaulx-en-Velin La Soie to Charpennes via the La Doua campus, is running late: it is now expected to open in June 2027.",
+      source: "Lyon Capitale, LyonMag",
+    },
+  ],
+  // 2026-12-29 — angers : 1 705 impressions, 18 clics (cibles.md § 5) ; « avis angers » 165 impr., pos. 13,7.
+  angers: [
+    {
+      fr: "Les lignes B et C du tramway roulent depuis le 8 juillet 2023, en plus de la ligne A ; le réseau de bus a été entièrement redessiné le même jour.",
+      en: "Tram lines B and C have been running since 8 July 2023, alongside line A; the whole bus network was redrawn on the same day.",
+      source: "Transbus, Alstom",
+    },
+    {
+      fr: "Bull, le fabricant de supercalculateurs racheté par l'État le 31 mars 2026, a inauguré à Angers le 2 octobre 2026 un nouveau bâtiment de production, qui fait passer la cadence de 6 à 12 baies de calcul par mois. C'est la première phase d'un chantier de 80 millions d'euros prévu jusqu'en 2028.",
+      en: "Bull, the supercomputer maker bought by the French State on 31 March 2026, inaugurated a new production building in Angers on 2 October 2026, doubling output from 6 to 12 computing racks a month. It is the first phase of an €80 million rebuild due to run until 2028.",
+      source: "Solutions Numériques, The Next Web",
+    },
+    {
+      fr: "La Maine déborde : la crue de février 2026 a culminé à 6,39 m, avec des ponts et des dizaines de rues fermés, un tramway perturbé et des coupures d'électricité ciblées.",
+      en: "The Maine floods: in February 2026 it peaked at 6.39 m, closing bridges and dozens of streets, disrupting the tram and leading to targeted power cuts.",
+      source: "Ville d'Angers, AFP",
+    },
+  ],
+  // 2026-12-29 — /villes/saintes : 892 impressions, position 10,6, CTR 0,78 % ; « avis saintes » 185 impr., pos. 16,9.
+  saintes: [
+    {
+      fr: "La Charente peut envahir la ville : en février 2026, elle est montée à environ 6,50 m et au moins 1 300 maisons ont été inondées.",
+      en: "The Charente can flood the town: in February 2026 it rose to about 6.50 m and at least 1,300 homes were flooded.",
+      source: "La Gazette France (AFP), L'Avenir",
+    },
+    {
+      fr: "La ligne de TER Niort-Saintes a rouvert en février 2025 après des travaux de 115 millions d'euros sur près de 77 km, qui doivent permettre aux trains de rouler de nouveau à 100 km/h.",
+      en: "The Niort-Saintes regional rail line reopened in February 2025 after €115 million of work on nearly 77 km of track, designed to let trains run at 100 km/h again.",
+      source: "Région Nouvelle-Aquitaine, préfecture et SNCF Réseau",
+    },
+    {
+      fr: "Aux portes de la ville, la base aérienne 722 abrite l'école qui forme, dès la classe de première, de futurs techniciens de l'armée de l'Air et de l'Espace : c'est l'un des grands employeurs du secteur.",
+      en: "On the edge of town, Air Base 722 is home to the school that trains future French Air and Space Force technicians, some from the second-to-last year of secondary school: it is one of the area's large employers.",
+      source: "Insee, ministère des Armées",
+    },
+  ],
+  // 2026-12-29 — le-puy-en-velay : 1 057 impressions, 8 clics, CTR 0,76 %, position 11,5.
+  "le-puy-en-velay": [
+    {
+      fr: "La route de Saint-Étienne est en chantier : la RN88 doit contourner Saint-Hostien et Le Pertuis par 10,7 km à deux fois deux voies, et la première pierre du viaduc de la Roudesse a été posée en avril 2026.",
+      en: "The road to Saint-Étienne is a building site: the RN88 is to bypass Saint-Hostien and Le Pertuis on 10.7 km of dual carriageway, and the first stone of the Roudesse viaduct was laid in April 2026.",
+      source: "Région Auvergne-Rhône-Alpes, Autorité environnementale (IGEDD)",
+    },
+    {
+      fr: "Une ligne aérienne vers Paris-Orly part de l'aéroport du Puy, exploitée par Twin Jet en avion de 19 places sous obligation de service public ; elle s'est arrêtée au printemps 2024, faute de rentabilité, avant de reprendre le 2 septembre 2024.",
+      en: "Le Puy's airport has a route to Paris-Orly, flown by Twin Jet with 19-seat aircraft under a public service obligation; it stopped in spring 2024 because it was losing money, then resumed on 2 September 2024.",
+      source: "Journal officiel, Air Journal, info.fr",
+    },
+    {
+      fr: "La cathédrale Notre-Dame et l'hôtel-Dieu Saint-Jacques sont inscrits au patrimoine mondial de l'Unesco depuis 1998, au titre des chemins de Compostelle : l'une des quatre grandes voies françaises part du Puy.",
+      en: "Notre-Dame cathedral and the Hôtel-Dieu Saint-Jacques have been UNESCO World Heritage since 1998 as part of the Routes of Santiago de Compostela: one of the four main French routes starts in Le Puy.",
+      source: "Unesco, ministère de la Culture",
+    },
+  ],
+  // 2026-12-29 — autun : 479 impressions, position 8,8, CTR 0,84 %.
+  autun: [
+    {
+      fr: "On n'accouche plus à Autun : la maternité a fermé en décembre 2022. Un centre de périmaternité assure le suivi avant et après la naissance, et les accouchements se font au Creusot, à Chalon-sur-Saône, à Beaune ou à Dijon.",
+      en: "Babies are no longer delivered in Autun: the maternity ward closed in December 2022. A local centre handles care before and after birth, and deliveries take place in Le Creusot, Chalon-sur-Saône, Beaune or Dijon.",
+      source: "Assemblée nationale (questions écrites), ARS Bourgogne-Franche-Comté",
+    },
+    {
+      fr: "Autun fabrique des collants : en 2023, DIM a annoncé y rapatrier d'Allemagne environ 19 millions de paires par an, en plus des quelque 60 millions déjà produites sur place.",
+      en: "Autun makes tights: in 2023 DIM announced it was moving about 19 million pairs a year there from Germany, on top of the 60 million or so already produced on site.",
+      source: "FashionUnited, Marques de France",
+    },
+    {
+      fr: "Le musée Rolin est fermé depuis octobre 2022 et sa réouverture n'est prévue qu'en 2030 : le projet le réunit à l'ancienne prison panoptique, un bâtiment circulaire autour duquel s'organisera la visite.",
+      en: "The Musée Rolin has been closed since October 2022 and is not due to reopen until 2030: the project joins it to the former panopticon prison, a circular building that will be the starting point of the visit.",
+      source: "Autun Tourisme, La Gazette France",
+    },
+  ],
+  // 2026-12-29 — albi : 620 impressions, 15 clics (cibles.md § 5).
+  albi: [
+    {
+      fr: "Une passerelle pour piétons et vélos, accrochée au viaduc ferroviaire, franchit le Tarn depuis 2025 : elle relie sans voiture le quartier du Castelviel à la plaine de Pratgraussal, sur l'autre rive.",
+      en: "A foot and cycle bridge hung from the railway viaduct has crossed the Tarn since 2025: it gives a car-free link between the Castelviel district and the Pratgraussal plain on the opposite bank.",
+      source: "Le Routard, Wallonie-Bruxelles Architectures",
+    },
+    {
+      fr: "Les berges du Tarn s'effondrent par endroits : un plan de prévention de l'État, approuvé le 14 décembre 2022 pour 19 communes de Saint-Juéry à Mézens, encadre les constructions près de la rivière, Albi comprise.",
+      en: "The banks of the Tarn are collapsing in places: a State risk-prevention plan, approved on 14 December 2022 for 19 communes from Saint-Juéry to Mézens, governs building near the river, Albi included.",
+      source: "Géorisques, Communauté d'agglomération Gaillac-Graulhet",
+    },
+    {
+      fr: "La Verrerie ouvrière, fondée en 1896 par les verriers de Carmaux avec le soutien de Jean Jaurès, produit toujours : devenue un site du groupe Verallia, elle a remis en service en 2025 un four rénové.",
+      en: "The Verrerie Ouvrière glassworks, founded in 1896 by the glassmakers of Carmaux with Jean Jaurès's support, is still in production: now part of the Verallia group, it brought a renovated furnace back into service in 2025.",
+      source: "Glass International, AFP, Géorisques",
+    },
+  ],
+  // 2026-12-29 — dax : 1 276 impressions, 14 clics ; /dax/quartiers 659 impr., position 7,8, CTR 0,61 %.
+  dax: [
+    {
+      fr: "La ligne à grande vitesse Bordeaux-Dax, qui ferait gagner environ 20 minutes, est officiellement visée pour 2034, mais le Conseil d'orientation des infrastructures juge 2042 plus réaliste (avis d'avril 2026), ce que contestent les collectivités.",
+      en: "The Bordeaux-Dax high-speed line, which would save about 20 minutes, is officially due in 2034, but the national infrastructure advisory council considers 2042 more realistic (April 2026 opinion), which local authorities dispute.",
+      source: "Banque des Territoires, Batiweb",
+    },
+    {
+      fr: "La ville vit des cures thermales : environ 33 000 curistes par an, encore un quart de moins qu'en 2019. Leur remboursement à 65 % est maintenu dans le budget 2027 de la Sécurité sociale, dans l'attente d'un avis de la Haute Autorité de santé.",
+      en: "The town lives off its thermal spas: about 33,000 spa patients a year, still a quarter fewer than in 2019. The 65% reimbursement is kept in France's 2027 social security budget, pending an opinion from the national health authority.",
+      source: "Le Journal des Entreprises, Landes Attractivité, Maire-info",
+    },
+    {
+      fr: "Les pilotes d'hélicoptère des armées et de la gendarmerie apprennent à voler à Dax, à l'école de l'aviation légère de l'armée de Terre, sur les appareils de la société HéliDax, choisie par l'État en 2008.",
+      en: "Helicopter pilots for the French armed forces and the gendarmerie learn to fly in Dax, at the Army Light Aviation school, on aircraft run by HéliDax, the company chosen by the State in 2008.",
+      source: "Assemblée nationale, Défense Conseil International",
+    },
+  ],
+  // 2026-12-29 — agde : 960 impressions, 17 clics (cibles.md § 5).
+  agde: [
+    {
+      fr: "Deux villes en une : avec Le Cap d'Agde, la commune dépasse 200 000 personnes au cœur de l'été, plusieurs fois sa population à l'année. À essayer en août et en janvier avant de s'installer.",
+      en: "Two towns in one: with Le Cap d'Agde, the commune tops 200,000 people at the height of summer, several times its year-round population. Try it in both August and January before moving.",
+      source: "Office de tourisme Cap d'Agde Méditerranée, TourMaG",
+    },
+    {
+      fr: "La gare est sur la ligne actuelle Montpellier-Béziers ; la ligne nouvelle, attendue vers 2034, contournera Agde. Le ministère des Transports s'attend à ce qu'une part importante des TGV continue de s'y arrêter, sans pouvoir en fixer le nombre.",
+      en: "The station is on the existing Montpellier-Béziers line; the new line, expected around 2034, will bypass Agde. The transport ministry expects a large share of TGVs to keep stopping there, but cannot say how many.",
+      source: "Assemblée nationale (questions écrites), préfecture de la région Occitanie",
+    },
+    {
+      fr: "Le plan de prévention des inondations, approuvé le 15 mai 2014, couvre à la fois les débordements de cours d'eau et la submersion marine : la zone d'un logement se vérifie avant de signer.",
+      en: "The flood-prevention plan, approved on 15 May 2014, covers both river flooding and flooding from the sea: check which zone a property falls in before signing.",
+      source: "Ville d'Agde (PLU), Géorisques",
+    },
+  ],
+  // 2026-12-29 — ales : 927 impressions, 16 clics (cibles.md § 5).
+  ales: [
+    {
+      fr: "Les trains de voyageurs, suspendus depuis 2012 vers Bessèges, doivent revenir jusqu'à Saint-Ambroix en 2028 ; pour la suite de la ligne, la Région vise 2030, mais l'Autorité environnementale notait en juin 2026 un calendrier non défini.",
+      en: "Passenger trains towards Bessèges, suspended since 2012, are due back as far as Saint-Ambroix in 2028; for the rest of the line the Region is aiming for 2030, but in June 2026 the environmental authority noted that no timetable had been set.",
+      source: "Objectif Gard, Autorité environnementale (IGEDD)",
+    },
+    {
+      fr: "Les crues cévenoles sont rapides et violentes, et la ville a été inondée en 2002 : un plan de prévention approuvé le 9 novembre 2010 pour le Gardon d'Alès limite les constructions dans les zones exposées.",
+      en: "Floods coming down from the Cévennes are fast and violent, and the town was hit in 2002: a prevention plan for the Gardon d'Alès river, approved on 9 November 2010, restricts building in exposed areas.",
+      source: "Géorisques, Dreal (cartographie du risque inondation)",
+    },
+    {
+      fr: "IMT Mines Alès, fondée en 1843, est l'une des plus anciennes écoles d'ingénieurs de France ; son campus principal est toujours en ville.",
+      en: "IMT Mines Alès, founded in 1843, is one of France's oldest engineering schools; its main campus is still in the town.",
+      source: "IMT Mines Alès, Alès Agglomération",
+    },
+  ],
+  // 2026-12-29 — fontainebleau : 973 impressions, 9 clics ; fiche 597 impr., position 11,4, CTR 0,67 %.
+  fontainebleau: [
+    {
+      fr: "L'incendie de juillet 2026 a parcouru environ 2 000 hectares de la forêt, près d'un dixième du massif ; 80 % des surfaces ont rouvert au public le 22 août, mais des secteurs brûlés, surtout aux Trois-Pignons, restaient interdits en septembre.",
+      en: "The July 2026 fire burned about 2,000 hectares of the forest, close to a tenth of the massif; 80% of it reopened to the public on 22 August, but burnt areas, mainly around Trois-Pignons, were still off limits in September.",
+      source: "Sortiraparis (ONF), FFRandonnée, Universalis",
+    },
+    {
+      fr: "L'Insead, l'une des grandes écoles de commerce mondiales, y est installée depuis 1957 ; son campus est en pleine rénovation, avec une première tranche livrée en 2026.",
+      en: "INSEAD, one of the world's leading business schools, has been based here since 1957; its campus is being renovated, with a first phase completed in 2026.",
+      source: "Insead, Wilmotte & Associés",
+    },
+    {
+      fr: "La gare de Fontainebleau-Avon, située à Avon, met Paris-Gare de Lyon à environ 40 minutes par la ligne R du Transilien ; le centre-ville et le château se rejoignent ensuite en bus.",
+      en: "Fontainebleau-Avon station, in neighbouring Avon, is about 40 minutes from Paris-Gare de Lyon on Transilien line R; the town centre and the château are then a bus ride away.",
+      source: "Fontainebleau Tourisme, Visit Paris Region",
+    },
+  ],
+  // 2026-12-29 — saint-die-des-vosges : 653 impressions, 14 clics (cibles.md § 5).
+  "saint-die-des-vosges": [
+    {
+      fr: "Fermée en décembre 2018 à cause de l'état de la voie, la ligne de train vers Épinal a rouvert le 12 décembre 2021 : la ville est reliée par le rail à la fois à Épinal et à Strasbourg.",
+      en: "Closed in December 2018 because of the state of the track, the rail line to Épinal reopened on 12 December 2021: the town has trains to both Épinal and Strasbourg.",
+      source: "Gouvernement, Railway Gazette",
+    },
+    {
+      fr: "Pour passer en Alsace, le tunnel Maurice-Lemaire traverse les Vosges sur près de 7 km ; il est à péage, un coût à compter si l'on travaille de l'autre côté du massif.",
+      en: "To reach Alsace, the Maurice-Lemaire tunnel runs under the Vosges for nearly 7 km; it is a toll tunnel, a cost to budget for if you work on the other side of the mountains.",
+      source: "APRR, Centre d'études des tunnels (Cetu)",
+    },
+    {
+      fr: "Le Festival international de géographie, gratuit et créé en 1990, se tient chaque automne : la 37e édition était programmée du 2 au 4 octobre 2026.",
+      en: "The International Geography Festival, free to attend and founded in 1990, takes place every autumn: the 37th edition was scheduled for 2-4 October 2026.",
+      source: "La Gazette France, académie de Nancy-Metz",
+    },
+  ],
+  // 2026-12-29 — boulogne-sur-mer : 879 impressions, 13 clics (cibles.md § 5).
+  "boulogne-sur-mer": [
+    {
+      fr: "Boulogne est le premier port de pêche de France : plus de 5 000 emplois dépendent de la zone de Capécure, où passent chaque année plus de 300 000 tonnes de produits de la mer.",
+      en: "Boulogne is France's leading fishing port: more than 5,000 jobs depend on the Capécure district, which handles over 300,000 tonnes of seafood a year.",
+      source: "Le Journal des Entreprises, Port Boulogne Calais",
+    },
+    {
+      fr: "La Liane, qui se jette dans le port, a été placée en vigilance rouge crues le 7 novembre 2023 : les écoles ont fermé dans une trentaine de communes de son bassin, Boulogne comprise.",
+      en: "The Liane, which flows into the harbour, was put on red flood alert on 7 November 2023: schools closed in some thirty communes across its basin, Boulogne included.",
+      source: "Préfecture du Pas-de-Calais, Communauté d'agglomération du Boulonnais",
+    },
+    {
+      fr: "Nausicaá, présenté comme le plus grand aquarium d'Europe, a reçu 884 000 visiteurs en 2025 ; une extension est annoncée pour 2028.",
+      en: "Nausicaá, billed as Europe's largest aquarium, welcomed 884,000 visitors in 2025; an extension is announced for 2028.",
+      source: "Delta FM, La Gazette France",
+    },
+  ],
 };
 
 export function cityLocalFacts(slug: string): CityLocalFact[] {

@@ -1,4 +1,9 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-29 · session manuelle (propriétaire + Claude) · actualités, tailles de ville, faits locaux
+  - Livré : agenda réel par ville + `/actualites` (F71, 147 pages agenda rouvertes à l'index), `/classements/{grandes-villes,villes-moyennes,petites-villes}`, 36 faits locaux sourcés pour 12 villes (`lib/city-local-facts.ts`).
+  - Guides : « villes moyennes 2027 » et « grande ville ou ville moyenne » recalés sur la population Insee (371 villes, Beaune première) ; 4 guides EN réécrits (HQ-52 : france-vs-spain, nantes-living, montpellier-vs-toulouse, childcare).
+  - Cible : « actualités <ville> » (lyon 463 impr., pos. 5,5), « ville moyenne » (263, pos. 10,9), `/avis` (11 645 impr., pos. 7,5). Grandes et petites villes : pas de requête prouvée, à juger sur l'export de janvier.
+  - À revoir : ZFE et voie Lyon début 2027, tram T9 et cures de Dax juin 2027, ligne aérienne du Puy en 2027, Alès-Bessèges en 2028.
 - 2026-12-23 · retour de lecteur (AnyEvents.io) · Paris La Défense Arena devient Plenitude Arena
   - Nom corrigé dans 8 guides FR/EN et l'événement Rolex Paris Masters (ancien nom gardé une fois entre parenthèses, encore recherché).
   - Aussi : le Racing 92 quitte la salle fin décembre 2026 et revient à Colombes au printemps 2027 ; la salle est à Nanterre, pas à Colombes. À relire en mai 2027.

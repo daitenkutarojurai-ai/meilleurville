@@ -169,6 +169,10 @@ export default function VillesSousCoteesPage() {
               meilleur rapport qualité/prix (toutes tailles)
             </Link>{" "}
             ·{" "}
+            <Link href="/classements/petites-villes" className="underline text-[var(--accent)]">
+              petites villes où il fait bon vivre
+            </Link>{" "}
+            ·{" "}
             <Link href="/gentrification" className="underline text-[var(--accent)]">
               index de gentrification (montent vite)
             </Link>{" "}

@@ -36,6 +36,7 @@ import { PROFILE_PAGES } from "@/lib/profile-pages";
 import { EXPAT_COUNTRIES } from "@/lib/expat-return";
 import { isEnNoindexPath } from "@/lib/en-index-policy";
 import { isFrNoindexPath } from "@/lib/fr-index-policy";
+import { AGENDA_REFRESHED_AT } from "@/lib/city-agenda-feed";
 
 // Locale-aware sitemap. Each Vercel project sets NEXT_PUBLIC_DEFAULT_LOCALE and
 // (optionally) NEXT_PUBLIC_BASE_URL — the FR project emits FR URLs at
@@ -58,6 +59,8 @@ export const dynamic = "force-static";
 const CITY_DATA_UPDATED = new Date("2026-11-24"); // seed, scores ou gabarit des pages ville/paire
 const RANKING_UPDATED = new Date("2026-11-24");
 const STATIC_UPDATED = new Date("2026-05-24");
+// F71 : les agendas ouverts à l'index et /actualites changent à chaque relevé OpenAgenda.
+const AGENDA_UPDATED = new Date(AGENDA_REFRESHED_AT);
 const LEGAL_UPDATED = new Date("2026-05-19"); // cgu/confidentialite/mentions-legales
 
 // Order MUST stay stable per locale — the sitemap chunk URL is /sitemap/<index>.xml,
@@ -186,6 +189,7 @@ function staticSection(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/parent-solo`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/orientation-politique`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/presidentielle-2027`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE_URL}/actualites`, lastModified: AGENDA_UPDATED, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE_URL}/videos`, lastModified: STATIC_UPDATED, changeFrequency: "weekly", priority: 0.6 },
     { url: `${BASE_URL}/projection-5ans`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/copilot`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.8 },
@@ -567,8 +571,8 @@ function citySubSection(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/villes/${city.slug}/agenda`,
-      lastModified: CITY_DATA_UPDATED,
-      changeFrequency: "monthly" as const,
+      lastModified: AGENDA_UPDATED,
+      changeFrequency: "daily" as const,
       priority: 0.65,
     },
     ...(getPoliticalLean(city.slug)
@@ -740,6 +744,9 @@ const STANDALONE_RANKING_SLUGS = [
   "meilleur-rapport-qualite-prix",
   "villes-sous-cotees",
   "villes-moins-cheres",
+  "grandes-villes",
+  "villes-moyennes",
+  "petites-villes",
 ];
 
 function classementsSection(): MetadataRoute.Sitemap {

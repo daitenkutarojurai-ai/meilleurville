@@ -118,7 +118,7 @@ apparaît plus souvent, plus bas, et le CTR baisse.
       rendu dans la fiche et la FAQ ; classement des villes notées par leurs habitants à partir de 10 votes.
 - [x] **Palmarès annuel 2027 décliné par département**, kit presse prêt le 2026-12-23 (`kits-presse/2027-01-palmares-par-departement.md`), envoi par le propriétaire mi-janvier
       (moment où la presse reprend le palmarès « Villes et villages où il fait bon vivre »).
-- [ ] Classements par taille de ville (grandes, moyennes, petites) : « ville moyenne » 263 impr., pos. 10,9.
+- [x] Classements par taille de ville (grandes, moyennes, petites) : « ville moyenne » 263 impr., pos. 10,9 — 2026-12-29 (`lib/size-rankings.ts`, population Insee 2022). À mesurer sur l'export de janvier.
 - [ ] Newsletter : vérifier la confirmation (double opt-in), puis inscription après une note, un quiz, une comparaison.
 - [x] Comparaisons A vs B : paires `cibles.md` § 6 toutes traitées — 2026-11-27 (suite : paires voisines des villes avec traction, 18 guides livrés S48). Puis
       les paires voisines des villes avec traction.

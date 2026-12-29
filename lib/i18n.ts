@@ -223,6 +223,7 @@ export const PARITY_EXCEPTIONS: Record<string, string> = {
   "mes-villes": "Surface de compte.",
   favoris: "Surface de compte.",
   connexion: "Surface de compte.",
+  actualites: "F71 — agenda OpenAgenda et fil politique, titres et sources en français ; développement EN en pause (ticket HQ-52). Canonical nu, aucun hreflang déclaré.",
   "presidentielle-2027": "Hub électoral FR seul (CLAUDE.md § Politique) : l'audience EN a la projection par ville (/cities/[slug]/2027-election) et /political-leaning, pas de hub dédié ; canonical nu, aucun hreflang déclaré.",
   videos: "Bibliothèque des vidéos de la chaîne, toutes en français ; aucune version anglaise à annoncer. Canonical nu, aucun hreflang déclaré.",
   // EN-only
@@ -238,6 +239,10 @@ export const PARITY_EXCEPTIONS: Record<string, string> = {
   // `/classements/villes-moins-cheres`, que la table tête-de-segment ne peut pas
   // exprimer : les deux pages la déclarent à la main via pathAlternates*.
   "villes-qui-grandissent": "Palmarès de démographie sans équivalent EN.",
+  // Chemins complets : le contrôle ne lit que les têtes, et `/rankings/[slug]` lui fait croire ces pages couvertes.
+  "classements/grandes-villes": "Classement par taille de ville (2026-12-29) sans jumelle EN : la création de pages EN est en pause (HQ-52) ; canonical nu, aucun hreflang déclaré.",
+  "classements/villes-moyennes": "Classement par taille de ville (2026-12-29) sans jumelle EN : la création de pages EN est en pause (HQ-52) ; canonical nu, aucun hreflang déclaré.",
+  "classements/petites-villes": "Classement par taille de ville (2026-12-29) sans jumelle EN : la création de pages EN est en pause (HQ-52) ; canonical nu, aucun hreflang déclaré.",
   "cheapest-cities": "Jumelle de /classements/villes-moins-cheres, déclarée explicitement par les deux pages (la table ne mappe que les têtes de segment).",
 };
 

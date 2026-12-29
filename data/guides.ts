@@ -86471,18 +86471,18 @@ export const GUIDES: Guide[] = [
     title: "Villes moyennes où il fait bon vivre en 2027 : le classement des 20 000 à 100 000 habitants",
     metaTitle: "Villes moyennes où il fait bon vivre en 2027 : le classement",
     metaDesc:
-      "374 villes de 20 000 à 100 000 habitants notées : Fontainebleau 7,9, Beaune 7,7, Anglet 7,6. Et celles à plus de 7 avec un T2 à 620 € ou moins.",
+      "371 villes de 20 000 à 100 000 habitants notées : Beaune 7,7, Anglet 7,6, Les Sables-d'Olonne 7,4. Et cinq villes à 7 ou plus avec un T2 à 620 € ou moins.",
     category: "lifestyle",
     emoji: "🏘️",
     readMinutes: 3,
     publishedAt: "2026-11-11",
-    updatedAt: "2026-11-11",
+    updatedAt: "2026-12-29",
     intro:
-      "Parmi les 374 villes de 20 000 à 100 000 habitants que nous notons, Fontainebleau arrive première pour 2027 (7,9/10), devant Beaune (7,7) et Anglet (7,6). Mais les mieux notées ne sont pas les moins chères : le T2 y coûte 800 € ou plus. Pour un loyer à 620 € ou moins, il faut regarder Lannion, Saint-Dié-des-Vosges, Laon, Saumur, Albi ou La Roche-sur-Yon, toutes notées 7,0 ou plus.",
+      "Parmi les 371 villes de 20 000 à 100 000 habitants que nous notons, Beaune arrive première pour 2027 (7,7/10), devant Anglet (7,6) et Les Sables-d'Olonne (7,4). Mais les mieux notées ne sont pas les moins chères : le T2 y coûte 790 € ou plus. Pour un loyer à 620 € ou moins, il faut regarder Lannion, Laon, Saumur, Albi ou La Roche-sur-Yon, toutes notées 7,0 ou plus.",
     sections: [
       {
         heading: "Quel est le classement 2027 des villes moyennes ?",
-        body: "Fontainebleau 7,9 ; Beaune 7,7 ; Anglet 7,6 ; Les Sables-d'Olonne 7,4. À 7,3 : Lannion, Saint-Dié-des-Vosges et Villefranche-sur-Saône. À 7,2 : La Rochelle et Laon. À 7,1 : Albi, Saumur, Vienne et Challans. La Roche-sur-Yon est à 7,0 et Vannes à 6,9. Le palier suivant, 6,8, réunit quatre villes : la liste s'arrête avant pour ne pas en choisir une au hasard. Dans un même palier, les villes sont ex æquo.",
+        body: "Beaune 7,7 ; Anglet 7,6 ; Les Sables-d'Olonne 7,4. À 7,3 : Lannion et Villefranche-sur-Saône. À 7,2 : La Rochelle et Laon. À 7,1 : Albi, Saumur, Vienne et Challans. La Roche-sur-Yon est à 7,0 et Vannes à 6,9. Le palier suivant, 6,8, réunit quatre villes : la liste s'arrête avant pour ne pas en choisir une au hasard. Dans un même palier, les villes sont ex æquo. La taille retenue est la population de la commune mesurée par l'Insee en 2022 : Fontainebleau (15 787 habitants) et Saint-Dié-des-Vosges (19 324) passent donc chez les petites villes.",
       },
       {
         heading: "Les villes moyennes du littoral valent-elles leur prix ?",
@@ -86490,26 +86490,26 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Quelles villes moyennes ont le plus de patrimoine et de culture ?",
-        body: "Beaune et Vienne obtiennent 9,0 en culture, Laon et Saumur 8,7, Albi 8,0, Fontainebleau 7,8. Fontainebleau ajoute 8,5 en nature et 8,7 pour les écoles, ce qui explique sa première place, au prix d'un T2 à 880 € et d'un coût noté 4,6. Saumur et Laon donnent presque autant de patrimoine pour 600 € et 550 € de loyer.",
+        body: "Beaune et Vienne obtiennent 9,0 en culture, Laon et Saumur 8,7, Albi 8,0. À Beaune, il se paie : T2 à 800 € et coût noté 5,0. Saumur et Laon donnent presque autant de patrimoine pour 600 € et 550 € de loyer.",
       },
       {
         heading: "Quelles villes moyennes sont bien notées et pas chères ?",
-        body: "Sept villes à 7,0 ou plus ont un T2 à 640 € ou moins. Saint-Dié-des-Vosges : 500 € le T2, 1 100 € le m², coût et nature notés 8,5. Laon : 550 € et 1 400 € le m². Lannion : 600 € et 2 100 € le m², sécurité à 8,2. La Roche-sur-Yon : 600 € et 2 100 € le m², sécurité à 8,0. Saumur : 600 € et 1 900 € le m². Albi : 620 € et 2 200 € le m². Challans : 640 € et 2 100 € le m², sécurité à 8,3.\n\nLe revers est connu : à Saint-Dié-des-Vosges, la qualité de vie n'est notée que 5,9 et le transport 4,9.",
+        body: "Six villes à 7,0 ou plus ont un T2 à 640 € ou moins. Laon : 550 € et 1 400 € le m². Lannion : 600 € et 2 100 € le m², sécurité à 8,2. La Roche-sur-Yon : 600 € et 2 100 € le m², sécurité à 8,0. Saumur : 600 € et 1 900 € le m². Albi : 620 € et 2 200 € le m². Challans : 640 € et 2 100 € le m², sécurité à 8,3.\n\nLe revers : la qualité de vie n'est notée que 6,2 à Laon, et le transport 4,9 à Lannion, Saumur et Challans.",
       },
       {
         heading: "Peut-on travailler depuis une ville moyenne ?",
-        body: "Pas depuis toutes. Sur l'axe télétravail, Villefranche-sur-Saône et La Rochelle sont à 8,8, quand Les Sables-d'Olonne et Saumur restent à 6,3. Pour rejoindre une métropole, le transport est à 7,7 à Anglet et à Vienne, à 7,0 à La Rochelle, Villefranche-sur-Saône et La Roche-sur-Yon. Il tombe à 4,9 à Lannion, Saumur, Challans et Saint-Dié-des-Vosges, où un aller-retour régulier vers un bureau devient pénible.",
+        body: "Pas depuis toutes. Sur l'axe télétravail, Villefranche-sur-Saône et La Rochelle sont à 8,8, quand Les Sables-d'Olonne et Saumur restent à 6,3. Pour rejoindre une métropole, le transport est à 7,7 à Anglet et à Vienne, à 7,0 à La Rochelle, Villefranche-sur-Saône et La Roche-sur-Yon. Il tombe à 4,9 à Lannion, Saumur et Challans, où un aller-retour régulier vers un bureau devient pénible.",
       },
       {
         heading: "Que ne mesure pas ce classement ?",
-        body: "La note porte sur la commune, pas sur son agglomération, et l'emploi local n'y entre pas. Une ville moyenne bien notée peut offrir peu de postes dans votre métier. Les loyers et les prix sont des estimations moyennes par ville. Enfin, 20 000 habitants et 100 000 habitants ne sont pas la même vie : Lannion compte 20 000 habitants, La Rochelle plus de 76 000.",
+        body: "La note porte sur la commune, pas sur son agglomération, et l'emploi local n'y entre pas. Une ville moyenne bien notée peut offrir peu de postes dans votre métier. Les loyers et les prix sont des estimations moyennes par ville. Enfin, 20 000 habitants et 100 000 habitants ne sont pas la même vie : Lannion compte 20 000 habitants, La Rochelle près de 80 000.",
       },
       {
         heading: "Quelle ville moyenne pour quel profil ?",
-        body: "Famille avec un emploi à Paris ou à Lyon : Fontainebleau (écoles 8,7) ou Villefranche-sur-Saône (écoles 8,7, transport 7,0). Télétravail au bord de l'océan : La Rochelle, si 820 € pour un T2 passe dans le budget. Petit budget : Laon, Saint-Dié-des-Vosges ou Saumur, à 600 € ou moins. Priorité à la tranquillité : Challans, Lannion ou La Roche-sur-Yon, toutes à 8,0 ou plus en sécurité.",
+        body: "Famille avec un emploi à Lyon : Villefranche-sur-Saône (écoles 8,7, transport 7,0). Télétravail au bord de l'océan : La Rochelle, si 820 € pour un T2 passe dans le budget. Petit budget : Laon, Lannion, Saumur ou La Roche-sur-Yon, à 600 € ou moins. Priorité à la tranquillité : Challans, Lannion ou La Roche-sur-Yon, toutes à 8,0 ou plus en sécurité.",
       },
     ],
-    relatedCities: ["fontainebleau", "beaune", "anglet", "les-sables-d-olonne", "lannion", "saint-die-des-vosges", "la-roche-sur-yon", "albi"],
+    relatedCities: ["beaune", "anglet", "les-sables-d-olonne", "lannion", "villefranche-sur-saone", "laon", "la-roche-sur-yon", "albi"],
     relatedGuides: ["grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux", "ou-vivre-en-france-2027-villes-les-mieux-notees", "petites-villes-50000-habitants-tout-france-2026", "ou-acheter-en-2027-villes-a-moins-de-2000-euros-le-m2"],
     tags: ["villes moyennes", "classement 2027", "qualité de vie", "loyers", "où vivre"],
   },
@@ -87034,22 +87034,22 @@ export const GUIDES: Guide[] = [
     slug: "grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux",
     title: "Grande ville, ville moyenne ou petite ville : où vit-on le mieux ?",
     metaTitle: "Grande ville ou ville moyenne : où vit-on mieux ? 410 comparées",
-    metaDesc: "Petites villes 6,2/10, grandes 6,1, villes moyennes 5,4 : sécurité, transports et loyers de 410 villes comparés, et les 13 villes moyennes qui font exception.",
+    metaDesc: "Petites villes 6,2/10, grandes 6,1, villes moyennes 5,4 : sécurité, transports et loyers de 410 villes comparés, et les 12 villes moyennes qui font exception.",
     category: "comparaison",
     emoji: "⚖️",
     readMinutes: 3,
     publishedAt: "2026-11-16",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-29",
     intro:
       "Hors Île-de-France, les petites villes obtiennent la meilleure note moyenne (6,2/10), juste devant les grandes villes (6,1). Les villes moyennes, de 20 000 à 100 000 habitants, sont dernières à 5,4 : elles n'ont ni la sécurité des petites (5,3 contre 7,3), ni les transports des grandes (5,9 contre 7,0).",
     sections: [
       {
         heading: "Sur quelles villes porte la comparaison ?",
-        body: "Sur 410 villes de métropole hors Île-de-France : 168 de moins de 20 000 habitants, 207 de 20 000 à 100 000 et 35 de plus de 100 000. L'Île-de-France est écartée parce que 151 de ses communes, presque toutes en banlieue parisienne, tombent dans la tranche moyenne et en fausseraient la moyenne. Les notes sont celles des fiches ville.",
+        body: "Sur 410 villes de métropole hors Île-de-France : 167 de moins de 20 000 habitants, 208 de 20 000 à 100 000 et 35 de plus de 100 000 (population Insee 2022). L'Île-de-France est écartée parce que 148 de ses communes, presque toutes en banlieue parisienne, tombent dans la tranche moyenne et en fausseraient la moyenne. Les notes sont celles des fiches ville.",
       },
       {
         heading: "Que gagne-t-on dans une petite ville ?",
-        body: "La sécurité, la nature et le prix. Les petites villes sont à 7,3 en sécurité, 6,9 en nature et 6,9 sur le coût. Seules 3 sur 168 ont une sécurité sous 4,5. Le T2 médian y est à 570 € et le prix médian à 1 600 € le m².\n\nLe prix à payer est le transport : 4,3 en moyenne, et seulement 2 petites villes sur 168 atteignent 7. Sans voiture, la plupart sont difficiles à vivre.",
+        body: "La sécurité, la nature et le prix. Les petites villes sont à 7,3 en sécurité, 7,0 en nature et 6,9 sur le coût. Une seule sur 167 a une sécurité sous 4,5. Le T2 médian y est à 570 € et le prix médian à 1 600 € le m².\n\nLe prix à payer est le transport : 4,3 en moyenne, et seulement 2 petites villes sur 167 atteignent 7. Sans voiture, la plupart sont difficiles à vivre.",
       },
       {
         heading: "Que gagne-t-on dans une grande ville ?",
@@ -87057,11 +87057,11 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Pourquoi les villes moyennes sont-elles dernières ?",
-        body: "Parce qu'elles cumulent des notes moyennes partout sans exceller nulle part : 5,9 en transport, 5,3 en sécurité, 5,7 en culture, 5,5 en nature. Sur 207, 38 ont une sécurité sous 4,5. Et elles ne sont pas données : 670 € le T2 médian, 2 400 € le m², soit 100 € de loyer de plus qu'une petite ville pour une note inférieure de 0,8 point.\n\nC'est une moyenne : elle recouvre des villes très bien notées et d'autres qui le sont beaucoup moins.",
+        body: "Parce qu'elles cumulent des notes moyennes partout sans exceller nulle part : 5,9 en transport, 5,3 en sécurité, 5,6 en culture, 5,5 en nature. Sur 208, 40 ont une sécurité sous 4,5. Et elles ne sont pas données : 670 € le T2 médian, 2 400 € le m², soit 100 € de loyer de plus qu'une petite ville pour une note inférieure de 0,8 point.\n\nC'est une moyenne : elle recouvre des villes très bien notées et d'autres qui le sont beaucoup moins.",
       },
       {
         heading: "Quelles villes moyennes échappent à la moyenne ?",
-        body: "Treize villes moyennes atteignent 7 : Beaune (7,7), Anglet (7,6), Les Sables-d'Olonne (7,4), Lannion, Saint-Dié-des-Vosges et Villefranche-sur-Saône (7,3), La Rochelle et Laon (7,2), Albi, Saumur, Vienne et Challans (7,1), La Roche-sur-Yon (7,0).\n\nEn proportion, 29 % des petites villes atteignent 7 (49 sur 168), 14 % des grandes (5 sur 35) et 6 % des moyennes (13 sur 207).",
+        body: "Douze villes moyennes atteignent 7 : Beaune (7,7), Anglet (7,6), Les Sables-d'Olonne (7,4), Lannion et Villefranche-sur-Saône (7,3), La Rochelle et Laon (7,2), Albi, Saumur, Vienne et Challans (7,1), La Roche-sur-Yon (7,0).\n\nEn proportion, 30 % des petites villes atteignent 7 (50 sur 167), 14 % des grandes (5 sur 35) et 6 % des moyennes (12 sur 208).",
       },
       {
         heading: "Quelles sont les limites de cette comparaison ?",
@@ -87069,7 +87069,7 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Quelle taille de ville pour quel profil ?",
-        body: "Télétravail complet ou retraite, avec une voiture : la petite ville, plus sûre et moins chère. Carrière, études ou vie sans voiture : la grande ville. Ville moyenne : à choisir une par une, parmi les treize qui dépassent 7, plutôt que pour sa taille.",
+        body: "Télétravail complet ou retraite, avec une voiture : la petite ville, plus sûre et moins chère. Carrière, études ou vie sans voiture : la grande ville. Ville moyenne : à choisir une par une, parmi les douze à 7 ou plus, plutôt que pour sa taille.",
       },
     ],
     relatedCities: ["beaune", "anglet", "la-rochelle", "strasbourg", "rennes", "obernai", "autun", "annecy"],

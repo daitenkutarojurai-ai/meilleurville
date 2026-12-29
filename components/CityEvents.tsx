@@ -6,6 +6,7 @@
 // en rotation), cartes blanches à ombre indigo. Aucune couleur de palier de score
 // (vert/lime/ambre/orange/rouge/violet) n'est utilisée en décoration.
 
+import type { ReactNode } from "react";
 import { MapPin, Ticket, ExternalLink } from "lucide-react";
 import type { CityEvent } from "@/data/city-events";
 import { eventDateBadge, eventDateLabel } from "@/lib/city-events";
@@ -20,10 +21,14 @@ export function CityEvents({
   events,
   cityName,
   locale,
+  feed,
 }: {
   events: CityEvent[];
   cityName: string;
   locale: "fr" | "en";
+  /** Suite de la liste (relevé OpenAgenda), rendue après les événements saisis
+   *  à la main. Elle porte sa propre ligne de source. */
+  feed?: ReactNode;
 }) {
   const t = (fr: string, en: string) => (locale === "fr" ? fr : en);
 
@@ -32,21 +37,23 @@ export function CityEvents({
       <h2 id="a-venir" className="text-2xl font-bold tracking-tight gradient-text">
         {t(`À venir à ${cityName}`, `Coming up in ${cityName}`)}
       </h2>
-      <p className="mt-1 text-sm text-[var(--text-tertiary)]">
-        {t(
-          "Événements datés, vérifiés auprès de leur organisateur ou de la ville.",
-          "Dated events, checked with their organiser or the city.",
-        )}
-      </p>
+      {(events.length > 0 || !feed) && (
+        <p className="mt-1 text-sm text-[var(--text-tertiary)]">
+          {t(
+            "Événements datés, vérifiés auprès de leur organisateur ou de la ville.",
+            "Dated events, checked with their organiser or the city.",
+          )}
+        </p>
+      )}
 
-      {events.length === 0 ? (
+      {events.length === 0 ? (feed ? null : (
         <p className="mt-5 rounded-2xl bg-white p-5 text-[var(--text-secondary)] shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
           {t(
             `Aucun événement daté pour ${cityName} pour l'instant.`,
             `No dated event listed for ${cityName} yet.`,
           )}
         </p>
-      ) : (
+      )) : (
         <ol className="mt-5 space-y-4">
           {events.map((e, i) => {
             const badge = eventDateBadge(e, locale);
@@ -126,6 +133,8 @@ export function CityEvents({
           })}
         </ol>
       )}
+
+      {feed}
 
       <ReportCTA
         className="mt-5"

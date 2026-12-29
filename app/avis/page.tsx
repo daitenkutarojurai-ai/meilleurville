@@ -237,7 +237,10 @@ export default function AvisHubPage() {
         </h2>
         </div>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">
-          Villes de plus de {MIN_POP.toLocaleString("fr-FR")} habitants, triées par note globale.
+          Villes de plus de {MIN_POP.toLocaleString("fr-FR")} habitants, triées par note globale. Par taille :{" "}
+          <Link href="/classements/grandes-villes" className="font-medium text-[#4338CA] underline underline-offset-2 hover:text-[#BE185D]">grandes villes</Link>,{" "}
+          <Link href="/classements/villes-moyennes" className="font-medium text-[#4338CA] underline underline-offset-2 hover:text-[#BE185D]">villes moyennes</Link>,{" "}
+          <Link href="/classements/petites-villes" className="font-medium text-[#4338CA] underline underline-offset-2 hover:text-[#BE185D]">petites villes</Link>.
         </p>
         <div className="mt-4 divide-y divide-[#E0E7FF] overflow-hidden rounded-2xl bg-white shadow-[0_14px_32px_-22px_rgba(3,105,161,0.6)] ring-1 ring-[#BAE6FD]">
           {best.map((c, i) => (
