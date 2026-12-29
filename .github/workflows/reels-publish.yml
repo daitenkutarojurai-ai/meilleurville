@@ -50,14 +50,15 @@ jobs:
       - name: Droits du jeton
         run: npx --yes tsx --tsconfig tsconfig.json scripts/shorts-publish.ts --check
 
-      # Les crons GitHub partent parfois des heures en retard : on prend la date d'il y a 12 h.
+      # Les crons GitHub partent parfois des heures en retard (20 h déjà vu) : 17 h avant un départ prévu à 17h00 UTC,
+      # c'est toujours le jour prévu, jusqu'à 24 h de retard.
       - name: Reel du jour
         id: pick
         if: env.MODE != 'check'
         env:
           DAY_INPUT: ${{ inputs.date }}
         run: |
-          DAY="${DAY_INPUT:-$(date -u -d '12 hours ago' +%F)}"
+          DAY="${DAY_INPUT:-$(date -u -d '17 hours ago' +%F)}"
           mkdir -p reels-out
           node -e '
             const fs = require("fs");

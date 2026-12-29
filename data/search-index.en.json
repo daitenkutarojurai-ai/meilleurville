@@ -1763,7 +1763,7 @@
       "slug": "ussel",
       "name": "Ussel",
       "region": "Nouvelle-Aquitaine",
-      "score": 6.5
+      "score": 6.6
     },
     {
       "slug": "montbrison",
@@ -1913,7 +1913,7 @@
       "slug": "lure",
       "name": "Lure",
       "region": "Bourgogne-Franche-Comté",
-      "score": 5.9
+      "score": 6
     },
     {
       "slug": "peronne",
@@ -2021,7 +2021,7 @@
       "slug": "jarnac",
       "name": "Jarnac",
       "region": "Nouvelle-Aquitaine",
-      "score": 4.1
+      "score": 4.2
     },
     {
       "slug": "mauriac",
@@ -2255,7 +2255,7 @@
       "slug": "champigny-sur-marne",
       "name": "Champigny-sur-Marne",
       "region": "Île-de-France",
-      "score": 3.5
+      "score": 3.6
     },
     {
       "slug": "saint-maur-des-fosses",
@@ -2429,7 +2429,7 @@
       "slug": "begles",
       "name": "Bègles",
       "region": "Nouvelle-Aquitaine",
-      "score": 5.1
+      "score": 5
     },
     {
       "slug": "le-bouscat",
@@ -2525,7 +2525,7 @@
       "slug": "lingolsheim",
       "name": "Lingolsheim",
       "region": "Grand Est",
-      "score": 4.5
+      "score": 4.6
     },
     {
       "slug": "bischheim",
@@ -2747,7 +2747,7 @@
       "slug": "fleury-les-aubrais",
       "name": "Fleury-les-Aubrais",
       "region": "Centre-Val de Loire",
-      "score": 4.3
+      "score": 4.4
     },
     {
       "slug": "creil",
@@ -2777,7 +2777,7 @@
       "slug": "trelaze",
       "name": "Trélazé",
       "region": "Pays de la Loire",
-      "score": 4.2
+      "score": 4.3
     },
     {
       "slug": "corbeil-essonnes",
@@ -2801,7 +2801,7 @@
       "slug": "yerres",
       "name": "Yerres",
       "region": "Île-de-France",
-      "score": 5.5
+      "score": 5.6
     },
     {
       "slug": "brunoy",
@@ -2951,7 +2951,7 @@
       "slug": "charenton-le-pont",
       "name": "Charenton-le-Pont",
       "region": "Île-de-France",
-      "score": 4.6
+      "score": 4.8
     },
     {
       "slug": "sceaux",
@@ -2993,7 +2993,7 @@
       "slug": "fresnes",
       "name": "Fresnes",
       "region": "Île-de-France",
-      "score": 3.1
+      "score": 3.2
     },
     {
       "slug": "cachan",
@@ -3191,7 +3191,7 @@
       "slug": "sallanches",
       "name": "Sallanches",
       "region": "Auvergne-Rhône-Alpes",
-      "score": 4.9
+      "score": 5
     },
     {
       "slug": "amberieu-en-bugey",
@@ -3365,7 +3365,7 @@
       "slug": "neuilly-plaisance",
       "name": "Neuilly-Plaisance",
       "region": "Île-de-France",
-      "score": 3.3
+      "score": 3.4
     },
     {
       "slug": "orly",
@@ -8993,7 +8993,7 @@
     },
     {
       "slug": "single-parent-in-fontainebleau-2026",
-      "title": "Single parent in Fontainebleau (2027): first in the Paris region, on 15,787 residents",
+      "title": "Single parent in Fontainebleau (2027): 6.9/10, but too small for the ranking",
       "emoji": "🧑‍🍼"
     },
     {
@@ -9933,7 +9933,7 @@
     },
     {
       "slug": "single-parent-in-carpentras-2026",
-      "title": "Single parent in Carpentras (2027): a €2,800 floor, 3 axes out of four above the median and a 1.8-point spread",
+      "title": "Single parent in Carpentras (2027): a €2,800 floor, 3 axes out of four above the median and a 1.5-point spread",
       "emoji": "🧑‍🍼"
     },
     {

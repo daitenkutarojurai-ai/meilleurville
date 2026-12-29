@@ -27,6 +27,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { cityAlternates } from "@/lib/i18n";
+import { luxSisterUrl } from "@/lib/lux-sister-site";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -90,6 +91,7 @@ export default async function EmploiPage({ params }: Props) {
   // en bas de page a un sens ici : aucun kilométrage n'est publié, il vit sur
   // /pour-qui/travailleurs-frontaliers.
   const border = borderCommute(city);
+  const luxUrl = luxSisterUrl(city.slug);
 
   const breadcrumb = breadcrumbJsonLd([
     { name: "Accueil", path: "/" },
@@ -358,6 +360,15 @@ export default async function EmploiPage({ params }: Props) {
               </Link>{" "}
               classe les communes concernées sur la distance au pôle, le loyer et les
               transports.
+            </p>
+          )}
+          {luxUrl && (
+            <p className="text-[var(--text-secondary)]">
+              Pour le côté luxembourgeois, notre site LuxMeilleurVille détaille{" "}
+              <a href={luxUrl} className="text-[var(--accent)] hover:underline">
+                le trajet entre {city.name}{" "}et le Luxembourg
+              </a>
+              , avec le nombre d&apos;habitants qui y travaillent.
             </p>
           )}
         </div>

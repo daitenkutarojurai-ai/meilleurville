@@ -55,6 +55,26 @@ async function upload(url: string, file: string) {
 
 let lastFbVideo: string | null = arg("fb-video") ?? null;
 
+// Déjà en ligne ? Même légende publiée depuis moins de RECENT_MS : un passage de GitHub en retard, ou relancé à la
+// main, ne publie pas la vidéo une seconde fois (HQ-77). La limite de temps laisse repasser une vidéo plus tard.
+const RECENT_MS = 4 * 24 * 3600 * 1000;
+const norm = (s?: string) => (s ?? "").replace(/\s+/g, " ").trim().slice(0, 300);
+async function alreadyPublished(key: "fb" | "ig", cap: string): Promise<string | null> {
+  try {
+    const r = key === "fb"
+      ? await graph(`${page}/video_reels`, { fields: "id,description,created_time", limit: "30" }, "GET")
+      : await graph(`${ig}/media`, { fields: "permalink,caption,timestamp", limit: "30" }, "GET");
+    const posts = (r.data ?? []) as { id: string; description?: string; created_time?: string; caption?: string; timestamp?: string; permalink?: string }[];
+    // Graph écrit « +0000 » : Date.parse attend « +00:00 ».
+    const at = (t?: string) => Date.parse((t ?? "").replace(/([+-]\d{2})(\d{2})$/, "$1:$2"));
+    const same = posts.find((x) => norm(x.description ?? x.caption) === norm(cap) && Date.now() - at(x.created_time ?? x.timestamp) < RECENT_MS);
+    return same ? (same.permalink ?? `https://www.facebook.com/reel/${same.id}`) : null;
+  } catch (e) {
+    console.warn(`contrôle des doublons impossible (${key}) : ${String(e).slice(0, 160)} ; publication quand même`);
+    return null;
+  }
+}
+
 async function facebookReel(file: string, caption: string): Promise<string> {
   const start = await graph(`${page}/video_reels`, { upload_phase: "start" });
   await upload(start.upload_url ?? `https://rupload.facebook.com/video-upload/v21.0/${start.video_id}`, file);
@@ -219,6 +239,12 @@ async function main() {
     if (v.ai ?? v.voice) summary("- Facebook : étiquette IA à ajouter à la main (l'API ne la propose pas)");
     for (const [key, name] of [["fb", "Facebook"], ["ig", "Instagram"]] as const) {
       if (ONLY && ONLY !== key) continue;
+      const online = await alreadyPublished(key, cap);
+      if (online) {
+        entry.results[key] = { ok: true, url: online };
+        summary(`- ${name} : déjà en ligne, pas republié (${online})`);
+        continue;
+      }
       try {
         const url = key === "ig" ? await instagramReel(file, cap, v, v.videoUrl) : await facebookReel(file, cap);
         entry.results[key] = { ok: true, url };

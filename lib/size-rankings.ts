@@ -4,8 +4,8 @@
  * `/classements/petites-villes`, rendues par `components/SizeRankingPage.tsx`.
  *
  * **Taille** : population municipale Insee 2022 (`lib/city-population.ts`), jamais le champ
- * `population` du seed, arrondi et parfois faux (Fontainebleau 25 000 dans le seed, 15 787 au
- * recensement). Une ville sans mesure Insee sort des trois classements, elle n'est pas devinée.
+ * `population` du seed, saisi à la main (aligné sur le recensement le 2026-12-29, HQ-125).
+ * Une ville sans mesure Insee sort des trois classements, elle n'est pas devinée.
  *
  * **Seuils** : 20 000 et 100 000 habitants. L'Insee (« Panorama des villes moyennes », 2011) retient
  * les aires centrées sur des villes de 20 000 à 100 000 habitants ; le programme national « Petites
