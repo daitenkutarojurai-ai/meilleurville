@@ -35,7 +35,7 @@ export async function addPageFeedback(
  * changes with the locale (same authenticated domains as the contact form).
  */
 export async function maybeForwardFeedback(f: PageFeedback): Promise<boolean> {
-  const to = process.env.CONTACT_TO_EMAIL ?? "daitenkutarojurai@gmail.com";
+  const to = process.env.CONTACT_TO_EMAIL ?? "bonjour@mavilleideale.fr";
   const locale = f.locale ?? "fr";
   const sender =
     locale === "en"

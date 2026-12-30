@@ -40,7 +40,7 @@ export async function addContactMessage(
  * must be authenticated in Brevo (mavilleideale.fr / bestcitiesinfrance.com).
  */
 export async function maybeForwardEmail(m: ContactMessage): Promise<boolean> {
-  const to = process.env.CONTACT_TO_EMAIL ?? "daitenkutarojurai@gmail.com";
+  const to = process.env.CONTACT_TO_EMAIL ?? "bonjour@mavilleideale.fr";
   const locale = m.locale ?? "fr";
   const sender =
     locale === "en"

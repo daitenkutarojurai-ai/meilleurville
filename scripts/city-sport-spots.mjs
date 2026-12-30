@@ -45,7 +45,7 @@ const SHARD_DIR = path.join(CACHE_DIR, "shards");
 const OUT_JSON = path.join(ROOT, "data", "city-sport-spots.json");
 const SEED_TS = path.join(ROOT, "data", "cities-seed.ts");
 
-const UA = "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; daitenkutarojurai@gmail.com) node-fetch";
+const UA = "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; bonjour@mavilleideale.fr) node-fetch";
 const OVERPASS_HOSTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",

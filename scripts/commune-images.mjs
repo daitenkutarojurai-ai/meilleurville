@@ -37,7 +37,7 @@ const OUT_CARDS = path.join(ROOT, "data", "city-cards.json");
 // Wikimedia asks every automated client to identify itself with a contactable
 // UA. An anonymous crawler gets 403'd on the SPARQL endpoint.
 const UA =
-  "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; daitenkutarojurai@gmail.com) node-fetch";
+  "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; bonjour@mavilleideale.fr) node-fetch";
 
 const args = process.argv.slice(2);
 const cmd = args.find((a) => !a.startsWith("--")) ?? "all";

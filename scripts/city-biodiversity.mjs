@@ -99,7 +99,7 @@ const SEED_TS = path.join(ROOT, "data", "cities-seed.ts");
 
 const API = "https://api.gbif.org/v1";
 const UA =
-  "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; daitenkutarojurai@gmail.com) node-fetch";
+  "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; bonjour@mavilleideale.fr) node-fetch";
 
 /**
  * Bumped when the query shape changes, so a stale row is recognisable — and,

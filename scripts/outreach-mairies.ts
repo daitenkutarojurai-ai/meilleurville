@@ -22,7 +22,7 @@ const ANNUAIRE =
   "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records";
 const U = "https://www.mavilleideale.fr";
 const SENDER = { name: "Thomas — MaVilleIdéale", email: "bonjour@mavilleideale.fr" };
-const REPLY_TO = { name: "Thomas", email: "daitenkutarojurai@gmail.com" };
+const REPLY_TO = { name: "Thomas", email: "bonjour@mavilleideale.fr" };
 
 // Au-delà, la mairie d'une grande ville ne relaiera pas un badge : la motion
 // backlink vise les communes qui ont un intérêt à afficher leur rang.
