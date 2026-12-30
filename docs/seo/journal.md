@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2026-12-30 · session manuelle (HQ-52) · comparaisons A vs B, site anglais d'abord
+  - Mesuré (Search Console EN, 29 sept.-28 déc.) : 888 impressions, 1 clic, position 42,5. 174 pages EN entre les positions 3 et 22, dont une cinquantaine de `/compare/<a>-vs-<b>` : c'est la famille la mieux placée du site anglais, pour 1 à 9 impressions chacune (lyon-vs-grenoble 9, pos. 9,8 ; le-mans-vs-tours 7, pos. 6,9). `/guides` : 48, pos. 7,3.
+  - Livré : bloc « en chiffres » (`components/PairFacts.tsx`) sur toutes les paires FR et EN : habitants, évolution, chômage, salaire (Insee), accès au généraliste (DREES), distance, écart de loyer sur un an. Titres et descriptions EN des paires refaits, titre de `/guides` EN refait. Titres FR inchangés.
+  - Suite : comparer ces pages sur l'export du 20 janvier 2027 ; si la position ou les clics montent, étendre aux trios.
 - 2026-12-29 · session manuelle (propriétaire + Claude) · actualités, tailles de ville, faits locaux
   - Livré : agenda réel par ville + `/actualites` (F71, 147 pages agenda rouvertes à l'index), `/classements/{grandes-villes,villes-moyennes,petites-villes}`, 36 faits locaux sourcés pour 12 villes (`lib/city-local-facts.ts`).
   - Guides : « villes moyennes 2027 » et « grande ville ou ville moyenne » recalés sur la population Insee (371 villes, Beaune première) ; 4 guides EN réécrits (HQ-52 : france-vs-spain, nantes-living, montpellier-vs-toulouse, childcare).

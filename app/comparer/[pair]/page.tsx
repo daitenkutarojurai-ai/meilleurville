@@ -14,6 +14,7 @@ import React from "react";
 import { TripletView } from "./TripletView";
 import { VsBattle } from "@/components/VsBattle";
 import { PairVerdict } from "@/components/PairVerdict";
+import { PairFacts } from "@/components/PairFacts";
 import { PairNextStep } from "@/components/PairNextStep";
 import { EmailOffer } from "@/components/EmailOffer";
 import { fitTitle } from "@/lib/brand";
@@ -296,6 +297,8 @@ export default async function PairPage({ params }: Props) {
         heading={`${seedA.name} vs ${seedB.name} en vidéo`}
         intro="Le duel raconté en vidéo. Abonnez-vous pour voir passer les prochains."
       />
+
+      <PairFacts a={seedA} b={seedB} />
 
       {/* Climat + immobilier */}
       <section className="band band-sky py-10 sm:py-14">

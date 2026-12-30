@@ -12,7 +12,7 @@ import { EmojiBadge, toneFor } from "@/components/EmojiBadge";
 const BANDS = ["band-indigo", "band-pink", "band-sky", "band-aqua", "band-lilac"] as const;
 
 export const metadata: Metadata = {
-  title: `${EN_GUIDES.length} guides — choosing where to live in France`,
+  title: `Living in France: ${EN_GUIDES.length.toLocaleString("en-GB")} practical guides (2027)`,
   description:
     "Practical, no-fluff guides for moving to and living in France: cities, remote work, families, cost of living, expat practicalities, retirement.",
   alternates: pathAlternatesEn("/guides", "/guides"),

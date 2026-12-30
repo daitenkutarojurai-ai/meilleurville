@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VsBattle } from "@/components/VsBattle";
 import { PairVerdict } from "@/components/PairVerdict";
+import { PairFacts, pairFactsMeta } from "@/components/PairFacts";
 import { PairNextStep } from "@/components/PairNextStep";
 import { EmailOffer } from "@/components/EmailOffer";
 import { EmojiBadge } from "@/components/EmojiBadge";
@@ -16,7 +17,7 @@ import { ORIGIN_BY_LOCALE, hreflangLanguagesEn } from "@/lib/i18n";
 import { SEO_PAIRS, comparePairSlug } from "@/lib/comparer-pairs";
 import { SEO_TRIPLETS } from "@/lib/comparer-triplets";
 import { jsonLdScript } from "@/lib/jsonld";
-import { fitTitle } from "@/lib/brand";
+import { clampMeta } from "@/lib/brand";
 
 const EN_BASE = ORIGIN_BY_LOCALE.en;
 
@@ -70,6 +71,13 @@ function parseTriplet(pair: string) {
   return cities as [(typeof CITIES_SEED)[number], (typeof CITIES_SEED)[number], (typeof CITIES_SEED)[number]];
 }
 
+// The tail goes on whole or not at all: cut in the middle, it left « — Rent » behind long names.
+function pairTitle(a: string, b: string): string {
+  const head = `${a} vs ${b}: where to live in 2027?`;
+  const full = `${head} — Rent, jobs, safety`;
+  return full.length <= 65 ? full : head;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pair } = await params;
 
@@ -87,8 +95,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!parsed) return {};
   const { a, b } = parsed;
   return {
-    title: fitTitle(`${a.name} vs ${b.name} — Quality-of-life comparison 2027`),
-    description: `Full comparison of ${a.name} (${a.scores.global}/10) and ${b.name} (${b.scores.global}/10): cost of living, transport, nature, safety, schools. Which French city should you choose?`,
+    title: pairTitle(a.name, b.name),
+    description: clampMeta(pairFactsMeta(a, b)),
     alternates: { canonical: `${EN_BASE}/compare/${pair}`, languages: hreflangLanguagesEn(`/compare/${pair}`) },
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -573,6 +581,8 @@ export default async function EnComparePair({ params }: Props) {
           </Link>
         </div>
       </section>
+
+      <PairFacts a={a} b={b} locale="en" />
 
       {(housingA || housingB) && (
         <section className="band band-sky py-10 sm:py-14">
