@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import Link from "@/components/AppLink";
 import { ChevronRight, ChevronLeft, MapPin, RefreshCw, Sparkles } from "lucide-react";
 import type { CityLight } from "@/lib/cities-light";
-import { BookingCTA } from "@/components/BookingCTA";
 import {
   MONTHS,
   formatMonthLabel,
@@ -367,7 +366,6 @@ export function QuizFlow({ cities }: { cities: CityLight[] }) {
                       <p className="text-sm text-[var(--text-secondary)] leading-snug mb-3">
                         {fit.whyOneLine}
                       </p>
-                      <BookingCTA cityName={city.name} variant="compact" month={answers.month ?? undefined} />
                     </div>
                   </div>
                 </div>

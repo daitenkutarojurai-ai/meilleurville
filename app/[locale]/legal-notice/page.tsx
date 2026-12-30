@@ -104,9 +104,7 @@ export default function LegalNoticePage() {
               Affiliate disclosure
             </h2>
             <p>
-              BestCitiesInFrance currently has no affiliate links. The hotel
-              links to Booking.com are ordinary links and earn the publisher
-              no commission.
+              BestCitiesInFrance currently has no affiliate links.
             </p>
             <p className="mt-2">
               Any future affiliate link will be clearly labelled as &ldquo;partner

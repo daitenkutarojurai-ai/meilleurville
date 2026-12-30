@@ -6,7 +6,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { BookingCTA } from "@/components/BookingCTA";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import {
   MONTHS,
@@ -283,9 +282,6 @@ export default async function MoisPage({ params }: Props) {
                       <span className="inline-flex items-center rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[var(--text-secondary)] font-mono-data">
                         {BUDGET_TIER_LABEL[fit.budgetTier]}
                       </span>
-                    </div>
-                    <div className="mt-3">
-                      <BookingCTA cityName={city.name} variant="compact" month={idx} />
                     </div>
                   </div>
                 </div>

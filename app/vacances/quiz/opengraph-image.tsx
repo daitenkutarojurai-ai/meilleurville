@@ -53,7 +53,7 @@ export default function Image() {
             Où partir cet été ?
           </div>
           <div style={{ color: "#475569", fontSize: "20px", marginTop: "8px" }}>
-            Sélection data-driven en moins d&apos;une minute · Booking CTA après
+            Sélection data-driven en moins d&apos;une minute
           </div>
         </div>
 

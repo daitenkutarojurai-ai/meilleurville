@@ -169,7 +169,7 @@ export default function EnMethodology() {
             {[
               "We don't use Trip-Advisor-style review counts as signal. We use them as context.",
               "We don't blend in \"city reputation\" or PR copy. Reputation is allowed to lag reality.",
-              "We don't sell editorial position. Affiliate links exist (booking partner on /vacations) and are disclosed.",
+              "We don't sell editorial position. This site currently has no affiliate links; any future one will be labelled.",
               "We don't auto-generate AI city descriptions and call them content. Every body of text is reviewed.",
             ].map((item) => (
               <li key={item} className={`${CARD} ring-[#E9D5FF] text-sm text-[var(--text-secondary)] leading-relaxed`}>

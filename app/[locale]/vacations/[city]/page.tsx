@@ -5,7 +5,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { BookingCTA } from "@/components/BookingCTA";
 import { CITIES_SEED } from "@/data/cities-seed";
 import {
   monthSignal,
@@ -389,11 +388,6 @@ export default async function CityVacationsPage({ params }: Props) {
             </p>
           );
         })()}
-      </section>
-
-      {/* Booking CTA */}
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 py-6">
-        <BookingCTA cityName={city.name} locale="en" variant="full" />
       </section>
 
       {/* Link to full city profile */}

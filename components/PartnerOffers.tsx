@@ -13,7 +13,7 @@ interface Props {
 /**
  * Liens partenaires Awin. Ne rend rien tant qu'aucun programme de
  * l'emplacement n'est accepté (`joined` dans `lib/awin.ts`).
- * Même règle que `BookingCTA` : mention « lien partenaire » visible et
+ * Règle : mention « lien partenaire » visible et
  * `rel="sponsored"` sur chaque lien.
  */
 export function PartnerOffers({ placement, clickref, title, mountain }: Props) {

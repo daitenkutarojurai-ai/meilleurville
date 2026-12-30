@@ -5,7 +5,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { BookingCTA } from "@/components/BookingCTA";
 import { PartnerOffers } from "@/components/PartnerOffers";
 import { CITIES_SEED } from "@/data/cities-seed";
 import {
@@ -194,9 +193,6 @@ export default async function RegionVacancesPage({ params }: Props) {
                       <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[var(--text-secondary)]">
                         Meilleurs mois : {best.map((m) => formatMonthLabel(m).slice(0, 3)).join(", ")}
                       </span>
-                    </div>
-                    <div className="mt-3">
-                      <BookingCTA cityName={city.name} variant="compact" />
                     </div>
                   </div>
                 </div>
