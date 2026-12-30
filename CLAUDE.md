@@ -364,7 +364,7 @@ Pattern to follow: `app/villes/[slug]/climat/page.tsx`.
 
 ```bash
 npm install
-npm run dev           # http://localhost:3000 (Turbopack)
+npm run dev           # http://localhost:3000 (Turbopack) ; scripts/dev.mjs répare les 404 partout sur disque lent (HQ-100)
 npx tsc --noEmit      # strict TS pass (clean)
 npm run integrity     # gardes de données + scores cités dans les guides, 2 s. À LANCER AVANT TOUT PUSH DE CONTENU.
 npm run search-index  # régénère data/search-index(.en).json — obligatoire après un guide FR ou EN (search-index:check échoue sinon)
