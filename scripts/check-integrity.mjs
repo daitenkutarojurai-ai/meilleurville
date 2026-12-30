@@ -266,6 +266,55 @@ if (!failed) {
   }
 }
 
+// --- F71 · agenda des villes (data/city-agenda.json et son index) ----------
+//
+// Écrits ensemble par `npm run agenda`. Le Worker, le sitemap et la page
+// décident de l'indexation sur l'index seul : s'il ne correspond plus au gros
+// fichier, une page sans événement s'ouvre à Google, ou l'inverse.
+{
+  const problems = [];
+  const read = (f) => JSON.parse(readFileSync(path.join(ROOT, f), "utf8"));
+  const file = read("data/city-agenda.json");
+  const index = read("data/city-agenda-index.json");
+  const known = new Set(load("data/cities-seed.ts").CITIES_SEED.map((c) => c.slug));
+  const isDay = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v ?? "") && !Number.isNaN(Date.parse(v));
+  const floor = file.meta?.minEventsToIndex ?? 5;
+  const cap = file.meta?.maxPerCity ?? 12;
+  let events = 0;
+  if (!isDay(file.meta?.refreshedAt)) problems.push("meta.refreshedAt illisible");
+  for (const [slug, rec] of Object.entries(file.cities ?? {})) {
+    if (!known.has(slug)) problems.push(`${slug} : absent de CITIES_SEED`);
+    if (!isDay(rec.on)) problems.push(`${slug} : jour du relevé illisible`);
+    if (rec.events.length > cap) problems.push(`${slug} : ${rec.events.length} événements, au-dessus du plafond de ${cap}`);
+    const ids = new Set();
+    for (const e of rec.events) {
+      events++;
+      const where = `${slug} « ${e.title ?? e.id} »`;
+      if (ids.has(e.id)) problems.push(`${where} : en double`);
+      ids.add(e.id);
+      if (!e.title?.trim() || !e.venue?.trim()) problems.push(`${where} : titre ou lieu vide`);
+      if (!isDay(e.start) || (e.end !== undefined && (!isDay(e.end) || e.end < e.start))) problems.push(`${where} : date absente ou incohérente`);
+      if (e.time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time)) problems.push(`${where} : heure illisible`);
+      if (!/^https:\/\/openagenda\.com\//.test(e.url ?? "")) problems.push(`${where} : lien absent ou hors https`);
+      const extra = Object.keys(e).filter((k) => /contributor|email|phone|image|description/i.test(k));
+      if (extra.length) problems.push(`${where} : champ interdit ${extra.join(", ")}`);
+    }
+    const lasts = rec.events.map((e) => e.end ?? e.start).sort().reverse();
+    const until = lasts.length >= floor ? lasts[floor - 1] : undefined;
+    if (index[slug] !== until) problems.push(`${slug} : l'index dit ${index[slug] ?? "rien"}, le fichier dit ${until ?? "rien"}`);
+  }
+  for (const slug of Object.keys(index)) if (!file.cities?.[slug]) problems.push(`${slug} : dans l'index, absent du fichier`);
+  if (problems.length === 0) {
+    console.log(`  ok  agenda      ${events} événements, ${Object.keys(index).length} villes ouvertes à l'index, relevé du ${file.meta.refreshedAt}`);
+  } else {
+    failed = true;
+    console.error(`\n  ÉCHEC  data/city-agenda.json : ${problems.length} anomalie(s)\n`);
+    for (const p of problems.slice(0, 20)) console.error(`    ${p}`);
+    if (problems.length > 20) console.error(`    … et ${problems.length - 20} autres`);
+    console.error("\n    `npm run agenda -- --force` réécrit les deux fichiers.\n");
+  }
+}
+
 // --- F64 · signaux publics (data/city-news.json) ---------------------------
 //
 // Ce fichier est écrit par un cron qui tourne ailleurs (`npm run news`, machine

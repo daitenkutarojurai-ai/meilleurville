@@ -1,7 +1,9 @@
+import AGENDA_UNTIL_RAW from "@/data/city-agenda-index.json";
+
 /**
  * Ce que mavilleideale.fr demande à Google d'indexer (2026-11-04).
  *
- * **Zéro import**, comme `lib/en-index-policy.ts` dont c'est le pendant : lu par
+ * **Un seul import**, un JSON de quelques Ko (voir `isAgendaIndexable`), comme `lib/en-index-policy.ts` dont c'est le pendant : lu par
  * le Worker (`worker/index.ts`, en-tête `X-Robots-Tag`), par `app/sitemap.ts`
  * (les URL exclues n'y sont plus déclarées) et par `scripts/check-sitemap.mjs`.
  *
@@ -34,6 +36,11 @@
  * (`lib/presidential-local.ts`) : second tour 2022 par commune, écarts au national candidat
  * par candidat, rang dans le département et la région, voisines qui ont voté autrement.
  * Similarité mesurée (même méthode) : 0,87 / 0,88 → 0,76 / 0,76. Même test que ci-dessus.
+ *
+ * Rouverte ville par ville le 2026-12-29 (F71) : `agenda`, seulement là où la page montre
+ * au moins 5 événements réels à venir (`isAgendaIndexable`). Demande : « actualités lyon »,
+ * 463 impressions en position 5,5 à 4,1 % de CTR sur l’export Search Console, sans page en face.
+ * Ailleurs la page n’a que son calendrier indicatif, le même partout : elle reste hors index.
  *
  * Les pages restent en ligne et liées (`noindex, follow`). Rouvrir une
  * famille = retirer son nom ici, rien d'autre. Ne pas en ajouter une sans la
@@ -69,6 +76,26 @@ const FR_NOINDEX_PATTERNS: readonly RegExp[] = [
   /^\/badge\/[^/]+$/,
 ];
 
+/**
+ * Villes dont l'agenda porte assez d'événements réels, avec le dernier jour où
+ * c'est encore vrai (`{ "lyon": "2027-02-12" }`). Écrit par
+ * `scripts/city-agenda.mjs` en même temps que `data/city-agenda.json`, que le
+ * Worker ne doit jamais importer (≈ 500 Ko). L'échéance fait le reste : si la
+ * collecte s'arrête, chaque page ressort de l'index le jour où elle se vide,
+ * sans déploiement.
+ */
+const AGENDA_UNTIL = AGENDA_UNTIL_RAW as Record<string, string>;
+
+/** L'agenda de cette ville montre au moins 5 événements réels à venir. Lu par
+ *  la page (titre, h1) comme par les trois lecteurs de ce fichier : ils ne
+ *  peuvent pas dire deux choses différentes. */
+export function isAgendaIndexable(slug: string, now: Date = new Date()): boolean {
+  const until = AGENDA_UNTIL[slug];
+  return until !== undefined && now.toISOString().slice(0, 10) <= until;
+}
+
+const AGENDA_PATH = /^\/villes\/([^/]+)\/agenda$/;
+
 /** `true` si ce chemin FR (sans origine) ne doit pas être indexé. */
 export function isFrNoindexPath(pathname: string): boolean {
   let p = pathname.replace(/\/+$/, "") || "/";
@@ -77,5 +104,7 @@ export function isFrNoindexPath(pathname: string): boolean {
   } catch {
     // chemin mal encodé : on le teste tel quel
   }
+  const agendaSlug = AGENDA_PATH.exec(p)?.[1];
+  if (agendaSlug && isAgendaIndexable(agendaSlug)) return false;
   return FR_NOINDEX_PATTERNS.some((re) => re.test(p));
 }

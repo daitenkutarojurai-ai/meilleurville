@@ -105,6 +105,8 @@ OWNED=(
   data/city-biodiversity.json
   data/city-protected-areas.json
   data/city-news.json
+  data/city-agenda.json
+  data/city-agenda-index.json
   data/city-sport-spots.json
   # Extension du seed (F34/F35) : pipelines relancés seulement quand le seed
   # porte une ville absente de leur sortie — cf. scripts/seed-coverage.mjs.
@@ -120,14 +122,15 @@ OWNED=(
   public/photos/villes
 )
 
-# Les trois pipelines : étiquette courte, commande de statut, libellé lisible.
-# `stats` tourne hors ligne dans les trois cas — c'est ce qui permet de mesurer
+# Les quatre pipelines : étiquette courte, commande de statut, libellé lisible.
+# `stats` tourne hors ligne dans les quatre cas — c'est ce qui permet de mesurer
 # la couverture sans dépendre du réseau.
-COMPONENTS=(biodiv news protected)
+COMPONENTS=(biodiv news agenda protected)
 component_label() {
   case "$1" in
     biodiv) echo "biodiversité (GBIF)" ;;
     news) echo "signaux publics (BODACC/CatNat)" ;;
+    agenda) echo "agenda des villes (OpenAgenda)" ;;
     protected) echo "zones protégées (INPN)" ;;
   esac
 }
@@ -135,6 +138,7 @@ component_script() {
   case "$1" in
     biodiv) echo "scripts/city-biodiversity.mjs" ;;
     news) echo "scripts/city-news.mjs" ;;
+    agenda) echo "scripts/city-agenda.mjs" ;;
     protected) echo "scripts/city-protected-areas.mjs" ;;
   esac
 }
@@ -391,6 +395,11 @@ run_stage "noms d'espèces (GBIF)" 1800 npm run biodiversity:vernacular
 
 # BODACC + Géorisques: ~4 s a city, the whole seed fits in one pass.
 run_stage "signaux publics (BODACC/CatNat)" 3600 npm run news -- --limit="$NEWS_LIMIT"
+
+# F71 — une passe par jour suffit : le script s'arrête de lui-même si le relevé a
+# moins de 20 h. Son `stats` ne compte que les villes relevées depuis moins de
+# 3 jours : un collecteur mort retombe à 0 et déclenche l'alerte d'immobilité.
+run_stage "agenda des villes (OpenAgenda)" 900 npm run agenda
 
 # Salles et spots sportifs (OpenStreetMap / Overpass), demande du 2026-10-22 :
 # ~20 s la ville, 120 villes par passe ; ne collecte que les villes absentes du

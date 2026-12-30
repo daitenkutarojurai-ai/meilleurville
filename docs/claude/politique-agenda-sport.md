@@ -27,6 +27,18 @@ we send back to organisers, so never rename one. Past events drop off at the nex
 `npm run integrity` checks city slugs, unique ids and dates. The month-by-month block below it is
 still the derived, indicative `lib/city-agenda.ts`.
 
+## Agenda relevé automatiquement (F71, OpenAgenda, 2026-12-29)
+
+- `npm run agenda` (`scripts/city-agenda.mjs`, lancé chaque jour par `scripts/local-data-runner.sh`) écrit
+  `data/city-agenda.json` et `data/city-agenda-index.json`. `--force` ignore le délai de 20 h ; `--accept-drop`
+  accepte une chute de plus de la moitié des événements, à n'utiliser qu'après avoir vérifié la source.
+- Une ville est indexable tant qu'il lui reste 5 événements à venir : `lib/fr-index-policy.ts` lit l'index
+  (≈ 4 Ko), page, plan du site et Worker compris. **Ne jamais importer `data/city-agenda.json` dans le Worker**
+  ni côté client (≈ 470 Ko).
+- Lieu, heure, tarif et lien d'une ligne viennent d'une même fiche ; un festival dans plusieurs salles dit
+  « et autres lieux » et n'affiche que le tarif de la fiche liée.
+- Ni JSON-LD `Event` ni reprise de description : la page renvoie à la fiche d'origine.
+
 ## Sport : salles, street workout, CrossFit, escalade + agenda sportif (2026-10-22)
 
 Demande du propriétaire. Deux briques, rendues par `components/SportSpots.tsx` (serveur, zéro JS) sur

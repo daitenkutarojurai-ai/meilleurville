@@ -51,7 +51,11 @@ export default function VillesPage() {
             <Link href="/avis" className="font-medium text-[var(--accent)] hover:underline">
               avis d&apos;habitants
             </Link>
-            , données locales. Filtrez, triez, comparez — sans bullshit.
+            , données locales et{" "}
+            <Link href="/actualites" className="font-medium text-[var(--accent)] hover:underline">
+              actualités des villes
+            </Link>
+            . Filtrez, triez, comparez — sans bullshit.
           </p>
 
           {/* Honest mini stats, en tuiles pastel */}

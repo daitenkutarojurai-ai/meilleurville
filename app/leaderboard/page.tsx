@@ -215,6 +215,15 @@ export default function LeaderboardPage() {
             >
               Classements thématiques →
             </Link>
+            {([["grandes-villes", "Grandes villes"], ["villes-moyennes", "Villes moyennes"], ["petites-villes", "Petites villes"]] as const).map(([slug, label]) => (
+              <Link
+                key={slug}
+                href={`/classements/${slug}`}
+                className="inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE] hover:ring-[#4F46E5] hover:-translate-y-0.5 transition-all"
+              >
+                {label} →
+              </Link>
+            ))}
             <Link
               href="/guides/grande-ville-ou-ville-moyenne-ou-vit-on-le-mieux"
               className="inline-flex items-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE] hover:ring-[#4F46E5] hover:-translate-y-0.5 transition-all"

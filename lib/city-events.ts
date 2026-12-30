@@ -9,14 +9,18 @@ const TZ = "Europe/Paris";
 /** Date du jour à Paris, `YYYY-MM-DD`. Évaluée au build : la page est
  *  régénérée à chaque publication (2×/jour), un événement terminé tombe donc
  *  de la liste au plus tard à la publication suivante. */
-function todayParis(now: Date): string {
+export function todayParis(now: Date): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(now);
 }
+
+/** Ce qu'il faut d'un événement pour le dater : partagé avec le relevé OpenAgenda
+ *  (`lib/city-agenda-feed.ts`), qui n'a pas les autres champs. */
+export type EventDates = Pick<CityEvent, "start" | "end">;
 
 const isDateOnly = (iso: string) => iso.length === 10;
 
 /** Les 10 premiers caractères d'une date ISO avec décalage sont la date locale. */
-const lastDay = (e: CityEvent) => (e.end ?? e.start).slice(0, 10);
+const lastDay = (e: EventDates) => (e.end ?? e.start).slice(0, 10);
 
 export function upcomingCityEvents(citySlug: string, now = new Date()): CityEvent[] {
   const today = todayParis(now);
@@ -51,7 +55,7 @@ function fmtTime(iso: string, locale: "fr" | "en"): string | null {
 }
 
 /** « dimanche 8 novembre 2026 · 15 h » / « du samedi 5 au mardi 8 décembre 2026 ». */
-export function eventDateLabel(e: CityEvent, locale: "fr" | "en"): string {
+export function eventDateLabel(e: EventDates, locale: "fr" | "en"): string {
   const time = fmtTime(e.start, locale);
   if (!e.end || e.end.slice(0, 10) === e.start.slice(0, 10)) {
     const day = fmtDay(e.start, locale, true);
@@ -63,7 +67,7 @@ export function eventDateLabel(e: CityEvent, locale: "fr" | "en"): string {
 }
 
 /** Pavé de date compact : jour + mois abrégé du premier jour. */
-export function eventDateBadge(e: CityEvent, locale: "fr" | "en"): { day: string; month: string } {
+export function eventDateBadge(e: EventDates, locale: "fr" | "en"): { day: string; month: string } {
   const d = new Date(e.start);
   const timeZone = isDateOnly(e.start) ? "UTC" : TZ;
   const loc = locale === "fr" ? "fr-FR" : "en-GB";

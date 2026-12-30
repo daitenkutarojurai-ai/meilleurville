@@ -3085,40 +3085,50 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     slug: "france-vs-spain-where-to-live-2026",
-    title: "France vs Spain: the honest comparison for people choosing between the two",
-    metaTitle: "France vs Spain 2027 — Which Country Should Expats Choose?",
-    metaDesc:
-      "Both offer Mediterranean weather, good food, and lower costs than the UK or US. Spain has the Beckham Law; France has better infrastructure. The real differences that affect daily life.",
+    title: "France vs Spain: which country should you move to in 2027?",
+    metaTitle: "France vs Spain 2027: Which Country Should Expats Choose?",
+    metaDesc: "France or Spain for expats: tax regimes compared (30% exemption vs the 24% Beckham rate), visas, rents, sunshine and healthcare, with figures you can check.",
     category: "moving",
     emoji: "🌞",
     readMinutes: 8,
     publishedAt: "2026-05-24",
-    updatedAt: "2026-05-24",
-    intro:
-      "France and Spain draw from a similar pool of Northern European and North American expats: people who want a Western European quality of life, more sun, lower property costs, and a culture that rewards slowing down. The comparison sounds simple (both have Mediterranean coasts, both are in the EU) but the differences are significant and under-discussed. This is the honest side-by-side on the factors that actually determine day-to-day expat life.",
+    updatedAt: "2026-12-29",
+    intro: "France and Spain attract the same people: Northern Europeans and North Americans who want more sun, a slower pace and a Western European safety net. The usual advice says Spain is cheaper and sunnier and France is better run. That is half true, and one popular claim is plainly wrong: France does have a special tax regime for newcomers. Here is the comparison on the points that change your daily life and your budget.",
     sections: [
       {
-        heading: "Climate: Spain is sunnier, southern France is closer",
-        body: "Spain's Mediterranean coast gets 2,700-3,000 hours of sunshine per year (Valencia, Alicante, Málaga). Southern France reaches 2,600-2,800 hours in Montpellier, Perpignan, and the Côte d'Azur. The Canary Islands (in Spanish territory) average 2,800-3,000 hours year-round with the mildest winters. Atlantic Spain (San Sebastián, Bilbao) is greener and wetter, comparable to the French Basque Country. For pure sunshine quantity, Spain has a slight edge. For the specific combination of Mediterranean sun with proximity to the rest of Europe (TGV network, Paris hub), southern France is competitive.",
+        heading: "The short answer",
+        body: "**Choose Spain** if you want the longest season of sun, already speak some Spanish, or are a high earner on a salary who qualifies for the flat 24% rate. **Choose France** if you are being hired by a company in France, have children who will go to local schools, want to live without a car in a mid-size city, or need easy train access to the rest of Europe. **Hesitating on climate alone?** Look at Perpignan and Montpellier before you rule France out: both record about 2,750 hours of sunshine a year, close to the Spanish coast and far above Paris or Nantes.",
       },
       {
-        heading: "Cost of living: depends which cities",
-        body: "Madrid and Barcelona are expensive, comparable to Lyon or Bordeaux for housing and more expensive for some services. Secondary Spanish cities (Valencia, Málaga, Seville, Alicante) are cheaper than their French equivalents of similar size: Málaga's property averages €2,500-3,500/m², comparable to Nantes but with far more sun. Rural Spain, including Extremadura, rural Castile, and inland Andalusia, is dramatically cheaper than rural France and generally less discovered by Northern European buyers. France's cost advantage is primarily in secondary cities versus their Spanish counterparts; Spain's is in rural and smaller coastal cities.",
+        heading: "Tax: both countries have a newcomer regime",
+        body: "**Spain** lets new residents opt to be taxed at a flat 24% on income up to €600,000 (47% above). It applies in the year you become resident and the five following years, provided you were not a Spanish resident in the five previous tax years. This is article 93 of the Spanish income tax law, known as the Beckham Law, and since 2023 it has also covered some remote workers.\n\n**France** has the régime des impatriés, article 155 B of the tax code. It exempts the part of your pay linked to the move. If you opt for the flat method, that part is set at 30% of your net taxable pay. Half of certain foreign investment income can also be exempt. It lasts until 31 December of the eighth year after you start the job. The conditions: five previous calendar years without French tax residence, and being recruited abroad by a company in France or transferred to one.\n\n**What that means.** Spain's regime is simpler and stronger for very high salaries. France's lasts longer, but it is tied to a job: a retiree or a freelancer moving on their own does not get it. Neither regime is automatic, so have an adviser check your case before you sign a contract.",
       },
       {
-        heading: "Tax: Spain's Beckham Law vs France's standard system",
-        body: "Spain's Régimen Especial de Trabajadores Desplazados (Beckham Law) allows new tax residents who have not been resident in Spain in the previous 5 years to pay a flat 24% tax on Spanish-sourced income up to €600,000 for up to 6 years. This is a significant advantage for high earners and has attracted a wave of high-income remote workers to Barcelona and Madrid. France has no equivalent preferential tax regime for new residents. French income tax applies at standard progressive rates from arrival. For high earners, this difference can be worth tens of thousands of euros per year; at average incomes, it matters less than the fundamental cost of living difference.",
+        heading: "Visas for non-EU citizens",
+        body: "**Living on savings or a pension.** Spain's non-lucrative visa asks for 400% of the IPREM index, reported at €2,400 a month for a single applicant in 2026, plus an extra amount for each dependant. France's long-stay visitor visa asks for proof of resources, health cover and a signed undertaking not to work.\n\n**Working remotely.** Spain has a visa made for remote employees and freelancers with foreign clients. France has no direct equivalent, which is the clearest administrative advantage on the Spanish side.\n\n**British, American, Canadian or Australian?** You are a non-EU citizen in both countries, so the 90 days in any 180 limit applies until your long-stay visa is granted. Amounts are revised every year: check them with the consulate that will handle your file.",
       },
       {
-        heading: "Healthcare: both are excellent, different structures",
-        body: "France's Assurance Maladie is consistently rated among the world's best public health systems, with fast specialist access, comprehensive coverage, and low point-of-care costs. Spain's Sistema Nacional de Salud (SNS) is also universal and well-regarded, with some regional variation (the Basque Country's system is considered the best in Spain). Both require legal residency to access. For expats, Spain's NIE registration is faster and simpler than France's préfecture registration process in most regions. Healthcare access in rural Spain can be limited, similar to rural France's désert médical problem.",
+        heading: "Cost of living: compare cities, not countries",
+        body: "Averages hide everything. In France, our rent estimates for a two-room flat (T2) are €650 a month in Perpignan, €850 in Montpellier, Toulouse and Nantes, and €1,100 in Nice. The median price paid for an existing flat in 2024 and 2025 was about €1,500 per m² in Perpignan, €3,220 in Toulouse, €3,350 in Montpellier and €4,800 in Nice, according to the French register of property sales.\n\nIn Spain, Madrid, Barcelona, Málaga and the Balearic Islands are the expensive markets, while inland cities remain much cheaper. The honest comparison is therefore Perpignan against Alicante, or Lyon against Barcelona. Price your three shortlisted cities on local listings, in the season when you will actually be looking for a flat.",
       },
       {
-        heading: "Language and integration",
-        body: "Spain has a higher proportion of English speakers in tourist and expat areas (Costa del Sol, Costa Blanca, Barcelona) than comparable French areas, but France and Spain are both substantially behind the Netherlands and Scandinavia for English proficiency in the general population. Outside expat communities, both require local language ability for meaningful integration. Spanish is widely spoken globally and often easier for English speakers to acquire than French (more phonetically regular). France has historically had stronger cultural resistance to English in professional and administrative settings. This is changing, but the difference with Spain is real.",
+        heading: "Climate: how much sun do you need?",
+        body: "Southern Spain wins on winter sun and on the length of the warm season. The gap with the French Mediterranean is smaller than most people expect. Perpignan records 2,750 hours of sunshine a year, Montpellier 2,740 and Nice 2,694, against 2,044 in Toulouse and 1,940 in Nantes.\n\nJanuary averages tell the rest: 10.5°C in Nice, 7.7°C in Montpellier, 7.5°C in Perpignan. The trade-off is summer. July averages already reach 27°C in Montpellier and Perpignan, and heat is the reason some people who dreamed of the Costa del Sol end up on the French or Spanish Atlantic coast.",
+      },
+      {
+        heading: "Healthcare",
+        body: "Both countries have universal public systems, and both work well once you are inside.\n\n**In France**, you can join the public system after three months of stable residence, or from the first day if you work. The state system refunds part of each bill and most residents add a mutuelle, a top-up policy that employers must partly pay for. The weak point is finding a family doctor in rural areas and in some cities.\n\n**In Spain**, care is run by the regions and is free at the point of use for people covered by social security. Early retirees and others outside that system usually start with private insurance, which the non-lucrative visa requires anyway.",
+      },
+      {
+        heading: "Language, paperwork and daily life",
+        body: "Spanish is generally quicker for English speakers to pick up, and long-established expat areas such as the Costa del Sol and the Costa Blanca run partly in English. That is comfortable, and it is also how people spend ten years in Spain without speaking Spanish.\n\nFrance is less forgiving at the start: administration, school and healthcare happen in French. In exchange you get dense public services in mid-size cities, frequent trains, and a school system that is free from age 3. If you have children, that point alone often settles the matter.",
+      },
+      {
+        heading: "How to decide in one trip",
+        body: "Do not visit in July. Go in late January or early February, spend three nights in one Spanish and one French city you could afford, and do ordinary things: a supermarket, a letting agency, a bus at 8 am, a doctor's waiting room. Then compare the two weeks' notes with your real budget. If you are still undecided on the French side, our city profiles give rents, safety, transport and climate for each city on the same scale.",
       },
     ],
-    relatedCities: ["paris", "lyon", "bordeaux", "montpellier", "nice"],
+    relatedCities: ["perpignan", "montpellier", "toulouse", "nice", "nantes"],
     tags: ["france vs spain", "expat comparison", "spain vs france", "where to move europe", "mediterranean"],
   },
   {
@@ -4614,42 +4624,54 @@ export const EN_GUIDES: EnGuide[] = [
   {
     slug: "nantes-living-guide-for-expats-2026",
     title: "Living in Nantes as an Expat: The Honest Guide (2027)",
-    metaTitle: "Living in Nantes 2027 — expat guide: cost of living, culture",
-    metaDesc: "Everything expats need to know about Nantes in 2027: rent prices, industries, neighbourhoods, cultural scene, and the real daily experience in France's Atlantic capital.",
+    metaTitle: "Living in Nantes 2027: Expat Guide to Rents, Areas, Schools",
+    metaDesc: "Living in Nantes as an expat: rents around €850 for a two-room flat, free transport at weekends, international school options, neighbourhoods, grey winters.",
     category: "city-guide",
     emoji: "🐘",
-    readMinutes: 10,
+    readMinutes: 9,
     publishedAt: "2026-05-24",
-    updatedAt: "2026-05-24",
-    intro: "Nantes has reinvented itself spectacularly since the closure of its shipyards in the 1980s. The giant mechanical elephant walking its 50,000 passengers per year through the old shipyard district is more than a tourist attraction. It is an accurate symbol of how the city approached its post-industrial transition: with creativity, ambition, and enough absurdism to attract talented people who want to work somewhere interesting. Nantes consistently tops French quality-of-life rankings. The reality is more nuanced than the rankings suggest. Housing costs have risen sharply, the weather is frequently disappointing, and the city's growth is putting pressure on its infrastructure. But the fundamentals remain genuinely strong.",
+    updatedAt: "2026-12-29",
+    intro: "Nantes turned its closed shipyards into the most inventive cultural district in France, and people followed: the city went from 306,694 residents in 2016 to 325,070 in 2022. Rents rose with them. This guide covers what matters before you sign a lease: what a flat really costs, which neighbourhoods fit which life, where English-speaking children go to school, and the two complaints every resident will share with you, the grey winters and safety in the centre at night.",
     sections: [
       {
-        heading: "Who moves to Nantes and why",
-        body: "Nantes is the economic capital of western France, home to a diversified economy across aerospace (Airbus, Safran), digital/tech (capacity as a tech hub has grown substantially), healthcare (CHU Nantes, pharmaceutical research), and creative industries. For French and European professionals, it offers Paris-level career opportunities in some sectors at significantly lower housing costs — though this gap is narrowing. The international expat community is smaller than in Lyon or Bordeaux but present: Airbus and its supply chain attract British, German, and Spanish engineers; the university brings students from West Africa and southern Europe; and the cultural sector (Machines de l'Île, Festival des 3 Continents) draws creative professionals.",
+        heading: "Nantes in figures",
+        body: "**Overall score:** 6.9 out of 10 in our ranking of 593 French cities. **Strong points:** remote work 9 out of 10, transport 8.1, schools 7.9 and culture 7.8. **Weak points:** safety 4.6 and cost of living 5.3 (10 is good on every scale). **Population:** 325,070, up 6% in six years. **Median income:** €24,170 a year per consumption unit, with 17% of residents below the poverty line, a clearly better picture than Montpellier or Marseille. **Sunshine:** 1,940 hours a year, about 800 fewer than Montpellier.",
       },
       {
-        heading: "Cost of living in Nantes in 2027",
-        body: "Nantes is no longer cheap. The post-Covid influx of Parisians pushed rents up 20-30% between 2020-2023, and while the market has cooled, it has not reversed. A furnished T2 in the city centre or popular neighbourhoods (Bouffay, Île de Nantes, Zola) costs €800-1,100/month. A T3 for a family is €1,100-1,500/month. For context: Nantes rents are now comparable to Lyon's outer arrondissements. Groceries are similar to other French cities. The Saturday market at the Marché de Talensac is excellent for fresh local produce. Eating out: €15-25 for a decent meal at lunch. Public transport (TAN) has improved significantly with new tram lines and BusWay; a monthly pass is €55.",
+        heading: "Who moves to Nantes, and for what work",
+        body: "Airbus builds aircraft parts in Bouguenais, on the edge of the city, with a chain of suppliers around it. The university hospital, the digital sector, food companies, banks and the regional administration provide most of the other skilled jobs. Saint-Nazaire, with its shipyards, is a train ride away.\n\nThe international community is real but smaller than in Lyon, Toulouse or Bordeaux. That has a practical consequence: you will make French friends faster, and you will need French sooner. Most jobs outside engineering and software ask for it.",
       },
       {
-        heading: "Neighbourhoods: the real picture",
-        body: "**Bouffay (city centre)**: medieval neighbourhood, restaurants, lively nightlife, tourist traffic. Rents are highest here but the ambiance justifies it for sociable people without children. **Île de Nantes**: former shipyard district, now the city's most creative neighbourhood. Machines de l'Île (mechanical elephant), design agencies, co-working spaces, new residential towers. Growing fast. Rents €850-1,100/month T2. **Zola / Dervallières**: residential, family-oriented, quieter, good schools. **Chantenay / Sainte-Anne**: hillside neighbourhood west of the centre, village atmosphere, spectacular Loire views. Popular with artists and academics. Less central but worth the trade-off. **Doulon / Bottière**: eastern sector, more affordable, improving infrastructure. **Saint-Herblain / Rezé**: suburban communes, well-served by tram, cheaper (€600-800/month T2). Practical for families who want space over centrality.",
+        heading: "What it costs: rent and buying",
+        body: "Our rent estimates are €600 a month for a studio or one-room flat (T1), €850 for a two-room flat (T2) and €1,150 for a three-room flat (T3), before bills. Furnished flats and the historic centre cost more.\n\nTo buy, the median price paid in 2024 and 2025 was about €3,410 per m² for a flat and €4,130 per m² for a house, according to the French register of property sales. Half of all flats sold for between €2,820 and €4,070 per m². Houses with a garden inside the city are scarce, which is why families look at Rezé, Orvault, Saint-Sébastien-sur-Loire or Vertou.",
       },
       {
-        heading: "The cultural scene: beyond the elephant",
-        body: "Nantes takes culture seriously in a way most French cities of similar size do not. The Machines de l'Île (steampunk mechanical animals in the old shipyards), La Folle Journée (classical music festival that sells 200,000 tickets), the Festival des 3 Continents (one of Europe's best world cinema events), and Le Lieu Unique (national cultural centre in a former biscuit factory) are all internationally significant. The city's approach to urban art and public space is distinctive — the Voyage à Nantes trail remaps the city every summer with site-specific artworks. If cultural richness matters in your choice of city, Nantes punches well above its weight class.",
+        heading: "Neighbourhoods: which one fits you",
+        body: "**Bouffay and the historic centre**: medieval streets, bars, everything on foot. Noisy at night and the most expensive per square metre. **Graslin and Guist'hau**: elegant nineteenth-century streets, theatres and good schools, calmer than Bouffay. **Île de Nantes**: the former shipyards, now offices, studios and new flats around the Machines de l'Île. Practical, still a building site in places. **Zola and Procé**: residential, with small houses and a large park, popular with families. **Chantenay and Sainte-Anne**: a former working-class port district on the hillside, views over the Loire, village feel. **Doulon and Bottière**: further east on tram line 1, more affordable, changing fast. **Rezé and Saint-Herblain**: neighbouring towns on the tram network, more space for the same rent.",
       },
       {
-        heading: "Weather: managing expectations",
-        body: "The Loire-Atlantique climate is oceanic — mild but frequently grey and wet. Nantes receives about 820mm of rain per year, spread relatively evenly across the year with a slight peak in winter. Summers are warm (25-28°C July-August) with long evenings, and increasingly prone to heatwaves as the Atlantic climate shifts. Winters are mild by French standards (rarely below 0°C) but persistently overcast from November to February. If you are coming from a sunnier climate — Mediterranean, American South, MENA — factor this in. The lack of sunshine is the most common complaint among expats who settle in Nantes.",
+        heading: "Getting around without a car",
+        body: "Nantes brought the tram back to France in 1985, and it remains one of the easiest cities in the country for living without a car. Three tram lines, high-frequency Busway routes and river shuttles run under the name Naolib. **Trams, buses and river shuttles have been free every Saturday and Sunday since April 2021**, for residents and visitors alike; only the airport shuttle is excluded.\n\nPlan to buy tickets in advance: from 1 January 2027, bus drivers no longer sell them on board. Two more tram lines, 6 and 7, are announced for the end of 2027. By train, Paris is a little over two hours away, and the beaches of La Baule and Pornic are close enough for a day trip.",
       },
       {
-        heading: "Practical setup: admin, healthcare, schools",
-        body: "CHU Nantes is one of France's top university hospitals, with high-level specialist care. Finding a GP is the standard French challenge — use Doctolib and expect 3-6 weeks wait. Schools: public schooling is good in most neighbourhoods; private Catholic contract schools are oversubscribed. For international families, there is no dedicated international school in Nantes (unlike Lyon or Paris), which means integration into the French system is effectively mandatory. This can be a positive — your children will become fluent French speakers quickly — or a source of stress depending on their starting level and age. The Nantes Métropole foreigners' welcome service (Bienvenue à Nantes) offers guided admin support for new arrivals.",
+        heading: "Schools for English-speaking children",
+        body: "Contrary to what many expat forums say, Nantes does have options in English.\n\n**Public and free:** the American international section, which starts at the Jane Vialle primary school on the Île de Nantes, continues at Collège Aristide Briand and then at Lycée Nelson Mandela. Places are limited, and older children may be assessed.\n\n**Private:** the International School of Nantes teaches half in English and half in French from nursery age. Ask the school directly for its fees and the year groups open in 2027.\n\n**Ordinary public school** is free from age 3. Children who arrive without French can get language support, and young ones usually follow within months. The city opened enrolment for September 2026 on 9 February 2026, so watch for the same period in 2027.",
+      },
+      {
+        heading: "The weather, honestly",
+        body: "The averages look mild: 5.4°C in January, 21.4°C in July. What they hide is the light. With 1,940 hours of sunshine a year, Nantes gets about the same as much of north-west France, and winter means weeks of low grey sky and fine rain rather than snow or hard frost. If you come from California, Australia or the Mediterranean, visit in January before you decide. On the other hand, summers are far more bearable than in Toulouse or Montpellier, and that argument gains weight every year.",
+      },
+      {
+        heading: "Safety and the other drawbacks",
+        body: "Safety is the weakest score in the profile, 4.6 out of 10. A city score is an average, and streets differ a lot. Walk around the centre, the station area and your future street after 10 pm before you sign, and ask the neighbours.\n\nThe other two drawbacks are the wait for a family doctor who accepts new patients, a national problem that Nantes shares, and competition for flats between June and September, when students arrive. Start looking in spring if you can, and have your French file ready: identity document, three payslips, tax notice and guarantor.",
+      },
+      {
+        heading: "Nantes or somewhere else?",
+        body: "**Rennes** is smaller, a little cheaper and has a driverless metro. **Bordeaux** is sunnier and more expensive. **Angers** offers the same Loire climate for a lower rent. **Saint-Nazaire** puts you by the sea with a direct train to Nantes. Our city comparisons put each pair side by side, on the same scale.",
       },
     ],
-    relatedCities: ["nantes", "saint-nazaire", "la-rochelle"],
-    tags: ["living in nantes expat 2027", "nantes expat guide", "nantes cost of living 2027", "nantes ile de france remote work", "loire atlantique expat"],
+    relatedCities: ["nantes", "saint-nazaire", "rennes", "angers", "bordeaux"],
+    tags: ["living in nantes expat 2027", "nantes expat guide", "nantes cost of living 2027", "international school nantes", "loire atlantique expat"],
   },
   {
     slug: "french-education-system-guide-for-expat-parents-2026",
@@ -4976,7 +4998,7 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "👶",
     readMinutes: 13,
     publishedAt: "2026-05-25",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-29",
     intro: "France has one of the most developed childcare and early-education systems in the world: universal free school from age 3, subsidised daycare, paid parental leave, and direct cash support for families through CAF (Caisse d'Allocations Familiales). For expat parents, the system works once you understand it, but it is dense, region-dependent, and most foreign parents underestimate how early they need to apply. This guide walks through the real options from birth to age 6, what they actually cost in 2027, and how to navigate the system from outside it.",
     sections: [
       {
@@ -4989,11 +5011,15 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Preschool enrolment for September 2027: who, when, how",
-        body: "**Who starts in September 2027.** A child enters petite section in the September of the calendar year in which they turn 3: for the 2027 school year, that means every child born in 2024, including those born in December 2024 who will still be 2 on the first day. Instruction has been compulsory from age 3 since the 2019 school year, so this is not optional: the commune has to find your child a place. **Step 1: register at the mairie.** Each mairie sets its own registration window for September entry. In most cities it opens in January or February and closes in March or April; large cities run it online through the municipal family portal. Check your mairie's website from December. Bring the livret de famille or a full birth certificate (with a sworn translation if it is not in French), proof of address under three months old, and the child's vaccination record showing the compulsory vaccines. The mairie gives you a certificat d'inscription naming the public school assigned to your address. **Step 2: admission at the school.** Take that certificate and the vaccination record to the school's director, usually between April and June, to confirm the place. Canteen and after-school care are booked separately, often on the same municipal portal, and fill up before September in many cities. **Arriving during the year.** You can enrol at any time: go to the mairie as soon as you have an address, and the child joins the assigned school once the two steps are done. **Before age 3.** Some public schools take two-year-olds in a toute petite section, within the places available and with priority for schools in education priority areas (REP and REP+). Ask the mairie when you register. **Private schools under contract** (sous contrat) do not go through the mairie: apply to the school directly, often in the autumn before entry, and expect fees set by each school.",
+        body: "**Who starts in September 2027.** A child enters petite section in the September of the calendar year in which they turn 3: for the 2027 school year, that means every child born in 2024, including those born in December 2024 who will still be 2 on the first day. Instruction has been compulsory from age 3 since the 2019 school year, so this is not optional: the commune has to find your child a place. **Step 1: register at the mairie.** Each mairie sets its own registration window for September entry. In most cities it opens in January or February and closes in March or April (Nantes opened enrolment for September 2026 on 9 February 2026); large cities run it online through the municipal family portal. Check your mairie's website from December. Bring the livret de famille or a full birth certificate (with a sworn translation if it is not in French), proof of address under three months old, and the child's vaccination record showing the compulsory vaccines. The mairie gives you a certificat d'inscription naming the public school assigned to your address. **Step 2: admission at the school.** Take that certificate and the vaccination record to the school's director, usually between April and June, to confirm the place. Canteen and after-school care are booked separately, often on the same municipal portal, and fill up before September in many cities. **Arriving during the year.** You can enrol at any time: go to the mairie as soon as you have an address, and the child joins the assigned school once the two steps are done. **Before age 3.** Some public schools take two-year-olds in a toute petite section, within the places available and with priority for schools in education priority areas (REP and REP+). Ask the mairie when you register. **Private schools under contract** (sous contrat) do not go through the mairie: apply to the school directly, often in the autumn before entry, and expect fees set by each school.",
+      },
+      {
+        heading: "New since July 2026: an extra birth leave for each parent",
+        body: "Since 1 July 2026, employees in France have a new right on top of maternity and paternity leave: the congé supplémentaire de naissance. **Each parent can take one or two months**, together or one after the other, in one block or as two separate months. It is paid at 70% of net salary for the first month and 60% for the second, up to the social security ceiling. It must be taken within nine months of the birth, and you have to give your employer one month's notice.\n\nFor a couple, this can cover up to four extra months before childcare starts, which matters a great deal in cities where most nursery places open in September. Parents of children born between 1 January and 30 June 2026 are covered too, but they must take the leave by 31 March 2027: if that is you, talk to your HR department now.",
       },
       {
         heading: "CAF: the direct cash and subsidy machine",
-        body: "CAF (Caisse d'Allocations Familiales) is the agency that pays family benefits and childcare subsidies. As an expat in France with a valid residency status, you are entitled to CAF support from the date of your arrival (some benefits have a 5-year residency rule, but most do not). The main benefits relevant to childcare are as follows. **CMG (complément de libre choix du mode de garde)** covers a portion of the cost of an assistante maternelle, crèche privée, or in-home nanny. The amount depends on household income and number of children, and it can cover 50 to 85% of the cost. **PAJE (prestation d'accueil du jeune enfant)** is a base allowance paid monthly per child under 3 (approximately €185/month subject to income limits). **Allocations familiales** are paid per child from the 2nd child onwards: around €145/month for 2 children, €330/month for 3 children, increasing by approximately €185 per additional child. They are income-tested above certain thresholds. **CAF housing benefit (APL)**: even high-earning expats with school-age children may qualify in early years if their income has just relocated.",
+        body: "CAF (Caisse d'Allocations Familiales) is the agency that pays family benefits and childcare subsidies. As an expat in France with a valid residency status, you are entitled to CAF support from the date of your arrival (some benefits have a 5-year residency rule, but most do not). The main benefits relevant to childcare are as follows. **CMG (complément de libre choix du mode de garde)** covers a portion of the cost of an assistante maternelle, crèche privée, or in-home nanny. The amount depends on household income and number of children, and it can cover 50 to 85% of the cost. **PAJE (prestation d'accueil du jeune enfant)** is a base allowance paid monthly per child under 3 (approximately €185/month subject to income limits). **Allocations familiales** are paid per child from the 2nd child onwards: €152.25 a month for 2 children and €347.32 for 3 in 2026, plus about €195 for each further child. Above an income ceiling (€79,980 a year for a family with 2 children) the amount is halved, then divided by four. **CAF housing benefit (APL)**: even high-earning expats with school-age children may qualify in early years if their income has just relocated.",
       },
       {
         heading: "Bilingual education and international schools",
@@ -5001,7 +5027,7 @@ export const EN_GUIDES: EnGuide[] = [
       },
       {
         heading: "Practical tips for expat parents",
-        body: "1. **Apply for crèche during pregnancy.** Public crèche allocations close before birth in most large cities. If you are pregnant when arriving in France, register at the mairie immediately. 2. **CAF registration takes 2 to 4 months.** Submit your CAF application as soon as you have a French address and an attestation de droits from Assurance Maladie. Backdated payments are possible. 3. **Maternelle takes a translated birth certificate.** Get your child's foreign birth certificate translated by a sworn translator (traducteur assermenté) before arrival, as it is required for school enrolment. 4. **Vaccination calendar.** France requires 11 mandatory vaccines for children born after 1 January 2018. If your child's vaccination record is different, your French paediatrician will assess what is needed for school enrolment. 5. **Choose your commune carefully.** Childcare access varies enormously by commune. Some Paris arrondissements (15th, 17th) have notably more crèche capacity than others. In the regions, smaller communes often have shorter waiting lists than the prefecture city itself.",
+        body: "1. **Apply for crèche during pregnancy.** Public crèche allocations close before birth in most large cities. If you are pregnant when arriving in France, register at the mairie immediately. 2. **CAF registration takes 2 to 4 months.** Submit your CAF application as soon as you have a French address and an attestation de droits from Assurance Maladie. Send it as soon as you can. 3. **Maternelle takes a translated birth certificate.** Get your child's foreign birth certificate translated by a sworn translator (traducteur assermenté) before arrival, as it is required for school enrolment. 4. **Vaccination calendar.** France requires 11 mandatory vaccines for children born after 1 January 2018. If your child's vaccination record is different, your French paediatrician will assess what is needed for school enrolment. 5. **Choose your commune carefully.** Childcare access varies enormously by commune. Some Paris arrondissements (15th, 17th) have notably more crèche capacity than others. In the regions, smaller communes often have shorter waiting lists than the prefecture city itself.",
       },
       {
         heading: "Cities with the best family infrastructure for expats",
@@ -8425,39 +8451,47 @@ export const EN_GUIDES: EnGuide[] = [
   },
   {
     slug: "montpellier-vs-toulouse-expat-comparison-2026",
-    title: "Montpellier vs Toulouse: Occitania for expats in 2027",
-    metaTitle: "Montpellier vs Toulouse 2027: Which Occitanie City for Expats?",
-    metaDesc: "Montpellier vs Toulouse for expats: costs, careers, sunshine, students, lifestyle. Which Occitanie city wins for your profile?",
+    title: "Montpellier vs Toulouse: which southern city for expats in 2027?",
+    metaTitle: "Montpellier vs Toulouse 2027: Which City Suits Expats Best?",
+    metaDesc: "Montpellier vs Toulouse for expats: same rents, very different lives. Jobs, sunshine, safety, sea, transport and property prices compared with real figures.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 9,
+    readMinutes: 8,
     publishedAt: "2026-05-26",
-    updatedAt: "2026-05-26",
-    intro: "Montpellier and Toulouse are the two Occitanie metropolises, 240km apart, both Mediterranean in character, both with massive student populations, both fast-growing, and both frequently appearing on lists of the best French cities to live in. They share a southern France lifestyle identity but differ significantly in economic structure, urban character, and the kind of expat life they support. The choice between them is real, and not obvious.",
+    updatedAt: "2026-12-29",
+    intro: "Montpellier and Toulouse are the two big cities of Occitanie, about 240 km apart, both young, both growing fast, and both on every shortlist for the south of France. The common belief is that Toulouse is the expensive one. Our figures say otherwise: rents are the same, and flats now sell for slightly more in Montpellier. The real difference is work on one side and the sea on the other.",
     sections: [
       {
-        heading: "The economic contrast",
-        body: "Toulouse (512,000 city, 1.4M metropolitan) is the European aerospace capital. Between Airbus headquarters, Thales, Safran, and CNES (France's space agency), the aeronautics and space ecosystem is unparalleled outside of Houston or Toulouse itself. Engineering and aerospace careers here sit at the top of the European market. The Métropole also has a significant biotech cluster (Oncopôle) and a growing digital sector. Montpellier (295,000 city, 620,000 metropolitan) has a different economic base: the CHU (a top-tier teaching hospital), Aix-Marseille and Montpellier universities (major medical and science faculties), a tech sector (IBM Europe, Dell, Ubisoft), and a large public sector. It is more diversified but less dominant in any single sector.",
+        heading: "The short answer",
+        body: "**Choose Toulouse** if you need a job, above all in aerospace, engineering or software, if you have school-age children, or if you want a larger city. It scores 6.6 out of 10 in our ranking. **Choose Montpellier** if your income comes with you, if you want the sea on a weekday evening and 700 more hours of sunshine a year, or if you work in health. It scores 5.6, held back by safety and housing costs.",
       },
       {
-        heading: "Sunshine and climate",
-        body: "Montpellier records 2,700 sunshine hours per year, consistently one of the highest figures in metropolitan France. Its Mediterranean climate brings hot, dry summers (30–35°C regularly in July and August) and mild winters (6–12°C January average). Toulouse records 2,100 sunshine hours, still excellent but meaningfully less than Montpellier. Its semi-continental climate, influenced by the Garonne valley, is hotter in summer but wetter (the Pyrénées catchment) and colder in winter. For sunshine-maximisers, Montpellier wins clearly. For those who want warmth without extreme summer heat, and with more reliable rain for a garden, Toulouse is the better climate.",
+        heading: "Side by side",
+        body: "**Population (2022):** Toulouse 511,684, Montpellier 307,101. Both are growing fast: 7.6% and 9.1% in six years. **Transport:** 7.5 out of 10 in Toulouse, 7.7 in Montpellier. **Schools:** 9 against 7. **Safety:** 4.3 against 3.7, a weak point in both. **Cost of living:** 5.3 against 4.7 (10 is good). **Sunshine:** 2,044 hours a year against 2,740. **Median income per consumption unit:** €22,140 against €19,670. **Residents below the poverty line:** 22% against 28%.",
       },
       {
-        heading: "Property prices",
-        body: "Montpellier centre (Écusson, Antigone, Beaux-Arts) runs €3,200–4,500/m², while residential areas (Pas-du-Loup, Celleneuve) sit at €2,400–3,200/m². Toulouse centre (Saint-Cyprien, Carmes, Esquirol) runs €3,800–5,000/m², with residential areas (the Mirail area excluded; Côte Pavée, Lardenne) at €2,800–4,000/m². Toulouse is somewhat more expensive than Montpellier on average, reflecting the stronger aerospace and engineering wages. On rentals, a T2 in central Montpellier costs €850–1,050 a month against €900–1,100 in Toulouse.",
+        heading: "Jobs: the widest gap",
+        body: "Toulouse is the European capital of aerospace. Airbus has its headquarters and assembly lines there, the French space agency CNES has its main technical centre, and hundreds of suppliers and engineering firms work around them. English is a working language in many of these companies, which makes the city one of the easiest in France for a foreign engineer.\n\nMontpellier has no employer of that size. Its economy rests on the university hospital, medical and agricultural research, video games and software, tourism and the public sector. Good jobs exist, but competition is hard, because more people want to live there than there are positions. Arriving without a contract is riskier than in Toulouse.",
       },
       {
-        heading: "Sea and mountains access",
-        body: "Montpellier sits 10km from the Mediterranean coast (Palavas-les-Flots, La Grande-Motte). This is real beach-on-a-weekday-evening access, not a weekend trip. The Pyrénées are 2h by road (Andorra 3h, skiing in the Hérault mountains 1h30 at Font-Romeu). Toulouse sits 150km from the Mediterranean coast (the Narbonne area, 1h30 by TGV) and 1h from the Pyrénées ski stations (Saint-Lary, Peyragudes). Mountain access from Toulouse is arguably better than from Montpellier, since the central Pyrénées are closer and higher. Sea access is significantly better from Montpellier.",
+        heading: "Rent and property prices",
+        body: "Our rent estimates are identical in the two cities: €620 a month for a one-room flat (T1), €850 for two rooms (T2) and €1,150 for three (T3).\n\nTo buy, the median price paid for a flat in 2024 and 2025 was about €3,350 per m² in Montpellier and €3,220 in Toulouse, according to the French register of property sales. Houses go the same way: about €3,890 per m² against €3,690. Since incomes are lower in Montpellier, housing weighs more on a local salary there. If you bring a foreign income, the difference is small enough to ignore.",
       },
       {
-        heading: "Student and social energy",
-        body: "Both cities are dominated numerically by students: Montpellier (70,000 students, 25% of the population) and Toulouse (130,000 students). Both have a young, café-heavy social culture and a density of bars and restaurants that punches above their size. Toulouse's student population has an engineering and aerospace bias (ISAE-Supaéro, INSA Toulouse, the Paul Sabatier engineering faculty), which gives it a slightly different social texture than Montpellier's medical, law, and arts mix. For expats, Toulouse's English-speaking community is slightly larger thanks to Airbus's international workforce.",
+        heading: "Climate, sea and mountains",
+        body: "**Montpellier** has a true Mediterranean climate: 27°C on average in July, 7.7°C in January, very little summer rain, and sudden heavy downpours in autumn. The beaches are about 10 km from the centre.\n\n**Toulouse** is inland, about 150 km from the nearest sea. July averages 24.6°C and January 6.3°C, with more cloud and more rain spread over the year. Its advantage is the Pyrenees: the first ski stations and high valleys are within a day trip, much closer than from Montpellier.",
       },
       {
-        heading: "The verdict",
-        body: "Toulouse wins for aerospace and engineering professionals, for those who want the largest city with the most urban infrastructure, for better Pyrénées mountain access, and for a slightly stronger English-speaking expat community. Montpellier wins for those who want maximum sunshine and direct beach access, a somewhat cheaper housing market, a more compact, walkable city where the Mediterranean identity is stronger, and for those in healthcare or biotech, where the CHU and medical faculty ecosystem is first-rate.",
+        heading: "Getting around",
+        body: "**Montpellier** made its trams and buses free for residents of the metropolitan area in December 2023, and opened its fifth tram line on 20 December 2025. You need to live in the area and register for the pass; visitors pay.\n\n**Toulouse** has two driverless metro lines and a tram. A third metro line, line C, will run from Colomiers to Labège through the aerospace districts. It is planned for the end of 2028, so factor in several more years of roadworks, and look at flats near the future stations if you intend to stay.",
+      },
+      {
+        heading: "Students, culture and social life",
+        body: "Both cities are young and stay lively all year. Toulouse is larger and scores a little higher for culture, 8 against 7.6, with a bigger choice of venues and museums, and a strong rugby culture. Montpellier has a compact, largely pedestrian centre that makes it easy to run into the same people twice, which matters when you arrive knowing nobody. The English-speaking community is larger in Toulouse because of Airbus, and more scattered in Montpellier, with many retirees and remote workers in the surrounding villages.",
+      },
+      {
+        heading: "Safety: what the scores mean",
+        body: "Neither city does well: 4.3 in Toulouse and 3.7 in Montpellier, on a scale where 10 is safest. The gap between neighbourhoods is far larger than the gap between the two cities. In both, visit the street in the evening, ask the neighbours, and read our neighbourhood pages before you sign.",
       },
     ],
     relatedCities: ["montpellier", "toulouse", "nimes", "perpignan", "carcassonne"],

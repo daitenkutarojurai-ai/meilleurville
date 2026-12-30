@@ -8,7 +8,13 @@ Roadmap des features SSG-first, sans backend lourd, sans chiffres inventés.
 
 ## Vague 8 — Actualités des villes (ouverte 2026-12-28)
 
-### F71 — Rubrique « Actualités » publiée automatiquement (P1, L) — 🔜 à faire
+### F71 — Rubrique « Actualités » publiée automatiquement (P1, L) — 🟡 première tranche livrée le 2026-12-29
+
+**Livré** : relevé quotidien OpenAgenda (`npm run agenda`, Licence Ouverte), agenda daté sur
+`/villes/[slug]/agenda` (indexable à partir de 5 événements à venir : 147 villes au premier relevé), page
+`/actualites` (sorties de la semaine, fil politique existant, arrêtés de catastrophe naturelle, index des villes).
+**Reste** : bloc sur la fiche ville, autres sources (DATAtourisme, Vigilance, BODACC), articles rédigés avec
+leur propre URL et leurs garde-fous ci-dessous.
 
 **Demande utilisateur (2026-12-28)** : une rubrique d'actualités où des articles sur ce qui se passe dans les
 villes de France (événements, faits d'actualité, politique, etc.) sont publiés automatiquement.

@@ -18,6 +18,7 @@ import { renderRich, stripMd } from "@/lib/link-cities";
 import { splitParagraphs } from "@/lib/paragraphs";
 import { comparePairSlug } from "@/lib/comparer-pairs";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
+import { GUIDE_RANKINGS } from "@/lib/guide-rankings";
 import { suggestNextGuides } from "@/lib/guide-suggestions";
 import { slugifyTag, TAG_SLUGS } from "@/lib/guide-tags";
 import { GuidePoiCard } from "@/components/GuidePoiCard";
@@ -316,6 +317,21 @@ export default async function GuidePage({ params }: Props) {
                 );
               })}
             </div>
+
+            {GUIDE_RANKINGS[guide.slug] && (
+              <nav aria-label="Classements à jour" className="mt-6 grid gap-3 sm:grid-cols-2">
+                {GUIDE_RANKINGS[guide.slug].map((r) => (
+                  <Link
+                    key={r.href}
+                    href={r.href}
+                    className="block rounded-2xl bg-white px-5 py-4 ring-1 ring-[var(--accent)]/15 transition-shadow hover:ring-[var(--accent)]/50"
+                  >
+                    <span className="block font-semibold text-[var(--accent)]">{r.label} →</span>
+                    <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">{r.text}</span>
+                  </Link>
+                ))}
+              </nav>
+            )}
 
             {ticketCity && (
               <div className="mt-6">

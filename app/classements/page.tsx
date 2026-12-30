@@ -20,6 +20,7 @@ import { getRankedCities, type RankingSlug } from "@/lib/rankings";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
 import { fr1, joinFr, tieSafeHead } from "@/lib/serp-lead";
+import { SIZE_RANKINGS, sizeCities, sizeLead } from "@/lib/size-rankings";
 
 const BY_SCORE = [...CITIES_SEED].sort((a, b) => b.scores.global - a.scores.global);
 const LEAD = tieSafeHead(BY_SCORE, (c) => c.scores.global, 4);
@@ -145,6 +146,31 @@ export default function ClassementsPage() {
             </Link>
             , ou choisissez un thème ci-dessous.
           </p>
+        </div>
+      </section>
+
+      {/* Par taille de ville : « meilleures grandes villes », « ville moyenne », « petites villes » (2026-12-29) */}
+      <section className="band band-white py-8">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">Par taille de ville</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {SIZE_RANKINGS.map((d) => (
+              <li key={d.slug}>
+                <Link
+                  href={`/classements/${d.slug}`}
+                  className="block h-full rounded-2xl bg-[var(--bg-canvas)] px-4 py-3 ring-1 ring-[var(--accent)]/15 hover:ring-[var(--accent)]/50"
+                >
+                  <span className="block font-semibold text-[var(--accent)]">
+                    <span aria-hidden>{d.emoji}</span> Meilleures {d.plural}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-[var(--text-secondary)]">
+                    {sizeCities(d.slug).length} villes {d.range}. En tête :{" "}
+                    {joinFr(sizeLead(d.slug).map((c) => `${c.name} (${fr1(c.score)})`))}.
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
