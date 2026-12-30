@@ -51,13 +51,11 @@ No data is used for behavioural advertising, profiling, or audience resale.`,
 • Google Analytics 4 audience measurement: its cookies are set only if you click "Sounds fair" in the banner. By default, and if you decline, consent stays denied and no analytics cookie is set. You can change your mind by clearing this site's data in your browser.
 • Cloudflare Web Analytics: a plain page-view count, with no cookie, no storage on your device and no visitor identifier, exempt from consent as strictly statistical audience measurement (CNIL guidance).
 
-The site is registered with Google Search Console to monitor indexing: this is a webmaster tool that does not place any cookies in your browser and does not collect individual usage data.
-
-The vacation pages carry ordinary links to Booking.com, which earn us nothing. If you land on their site, any cookies it places are governed by Booking.com's own privacy policy, not ours.`,
+The site is registered with Google Search Console to monitor indexing: this is a webmaster tool that does not place any cookies in your browser and does not collect individual usage data.`,
   },
   {
     title: "5. Affiliate links",
-    content: `BestCitiesInFrance currently has no affiliate links: we earn no commission when you click a link on this site, including the "Find a hotel" links to Booking.com.
+    content: `BestCitiesInFrance currently has no affiliate links: we earn no commission when you click a link on this site.
 
 If that changes, the links concerned will be labelled "partner link" and carry the HTML rel="sponsored" attribute, and this page will be updated. Our editorial work (scores, rankings, reviews) is independent from any commercial relationship.`,
   },

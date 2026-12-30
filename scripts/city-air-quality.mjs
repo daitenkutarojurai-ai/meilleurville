@@ -52,7 +52,7 @@ const MAX_KM = 25;
 const MIN_COVERAGE = 0.75;
 const CDR = "https://cdr.eionet.europa.eu/fr/eu/aqd/d/";
 const EEA_API = "https://eeadmz1-downloads-api-appservice.azurewebsites.net/ParquetFile/urls";
-const UA = "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; daitenkutarojurai@gmail.com)";
+const UA = "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; bonjour@mavilleideale.fr)";
 
 // EEA pollutant codes, as they appear in sampling point ids (SPO-FR01001_8).
 const POLLUTANTS = { no2: 8, pm10: 5, pm25: 6001, o3: 7 };

@@ -4,6 +4,7 @@
  * Aucune liste à tenir à la main : le catalogue se lit dans les fichiers que le circuit social tient
  * déjà à jour.
  *   - scripts/shorts-youtube.json   Shorts automatiques (duel, ville, classement, top région), 18h Paris ;
+ *                                   `hidden: true` = retiré de YouTube, gardé au calendrier, absent du site ;
  *   - social/reels-schedule.json    Reels faits à la main (champ `youtube`), 18h Paris ;
  *   - social/youtube-videos.json    vidéos longues, date et heure propres.
  * Une vidéo programmée n'existe pas encore pour le public : `live` porte sa mise en ligne, et
@@ -98,7 +99,9 @@ function fromReel(r: { date: string; file: string; title: string; link: string; 
 }
 
 const ENTRIES: Entry[] = [
-  ...Object.entries(SHORTS as Record<string, { file: string; id: string }>).map(([date, s]) => fromAutoShort(date, s.file, s.id)),
+  ...Object.entries(SHORTS as Record<string, { file: string; id: string; hidden?: boolean }>)
+    .filter(([, s]) => !s.hidden)
+    .map(([date, s]) => fromAutoShort(date, s.file, s.id)),
   ...REELS.reels.map(fromReel),
   ...LONGS.videos.map((v) => ({
     ...base(v.id, v.title, "long", parisToIso(v.date, v.time)),

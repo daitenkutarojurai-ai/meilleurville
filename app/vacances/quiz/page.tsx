@@ -60,7 +60,6 @@ export default function VacancesQuizPage() {
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             <Badge>5 questions</Badge>
             <Badge>Sélection data-driven</Badge>
-            <Badge>Booking CTA après</Badge>
           </div>
         </div>
       </section>

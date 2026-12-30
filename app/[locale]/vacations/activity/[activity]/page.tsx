@@ -6,7 +6,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { BookingCTA } from "@/components/BookingCTA";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import {
   type MonthIndex,
@@ -236,9 +235,6 @@ export default async function ActivityPage({ params }: Props) {
                     <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[var(--text-secondary)]">
                       Best months: {fit.bestMonths.map((m) => enMonthLabel(m)).join(", ")}
                     </span>
-                  </div>
-                  <div className="mt-3">
-                    <BookingCTA cityName={city.name} locale="en" variant="compact" />
                   </div>
                 </div>
               </div>

@@ -63,7 +63,7 @@ const OUT_JSON = path.join(ROOT, "data", "city-news.json");
 const SEED_TS = path.join(ROOT, "data", "cities-seed.ts");
 
 const UA =
-  "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; daitenkutarojurai@gmail.com) node-fetch";
+  "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; bonjour@mavilleideale.fr) node-fetch";
 
 /** Bump when a query shape changes — rows stamped with an older version are
  *  refreshed first, because their contents came from a query we no longer trust.

@@ -48,7 +48,7 @@ const OUT_JSON = path.join(ROOT, "data", "city-parks.json");
 const SEED_TS = path.join(ROOT, "data", "cities-seed.ts");
 
 const UA =
-  "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; daitenkutarojurai@gmail.com) node-fetch";
+  "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; bonjour@mavilleideale.fr) node-fetch";
 
 // Ordered — main endpoint first, community mirrors as fallback. If every host
 // on this list 403s, the cloud runner's egress policy is blocking OSM outright

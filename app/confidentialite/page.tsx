@@ -56,7 +56,7 @@ Vidéos YouTube : une page qui montre une vidéo affiche une simple image héber
 
 Le site est référencé dans Google Search Console pour suivre son indexation : il s'agit d'un outil pour webmasters qui ne dépose aucun cookie sur votre navigateur et ne collecte aucune donnée d'usage individuelle.
 
-Les pages vacances proposent des liens ordinaires vers Booking.com, sans rémunération pour nous : si vous arrivez sur leur site, ses cookies relèvent de la politique de confidentialité de Booking.com, et non de la nôtre. Un clic sur un lien partenaire Awin passe par le domaine awin1.com, qui dépose son cookie de suivi avant de vous rediriger vers le partenaire ; aucun script Awin n'est chargé sur nos pages.`,
+Un clic sur un lien partenaire Awin passe par le domaine awin1.com, qui dépose son cookie de suivi avant de vous rediriger vers le partenaire ; aucun script Awin n'est chargé sur nos pages.`,
   },
   {
     title: "5. Liens d'affiliation (Awin)",

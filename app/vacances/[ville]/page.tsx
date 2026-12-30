@@ -6,7 +6,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { BookingCTA } from "@/components/BookingCTA";
 import { PartnerOffers } from "@/components/PartnerOffers";
 import { TicketOffer } from "@/components/TicketOffer";
 import { CITIES_SEED } from "@/data/cities-seed";
@@ -330,11 +329,6 @@ export default async function VilleVacancesPage({ params }: Props) {
             </p>
           );
         })()}
-      </section>
-
-      {/* Booking CTA full */}
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 py-6">
-        <BookingCTA cityName={city.name} variant="full" />
       </section>
 
       <div className="mx-auto max-w-4xl space-y-4 px-4 sm:px-6 py-2">

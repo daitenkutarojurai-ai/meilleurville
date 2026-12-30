@@ -155,7 +155,7 @@ Announced next theme (**février 2027**) : **les maisons**, même source DVF (m�
 
 ### Vacances `/vacances` — architecture (shipped, monétisation pending)
 Engines: `lib/vacation-seasons.ts` (climat 12 mois ×352), `lib/vacation-activities.ts` (10 activités), `lib/vacation-fit.ts` (score composite + helpers). 387 routes SSG.
-Activation monétisation: créer compte Booking Partners → `NEXT_PUBLIC_BOOKING_AID=XXXXXXX` sur Vercel.
+Liens Booking retirés le 2026-12-30 (propriétaire, HQ-84) : le programme est fermé, ils ne rapportaient rien. Les partenaires des pages vacances passent par Awin (`lib/awin.ts`).
 Phase 1.5 shipped: `lib/climate-normals.ts` + `data/climate-normals-raw.json` (29 MF stations, nearest-station snap, fallback sinusoïdale). SVG chart sur `/villes/[slug]/climat` (FR) et `/cities/[slug]/climate` (EN) via `components/ClimateChart.tsx`. Phase 3 shipped: quiz `/vacances/quiz` + email capture (Brevo list 4, `/api/vacances/newsletter`).
 
 ---

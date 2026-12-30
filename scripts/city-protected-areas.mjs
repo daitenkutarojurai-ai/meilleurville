@@ -467,7 +467,7 @@ const SOURCE_NOTES = [
  */
 
 const UA =
-  "MaVilleIdeale/1.0 (+https://www.mavilleideale.fr; contact: daitenkutarojurai@gmail.com)";
+  "MaVilleIdeale/1.0 (+https://www.mavilleideale.fr; contact: bonjour@mavilleideale.fr)";
 const DOWNLOAD_DIR = path.join(CACHE_DIR, "downloads");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

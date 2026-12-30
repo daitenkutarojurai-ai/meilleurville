@@ -274,7 +274,7 @@ posts).
 ## Wave 1 — sent 2026-08-11
 
 All four sent by explicit go-ahead, via Brevo transactional API from
-`hello@bestcitiesinfrance.com` (reply-to `daitenkutarojurai@gmail.com`), same
+`hello@bestcitiesinfrance.com` (reply-to: the owner's mailbox), same
 delivery path the site already uses for newsletter/contact mail
 (`lib/brevo.ts`). All four returned `201` from the Brevo API.
 
@@ -296,7 +296,7 @@ page again.
 **201 from Brevo confirms acceptance for delivery, not that a human read it**
 — same caveat as the FR mairie campaign (0 replies on 90 sends despite 0
 bounces). Next check-in point: watch for replies at
-`daitenkutarojurai@gmail.com` (the reply-to), and re-check GSC backlinks in
+the owner's mailbox (the reply-to), and re-check GSC backlinks in
 a few weeks to see if any of the four actually add a link. If wave 1 gets
 zero response the way the badge-hook mairie wave did, the lesson isn't "send
 more" — it's "the hook still isn't landing," per the FR playbook.
