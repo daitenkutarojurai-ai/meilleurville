@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMeta } from "@/lib/social-meta";
 import Link from "@/components/AppLink";
 import { Vote, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -30,11 +31,12 @@ export const metadata: Metadata = {
   description:
     `1er tour le 11 avril 2027 : moyenne des sondages, candidats, calendrier, actualité et projection du vote dans ${allPoliticalLeans().length} villes.`,
   alternates: { canonical: "/presidentielle-2027" },
-  openGraph: {
-    images: ["/opengraph-image"],
-    title: "Présidentielle 2027 : sondages, dates et projection ville par ville",
+  ...socialMeta({
+    title: "Présidentielle 2027 : sondages, dates, candidats, villes",
     description: "Moyenne des sondages, calendrier officiel et projection du 1er tour dans votre ville.",
-  },
+    path: "/presidentielle-2027",
+    imageFile: true,
+  }),
 };
 
 // Candidatures officialisées, chacune adossée à une entrée datée et sourcée

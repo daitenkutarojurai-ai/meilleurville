@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { socialMeta } from "@/lib/social-meta";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
@@ -17,6 +18,12 @@ export const metadata: Metadata = {
   description:
     "Comparez deux ou trois villes françaises côte à côte : qualité de vie, coût, transport, nature, sécurité, écoles. Outil de comparaison gratuit.",
   alternates: pathAlternates("/comparer", "/compare"),
+  ...socialMeta({
+    title: hubTitle("Comparer des villes"),
+    description: "Comparez deux ou trois villes françaises côte à côte : qualité de vie, coût, transport, nature, sécurité, écoles.",
+    path: "/comparer",
+    imageFile: true,
+  }),
 };
 
 const comparerBreadcrumb = breadcrumbJsonLd([

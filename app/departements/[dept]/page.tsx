@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+      images: ["/departements/opengraph-image"],
       title: `Où vivre ${where} ? · MaVilleIdéale`,
       description:
         cities.length > 1

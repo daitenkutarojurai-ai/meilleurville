@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMeta } from "@/lib/social-meta";
 import Link from "@/components/AppLink";
 import { Newspaper } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
@@ -31,11 +32,12 @@ export const metadata: Metadata = {
   description:
     "Nos études et nos débats chiffrés sur les villes, les sorties de la semaine, l'actualité politique et les arrêtés de catastrophe naturelle. Tout est daté et sourcé.",
   alternates: { canonical: "/actualites", types: { "application/rss+xml": "/actualites/feed.xml" } },
-  openGraph: {
-    images: ["/opengraph-image"],
+  ...socialMeta({
     title: "Actualités des villes : études, débats, agenda",
     description: "Études et débats chiffrés, sorties de la semaine, faits politiques et arrêtés, datés et sourcés.",
-  },
+    path: "/actualites",
+    imageFile: true,
+  }),
 };
 
 const plusDays = (iso: string, n: number) => {

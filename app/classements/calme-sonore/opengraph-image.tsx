@@ -1,0 +1,10 @@
+import { ownerRankingCard } from "@/lib/ranking-cards";
+
+export const alt = "Classement de villes, MaVilleIdéale";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+export const dynamic = "force-static";
+
+export default function Image() {
+  return ownerRankingCard("calme-sonore");
+}

@@ -12,7 +12,7 @@ export const metadata: Metadata = theme
       title: theme.metaTitle,
       description: clampMeta(theme.metaDescription),
       alternates: redFlagThemeAlternates(theme.slug),
-      openGraph: { title: theme.metaTitle, description: theme.metaDescription, images: ["/opengraph-image"] },
+      openGraph: { title: theme.metaTitle, description: theme.metaDescription, images: ["/red-flags/opengraph-image"] },
     }
   : {};
 

@@ -5,7 +5,7 @@ import { mapsPlaceUrl, mapsDirectionsUrl } from "@/lib/maps-link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { CityPhotoBand } from "@/components/CityPhoto";
-import { cityPhoto } from "@/lib/city-images";
+import { cityPageShareImage, cityPhoto } from "@/lib/city-images";
 import { DiscussionCTA } from "@/components/DiscussionCTA";
 import { Footer } from "@/components/Footer";
 import { EmojiBadge } from "@/components/EmojiBadge";
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+      images: [cityPageShareImage(city.slug, city.name)],
       title: `Parcs de ${city.name}`,
       description: `${count} parcs et jardins publics référencés sur OpenStreetMap`,
     },

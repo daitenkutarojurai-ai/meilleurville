@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { cityPageShareImage } from "@/lib/city-images";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+      images: [cityPageShareImage(city.slug, city.name)],
       title: `${city.name} — questions fréquentes 2027`,
       description: `${faqCount} questions, ${faqCount} réponses chiffrées sur ${city.name}.`,
     },

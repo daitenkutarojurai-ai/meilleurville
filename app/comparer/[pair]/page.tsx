@@ -18,6 +18,9 @@ import { PairFacts } from "@/components/PairFacts";
 import { PairNextStep } from "@/components/PairNextStep";
 import { EmailOffer } from "@/components/EmailOffer";
 import { fitTitle } from "@/lib/brand";
+import { cityShareImage } from "@/lib/city-images";
+import { cardImage, socialMeta } from "@/lib/social-meta";
+import { fr1 } from "@/lib/serp-lead";
 import { VideoSection } from "@/components/VideoSection";
 
 type Props = { params: Promise<{ pair: string }> };
@@ -41,6 +44,15 @@ export function generateStaticParams() {
 // other pair 404s (required by output: "export" — no on-demand rendering).
 export const dynamicParams = false;
 
+// Carte de partage d'une comparaison : la photo de la première ville (1200 px), sinon la carte
+// du comparateur. Pas d'image générée par paire : il y en a des milliers.
+function pairShareImage(first: { slug: string; name: string }) {
+  return (
+    cityShareImage(first.slug, first.name) ??
+    cardImage("/comparer/opengraph-image", "Comparer des villes françaises, MaVilleIdéale")
+  );
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pair } = await params;
   const parts = pair.split("-vs-");
@@ -53,13 +65,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${a.name} vs ${b.name} vs ${c.name} · Comparaison 3 villes 2027`,
       description: `Comparaison à 3 entre ${a.name} (${a.scores.global}/10), ${b.name} (${b.scores.global}/10) et ${c.name} (${c.scores.global}/10) : coût de vie, sécurité, transport, nature, écoles. Tableau côte à côte + radar.`,
       alternates: { canonical: `/comparer/${pair}`, languages: hreflangLanguages(`/comparer/${pair}`) },
-      openGraph: {
-        // Sans `images`, un openGraph de page remplace celui hérité de la racine
-        // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-        images: ["/opengraph-image"],
-        title: `${a.name} vs ${b.name} vs ${c.name} · Quelle ville choisir ?`,
+      ...socialMeta({
+        title: fitTitle(`${a.name} vs ${b.name} vs ${c.name} · Quelle ville choisir ?`, 60),
         description: `Comparatif complet sur 9 critères avec verdict par profil.`,
-      },
+        path: `/comparer/${pair}`,
+        image: pairShareImage(a),
+      }),
     };
   }
 
@@ -72,14 +83,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: fitTitle(`${a.name} vs ${b.name} · Comparaison qualité de vie 2027`),
     description: `Comparaison complète entre ${a.name} (${a.scores.global}/10) et ${b.name} (${b.scores.global}/10) : coût de vie, transport, nature, sécurité, écoles. Laquelle choisir ?`,
     alternates: { canonical: `/comparer/${pair}`, languages: hreflangLanguages(`/comparer/${pair}`) },
-    openGraph: {
-      // Même raison qu'au-dessus, et le correctif du 2026-08-03 avait manqué
-      // cette branche : les 722 paires partaient sans `og:image` pendant que
-      // les 49 triplets et la jumelle EN en avaient une.
-      images: ["/opengraph-image"],
-      title: `${a.name} vs ${b.name} · Quelle ville choisir ?`,
-      description: `${a.name} : ${a.scores.global}/10 · ${b.name} : ${b.scores.global}/10. Comparez tous les critères.`,
-    },
+    ...socialMeta({
+      title: fitTitle(`${a.name} vs ${b.name} · Quelle ville choisir ?`, 60),
+      description: `${a.name} : ${fr1(a.scores.global)}/10 · ${b.name} : ${fr1(b.scores.global)}/10. Comparez tous les critères.`,
+      path: `/comparer/${pair}`,
+      image: pairShareImage(a),
+    }),
   };
 }
 

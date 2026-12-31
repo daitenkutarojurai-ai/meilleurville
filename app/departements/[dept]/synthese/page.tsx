@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+      images: ["/departements/opengraph-image"],
       title: `Synthèse · ${dept}`,
       description: `Les villes du département ${dept} classées sur les 8 axes data du site.`,
     },

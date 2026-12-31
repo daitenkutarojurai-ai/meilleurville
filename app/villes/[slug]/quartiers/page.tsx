@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
 import { CityPhotoBand } from "@/components/CityPhoto";
-import { cityPhoto } from "@/lib/city-images";
+import { cityPageShareImage, cityPhoto } from "@/lib/city-images";
+import { socialMeta } from "@/lib/social-meta";
 import { DiscussionCTA } from "@/components/DiscussionCTA";
 import { Footer } from "@/components/Footer";
 import { AmbientBackground } from "@/components/AmbientBackground";
@@ -65,10 +66,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const city = CITIES_SEED.find((c) => c.slug === slug);
   if (!city) return {};
+  const title = districtsTitle(city.name);
+  const description = districtsDescription(city.name, slug);
   return {
-    title: districtsTitle(city.name),
-    description: districtsDescription(city.name, slug),
+    title,
+    description,
     alternates: cityAlternates("quartiers", slug),
+    // La photo de la ville en 1200 px, sinon sa carte générée (HQ-150).
+    ...socialMeta({ title, description, path: `/villes/${slug}/quartiers`, image: cityPageShareImage(city.slug, city.name) }),
   };
 }
 

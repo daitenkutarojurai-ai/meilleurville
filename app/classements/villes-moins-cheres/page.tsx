@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMeta } from "@/lib/social-meta";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -17,15 +18,12 @@ export const metadata: Metadata = {
   description:
     clampMeta(`Les ${rows.length} villes de France où un T2 se loue ${CHEAP_T2_MAX} € par mois ou moins, édition 2027. Loyers estimés d'après les observatoires des loyers.`),
   alternates: pathAlternates("/classements/villes-moins-cheres", "/cheapest-cities"),
-  openGraph: {
-    // Sans `images`, un openGraph de page remplace celui hérité de la racine
-    // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-    images: ["/opengraph-image"],
+  ...socialMeta({
     title: "Villes les moins chères de France 2027",
-    description:
-      `Les ${rows.length} villes où un T2 se loue ${CHEAP_T2_MAX} € par mois ou moins.`,
-    type: "website",
-  },
+    description: `Les ${rows.length} villes où un T2 se loue ${CHEAP_T2_MAX} € par mois ou moins.`,
+    path: "/classements/villes-moins-cheres",
+    imageFile: true,
+  }),
 };
 
 const breadcrumb = breadcrumbJsonLd([

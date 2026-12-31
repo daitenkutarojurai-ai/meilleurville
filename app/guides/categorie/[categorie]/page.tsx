@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMeta } from "@/lib/social-meta";
 import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
@@ -50,13 +51,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: hubTitle(`Guides ${cat.label} · ${count} guides villes`),
     description: INTRO[cat.id],
     alternates: { canonical: `/guides/categorie/${cat.id}` },
-    openGraph: {
-      // Sans `images`, un openGraph de page remplace celui hérité de la racine
-      // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+    // Carte de la catégorie (opengraph-image.tsx voisin), reprise par chacun de ses guides.
+    ...socialMeta({
       title: `Guides ${cat.label} | MaVilleIdéale`,
       description: INTRO[cat.id],
-    },
+      path: `/guides/categorie/${cat.id}`,
+      imageFile: true,
+    }),
   };
 }
 

@@ -39,6 +39,11 @@
       "src": "/photos/villes/acheres-480.832541d1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/acheres-1200.a22ae431.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "agde": {
@@ -60,6 +65,11 @@
       "src": "/photos/villes/agde-480.db5163f2.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/agde-1200.b777c4d7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "agen": {
@@ -81,6 +91,11 @@
       "src": "/photos/villes/agen-480.eeff7b3b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/agen-1200.3f05e8a4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "aix-en-provence": {
@@ -102,6 +117,11 @@
       "src": "/photos/villes/aix-en-provence-480.4e8c0f7c.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/aix-en-provence-1200.2193f519.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "aix-les-bains": {
@@ -123,6 +143,11 @@
       "src": "/photos/villes/aix-les-bains-480.d0b7797f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/aix-les-bains-1200.57f59dab.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "ajaccio": {
@@ -144,6 +169,11 @@
       "src": "/photos/villes/ajaccio-480.bb155b25.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/ajaccio-1200.116435b8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "albertville": {
@@ -165,6 +195,11 @@
       "src": "/photos/villes/albertville-480.5e79eecd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/albertville-1200.aa4e8220.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "albi": {
@@ -207,6 +242,11 @@
       "src": "/photos/villes/alencon-480.26f74027.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/alencon-1200.b18f4d7f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "ales": {
@@ -228,6 +268,11 @@
       "src": "/photos/villes/ales-480.b74b39a4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/ales-1200.6dd0bef3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "alfortville": {
@@ -249,6 +294,11 @@
       "src": "/photos/villes/alfortville-480.6a13d494.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/alfortville-1200.c9c7221d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "allauch": {
@@ -270,6 +320,11 @@
       "src": "/photos/villes/allauch-480.bcea3a5e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/allauch-1200.3b34c049.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "amberieu-en-bugey": {
@@ -291,6 +346,11 @@
       "src": "/photos/villes/amberieu-en-bugey-480.29db3b62.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/amberieu-en-bugey-1200.71fc7869.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "amboise": {
@@ -312,6 +372,11 @@
       "src": "/photos/villes/amboise-480.e9887fc3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/amboise-1200.8836522b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "amiens": {
@@ -333,6 +398,11 @@
       "src": "/photos/villes/amiens-480.13d21319.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/amiens-1200.6bf2eaf9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "angers": {
@@ -354,6 +424,11 @@
       "src": "/photos/villes/angers-480.4bb8f152.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/angers-1200.9a293f64.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "anglet": {
@@ -396,6 +471,11 @@
       "src": "/photos/villes/angouleme-480.b791b296.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/angouleme-1200.ab7948f1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "annecy": {
@@ -417,6 +497,11 @@
       "src": "/photos/villes/annecy-480.d5c20733.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/annecy-1200.46645343.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "annemasse": {
@@ -438,6 +523,11 @@
       "src": "/photos/villes/annemasse-480.4a1da8c8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/annemasse-1200.e028b7da.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "annonay": {
@@ -459,6 +549,11 @@
       "src": "/photos/villes/annonay-480.083721f4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/annonay-1200.2b422e24.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "antibes": {
@@ -480,6 +575,11 @@
       "src": "/photos/villes/antibes-480.57a58cbb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/antibes-1200.f80018b6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "antony": {
@@ -522,6 +622,11 @@
       "src": "/photos/villes/apt-480.741532cf.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/apt-1200.f80e53b5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "arcachon": {
@@ -543,6 +648,11 @@
       "src": "/photos/villes/arcachon-480.66c4e44e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/arcachon-1200.bfa193a5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "arcueil": {
@@ -564,6 +674,11 @@
       "src": "/photos/villes/arcueil-480.79917b45.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/arcueil-1200.e16c0f52.jpg",
+      "width": 1200,
+      "height": 622
     }
   },
   "argentan": {
@@ -585,6 +700,11 @@
       "src": "/photos/villes/argentan-480.dc8da28a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/argentan-1200.a93f16e9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "argenteuil": {
@@ -606,6 +726,11 @@
       "src": "/photos/villes/argenteuil-480.fee8f7e4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/argenteuil-1200.362ddb8d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "arles": {
@@ -627,6 +752,11 @@
       "src": "/photos/villes/arles-480.7be8c8e0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/arles-1200.3adf9763.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "armentieres": {
@@ -648,6 +778,11 @@
       "src": "/photos/villes/armentieres-480.9f090704.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/armentieres-1200.4588d601.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "arras": {
@@ -669,6 +804,11 @@
       "src": "/photos/villes/arras-480.733f3c9f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/arras-1200.a55c0fa4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "asnieres-sur-seine": {
@@ -690,6 +830,11 @@
       "src": "/photos/villes/asnieres-sur-seine-480.428de8da.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/asnieres-sur-seine-1200.4ac96f30.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "athis-mons": {
@@ -732,6 +877,11 @@
       "src": "/photos/villes/aubagne-480.b9740922.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/aubagne-1200.ad3998bb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "aubenas": {
@@ -753,6 +903,11 @@
       "src": "/photos/villes/aubenas-480.c6db8834.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/aubenas-1200.04fc4d0e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "aubervilliers": {
@@ -774,6 +929,11 @@
       "src": "/photos/villes/aubervilliers-480.47b30d17.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/aubervilliers-1200.39142766.jpg",
+      "width": 1200,
+      "height": 636
     }
   },
   "aubusson": {
@@ -795,6 +955,11 @@
       "src": "/photos/villes/aubusson-480.7ceacbfd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/aubusson-1200.1b98bd47.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "auch": {
@@ -837,6 +1002,11 @@
       "src": "/photos/villes/aulnay-sous-bois-480.fecaaad0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/aulnay-sous-bois-1200.c2788602.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "aurillac": {
@@ -858,6 +1028,11 @@
       "src": "/photos/villes/aurillac-480.a8ee666b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/aurillac-1200.389a9580.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "autun": {
@@ -879,6 +1054,11 @@
       "src": "/photos/villes/autun-480.6173c2ee.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/autun-1200.bbfa3b58.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "auxerre": {
@@ -900,6 +1080,11 @@
       "src": "/photos/villes/auxerre-480.2a3ea3a8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/auxerre-1200.ff7cf27c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "avignon": {
@@ -921,6 +1106,11 @@
       "src": "/photos/villes/avignon-480.b2b272a4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/avignon-1200.e47bf0ef.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bagneres-de-bigorre": {
@@ -942,6 +1132,11 @@
       "src": "/photos/villes/bagneres-de-bigorre-480.9c8958ff.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bagneres-de-bigorre-1200.32fb98c0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bagneux": {
@@ -963,6 +1158,11 @@
       "src": "/photos/villes/bagneux-480.f7ea1886.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bagneux-1200.d9d8bd0e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bagnolet": {
@@ -984,6 +1184,11 @@
       "src": "/photos/villes/bagnolet-480.4b4d006b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bagnolet-1200.bbf21532.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bagnols-sur-ceze": {
@@ -1005,6 +1210,11 @@
       "src": "/photos/villes/bagnols-sur-ceze-480.3673fb10.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bagnols-sur-ceze-1200.164e5ba7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "baie-mahault": {
@@ -1026,6 +1236,11 @@
       "src": "/photos/villes/baie-mahault-480.e6cf2cb5.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/baie-mahault-1200.334759dc.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bar-le-duc": {
@@ -1047,6 +1262,11 @@
       "src": "/photos/villes/bar-le-duc-480.837624fe.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bar-le-duc-1200.6dc630ed.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bar-sur-aube": {
@@ -1068,6 +1288,11 @@
       "src": "/photos/villes/bar-sur-aube-480.00b96548.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bar-sur-aube-1200.f8b37df6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bastia": {
@@ -1089,6 +1314,11 @@
       "src": "/photos/villes/bastia-480.872c725b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bastia-1200.ca8c5e30.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bayeux": {
@@ -1110,6 +1340,11 @@
       "src": "/photos/villes/bayeux-480.87f67b84.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bayeux-1200.388267f0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bayonne": {
@@ -1131,6 +1366,11 @@
       "src": "/photos/villes/bayonne-480.d0b48bbd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bayonne-1200.36d5c341.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "beaune": {
@@ -1152,6 +1392,11 @@
       "src": "/photos/villes/beaune-480.6aa7b43f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/beaune-1200.05f05030.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "beauvais": {
@@ -1173,6 +1418,11 @@
       "src": "/photos/villes/beauvais-480.844b0972.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/beauvais-1200.30ef7454.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "begles": {
@@ -1215,6 +1465,11 @@
       "src": "/photos/villes/belfort-480.d9603e9e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/belfort-1200.9e8d5482.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bellac": {
@@ -1236,6 +1491,11 @@
       "src": "/photos/villes/bellac-480.36db898b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bellac-1200.4d414db8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "berck": {
@@ -1257,6 +1517,11 @@
       "src": "/photos/villes/berck-480.b12dba2f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/berck-1200.cc6b4ff1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bergerac": {
@@ -1299,6 +1564,11 @@
       "src": "/photos/villes/besancon-480.0245108f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/besancon-1200.7091c4fe.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bethune": {
@@ -1320,6 +1590,11 @@
       "src": "/photos/villes/bethune-480.09806034.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bethune-1200.5f808ecf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "beziers": {
@@ -1362,6 +1637,11 @@
       "src": "/photos/villes/bezons-480.cbebdf43.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bezons-1200.d409d7a0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "biarritz": {
@@ -1383,6 +1663,11 @@
       "src": "/photos/villes/biarritz-480.f3668501.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/biarritz-1200.1a61733c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "biscarrosse": {
@@ -1425,6 +1710,11 @@
       "src": "/photos/villes/bischheim-480.9c9ba083.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bischheim-1200.408eb052.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "blagnac": {
@@ -1446,6 +1736,11 @@
       "src": "/photos/villes/blagnac-480.c3ac9c76.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/blagnac-1200.29619402.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "blois": {
@@ -1467,6 +1762,11 @@
       "src": "/photos/villes/blois-480.40dac231.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/blois-1200.c927316d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bobigny": {
@@ -1488,6 +1788,11 @@
       "src": "/photos/villes/bobigny-480.54b4ac4e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bobigny-1200.67e50ee4.jpg",
+      "width": 1200,
+      "height": 653
     }
   },
   "bois-colombes": {
@@ -1509,6 +1814,11 @@
       "src": "/photos/villes/bois-colombes-480.668d87e6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bois-colombes-1200.2641f5e0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bondy": {
@@ -1530,6 +1840,11 @@
       "src": "/photos/villes/bondy-480.fa585f6e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bondy-1200.462249f1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bordeaux": {
@@ -1551,6 +1866,11 @@
       "src": "/photos/villes/bordeaux-480.f10d8cea.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bordeaux-1200.8649085e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bouguenais": {
@@ -1572,6 +1892,11 @@
       "src": "/photos/villes/bouguenais-480.f16fd408.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bouguenais-1200.702221c5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "boulogne-billancourt": {
@@ -1593,6 +1918,11 @@
       "src": "/photos/villes/boulogne-billancourt-480.bb9d5b1e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/boulogne-billancourt-1200.11695442.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "boulogne-sur-mer": {
@@ -1635,6 +1965,11 @@
       "src": "/photos/villes/bourg-en-bresse-480.183bbd54.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bourg-en-bresse-1200.fed5bf72.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bourg-la-reine": {
@@ -1656,6 +1991,11 @@
       "src": "/photos/villes/bourg-la-reine-480.4c65924e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bourg-la-reine-1200.d98a96dd.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bourges": {
@@ -1677,6 +2017,11 @@
       "src": "/photos/villes/bourges-480.0ba798e1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bourges-1200.dd12c368.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bourgoin-jallieu": {
@@ -1698,6 +2043,11 @@
       "src": "/photos/villes/bourgoin-jallieu-480.1bf1acd6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bourgoin-jallieu-1200.e27ebe1a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bressuire": {
@@ -1719,6 +2069,11 @@
       "src": "/photos/villes/bressuire-480.998fc9e9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bressuire-1200.5637d780.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "brest": {
@@ -1740,6 +2095,11 @@
       "src": "/photos/villes/brest-480.016834e0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/brest-1200.be407d09.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bretigny-sur-orge": {
@@ -1761,6 +2121,11 @@
       "src": "/photos/villes/bretigny-sur-orge-480.c2451455.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bretigny-sur-orge-1200.7f09967c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "briancon": {
@@ -1782,6 +2147,11 @@
       "src": "/photos/villes/briancon-480.7b156e62.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/briancon-1200.a46e2415.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "brioude": {
@@ -1824,6 +2194,11 @@
       "src": "/photos/villes/brive-la-gaillarde-480.b65ced70.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/brive-la-gaillarde-1200.9b48b55a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bron": {
@@ -1845,6 +2220,11 @@
       "src": "/photos/villes/bron-480.4f6ae760.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bron-1200.be0acbfd.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bruay-la-buissiere": {
@@ -1866,6 +2246,11 @@
       "src": "/photos/villes/bruay-la-buissiere-480.44b3f77d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/bruay-la-buissiere-1200.e4ed21bb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "brunoy": {
@@ -1887,6 +2272,11 @@
       "src": "/photos/villes/brunoy-480.15922544.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/brunoy-1200.30022db6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "bussy-saint-georges": {
@@ -1929,6 +2319,11 @@
       "src": "/photos/villes/cachan-480.79917b45.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cachan-1200.e16c0f52.jpg",
+      "width": 1200,
+      "height": 622
     }
   },
   "caen": {
@@ -1950,6 +2345,11 @@
       "src": "/photos/villes/caen-480.6d4ec2a5.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/caen-1200.c5af480d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cagnes-sur-mer": {
@@ -1971,6 +2371,11 @@
       "src": "/photos/villes/cagnes-sur-mer-480.036b62df.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cagnes-sur-mer-1200.495e918a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cahors": {
@@ -1992,6 +2397,11 @@
       "src": "/photos/villes/cahors-480.bd21495a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cahors-1200.95136b5e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "calais": {
@@ -2034,6 +2444,11 @@
       "src": "/photos/villes/caluire-et-cuire-480.11efd7b0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/caluire-et-cuire-1200.1565055c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "calvi": {
@@ -2055,6 +2470,11 @@
       "src": "/photos/villes/calvi-480.c922331f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/calvi-1200.7abb3fe9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cambrai": {
@@ -2076,6 +2496,11 @@
       "src": "/photos/villes/cambrai-480.bdc77b20.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cambrai-1200.c6d7c455.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cannes": {
@@ -2097,6 +2522,11 @@
       "src": "/photos/villes/cannes-480.f43df89f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cannes-1200.1a886b60.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "carcassonne": {
@@ -2118,6 +2548,11 @@
       "src": "/photos/villes/carcassonne-480.ef2d78e8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/carcassonne-1200.467ebe1d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "carnac": {
@@ -2139,6 +2574,11 @@
       "src": "/photos/villes/carnac-480.b089c191.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/carnac-1200.2791760e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "carpentras": {
@@ -2160,6 +2600,11 @@
       "src": "/photos/villes/carpentras-480.9f06a543.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/carpentras-1200.4682d898.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cassis": {
@@ -2181,6 +2626,11 @@
       "src": "/photos/villes/cassis-480.1604e7b8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cassis-1200.0ac1008c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "castelsarrasin": {
@@ -2202,6 +2652,11 @@
       "src": "/photos/villes/castelsarrasin-480.5c87ee4d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/castelsarrasin-1200.faaf3ce9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "castres": {
@@ -2223,6 +2678,11 @@
       "src": "/photos/villes/castres-480.e5aac35e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/castres-1200.ef8aca21.jpg",
+      "width": 1200,
+      "height": 619
     }
   },
   "cavaillon": {
@@ -2244,6 +2704,11 @@
       "src": "/photos/villes/cavaillon-480.01e00ec9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cavaillon-1200.cce1df21.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cayenne": {
@@ -2265,6 +2730,11 @@
       "src": "/photos/villes/cayenne-480.670e716e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cayenne-1200.c28ee935.jpg",
+      "width": 1200,
+      "height": 632
     }
   },
   "ceret": {
@@ -2307,6 +2777,11 @@
       "src": "/photos/villes/cergy-480.aeccbe5b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cergy-1200.7a7a5889.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cernay": {
@@ -2328,6 +2803,11 @@
       "src": "/photos/villes/cernay-480.cbd3b664.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cernay-1200.04477227.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "challans": {
@@ -2349,6 +2829,11 @@
       "src": "/photos/villes/challans-480.843aa385.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/challans-1200.15b65a57.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chalon-sur-saone": {
@@ -2370,6 +2855,11 @@
       "src": "/photos/villes/chalon-sur-saone-480.ed4a0ec2.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chalon-sur-saone-1200.a34a8d2a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chalons-en-champagne": {
@@ -2391,6 +2881,11 @@
       "src": "/photos/villes/chalons-en-champagne-480.32bd71bf.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chalons-en-champagne-1200.0c86dd53.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chambery": {
@@ -2412,6 +2907,11 @@
       "src": "/photos/villes/chambery-480.316f1720.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chambery-1200.e56e8e41.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "champigny-sur-marne": {
@@ -2454,6 +2954,11 @@
       "src": "/photos/villes/champs-sur-marne-480.8aa1af8a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/champs-sur-marne-1200.10bfe27d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chantilly": {
@@ -2475,6 +2980,11 @@
       "src": "/photos/villes/chantilly-480.b2fdce8e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chantilly-1200.dd1af207.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "charenton-le-pont": {
@@ -2496,6 +3006,11 @@
       "src": "/photos/villes/charenton-le-pont-480.81416a73.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/charenton-le-pont-1200.0bea7ca2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "charleville-mezieres": {
@@ -2517,6 +3032,11 @@
       "src": "/photos/villes/charleville-mezieres-480.da2644e7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/charleville-mezieres-1200.e085ab90.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chartres": {
@@ -2538,6 +3058,11 @@
       "src": "/photos/villes/chartres-480.c2228f5e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chartres-1200.a4fb4aa0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chateau-gontier-sur-mayenne": {
@@ -2559,6 +3084,11 @@
       "src": "/photos/villes/chateau-gontier-sur-mayenne-480.8db5d749.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chateau-gontier-sur-mayenne-1200.fe7dfb25.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chateaudun": {
@@ -2580,6 +3110,11 @@
       "src": "/photos/villes/chateaudun-480.e6924569.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chateaudun-1200.fe949305.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chateauroux": {
@@ -2601,6 +3136,11 @@
       "src": "/photos/villes/chateauroux-480.dc095229.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chateauroux-1200.b40d0163.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chatellerault": {
@@ -2643,6 +3183,11 @@
       "src": "/photos/villes/chatenay-malabry-480.0174e808.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chatenay-malabry-1200.5188a733.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chatillon-92": {
@@ -2664,6 +3209,11 @@
       "src": "/photos/villes/chatillon-92-480.a93e57f3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chatillon-92-1200.7d229c9d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chaumont": {
@@ -2706,6 +3256,11 @@
       "src": "/photos/villes/chaville-480.aa3b5df6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chaville-1200.e6215d48.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chelles": {
@@ -2769,6 +3324,11 @@
       "src": "/photos/villes/cherbourg-480.cb2c3187.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cherbourg-1200.b5e75ecb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "chilly-mazarin": {
@@ -2811,6 +3371,11 @@
       "src": "/photos/villes/chinon-480.879203cd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/chinon-1200.abd4f3cb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "choisy-le-roi": {
@@ -2832,6 +3397,11 @@
       "src": "/photos/villes/choisy-le-roi-480.71422fd0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/choisy-le-roi-1200.2903c531.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cholet": {
@@ -2853,6 +3423,11 @@
       "src": "/photos/villes/cholet-480.5ccdc8e0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cholet-1200.49d085e5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "clamart": {
@@ -2874,6 +3449,11 @@
       "src": "/photos/villes/clamart-480.27ece284.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/clamart-1200.baa0df2e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "clamecy": {
@@ -2895,6 +3475,11 @@
       "src": "/photos/villes/clamecy-480.b2fcb755.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/clamecy-1200.c66894c1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "clermont-ferrand": {
@@ -2916,6 +3501,11 @@
       "src": "/photos/villes/clermont-ferrand-480.c93980cb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/clermont-ferrand-1200.25278c36.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "clermont-herault": {
@@ -2937,6 +3527,11 @@
       "src": "/photos/villes/clermont-herault-480.a017270d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/clermont-herault-1200.a5cb93d3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "clichy": {
@@ -2958,6 +3553,11 @@
       "src": "/photos/villes/clichy-480.a8a7a9ed.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/clichy-1200.f9086567.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "clichy-sous-bois": {
@@ -3000,6 +3600,11 @@
       "src": "/photos/villes/cluses-480.7e0aa153.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cluses-1200.a8ac02ba.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cognac": {
@@ -3021,6 +3626,11 @@
       "src": "/photos/villes/cognac-480.9d003e77.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cognac-1200.c1ee2bd8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "collioure": {
@@ -3063,6 +3673,11 @@
       "src": "/photos/villes/colmar-480.14dc62aa.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/colmar-1200.2aafa610.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "colombes": {
@@ -3084,6 +3699,11 @@
       "src": "/photos/villes/colombes-480.209dba1a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/colombes-1200.cee82fb8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "colomiers": {
@@ -3105,6 +3725,11 @@
       "src": "/photos/villes/colomiers-480.c8675d7d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/colomiers-1200.9c876fa5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "combs-la-ville": {
@@ -3126,6 +3751,11 @@
       "src": "/photos/villes/combs-la-ville-480.c84e17f4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/combs-la-ville-1200.76e2471c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "commercy": {
@@ -3147,6 +3777,11 @@
       "src": "/photos/villes/commercy-480.960ca9eb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/commercy-1200.f91cb9c9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "compiegne": {
@@ -3168,6 +3803,11 @@
       "src": "/photos/villes/compiegne-480.9a243394.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/compiegne-1200.2f56dd97.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "concarneau": {
@@ -3189,6 +3829,11 @@
       "src": "/photos/villes/concarneau-480.db485c6f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/concarneau-1200.0bf38af2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "condom": {
@@ -3210,6 +3855,11 @@
       "src": "/photos/villes/condom-480.4433aa7c.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/condom-1200.3af800fa.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "conflans-sainte-honorine": {
@@ -3231,6 +3881,11 @@
       "src": "/photos/villes/conflans-sainte-honorine-480.5fd10fe3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/conflans-sainte-honorine-1200.a0c20593.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "corbeil-essonnes": {
@@ -3252,6 +3907,11 @@
       "src": "/photos/villes/corbeil-essonnes-480.2b2bd584.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/corbeil-essonnes-1200.0e72021e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cormeilles-en-parisis": {
@@ -3294,6 +3954,11 @@
       "src": "/photos/villes/corte-480.5b826de1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/corte-1200.2fc8bf0d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cosne-cours-sur-loire": {
@@ -3315,6 +3980,11 @@
       "src": "/photos/villes/cosne-cours-sur-loire-480.ed476da3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cosne-cours-sur-loire-1200.50b4e8cf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "coueron": {
@@ -3336,6 +4006,11 @@
       "src": "/photos/villes/coueron-480.a576772e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/coueron-1200.99bf03d5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "courbevoie": {
@@ -3378,6 +4053,11 @@
       "src": "/photos/villes/creil-480.0abe73f3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/creil-1200.c1493bd9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "crepy-en-valois": {
@@ -3399,6 +4079,11 @@
       "src": "/photos/villes/crepy-en-valois-480.18136d7e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/crepy-en-valois-1200.08c69b53.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "creteil": {
@@ -3420,6 +4105,11 @@
       "src": "/photos/villes/creteil-480.219b8b32.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/creteil-1200.a2463bd4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "cugnaux": {
@@ -3441,6 +4131,11 @@
       "src": "/photos/villes/cugnaux-480.bf9790c0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/cugnaux-1200.d7d1572f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "dax": {
@@ -3462,6 +4157,11 @@
       "src": "/photos/villes/dax-480.1da143f5.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/dax-1200.6d84a633.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "decines-charpieu": {
@@ -3525,6 +4225,11 @@
       "src": "/photos/villes/denain-480.a2136341.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/denain-1200.7d8fc9cf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "dieppe": {
@@ -3546,6 +4251,11 @@
       "src": "/photos/villes/dieppe-480.e797e111.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/dieppe-1200.7cbd867b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "digne-les-bains": {
@@ -3567,6 +4277,11 @@
       "src": "/photos/villes/digne-les-bains-480.ed99330d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/digne-les-bains-1200.ab68fbdd.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "dijon": {
@@ -3588,6 +4303,11 @@
       "src": "/photos/villes/dijon-480.6c0aed7e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/dijon-1200.28102dbb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "dinan": {
@@ -3630,6 +4350,11 @@
       "src": "/photos/villes/dinard-480.c99c3159.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/dinard-1200.32e5cfa6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "dole": {
@@ -3672,6 +4397,11 @@
       "src": "/photos/villes/domont-480.7f1e9484.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/domont-1200.dc740276.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "douai": {
@@ -3693,6 +4423,11 @@
       "src": "/photos/villes/douai-480.aab5983b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/douai-1200.f9f07e10.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "douarnenez": {
@@ -3714,6 +4449,11 @@
       "src": "/photos/villes/douarnenez-480.82e67b1c.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/douarnenez-1200.80e6497d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "draguignan": {
@@ -3756,6 +4496,11 @@
       "src": "/photos/villes/drancy-480.36cea681.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/drancy-1200.4ce9c432.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "draveil": {
@@ -3798,6 +4543,11 @@
       "src": "/photos/villes/dreux-480.f666da85.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/dreux-1200.b20ae196.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "dunkerque": {
@@ -3882,6 +4632,11 @@
       "src": "/photos/villes/elancourt-480.f5c652e3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/elancourt-1200.a0bdf8c9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "embrun": {
@@ -3903,6 +4658,11 @@
       "src": "/photos/villes/embrun-480.fc1b6b60.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/embrun-1200.8df62f08.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "epernay": {
@@ -3924,6 +4684,11 @@
       "src": "/photos/villes/epernay-480.ee8d837a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/epernay-1200.d3b459e2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "epinal": {
@@ -3945,6 +4710,11 @@
       "src": "/photos/villes/epinal-480.ad8180d4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/epinal-1200.9a7cd6da.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "epinay-sur-seine": {
@@ -3966,6 +4736,11 @@
       "src": "/photos/villes/epinay-sur-seine-480.704a7c6b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/epinay-sur-seine-1200.78d421b5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "ermont": {
@@ -3987,6 +4762,11 @@
       "src": "/photos/villes/ermont-480.fc36ced6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/ermont-1200.a7e77b45.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "etampes": {
@@ -4008,6 +4788,11 @@
       "src": "/photos/villes/etampes-480.9087d899.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/etampes-1200.b39baf34.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "evian-les-bains": {
@@ -4029,6 +4814,11 @@
       "src": "/photos/villes/evian-les-bains-480.2958c4d8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/evian-les-bains-1200.ae9e702c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "evreux": {
@@ -4050,6 +4840,11 @@
       "src": "/photos/villes/evreux-480.5558f11d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/evreux-1200.f95bbfa0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "evry-courcouronnes": {
@@ -4092,6 +4887,11 @@
       "src": "/photos/villes/eysines-480.3d276fe4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/eysines-1200.cc615afe.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "figeac": {
@@ -4155,6 +4955,11 @@
       "src": "/photos/villes/flers-480.bacd988d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/flers-1200.e6bfe499.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "fleurance": {
@@ -4176,6 +4981,11 @@
       "src": "/photos/villes/fleurance-480.201580bf.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fleurance-1200.a4559a02.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "fleury-les-aubrais": {
@@ -4197,6 +5007,11 @@
       "src": "/photos/villes/fleury-les-aubrais-480.366259c2.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fleury-les-aubrais-1200.387cbdf8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "florac-trois-rivieres": {
@@ -4218,6 +5033,11 @@
       "src": "/photos/villes/florac-trois-rivieres-480.77193d26.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/florac-trois-rivieres-1200.96727e01.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "foix": {
@@ -4239,6 +5059,11 @@
       "src": "/photos/villes/foix-480.501c94fc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/foix-1200.a06caef2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "fontaine": {
@@ -4260,6 +5085,11 @@
       "src": "/photos/villes/fontaine-480.9156dea1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fontaine-1200.79697c8f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "fontainebleau": {
@@ -4281,6 +5111,11 @@
       "src": "/photos/villes/fontainebleau-480.f1433140.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fontainebleau-1200.cd530367.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "fontenay-aux-roses": {
@@ -4302,6 +5137,11 @@
       "src": "/photos/villes/fontenay-aux-roses-480.e247e22c.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fontenay-aux-roses-1200.3f2c8704.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "fontenay-le-comte": {
@@ -4323,6 +5163,11 @@
       "src": "/photos/villes/fontenay-le-comte-480.cab35be6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fontenay-le-comte-1200.3db235fd.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "fontenay-sous-bois": {
@@ -4344,6 +5189,11 @@
       "src": "/photos/villes/fontenay-sous-bois-480.45bcdc65.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fontenay-sous-bois-1200.17d98bde.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "forbach": {
@@ -4365,6 +5215,11 @@
       "src": "/photos/villes/forbach-480.ded5cb32.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/forbach-1200.612468d9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "fort-de-france": {
@@ -4386,6 +5241,11 @@
       "src": "/photos/villes/fort-de-france-480.e20c1494.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fort-de-france-1200.7f567c25.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "franconville": {
@@ -4407,6 +5267,11 @@
       "src": "/photos/villes/franconville-480.a479a3fd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/franconville-1200.24ef9fc2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "frejus": {
@@ -4449,6 +5314,11 @@
       "src": "/photos/villes/fresnes-480.a711a02f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/fresnes-1200.f346dc4b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gagny": {
@@ -4491,6 +5361,11 @@
       "src": "/photos/villes/gaillac-480.52921f37.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gaillac-1200.0e533587.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gap": {
@@ -4512,6 +5387,11 @@
       "src": "/photos/villes/gap-480.0355079b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gap-1200.84ad57c4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "garges-les-gonesse": {
@@ -4533,6 +5413,11 @@
       "src": "/photos/villes/garges-les-gonesse-480.44ccef3b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/garges-les-gonesse-1200.fdda9b1e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gennevilliers": {
@@ -4554,6 +5439,11 @@
       "src": "/photos/villes/gennevilliers-480.1151f80a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gennevilliers-1200.23595e2f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gentilly": {
@@ -4575,6 +5465,11 @@
       "src": "/photos/villes/gentilly-480.f31ce67f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gentilly-1200.e7c07bf5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gerardmer": {
@@ -4617,6 +5512,11 @@
       "src": "/photos/villes/gex-480.b1cf2066.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gex-1200.267f4501.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gien": {
@@ -4638,6 +5538,11 @@
       "src": "/photos/villes/gien-480.f4470a08.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gien-1200.29fa83cd.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "givors": {
@@ -4659,6 +5564,11 @@
       "src": "/photos/villes/givors-480.f00295b0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/givors-1200.78316f4e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gonesse": {
@@ -4680,6 +5590,11 @@
       "src": "/photos/villes/gonesse-480.16bc6009.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gonesse-1200.ed1a74b9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gordes": {
@@ -4701,6 +5616,11 @@
       "src": "/photos/villes/gordes-480.c7ec0de7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gordes-1200.8bbe2340.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gourdon": {
@@ -4743,6 +5663,11 @@
       "src": "/photos/villes/goussainville-480.15c8a7aa.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/goussainville-1200.1a31bfbc.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gradignan": {
@@ -4764,6 +5689,11 @@
       "src": "/photos/villes/gradignan-480.4277fcc3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gradignan-1200.f77eddd0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "granville": {
@@ -4785,6 +5715,11 @@
       "src": "/photos/villes/granville-480.fa6a5c56.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/granville-1200.614115e4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "grasse": {
@@ -4806,6 +5741,11 @@
       "src": "/photos/villes/grasse-480.59ef0e7e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/grasse-1200.c230b4ba.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gray": {
@@ -4827,6 +5767,11 @@
       "src": "/photos/villes/gray-480.2b2dfa18.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gray-1200.7261c88a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "grenoble": {
@@ -4848,6 +5793,11 @@
       "src": "/photos/villes/grenoble-480.8cf9d1ce.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/grenoble-1200.71130c9b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "guebwiller": {
@@ -4869,6 +5819,11 @@
       "src": "/photos/villes/guebwiller-480.5a5115b4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/guebwiller-1200.63d2a4d8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "gueret": {
@@ -4890,6 +5845,11 @@
       "src": "/photos/villes/gueret-480.00017973.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/gueret-1200.ee18dede.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "guingamp": {
@@ -4911,6 +5871,11 @@
       "src": "/photos/villes/guingamp-480.d611a7d7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/guingamp-1200.bfd12f51.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "guyancourt": {
@@ -4974,6 +5939,11 @@
       "src": "/photos/villes/halluin-480.e5511a22.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/halluin-1200.9353474f.jpg",
+      "width": 1200,
+      "height": 608
     }
   },
   "hayange": {
@@ -5016,6 +5986,11 @@
       "src": "/photos/villes/hazebrouck-480.7474a2b4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/hazebrouck-1200.0762b13e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "hendaye": {
@@ -5037,6 +6012,11 @@
       "src": "/photos/villes/hendaye-480.d58143dc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/hendaye-1200.d91f9f91.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "henin-beaumont": {
@@ -5058,6 +6038,11 @@
       "src": "/photos/villes/henin-beaumont-480.3cd39167.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/henin-beaumont-1200.d8f1c652.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "herblay-sur-seine": {
@@ -5079,6 +6064,11 @@
       "src": "/photos/villes/herblay-sur-seine-480.96ff964f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/herblay-sur-seine-1200.a2c8f72c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "herouville-saint-clair": {
@@ -5100,6 +6090,11 @@
       "src": "/photos/villes/herouville-saint-clair-480.c965669f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/herouville-saint-clair-1200.588ce0b9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "honfleur": {
@@ -5121,6 +6116,11 @@
       "src": "/photos/villes/honfleur-480.f6b2fa68.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/honfleur-1200.35613e80.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "hossegor": {
@@ -5142,6 +6142,11 @@
       "src": "/photos/villes/hossegor-480.32e8cf5d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/hossegor-1200.9b7bc72c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "houilles": {
@@ -5184,6 +6189,11 @@
       "src": "/photos/villes/hyeres-480.6b351ed3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/hyeres-1200.8da58a24.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "ile-de-re": {
@@ -5205,6 +6215,11 @@
       "src": "/photos/villes/ile-de-re-480.094699be.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/ile-de-re-1200.fd42e2a5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "illkirch-graffenstaden": {
@@ -5226,6 +6241,11 @@
       "src": "/photos/villes/illkirch-graffenstaden-480.4fd6decc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/illkirch-graffenstaden-1200.152bbed7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "issoire": {
@@ -5247,6 +6267,11 @@
       "src": "/photos/villes/issoire-480.f57411a7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/issoire-1200.39276b7a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "issoudun": {
@@ -5268,6 +6293,11 @@
       "src": "/photos/villes/issoudun-480.6bc1f79b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/issoudun-1200.0b0842a7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "issy-les-moulineaux": {
@@ -5289,6 +6319,11 @@
       "src": "/photos/villes/issy-les-moulineaux-480.a530c47b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/issy-les-moulineaux-1200.5e6717be.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "istres": {
@@ -5310,6 +6345,11 @@
       "src": "/photos/villes/istres-480.7a051180.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/istres-1200.edf59c03.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "ivry-sur-seine": {
@@ -5331,6 +6371,11 @@
       "src": "/photos/villes/ivry-sur-seine-480.fbf19656.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/ivry-sur-seine-1200.6cc3acf0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "jarnac": {
@@ -5352,6 +6397,11 @@
       "src": "/photos/villes/jarnac-480.22ec0314.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/jarnac-1200.340251b5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "joigny": {
@@ -5394,6 +6444,11 @@
       "src": "/photos/villes/joinville-le-pont-480.2da120c7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/joinville-le-pont-1200.b17b19ad.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "joue-les-tours": {
@@ -5415,6 +6470,11 @@
       "src": "/photos/villes/joue-les-tours-480.97ec3bf6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/joue-les-tours-1200.fc4e78cd.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "kingersheim": {
@@ -5436,6 +6496,11 @@
       "src": "/photos/villes/kingersheim-480.9bce5ce8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/kingersheim-1200.2a2932eb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "l-hay-les-roses": {
@@ -5478,6 +6543,11 @@
       "src": "/photos/villes/la-baule-480.cda0bebd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-baule-1200.6d2cba8f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "la-chapelle-sur-erdre": {
@@ -5499,6 +6569,11 @@
       "src": "/photos/villes/la-chapelle-sur-erdre-480.38eed994.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-chapelle-sur-erdre-1200.f3a2121a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "la-ciotat": {
@@ -5520,6 +6595,11 @@
       "src": "/photos/villes/la-ciotat-480.85e68285.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-ciotat-1200.9645985a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "la-courneuve": {
@@ -5541,6 +6621,11 @@
       "src": "/photos/villes/la-courneuve-480.3cb3b835.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-courneuve-1200.293c07a8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "la-fleche": {
@@ -5562,6 +6647,11 @@
       "src": "/photos/villes/la-fleche-480.3e6cf620.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-fleche-1200.ffb448ec.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "la-garenne-colombes": {
@@ -5583,6 +6673,11 @@
       "src": "/photos/villes/la-garenne-colombes-480.35a4b7c9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-garenne-colombes-1200.25d05583.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "la-roche-sur-yon": {
@@ -5625,6 +6720,11 @@
       "src": "/photos/villes/la-rochelle-480.bcb23e7e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-rochelle-1200.a39a5b2c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "la-seyne-sur-mer": {
@@ -5646,6 +6746,11 @@
       "src": "/photos/villes/la-seyne-sur-mer-480.6dd20957.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-seyne-sur-mer-1200.7ffd5e51.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "la-souterraine": {
@@ -5667,6 +6772,11 @@
       "src": "/photos/villes/la-souterraine-480.39bece8f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/la-souterraine-1200.9cf86ee5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lagny-sur-marne": {
@@ -5688,6 +6798,11 @@
       "src": "/photos/villes/lagny-sur-marne-480.f6a61702.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/lagny-sur-marne-1200.9c874534.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lanester": {
@@ -5730,6 +6845,11 @@
       "src": "/photos/villes/langres-480.29b8f3f4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/langres-1200.27990fa8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lannion": {
@@ -5751,6 +6871,11 @@
       "src": "/photos/villes/lannion-480.79cbe00b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/lannion-1200.721a68a6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "laon": {
@@ -5772,6 +6897,11 @@
       "src": "/photos/villes/laon-480.ee4cd6f1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/laon-1200.d8b61a19.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "laval": {
@@ -5793,6 +6923,11 @@
       "src": "/photos/villes/laval-480.752b6f28.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/laval-1200.a69f9944.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "laxou": {
@@ -5814,6 +6949,11 @@
       "src": "/photos/villes/laxou-480.c538c69f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/laxou-1200.f72af37b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-blanc": {
@@ -5835,6 +6975,11 @@
       "src": "/photos/villes/le-blanc-480.cbe4a270.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-blanc-1200.1156d54d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-blanc-mesnil": {
@@ -5856,6 +7001,11 @@
       "src": "/photos/villes/le-blanc-mesnil-480.4645e5a9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-blanc-mesnil-1200.e607d981.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-bouscat": {
@@ -5877,6 +7027,11 @@
       "src": "/photos/villes/le-bouscat-480.ab533fcc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-bouscat-1200.e1371ade.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-cannet": {
@@ -5898,6 +7053,11 @@
       "src": "/photos/villes/le-cannet-480.a3fae493.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-cannet-1200.175cfdf0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-chesnay-rocquencourt": {
@@ -5919,6 +7079,11 @@
       "src": "/photos/villes/le-chesnay-rocquencourt-480.57726cee.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-chesnay-rocquencourt-1200.440612a5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-francois": {
@@ -5940,6 +7105,11 @@
       "src": "/photos/villes/le-francois-480.331189ed.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-francois-1200.d679f324.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-grand-quevilly": {
@@ -5961,6 +7131,11 @@
       "src": "/photos/villes/le-grand-quevilly-480.9dc08cd8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-grand-quevilly-1200.e651d45f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-havre": {
@@ -6003,6 +7178,11 @@
       "src": "/photos/villes/le-kremlin-bicetre-480.8b2c456e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-kremlin-bicetre-1200.e39af6a3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-lamentin": {
@@ -6045,6 +7225,11 @@
       "src": "/photos/villes/le-mans-480.4aa076e0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-mans-1200.3aa3cbf9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-perreux-sur-marne": {
@@ -6066,6 +7251,11 @@
       "src": "/photos/villes/le-perreux-sur-marne-480.6e920016.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-perreux-sur-marne-1200.b4b9be69.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-plessis-robinson": {
@@ -6108,6 +7298,11 @@
       "src": "/photos/villes/le-puy-en-velay-480.575b6c48.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-puy-en-velay-1200.fe67e84e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "le-robert": {
@@ -6150,6 +7345,11 @@
       "src": "/photos/villes/le-tampon-480.a1d4603e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/le-tampon-1200.0a31e1f1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lens": {
@@ -6192,6 +7392,11 @@
       "src": "/photos/villes/les-abymes-480.37f2ad86.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/les-abymes-1200.9173e1e9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "les-andelys": {
@@ -6213,6 +7418,11 @@
       "src": "/photos/villes/les-andelys-480.5930134b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/les-andelys-1200.4d047c25.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "les-pavillons-sous-bois": {
@@ -6234,6 +7444,11 @@
       "src": "/photos/villes/les-pavillons-sous-bois-480.6fc832f1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/les-pavillons-sous-bois-1200.704e44dc.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "les-sables-d-olonne": {
@@ -6255,6 +7470,11 @@
       "src": "/photos/villes/les-sables-d-olonne-480.900212b1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/les-sables-d-olonne-1200.8b028265.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "levallois-perret": {
@@ -6276,6 +7496,11 @@
       "src": "/photos/villes/levallois-perret-480.439ce3e9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/levallois-perret-1200.4c8a5dd4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "libourne": {
@@ -6297,6 +7522,11 @@
       "src": "/photos/villes/libourne-480.cf33cc49.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/libourne-1200.3a79eec9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lievin": {
@@ -6318,6 +7548,11 @@
       "src": "/photos/villes/lievin-480.ea50fdd2.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/lievin-1200.371f69af.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lille": {
@@ -6339,6 +7574,11 @@
       "src": "/photos/villes/lille-480.e004ee67.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/lille-1200.d7f82f20.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "limoges": {
@@ -6360,6 +7600,11 @@
       "src": "/photos/villes/limoges-480.b06a962f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/limoges-1200.7cf5a001.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "limoux": {
@@ -6381,6 +7626,11 @@
       "src": "/photos/villes/limoux-480.d695d842.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/limoux-1200.64460bcd.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lingolsheim": {
@@ -6402,6 +7652,11 @@
       "src": "/photos/villes/lingolsheim-480.d7597e10.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/lingolsheim-1200.4b2540e1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "livry-gargan": {
@@ -6423,6 +7678,11 @@
       "src": "/photos/villes/livry-gargan-480.6612c044.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/livry-gargan-1200.bdad23e1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "longjumeau": {
@@ -6444,6 +7704,11 @@
       "src": "/photos/villes/longjumeau-480.d8d3831d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/longjumeau-1200.04610641.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "longwy": {
@@ -6465,6 +7730,11 @@
       "src": "/photos/villes/longwy-480.13fbc2a0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/longwy-1200.47d428eb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lons-le-saunier": {
@@ -6486,6 +7756,11 @@
       "src": "/photos/villes/lons-le-saunier-480.a30aa668.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/lons-le-saunier-1200.bf387ffa.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lorient": {
@@ -6528,6 +7803,11 @@
       "src": "/photos/villes/lourdes-480.78e39f71.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/lourdes-1200.7e2284ad.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "louviers": {
@@ -6570,6 +7850,11 @@
       "src": "/photos/villes/lure-480.ab04d24a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/lure-1200.e3563df9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "lyon": {
@@ -6633,6 +7918,11 @@
       "src": "/photos/villes/maisons-alfort-480.d65d4619.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/maisons-alfort-1200.32541086.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "maisons-laffitte": {
@@ -6654,6 +7944,11 @@
       "src": "/photos/villes/maisons-laffitte-480.a63a9683.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/maisons-laffitte-1200.b8a76952.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "malakoff": {
@@ -6675,6 +7970,11 @@
       "src": "/photos/villes/malakoff-480.cf0f4145.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/malakoff-1200.5f80a849.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "mamoudzou": {
@@ -6717,6 +8017,11 @@
       "src": "/photos/villes/mandelieu-la-napoule-480.59f9007c.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/mandelieu-la-napoule-1200.41788b9e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "manosque": {
@@ -6738,6 +8043,11 @@
       "src": "/photos/villes/manosque-480.897c4b7d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/manosque-1200.7cf06880.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "mantes-la-jolie": {
@@ -6759,6 +8069,11 @@
       "src": "/photos/villes/mantes-la-jolie-480.f55448d5.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/mantes-la-jolie-1200.3ea096c7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "marignane": {
@@ -6780,6 +8095,11 @@
       "src": "/photos/villes/marignane-480.8c3c52fd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/marignane-1200.3971a596.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "marmande": {
@@ -6801,6 +8121,11 @@
       "src": "/photos/villes/marmande-480.bd13a0a3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/marmande-1200.35c49b87.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "marseille": {
@@ -6843,6 +8168,11 @@
       "src": "/photos/villes/martigues-480.0e6d9820.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/martigues-1200.df15ecbf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "massy": {
@@ -6864,6 +8194,11 @@
       "src": "/photos/villes/massy-480.0fea72d7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/massy-1200.d2eeb855.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "maubeuge": {
@@ -6885,6 +8220,11 @@
       "src": "/photos/villes/maubeuge-480.65842ab0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/maubeuge-1200.551f993e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "maurepas": {
@@ -6906,6 +8246,11 @@
       "src": "/photos/villes/maurepas-480.8d3f9e44.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/maurepas-1200.ad3c4519.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "mauriac": {
@@ -6948,6 +8293,11 @@
       "src": "/photos/villes/mayenne-480.eada74cd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/mayenne-1200.09292290.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "meaux": {
@@ -6969,6 +8319,11 @@
       "src": "/photos/villes/meaux-480.48ce9823.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/meaux-1200.92699abb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "melun": {
@@ -6990,6 +8345,11 @@
       "src": "/photos/villes/melun-480.1c9e3f3e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/melun-1200.7288d858.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "mende": {
@@ -7011,6 +8371,11 @@
       "src": "/photos/villes/mende-480.ccff5ca9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/mende-1200.3d1ce840.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "menton": {
@@ -7032,6 +8397,11 @@
       "src": "/photos/villes/menton-480.c28a0d44.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/menton-1200.75891e91.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "merignac": {
@@ -7053,6 +8423,11 @@
       "src": "/photos/villes/merignac-480.95d6a8ea.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/merignac-1200.02e3e0b9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "meru": {
@@ -7074,6 +8449,11 @@
       "src": "/photos/villes/meru-480.7ab5d4fb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/meru-1200.a3823c01.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "metz": {
@@ -7095,6 +8475,11 @@
       "src": "/photos/villes/metz-480.fcc6ec84.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/metz-1200.4f4c4f82.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "meudon": {
@@ -7116,6 +8501,11 @@
       "src": "/photos/villes/meudon-480.c9554aad.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/meudon-1200.16a902c3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "meyzieu": {
@@ -7137,6 +8527,11 @@
       "src": "/photos/villes/meyzieu-480.3f6855c2.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/meyzieu-1200.8282d619.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "millau": {
@@ -7158,6 +8553,11 @@
       "src": "/photos/villes/millau-480.3d964a8e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/millau-1200.2e3bf392.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "moissac": {
@@ -7179,6 +8579,11 @@
       "src": "/photos/villes/moissac-480.48ab1d1f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/moissac-1200.b404f846.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "monistrol-sur-loire": {
@@ -7200,6 +8605,11 @@
       "src": "/photos/villes/monistrol-sur-loire-480.da9f26b7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/monistrol-sur-loire-1200.c804bf17.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "mons-en-baroeul": {
@@ -7221,6 +8631,11 @@
       "src": "/photos/villes/mons-en-baroeul-480.9a92cb97.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/mons-en-baroeul-1200.7205179a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "mont-de-marsan": {
@@ -7242,6 +8657,11 @@
       "src": "/photos/villes/mont-de-marsan-480.69cf4dab.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/mont-de-marsan-1200.6b8d1e02.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "mont-saint-aignan": {
@@ -7263,6 +8683,11 @@
       "src": "/photos/villes/mont-saint-aignan-480.3521c7fd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/mont-saint-aignan-1200.77791a21.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montargis": {
@@ -7305,6 +8730,11 @@
       "src": "/photos/villes/montauban-480.bc173b1d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montauban-1200.ec42426d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montbard": {
@@ -7326,6 +8756,11 @@
       "src": "/photos/villes/montbard-480.2b7ddc89.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montbard-1200.d8c90609.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montbeliard": {
@@ -7347,6 +8782,11 @@
       "src": "/photos/villes/montbeliard-480.a205dbc1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montbeliard-1200.b5607ef1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montbrison": {
@@ -7368,6 +8808,11 @@
       "src": "/photos/villes/montbrison-480.dac99061.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montbrison-1200.992a3433.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montelimar": {
@@ -7389,6 +8834,11 @@
       "src": "/photos/villes/montelimar-480.a02b9e03.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montelimar-1200.ea7db61b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montgeron": {
@@ -7410,6 +8860,11 @@
       "src": "/photos/villes/montgeron-480.4b8db7da.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montgeron-1200.44c6b310.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montigny-le-bretonneux": {
@@ -7431,6 +8886,11 @@
       "src": "/photos/villes/montigny-le-bretonneux-480.6ad97fea.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montigny-le-bretonneux-1200.01dfeb71.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montigny-les-metz": {
@@ -7452,6 +8912,11 @@
       "src": "/photos/villes/montigny-les-metz-480.d38357b7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montigny-les-metz-1200.59ff5740.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montlucon": {
@@ -7473,6 +8938,11 @@
       "src": "/photos/villes/montlucon-480.8d9ea233.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montlucon-1200.b18d21d5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montmorency": {
@@ -7494,6 +8964,11 @@
       "src": "/photos/villes/montmorency-480.0a874885.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montmorency-1200.38af5b57.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montmorillon": {
@@ -7515,6 +8990,11 @@
       "src": "/photos/villes/montmorillon-480.90642999.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montmorillon-1200.a8448f2d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montpellier": {
@@ -7536,6 +9016,11 @@
       "src": "/photos/villes/montpellier-480.df4173f9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montpellier-1200.73a4ebbb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montreuil": {
@@ -7557,6 +9042,11 @@
       "src": "/photos/villes/montreuil-480.a94b1d44.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montreuil-1200.380337cc.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "montrouge": {
@@ -7578,6 +9068,11 @@
       "src": "/photos/villes/montrouge-480.dd0724c9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/montrouge-1200.15fc8bfd.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "morlaix": {
@@ -7599,6 +9094,11 @@
       "src": "/photos/villes/morlaix-480.411eee11.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/morlaix-1200.3f63d3ac.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "morsang-sur-orge": {
@@ -7620,6 +9120,11 @@
       "src": "/photos/villes/morsang-sur-orge-480.50ba9245.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/morsang-sur-orge-1200.930739e2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "moulins": {
@@ -7641,6 +9146,11 @@
       "src": "/photos/villes/moulins-480.e629b0eb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/moulins-1200.8256ecd5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "mulhouse": {
@@ -7662,6 +9172,11 @@
       "src": "/photos/villes/mulhouse-480.5096273e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/mulhouse-1200.20c3907f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "muret": {
@@ -7683,6 +9198,11 @@
       "src": "/photos/villes/muret-480.e9aadc4e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/muret-1200.7b0fcd8f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "nancy": {
@@ -7704,6 +9224,11 @@
       "src": "/photos/villes/nancy-480.b9841738.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/nancy-1200.0f5c468f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "nanterre": {
@@ -7725,6 +9250,11 @@
       "src": "/photos/villes/nanterre-480.f2797374.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/nanterre-1200.c88eda84.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "nantes": {
@@ -7746,6 +9276,11 @@
       "src": "/photos/villes/nantes-480.07a8ead7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/nantes-1200.3f07be8f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "narbonne": {
@@ -7788,6 +9323,11 @@
       "src": "/photos/villes/neuilly-plaisance-480.2a55e5e7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/neuilly-plaisance-1200.ffa53225.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "neuilly-sur-marne": {
@@ -7809,6 +9349,11 @@
       "src": "/photos/villes/neuilly-sur-marne-480.6020e9fb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/neuilly-sur-marne-1200.3bde31e2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "neuilly-sur-seine": {
@@ -7830,6 +9375,11 @@
       "src": "/photos/villes/neuilly-sur-seine-480.9ccba6b8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/neuilly-sur-seine-1200.d48dc3c8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "nevers": {
@@ -7851,6 +9401,11 @@
       "src": "/photos/villes/nevers-480.49651c3f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/nevers-1200.2ad2a6f8.jpg",
+      "width": 1200,
+      "height": 656
     }
   },
   "nice": {
@@ -7872,6 +9427,11 @@
       "src": "/photos/villes/nice-480.e13adb69.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/nice-1200.52ea4fbc.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "nimes": {
@@ -7914,6 +9474,11 @@
       "src": "/photos/villes/niort-480.337474bf.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/niort-1200.1396fde6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "nogent-sur-marne": {
@@ -7956,6 +9521,11 @@
       "src": "/photos/villes/noirmoutier-480.0bec6eb3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/noirmoutier-1200.67360369.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "noisiel": {
@@ -7977,6 +9547,11 @@
       "src": "/photos/villes/noisiel-480.3cb98ade.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/noisiel-1200.89aef1e1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "noisy-le-grand": {
@@ -7998,6 +9573,11 @@
       "src": "/photos/villes/noisy-le-grand-480.edc3fd85.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/noisy-le-grand-1200.76a163ea.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "noisy-le-sec": {
@@ -8019,6 +9599,11 @@
       "src": "/photos/villes/noisy-le-sec-480.5b380266.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/noisy-le-sec-1200.69fff97c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "obernai": {
@@ -8040,6 +9625,11 @@
       "src": "/photos/villes/obernai-480.f8a921cc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/obernai-1200.9448df0e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "olivet": {
@@ -8061,6 +9651,11 @@
       "src": "/photos/villes/olivet-480.30fb50e4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/olivet-1200.305e7157.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "orange": {
@@ -8082,6 +9677,11 @@
       "src": "/photos/villes/orange-480.4ae7fad1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/orange-1200.467d5bc6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "orleans": {
@@ -8103,6 +9703,11 @@
       "src": "/photos/villes/orleans-480.cf97144a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/orleans-1200.b7d1cd39.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "orly": {
@@ -8124,6 +9729,11 @@
       "src": "/photos/villes/orly-480.4a44a3ac.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/orly-1200.d5dd9bc0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "orvault": {
@@ -8145,6 +9755,11 @@
       "src": "/photos/villes/orvault-480.c03cfe33.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/orvault-1200.35680089.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "oullins-pierre-benite": {
@@ -8166,6 +9781,11 @@
       "src": "/photos/villes/oullins-pierre-benite-480.e6265188.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/oullins-pierre-benite-1200.833a2bdc.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "oyonnax": {
@@ -8208,6 +9828,11 @@
       "src": "/photos/villes/ozoir-la-ferriere-480.dc5168ed.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/ozoir-la-ferriere-1200.3582c070.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "palaiseau": {
@@ -8271,6 +9896,11 @@
       "src": "/photos/villes/pantin-480.f12c8682.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/pantin-1200.b7595e94.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "paray-le-monial": {
@@ -8292,6 +9922,11 @@
       "src": "/photos/villes/paray-le-monial-480.5bb2cf76.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/paray-le-monial-1200.ee3bba6d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "paris": {
@@ -8313,6 +9948,11 @@
       "src": "/photos/villes/paris-480.deed1191.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/paris-1200.27d4f2af.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "parthenay": {
@@ -8334,6 +9974,11 @@
       "src": "/photos/villes/parthenay-480.98ac8f59.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/parthenay-1200.5e47ba85.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "pau": {
@@ -8376,6 +10021,11 @@
       "src": "/photos/villes/perigueux-480.7bd28e62.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/perigueux-1200.ef86eeb9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "peronne": {
@@ -8397,6 +10047,11 @@
       "src": "/photos/villes/peronne-480.e6498cb8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/peronne-1200.bc1edcb7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "perpignan": {
@@ -8460,6 +10115,11 @@
       "src": "/photos/villes/pessac-480.5bbce266.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/pessac-1200.e56c22cb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "pezenas": {
@@ -8481,6 +10141,11 @@
       "src": "/photos/villes/pezenas-480.b015991a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/pezenas-1200.86e16141.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "plaisir": {
@@ -8502,6 +10167,11 @@
       "src": "/photos/villes/plaisir-480.22e86633.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/plaisir-1200.0088976d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "pointe-a-pitre": {
@@ -8523,6 +10193,11 @@
       "src": "/photos/villes/pointe-a-pitre-480.e6bba5c6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/pointe-a-pitre-1200.b66ddf2b.jpg",
+      "width": 1200,
+      "height": 653
     }
   },
   "poissy": {
@@ -8544,6 +10219,11 @@
       "src": "/photos/villes/poissy-480.33f51942.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/poissy-1200.fbca29e9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "poitiers": {
@@ -8586,6 +10266,11 @@
       "src": "/photos/villes/pont-a-mousson-480.a415d9bd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/pont-a-mousson-1200.8ae3ffaf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "pontarlier": {
@@ -8607,6 +10292,11 @@
       "src": "/photos/villes/pontarlier-480.f06e1a13.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/pontarlier-1200.681c26cc.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "pontault-combault": {
@@ -8628,6 +10318,11 @@
       "src": "/photos/villes/pontault-combault-480.5d504e74.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/pontault-combault-1200.fce2794b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "pontoise": {
@@ -8670,6 +10365,11 @@
       "src": "/photos/villes/porto-vecchio-480.2732574b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/porto-vecchio-1200.5579400f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "privas": {
@@ -8691,6 +10391,11 @@
       "src": "/photos/villes/privas-480.af628bce.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/privas-1200.91404767.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "provins": {
@@ -8712,6 +10417,11 @@
       "src": "/photos/villes/provins-480.75cf6688.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/provins-1200.1767d38f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "puteaux": {
@@ -8733,6 +10443,11 @@
       "src": "/photos/villes/puteaux-480.4df76655.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/puteaux-1200.257dbede.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "quiberon": {
@@ -8775,6 +10490,11 @@
       "src": "/photos/villes/quimper-480.3924595d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/quimper-1200.75d65320.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rambouillet": {
@@ -8796,6 +10516,11 @@
       "src": "/photos/villes/rambouillet-480.a0ec6425.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/rambouillet-1200.4260236a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "reims": {
@@ -8817,6 +10542,11 @@
       "src": "/photos/villes/reims-480.7b65e0d5.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/reims-1200.61dff19d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rennes": {
@@ -8838,6 +10568,11 @@
       "src": "/photos/villes/rennes-480.0a0f737c.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/rennes-1200.13597506.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rethel": {
@@ -8859,6 +10594,11 @@
       "src": "/photos/villes/rethel-480.983455bc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/rethel-1200.c59c1c5c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "reze": {
@@ -8880,6 +10620,11 @@
       "src": "/photos/villes/reze-480.c06dcc7e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/reze-1200.fb9ac011.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "riberac": {
@@ -8901,6 +10646,11 @@
       "src": "/photos/villes/riberac-480.d1ad8fc1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/riberac-1200.a36e48c5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "riedisheim": {
@@ -8922,6 +10672,11 @@
       "src": "/photos/villes/riedisheim-480.48e4dbc5.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/riedisheim-1200.412b7e9c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rillieux-la-pape": {
@@ -8943,6 +10698,11 @@
       "src": "/photos/villes/rillieux-la-pape-480.d4b1b53f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/rillieux-la-pape-1200.2e9c75b3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "riom": {
@@ -8985,6 +10745,11 @@
       "src": "/photos/villes/ris-orangis-480.c877d613.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/ris-orangis-1200.83c24c51.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "roanne": {
@@ -9006,6 +10771,11 @@
       "src": "/photos/villes/roanne-480.9e1e2c9d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/roanne-1200.6bb8d5cf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rochefort": {
@@ -9027,6 +10797,11 @@
       "src": "/photos/villes/rochefort-480.f34c6c4e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/rochefort-1200.b80e6b6f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rodez": {
@@ -9048,6 +10823,11 @@
       "src": "/photos/villes/rodez-480.bc2c0e36.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/rodez-1200.ed40aca4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "roissy-en-brie": {
@@ -9090,6 +10870,11 @@
       "src": "/photos/villes/romainville-480.73e41cb6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/romainville-1200.c7b78fa4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "romans-sur-isere": {
@@ -9111,6 +10896,11 @@
       "src": "/photos/villes/romans-sur-isere-480.a9f208b3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/romans-sur-isere-1200.da89df7b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "romilly-sur-seine": {
@@ -9132,6 +10922,11 @@
       "src": "/photos/villes/romilly-sur-seine-480.36ddfddc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/romilly-sur-seine-1200.17808ab1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "romorantin-lanthenay": {
@@ -9153,6 +10948,11 @@
       "src": "/photos/villes/romorantin-lanthenay-480.8bf7a74f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/romorantin-lanthenay-1200.b70c91c1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rosny-sous-bois": {
@@ -9174,6 +10974,11 @@
       "src": "/photos/villes/rosny-sous-bois-480.8b10f241.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/rosny-sous-bois-1200.4c54f191.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "roubaix": {
@@ -9195,6 +11000,11 @@
       "src": "/photos/villes/roubaix-480.87840151.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/roubaix-1200.3cec93ea.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rouen": {
@@ -9237,6 +11047,11 @@
       "src": "/photos/villes/royan-480.c2c1fa0c.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/royan-1200.8bfa68b3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rueil-malmaison": {
@@ -9258,6 +11073,11 @@
       "src": "/photos/villes/rueil-malmaison-480.a00c720b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/rueil-malmaison-1200.32c1502e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "rumilly": {
@@ -9300,6 +11120,11 @@
       "src": "/photos/villes/sable-sur-sarthe-480.329266d2.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sable-sur-sarthe-1200.80d21db3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-amand-montrond": {
@@ -9321,6 +11146,11 @@
       "src": "/photos/villes/saint-amand-montrond-480.0e9e0c48.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-amand-montrond-1200.e610adf6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-andre-reunion": {
@@ -9342,6 +11172,11 @@
       "src": "/photos/villes/saint-andre-reunion-480.803386f6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-andre-reunion-1200.298c6f19.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-avold": {
@@ -9363,6 +11198,11 @@
       "src": "/photos/villes/saint-avold-480.cd28b896.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-avold-1200.6e2fbc71.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-benoit-reunion": {
@@ -9384,6 +11224,11 @@
       "src": "/photos/villes/saint-benoit-reunion-480.11064ffe.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-benoit-reunion-1200.0f750553.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-brieuc": {
@@ -9405,6 +11250,11 @@
       "src": "/photos/villes/saint-brieuc-480.a0956f05.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-brieuc-1200.da5a769f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-chamond": {
@@ -9447,6 +11297,11 @@
       "src": "/photos/villes/saint-chely-d-apcher-480.349b02e0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-chely-d-apcher-1200.27cf1824.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-claude": {
@@ -9468,6 +11323,11 @@
       "src": "/photos/villes/saint-claude-480.df16a998.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-claude-1200.aee0092b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-cloud": {
@@ -9489,6 +11349,11 @@
       "src": "/photos/villes/saint-cloud-480.ee7841e7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-cloud-1200.e3822354.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-cyr-l-ecole": {
@@ -9510,6 +11375,11 @@
       "src": "/photos/villes/saint-cyr-l-ecole-480.a6c198b6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-cyr-l-ecole-1200.8304164b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-denis": {
@@ -9531,6 +11401,11 @@
       "src": "/photos/villes/saint-denis-480.6f7b9b5e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-denis-1200.a1d338b1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-denis-reunion": {
@@ -9636,6 +11511,11 @@
       "src": "/photos/villes/saint-flour-480.88d7ae39.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-flour-1200.0897d6f3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-gaudens": {
@@ -9657,6 +11537,11 @@
       "src": "/photos/villes/saint-gaudens-480.81f36967.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-gaudens-1200.5ab375b7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-genis-laval": {
@@ -9678,6 +11563,11 @@
       "src": "/photos/villes/saint-genis-laval-480.66025860.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-genis-laval-1200.e0a0c63b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-germain-en-laye": {
@@ -9720,6 +11610,11 @@
       "src": "/photos/villes/saint-girons-480.ba7aec9b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-girons-1200.43baa72b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-gratien": {
@@ -9741,6 +11636,11 @@
       "src": "/photos/villes/saint-gratien-480.4a26f41e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-gratien-1200.e6578050.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-herblain": {
@@ -9783,6 +11683,11 @@
       "src": "/photos/villes/saint-jean-de-luz-480.eccdc2f4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-jean-de-luz-1200.7a646ab4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-joseph-reunion": {
@@ -9804,6 +11709,11 @@
       "src": "/photos/villes/saint-joseph-reunion-480.9ddc8469.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-joseph-reunion-1200.abfa05fe.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-laurent-du-maroni": {
@@ -9825,6 +11735,11 @@
       "src": "/photos/villes/saint-laurent-du-maroni-480.cf0ab182.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-laurent-du-maroni-1200.3f6b352e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-leu-la-foret": {
@@ -9846,6 +11761,11 @@
       "src": "/photos/villes/saint-leu-la-foret-480.fd18b7bc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-leu-la-foret-1200.d020390a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-lo": {
@@ -9867,6 +11787,11 @@
       "src": "/photos/villes/saint-lo-480.ea9438c1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-lo-1200.3b7a9785.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-louis-haut-rhin": {
@@ -9909,6 +11834,11 @@
       "src": "/photos/villes/saint-louis-reunion-974-480.34d99776.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-louis-reunion-974-1200.41508896.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-malo": {
@@ -9930,6 +11860,11 @@
       "src": "/photos/villes/saint-malo-480.9c169ee8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-malo-1200.95f8ecde.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-mande": {
@@ -9951,6 +11886,11 @@
       "src": "/photos/villes/saint-mande-480.4bcb8771.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-mande-1200.3e849ccb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-martin-d-heres": {
@@ -9972,6 +11912,11 @@
       "src": "/photos/villes/saint-martin-d-heres-480.496de09f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-martin-d-heres-1200.81be3eb1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-maur-des-fosses": {
@@ -9993,6 +11938,11 @@
       "src": "/photos/villes/saint-maur-des-fosses-480.3754666a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-maur-des-fosses-1200.275320f3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-medard-en-jalles": {
@@ -10014,6 +11964,11 @@
       "src": "/photos/villes/saint-medard-en-jalles-480.28f93018.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-medard-en-jalles-1200.f9a360f8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-michel-sur-orge": {
@@ -10035,6 +11990,11 @@
       "src": "/photos/villes/saint-michel-sur-orge-480.73c445d2.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-michel-sur-orge-1200.90367a9f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-nazaire": {
@@ -10077,6 +12037,11 @@
       "src": "/photos/villes/saint-omer-480.75da8b57.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-omer-1200.3234b8c9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-ouen-sur-seine": {
@@ -10098,6 +12063,11 @@
       "src": "/photos/villes/saint-ouen-sur-seine-480.1943c401.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-ouen-sur-seine-1200.75786d1f.jpg",
+      "width": 1200,
+      "height": 665
     }
   },
   "saint-paul-de-vence": {
@@ -10161,6 +12131,11 @@
       "src": "/photos/villes/saint-pierre-reunion-480.105a1884.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-pierre-reunion-1200.607bdc0c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-priest": {
@@ -10182,6 +12157,11 @@
       "src": "/photos/villes/saint-priest-480.b8c36afb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-priest-1200.27d86851.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-quentin": {
@@ -10203,6 +12183,11 @@
       "src": "/photos/villes/saint-quentin-480.83e356bc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-quentin-1200.a2cb08f7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-raphael": {
@@ -10245,6 +12230,11 @@
       "src": "/photos/villes/saint-remy-de-provence-480.5254aa28.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-remy-de-provence-1200.368f97ea.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-sebastien-sur-loire": {
@@ -10266,6 +12256,11 @@
       "src": "/photos/villes/saint-sebastien-sur-loire-480.ff5b3de9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-sebastien-sur-loire-1200.632ff32f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-tropez": {
@@ -10287,6 +12282,11 @@
       "src": "/photos/villes/saint-tropez-480.15f478af.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-tropez-1200.5826d39d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saint-yrieix-la-perche": {
@@ -10308,6 +12308,11 @@
       "src": "/photos/villes/saint-yrieix-la-perche-480.89b84112.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saint-yrieix-la-perche-1200.70b4f598.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sainte-foy-les-lyon": {
@@ -10329,6 +12334,11 @@
       "src": "/photos/villes/sainte-foy-les-lyon-480.d6c6cf19.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sainte-foy-les-lyon-1200.342d9e72.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sainte-genevieve-des-bois": {
@@ -10350,6 +12360,11 @@
       "src": "/photos/villes/sainte-genevieve-des-bois-480.533085bb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sainte-genevieve-des-bois-1200.4ec6f825.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sainte-marie-reunion": {
@@ -10371,6 +12386,11 @@
       "src": "/photos/villes/sainte-marie-reunion-480.e8eb8c3e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sainte-marie-reunion-1200.8f07c6d7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sainte-maxime": {
@@ -10392,6 +12412,11 @@
       "src": "/photos/villes/sainte-maxime-480.fa770199.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sainte-maxime-1200.42c79ec6.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sainte-suzanne-reunion": {
@@ -10413,6 +12438,11 @@
       "src": "/photos/villes/sainte-suzanne-reunion-480.31a556b9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sainte-suzanne-reunion-1200.d8cdb710.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saintes": {
@@ -10434,6 +12464,11 @@
       "src": "/photos/villes/saintes-480.96d26563.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saintes-1200.0c65100b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sallanches": {
@@ -10455,6 +12490,11 @@
       "src": "/photos/villes/sallanches-480.0f64eb07.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sallanches-1200.78be2cc9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "salon-de-provence": {
@@ -10518,6 +12558,11 @@
       "src": "/photos/villes/sannois-480.f0347cbf.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sannois-1200.922ede6b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sarcelles": {
@@ -10539,6 +12584,11 @@
       "src": "/photos/villes/sarcelles-480.be20bced.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sarcelles-1200.6648a9a0.jpg",
+      "width": 1200,
+      "height": 658
     }
   },
   "sarlat-la-caneda": {
@@ -10560,6 +12610,11 @@
       "src": "/photos/villes/sarlat-la-caneda-480.2c99b9e0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sarlat-la-caneda-1200.3e1a38e7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sarrebourg": {
@@ -10581,6 +12636,11 @@
       "src": "/photos/villes/sarrebourg-480.5116c7b7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sarrebourg-1200.9afcb01b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sarreguemines": {
@@ -10602,6 +12662,11 @@
       "src": "/photos/villes/sarreguemines-480.c4602f8e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sarreguemines-1200.96ee3aa5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sartene": {
@@ -10623,6 +12688,11 @@
       "src": "/photos/villes/sartene-480.e4952719.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sartene-1200.7805555d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sartrouville": {
@@ -10644,6 +12714,11 @@
       "src": "/photos/villes/sartrouville-480.ca180078.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sartrouville-1200.d74d0bc3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saumur": {
@@ -10665,6 +12740,11 @@
       "src": "/photos/villes/saumur-480.bc6b7822.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saumur-1200.2e95edab.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "saverne": {
@@ -10686,6 +12766,11 @@
       "src": "/photos/villes/saverne-480.5785026e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/saverne-1200.c8c595c8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "savigny-le-temple": {
@@ -10707,6 +12792,11 @@
       "src": "/photos/villes/savigny-le-temple-480.835129b7.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/savigny-le-temple-1200.ae82db96.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "savigny-sur-orge": {
@@ -10728,6 +12818,11 @@
       "src": "/photos/villes/savigny-sur-orge-480.f72e88bc.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/savigny-sur-orge-1200.1b1b9e9a.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sceaux": {
@@ -10749,6 +12844,11 @@
       "src": "/photos/villes/sceaux-480.0fe149a9.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sceaux-1200.503f7a75.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "schiltigheim": {
@@ -10770,6 +12870,11 @@
       "src": "/photos/villes/schiltigheim-480.12d528e5.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/schiltigheim-1200.ebd2ec20.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sedan": {
@@ -10812,6 +12917,11 @@
       "src": "/photos/villes/selestat-480.89f25f11.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/selestat-1200.3157b46b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "semur-en-auxois": {
@@ -10833,6 +12943,11 @@
       "src": "/photos/villes/semur-en-auxois-480.ab17b213.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/semur-en-auxois-1200.ee896d12.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "senlis": {
@@ -10854,6 +12969,11 @@
       "src": "/photos/villes/senlis-480.da6e8dfe.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/senlis-1200.68f968cf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sens": {
@@ -10875,6 +12995,11 @@
       "src": "/photos/villes/sens-480.de6c4b73.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sens-1200.e75454b0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sete": {
@@ -10896,6 +13021,11 @@
       "src": "/photos/villes/sete-480.828eee94.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sete-1200.d1b1e1f9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sevran": {
@@ -10917,6 +13047,11 @@
       "src": "/photos/villes/sevran-480.7f631365.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sevran-1200.f1a2b73d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sevres": {
@@ -10980,6 +13115,11 @@
       "src": "/photos/villes/six-fours-les-plages-480.b3917498.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/six-fours-les-plages-1200.c9dce40c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "soissons": {
@@ -11001,6 +13141,11 @@
       "src": "/photos/villes/soissons-480.17cdfd3e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/soissons-1200.1ccf00b5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "soisy-sous-montmorency": {
@@ -11022,6 +13167,11 @@
       "src": "/photos/villes/soisy-sous-montmorency-480.a731d5f1.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/soisy-sous-montmorency-1200.ada2c28d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "sotteville-les-rouen": {
@@ -11043,6 +13193,11 @@
       "src": "/photos/villes/sotteville-les-rouen-480.821b9b34.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/sotteville-les-rouen-1200.00bc718d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "stains": {
@@ -11064,6 +13219,11 @@
       "src": "/photos/villes/stains-480.257be43a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/stains-1200.81641faf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "strasbourg": {
@@ -11085,6 +13245,11 @@
       "src": "/photos/villes/strasbourg-480.b9c5c13c.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/strasbourg-1200.b805da4e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "suresnes": {
@@ -11106,6 +13271,11 @@
       "src": "/photos/villes/suresnes-480.a8ad1895.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/suresnes-1200.d425d80f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "talence": {
@@ -11127,6 +13297,11 @@
       "src": "/photos/villes/talence-480.fb2d59bb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/talence-1200.26380da8.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "tarbes": {
@@ -11148,6 +13323,11 @@
       "src": "/photos/villes/tarbes-480.1b6ffd2b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/tarbes-1200.7f36c378.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "tassin-la-demi-lune": {
@@ -11169,6 +13349,11 @@
       "src": "/photos/villes/tassin-la-demi-lune-480.66c32d49.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/tassin-la-demi-lune-1200.a696107b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "taverny": {
@@ -11190,6 +13375,11 @@
       "src": "/photos/villes/taverny-480.327ee167.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/taverny-1200.e85d42c4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "thiais": {
@@ -11211,6 +13401,11 @@
       "src": "/photos/villes/thiais-480.1cea91b6.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/thiais-1200.52c15f11.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "thiers": {
@@ -11232,6 +13427,11 @@
       "src": "/photos/villes/thiers-480.a716c047.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/thiers-1200.3e1894d7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "thionville": {
@@ -11253,6 +13453,11 @@
       "src": "/photos/villes/thionville-480.091290b3.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/thionville-1200.d8fa1df4.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "thonon-les-bains": {
@@ -11274,6 +13479,11 @@
       "src": "/photos/villes/thonon-les-bains-480.ddf98c82.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/thonon-les-bains-1200.e6df127c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "torcy": {
@@ -11295,6 +13505,11 @@
       "src": "/photos/villes/torcy-480.aa2b6e80.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/torcy-1200.960d0c71.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "toulon": {
@@ -11316,6 +13531,11 @@
       "src": "/photos/villes/toulon-480.5e99b705.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/toulon-1200.629069da.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "toulouse": {
@@ -11358,6 +13578,11 @@
       "src": "/photos/villes/tourcoing-480.1169a9c0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/tourcoing-1200.df625273.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "tournefeuille": {
@@ -11379,6 +13604,11 @@
       "src": "/photos/villes/tournefeuille-480.28fd31c5.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/tournefeuille-1200.4dc2b2d5.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "tours": {
@@ -11400,6 +13630,11 @@
       "src": "/photos/villes/tours-480.a9d50fcf.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/tours-1200.91455ceb.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "trappes": {
@@ -11421,6 +13656,11 @@
       "src": "/photos/villes/trappes-480.3893b4d0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/trappes-1200.7325bde3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "trelaze": {
@@ -11442,6 +13682,11 @@
       "src": "/photos/villes/trelaze-480.9fe9fffe.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/trelaze-1200.775ba8f0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "tremblay-en-france": {
@@ -11463,6 +13708,11 @@
       "src": "/photos/villes/tremblay-en-france-480.39b4bad4.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/tremblay-en-france-1200.af690a7f.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "troyes": {
@@ -11484,6 +13734,11 @@
       "src": "/photos/villes/troyes-480.0496bd3e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/troyes-1200.39807ed9.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "tulle": {
@@ -11505,6 +13760,11 @@
       "src": "/photos/villes/tulle-480.ff714e59.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/tulle-1200.f81e91cc.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "ussel": {
@@ -11526,6 +13786,11 @@
       "src": "/photos/villes/ussel-480.40a5b870.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/ussel-1200.b054fdba.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vaison-la-romaine": {
@@ -11547,6 +13812,11 @@
       "src": "/photos/villes/vaison-la-romaine-480.6691138a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vaison-la-romaine-1200.103ce6b0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "valbonne": {
@@ -11568,6 +13838,11 @@
       "src": "/photos/villes/valbonne-480.5d529bf8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/valbonne-1200.37075bfa.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "valence": {
@@ -11589,6 +13864,11 @@
       "src": "/photos/villes/valence-480.192a0870.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/valence-1200.f4734b19.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "valenciennes": {
@@ -11610,6 +13890,11 @@
       "src": "/photos/villes/valenciennes-480.4d29288e.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/valenciennes-1200.a16ee766.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vallauris": {
@@ -11631,6 +13916,11 @@
       "src": "/photos/villes/vallauris-480.3fd18c7f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vallauris-1200.4d3393a3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vandoeuvre-les-nancy": {
@@ -11673,6 +13963,11 @@
       "src": "/photos/villes/vannes-480.93eb2ddd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vannes-1200.01ade8cf.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vanves": {
@@ -11694,6 +13989,11 @@
       "src": "/photos/villes/vanves-480.ebb98f37.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vanves-1200.0998ed2b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vaulx-en-velin": {
@@ -11715,6 +14015,11 @@
       "src": "/photos/villes/vaulx-en-velin-480.7120e939.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vaulx-en-velin-1200.8c33b59d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "velizy-villacoublay": {
@@ -11736,6 +14041,11 @@
       "src": "/photos/villes/velizy-villacoublay-480.73e316ad.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/velizy-villacoublay-1200.a2b9fb97.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vendome": {
@@ -11757,6 +14067,11 @@
       "src": "/photos/villes/vendome-480.8828ab1a.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vendome-1200.a4956b1c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "venissieux": {
@@ -11778,6 +14093,11 @@
       "src": "/photos/villes/venissieux-480.b64d86e0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/venissieux-1200.eb41dcb0.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "verdun": {
@@ -11799,6 +14119,11 @@
       "src": "/photos/villes/verdun-480.b83ebfcd.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/verdun-1200.0ba0b72e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vernon": {
@@ -11841,6 +14166,11 @@
       "src": "/photos/villes/versailles-480.6d81b15b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/versailles-1200.1c72bcc1.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vertou": {
@@ -11862,6 +14192,11 @@
       "src": "/photos/villes/vertou-480.7fbd1795.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vertou-1200.27805836.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vichy": {
@@ -11883,6 +14218,11 @@
       "src": "/photos/villes/vichy-480.e3940ae8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vichy-1200.2334923d.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vienne": {
@@ -11925,6 +14265,11 @@
       "src": "/photos/villes/vierzon-480.aaad8328.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vierzon-1200.8a9910c2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vigneux-sur-seine": {
@@ -11967,6 +14312,11 @@
       "src": "/photos/villes/villefranche-de-rouergue-480.1a1fed71.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villefranche-de-rouergue-1200.1412f004.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "villefranche-sur-saone": {
@@ -12009,6 +14359,11 @@
       "src": "/photos/villes/villejuif-480.414ba0d8.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villejuif-1200.85018811.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "villemomble": {
@@ -12030,6 +14385,11 @@
       "src": "/photos/villes/villemomble-480.eb513b47.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villemomble-1200.0de5649b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "villenave-d-ornon": {
@@ -12051,6 +14411,11 @@
       "src": "/photos/villes/villenave-d-ornon-480.7465becb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villenave-d-ornon-1200.e0fba33e.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "villeneuve-la-garenne": {
@@ -12072,6 +14437,11 @@
       "src": "/photos/villes/villeneuve-la-garenne-480.8af1906f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villeneuve-la-garenne-1200.1300d784.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "villeneuve-le-roi": {
@@ -12093,6 +14463,11 @@
       "src": "/photos/villes/villeneuve-le-roi-480.064af60b.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villeneuve-le-roi-1200.87e00e3b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "villeneuve-saint-georges": {
@@ -12114,6 +14489,11 @@
       "src": "/photos/villes/villeneuve-saint-georges-480.471cce5f.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villeneuve-saint-georges-1200.ce64853c.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "villeneuve-sur-lot": {
@@ -12135,6 +14515,11 @@
       "src": "/photos/villes/villeneuve-sur-lot-480.610a1840.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villeneuve-sur-lot-1200.f285cdc7.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "villepinte": {
@@ -12156,6 +14541,11 @@
       "src": "/photos/villes/villepinte-480.f902b024.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villepinte-1200.7dd232a7.jpg",
+      "width": 1200,
+      "height": 647
     }
   },
   "villeurbanne": {
@@ -12198,6 +14588,11 @@
       "src": "/photos/villes/villiers-le-bel-480.941eb8b0.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/villiers-le-bel-1200.dec79ee3.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vincennes": {
@@ -12219,6 +14614,11 @@
       "src": "/photos/villes/vincennes-480.2d461b98.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vincennes-1200.e77dd108.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "viry-chatillon": {
@@ -12240,6 +14640,11 @@
       "src": "/photos/villes/viry-chatillon-480.b2793975.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/viry-chatillon-1200.0401edd2.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vitre": {
@@ -12261,6 +14666,11 @@
       "src": "/photos/villes/vitre-480.27bb3881.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vitre-1200.d6a7f5ef.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vitrolles": {
@@ -12282,6 +14692,11 @@
       "src": "/photos/villes/vitrolles-480.3d63ddeb.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vitrolles-1200.ee61f061.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "vitry-sur-seine": {
@@ -12303,6 +14718,11 @@
       "src": "/photos/villes/vitry-sur-seine-480.7a34a852.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/vitry-sur-seine-1200.4f4d59ae.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "voiron": {
@@ -12345,6 +14765,11 @@
       "src": "/photos/villes/wattrelos-480.e3e12e43.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/wattrelos-1200.160dd990.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "wittenheim": {
@@ -12366,6 +14791,11 @@
       "src": "/photos/villes/wittenheim-480.3d744f5d.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/wittenheim-1200.c36fc49b.jpg",
+      "width": 1200,
+      "height": 675
     }
   },
   "yerres": {
@@ -12387,6 +14817,11 @@
       "src": "/photos/villes/yerres-480.39718a95.webp",
       "width": 480,
       "height": 300
+    },
+    "wide": {
+      "src": "/photos/villes/yerres-1200.7d7afc6e.jpg",
+      "width": 1200,
+      "height": 675
     }
   }
 }

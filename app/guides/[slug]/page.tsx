@@ -6,7 +6,8 @@ import { Navbar } from "@/components/Navbar";
 import { GrainOverlay } from "@/components/effects/GrainOverlay";
 import { cn } from "@/lib/utils";
 import { CityPhotoBand } from "@/components/CityPhoto";
-import { guideCityPhoto } from "@/lib/city-images";
+import { cityShareImage, guideCityPhoto } from "@/lib/city-images";
+import { cardImage, socialMeta } from "@/lib/social-meta";
 import { Footer } from "@/components/Footer";
 import { GuideCard } from "@/components/GuideCard";
 import { CommentSection } from "@/components/CommentSection";
@@ -55,23 +56,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // corpus runs past what a SERP renders, so clamp the tag only — same split as
   // /classements/[slug].
   const metaDesc = clampMeta(guide.metaDesc);
+  const about = guideCityPhoto(guide.slug, guide.relatedCities);
+  const aboutCity = about ? CITIES_SEED.find((c) => c.slug === about.slug) : undefined;
+  const category = GUIDE_CATEGORIES.find((c) => c.id === guide.category);
   return {
     title: guide.metaTitle,
     description: metaDesc,
     alternates: { canonical: `/guides/${slug}` },
-    openGraph: {
-      // Sans `images`, un openGraph de page remplace celui hérité de la racine
-      // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      // Visuel du site, pas la photo de ville : une carte sociale ne peut pas porter
-      // le crédit que les licences CC exigent (cf. lib/city-images.ts).
-      images: ["/opengraph-image"],
+    ...socialMeta({
       title: guide.metaTitle,
       description: metaDesc,
+      path: `/guides/${slug}`,
+      // Un guide consacré à une ville partage la photo qu'il affiche en tête (1200 px, crédit
+      // dans le texte alternatif, cf. `cityShareImage`). Les autres partagent la carte de leur
+      // catégorie : sept images en tout, jamais une par guide (le build exporte déjà ~20 000 pages).
+      image:
+        (aboutCity && cityShareImage(aboutCity.slug, aboutCity.name)) ||
+        cardImage(`/guides/categorie/${guide.category}/opengraph-image`, `Guides ${category?.label ?? ""}, MaVilleIdéale`),
       type: "article",
       publishedTime: guide.publishedAt,
       modifiedTime: articleModifiedDate(guide.publishedAt, guide.updatedAt),
-    },
-    twitter: { card: "summary_large_image" },
+    }),
   };
 }
 
