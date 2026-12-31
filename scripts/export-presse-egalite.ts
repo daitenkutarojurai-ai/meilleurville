@@ -22,7 +22,7 @@ writeFileSync(
         [
           r.rank, q(r.city.name), q(r.city.department), q(r.city.region), r.city.population ?? "", r.total.toFixed(1),
           r.empGap.toFixed(1), r.ptGap.toFixed(1), r.raw.payGap.toFixed(1), sex(r.raw.mayor), sex(r.raw.deputy),
-          r.raw.vpWomen == null ? "" : Math.round(r.raw.vpWomen), Math.round(r.raw.childcare), Math.round(r.raw.matKm),
+          r.raw.vpWomen == null ? "" : Math.round(r.raw.vpWomen), Math.round(r.raw.childcare), Math.round(r.raw.matKm * 10) / 10,
           q(`${SITE}/villes/${r.city.slug}`),
         ].join(","),
       ),
