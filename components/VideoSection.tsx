@@ -1,10 +1,10 @@
 // Section « En vidéo » d'une page : les vidéos YouTube qui en parlent (lib/videos.ts), dans l'étagère
-// cliquable de VideoShelf, + leurs données structurées VideoObject. Composant serveur ; rien du tout
+// de VideoShelf (chaque carte mène à la page /videos/<id> de la vidéo), + leurs données structurées VideoObject. Composant serveur ; rien du tout
 // quand la page n'a aucune vidéo, même programmée (pas une ligne de JS envoyée pour rien).
 // FR seulement : les vidéos sont en français, la version anglaise n'en montre pas.
 
 import { DEFAULT_LOCALE, ORIGIN_BY_LOCALE } from "@/lib/i18n";
-import { SOCIAL_FR, videosForPage, type Video } from "@/lib/videos";
+import { SOCIAL_FR, VIDEO_PAGES_AT, videosForPage, type Video } from "@/lib/videos";
 import { VideoShelf } from "@/components/VideoShelf";
 
 export function videoJsonLd(videos: Video[], now: string) {
@@ -47,13 +47,17 @@ export function VideoSection({
   const list = videos ?? (path ? videosForPage(path) : []);
   if (list.length === 0) return null;
   const buildNow = new Date().toISOString();
-  const ld = videoJsonLd(list, buildNow).slice(0, max);
+  // Une vidéo qui a sa page /videos/<id> y porte son `VideoObject` : ici sa carte n'est plus qu'un lien,
+  // et déclarer la vidéo sur chaque page qui la cite la ferait passer pour une vidéo hors page de lecture.
+  // Restent celles sorties depuis le build, qui se lisent encore sur place.
+  const inPlace = list.filter((v) => v.live > VIDEO_PAGES_AT);
+  const ld = videoJsonLd(inPlace, buildNow).slice(0, max);
   return (
     <>
       {ld.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       )}
-      <VideoShelf videos={list} buildNow={buildNow} heading={heading} intro={intro} socials={follow ? SOCIAL_FR : []} band={band} max={max} moreHref={moreHref} />
+      <VideoShelf videos={list} buildNow={buildNow} pagesAt={VIDEO_PAGES_AT} heading={heading} intro={intro} socials={follow ? SOCIAL_FR : []} band={band} max={max} moreHref={moreHref} />
     </>
   );
 }

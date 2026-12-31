@@ -8,6 +8,10 @@
 // Une vidéo programmée reste cachée jusqu'à sa mise en ligne : le serveur trie à l'heure du build
 // (`buildNow`), puis le navigateur refait le tri à l'heure réelle, si bien qu'un Short publié à 18h
 // apparaît sans attendre le déploiement suivant.
+//
+// Depuis HQ-152 (2026-12-31), une vidéo en ligne au build a sa page /videos/<id> : sa carte y mène
+// (`pagesAt`), et c'est là qu'elle se lit. Une vidéo sortie depuis le dernier build n'a pas encore
+// de page : sa carte garde le lecteur sur place décrit ci-dessus.
 
 import { useEffect, useId, useState } from "react";
 import type { Video } from "@/lib/videos";
@@ -31,13 +35,51 @@ function warm() {
 
 const watchUrl = (v: Video) => (v.kind === "short" ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`);
 
-function VideoCard({ v, isNew }: { v: Video; isNew: boolean }) {
+function VideoCard({ v, isNew, hasPage }: { v: Video; isNew: boolean; hasPage: boolean }) {
   const [playing, setPlaying] = useState(false);
   const ratio = v.kind === "short" ? "aspect-[9/16]" : "aspect-video";
+  const linkClass = "absolute inset-0 block focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+  const face = (
+    <>
+      {v.poster ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={v.poster}
+          alt=""
+          width={v.kind === "short" ? 405 : 960}
+          height={v.kind === "short" ? 720 : 540}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <span className="flex h-full w-full items-center bg-gradient-to-br from-[#4F46E5] via-[#7C3AED] to-[#DB2777] p-4 text-left text-lg font-extrabold leading-snug text-white">
+          {v.title}
+        </span>
+      )}
+      <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" aria-hidden />
+      <span className="absolute left-2.5 top-2.5 flex gap-1.5" aria-hidden>
+        <span className="rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+          {v.kind === "short" ? "Short" : "Vidéo"}
+        </span>
+        {isNew && <span className="rounded-full bg-[var(--accent-pink)] px-2 py-0.5 text-[11px] font-semibold text-white">Nouveau</span>}
+      </span>
+      <span
+        className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#E11D48] shadow-lg transition-transform duration-200 group-hover:scale-110"
+        aria-hidden
+      >
+        <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </>
+  );
   return (
     <figure className="group">
       <div className={`relative ${ratio} overflow-hidden rounded-2xl bg-[#1E1B4B] shadow-md ring-1 ring-black/5`}>
-        {playing ? (
+        {hasPage ? (
+          <a href={`/videos/${v.id}`} aria-label={`Voir la vidéo : ${v.title}`} className={linkClass}>
+            {face}
+          </a>
+        ) : playing ? (
           <iframe
             className="absolute inset-0 h-full w-full"
             src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0`}
@@ -57,37 +99,9 @@ function VideoCard({ v, isNew }: { v: Video; isNew: boolean }) {
             onPointerEnter={warm}
             onFocus={warm}
             aria-label={`Lire la vidéo : ${v.title}`}
-            className="absolute inset-0 block focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className={linkClass}
           >
-            {v.poster ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={v.poster}
-                alt=""
-                width={v.kind === "short" ? 405 : 960}
-                height={v.kind === "short" ? 720 : 540}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            ) : (
-              <span className="flex h-full w-full items-center bg-gradient-to-br from-[#4F46E5] via-[#7C3AED] to-[#DB2777] p-4 text-left text-lg font-extrabold leading-snug text-white">
-                {v.title}
-              </span>
-            )}
-            <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" aria-hidden />
-            <span className="absolute left-2.5 top-2.5 flex gap-1.5" aria-hidden>
-              <span className="rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-                {v.kind === "short" ? "Short" : "Vidéo"}
-              </span>
-              {isNew && <span className="rounded-full bg-[var(--accent-pink)] px-2 py-0.5 text-[11px] font-semibold text-white">Nouveau</span>}
-            </span>
-            <span
-              className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#E11D48] shadow-lg transition-transform duration-200 group-hover:scale-110"
-              aria-hidden
-            >
-              <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-            </span>
+            {face}
           </a>
         )}
       </div>
@@ -119,6 +133,7 @@ export function FollowLinks({ socials, className = "", compact = false }: { soci
 export function VideoShelf({
   videos,
   buildNow,
+  pagesAt,
   heading,
   intro,
   socials,
@@ -128,6 +143,8 @@ export function VideoShelf({
 }: {
   videos: Video[];
   buildNow: string;
+  /** Les vidéos en ligne à cet instant ont une page /videos/<id> ; sans lui, aucune carte n'y mène. */
+  pagesAt?: string;
   heading: string;
   intro?: string;
   socials: readonly Social[];
@@ -147,6 +164,7 @@ export function VideoShelf({
   const longs = live.filter((v) => v.kind === "long");
   const shorts = live.filter((v) => v.kind === "short");
   const isNew = (v: Video) => nowMs - Date.parse(v.live) < NEW_FOR_MS;
+  const hasPage = (v: Video) => pagesAt !== undefined && v.live <= pagesAt;
   return (
     <section className={`band ${band} py-10 sm:py-14`} aria-labelledby={headingId}>
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -160,13 +178,13 @@ export function VideoShelf({
         </div>
         {longs.map((v) => (
           <div key={v.id} className="mb-6 max-w-3xl">
-            <VideoCard v={v} isNew={isNew(v)} />
+            <VideoCard v={v} isNew={isNew(v)} hasPage={hasPage(v)} />
           </div>
         ))}
         {shorts.length > 0 && (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {shorts.map((v) => (
-              <VideoCard key={v.id} v={v} isNew={isNew(v)} />
+              <VideoCard key={v.id} v={v} isNew={isNew(v)} hasPage={hasPage(v)} />
             ))}
           </div>
         )}

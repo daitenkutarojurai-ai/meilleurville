@@ -1,0 +1,24 @@
+{
+  "_doc": "Durée des vidéos en secondes, par identifiant YouTube, lue par lib/videos.ts (page /videos/<id> : VideoObject.duration, et sitemap vidéo). Mesurée avec ffprobe sur le fichier final de ~/MaVilleIdeale/videos/2-scheduled-or-posted/, retrouvé par sa date et son nom d'histoire. Une vidéo absente d'ici n'annonce simplement pas de durée : ne jamais en deviner une. Les Shorts automatiques (scripts/shorts-youtube.json) ne sont pas dans ce dossier, donc pas ici. Si une vidéo est refaite avant sa sortie, remesurer : ffprobe -v error -show_entries format=duration -of csv=p=0 <fichier>.",
+  "durations": {
+    "b_ghtLQ73D0": 43,
+    "PKmMwI8r6-Q": 41,
+    "dlxVrlUo7AE": 59,
+    "HqvXKzSk1jE": 38,
+    "_A3Dq0ER-qU": 58,
+    "ywlmL8K51Aw": 388,
+    "CGWXTSUNXbw": 19,
+    "vg28MDPjLBY": 48,
+    "61K47JRu_u0": 34,
+    "sq3T_qr5Bjg": 20,
+    "qoI5XL0PIbI": 20,
+    "9P3IdkurzjA": 22,
+    "5X0ymupTCr8": 21,
+    "vUNpAkAkgHI": 23,
+    "U0dEmaiyhiU": 23,
+    "FWZ2D130G60": 22,
+    "sQUOO7ddH48": 23,
+    "pnExmufyEWU": 21,
+    "tFr2lhzhG1k": 21
+  }
+}
