@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ShareLinks } from "@/components/ShareLinks";
+import { socialMeta } from "@/lib/social-meta";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta } from "@/lib/brand";
 import { dec, int, median, pct, points } from "@/lib/articles/format";
@@ -38,8 +39,7 @@ export const metadata: Metadata = {
   // Français seulement : canonical nu, aucun hreflang. Hors index jusqu'à la sortie (lib/fr-index-policy.ts).
   alternates: { canonical: EQUALITY_PATH },
   robots: RELEASED ? undefined : { index: false, follow: true },
-  openGraph: { images: ["/opengraph-image"], title: TITLE, description: DESCRIPTION, type: "website" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  ...socialMeta({ title: TITLE, description: DESCRIPTION, path: EQUALITY_PATH, imageFile: true }),
 };
 
 const breadcrumb = breadcrumbJsonLd([

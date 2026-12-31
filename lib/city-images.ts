@@ -52,8 +52,17 @@ export function photoAlt(cityName: string, locale: "fr" | "en" = "fr"): string {
 export const WIDE_PHOTO_COUNT = Object.values(PHOTOS).filter((p) => p.wide).length;
 
 /**
+ * Whether a city photo may be used as `og:image`. OFF until the owner decides (HQ-150): the
+ * photos are CC BY / BY-SA files from Wikimedia Commons, and a sharing card on a social network
+ * shows the image without its credit. The site refused that use until now. While it is off,
+ * every page about one city shares a generated card; the 1200 px photo is still used inside the
+ * page, where the credit is printed (structured data `ImageObject`, with `creditText`).
+ */
+export const SHARE_CITY_PHOTOS: boolean = false;
+
+/**
  * `og:image` of a page about one city: its photo in 1200 px, or null when there is none
- * that wide (the caller then falls back on a generated card).
+ * that wide or when `SHARE_CITY_PHOTOS` is off (the caller then falls back on a generated card).
  *
  * A sharing card shows the image without the page around it, so the credit the licence asks
  * for travels in the only text tied to the image, its `alt`, and the card links to the page
@@ -65,7 +74,7 @@ export function cityShareImage(
   locale: "fr" | "en" = "fr",
 ): { url: string; width: number; height: number; alt: string; type: string } | null {
   const photo = cityPhoto(slug);
-  if (!photo?.wide) return null;
+  if (!SHARE_CITY_PHOTOS || !photo?.wide) return null;
   const author = (photo.author ?? (locale === "en" ? "unknown author" : "auteur inconnu")).slice(0, 80);
   return {
     url: photo.wide.src,
