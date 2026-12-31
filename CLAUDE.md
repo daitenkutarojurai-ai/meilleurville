@@ -370,6 +370,10 @@ Pattern to follow: `app/villes/[slug]/climat/page.tsx`.
 - Ton : une thèse nette et vérifiable, un titre qui dit le chiffre, jamais de titre piège. « Sur les villes du site », pas « de France ». Garde-fous F71 inchangés (pas de reprise de presse, pas de commentaire sur une personne, mention IA sous l'article).
 - Une vidéo publiée à la main s'ajoute à `social/site-shorts.json` (lu par `lib/videos.ts`, jamais par un workflow de publication), avec son affiche (`scripts/video-posters.ts --local`).
 
+## Classement égalité femmes-hommes (2026-12-31, HQ-155)
+
+`/classements/egalite-femmes-hommes` : données `data/gender-equality.json`, calcul `lib/gender-equality.ts` (huit chiffres publics, poids dans `EQUALITY_WEIGHTS`). Les violences enregistrées s'affichent, elles ne se notent jamais. La page est en ligne mais **hors index, hors sitemap et sans lien jusqu'au 4 mars 2027** (`EQUALITY_RELEASE_AT` dans `lib/fr-index-policy.ts`) : promesse faite à une lectrice de la lui montrer avant. À cette date tout s'ouvre seul, et l'article `lib/articles/egalite-femmes-hommes.ts` sort. Changer la date se fait à un seul endroit.
+
 ## Commands
 
 ```bash

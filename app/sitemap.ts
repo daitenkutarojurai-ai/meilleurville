@@ -758,6 +758,8 @@ const STANDALONE_RANKING_SLUGS = [
   "grandes-villes",
   "villes-moyennes",
   "petites-villes",
+  // Hors index jusqu'à sa sortie : `isFrNoindexPath` la retire du sitemap d'ici là.
+  "egalite-femmes-hommes",
 ];
 
 function classementsSection(): MetadataRoute.Sitemap {

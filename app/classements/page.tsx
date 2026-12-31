@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { EQUALITY_PATH, isEqualityReleased } from "@/lib/fr-index-policy";
+import { EQUALITY_RANKED } from "@/lib/gender-equality";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -173,6 +175,22 @@ export default function ClassementsPage() {
           </ul>
         </div>
       </section>
+
+      {/* Classement égalité femmes-hommes : lié à partir de sa sortie (lib/fr-index-policy.ts). */}
+      {isEqualityReleased() && (
+        <section className="band band-pink py-6">
+          <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p className="text-[var(--text-primary)]">
+              <span className="plaque plaque-small mr-2">⚖️ Nouveau</span>
+              Égalité entre les femmes et les hommes : {EQUALITY_RANKED.length} villes notées sur l&apos;emploi, le salaire, les élues,
+              l&apos;accueil des enfants et la maternité.
+            </p>
+            <Link href={EQUALITY_PATH} className="shrink-0 font-semibold text-[var(--accent)] hover:underline">
+              Voir le classement →
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Quick jump chips with scrollspy */}
       <ClassementsJumpNav
