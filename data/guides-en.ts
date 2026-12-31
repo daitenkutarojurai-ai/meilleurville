@@ -1,3 +1,5 @@
+import { withReadMinutes } from "@/lib/guide-read-time";
+
 // English guides for bestcitiesinfrance.com.
 //
 // These are written natively in English for the "moving to / living in France"
@@ -12,6 +14,7 @@ export interface EnGuide {
   metaDesc: string;
   category: "moving" | "remote-work" | "family" | "budget" | "lifestyle" | "city-guide";
   emoji: string;
+  /** Computed from the guide's text (lib/guide-read-time.ts). Never written by hand. */
   readMinutes: number;
   publishedAt: string;
   updatedAt: string;
@@ -30,7 +33,14 @@ export const EN_GUIDE_CATEGORIES: Record<EnGuide["category"], string> = {
   "city-guide": "City guide",
 };
 
-export const EN_GUIDES: EnGuide[] = [
+/**
+ * A guide as written in this file: without `readMinutes`, which is computed.
+ * The field is still accepted so that a guide added from the old template does
+ * not break `tsc`, but its value is ignored.
+ */
+export type EnGuideSource = Omit<EnGuide, "readMinutes"> & { readMinutes?: number };
+
+const EN_GUIDE_SOURCES: EnGuideSource[] = [
   {
     slug: "moving-to-france-where-to-live-2026",
     title: "Moving to France: how to actually choose where to live",
@@ -39,7 +49,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A practical, no-fluff guide to picking the right French city: climate, cost, jobs, healthcare and the trade-offs nobody mentions before you sign a lease.",
     category: "moving",
     emoji: "🧭",
-    readMinutes: 9,
     publishedAt: "2026-05-20",
     updatedAt: "2026-05-20",
     intro:
@@ -81,7 +90,6 @@ export const EN_GUIDES: EnGuide[] = [
       "What it really costs to live in a French city in 2027 — rent, utilities, groceries, transport — and how to find the places where your income goes furthest.",
     category: "budget",
     emoji: "💶",
-    readMinutes: 7,
     publishedAt: "2026-05-20",
     updatedAt: "2026-05-20",
     intro:
@@ -123,7 +131,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Thinking of leaving Paris? The cities that draw the most ex-Parisians, why they work, and how to avoid swapping one set of problems for another.",
     category: "moving",
     emoji: "🚄",
-    readMinutes: 8,
     publishedAt: "2026-05-20",
     updatedAt: "2026-05-20",
     intro:
@@ -165,7 +172,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Healthcare access, climate, calm and cost — the factors that should drive a retirement move in France, and the cities that balance them best.",
     category: "lifestyle",
     emoji: "🌅",
-    readMinutes: 7,
     publishedAt: "2026-05-20",
     updatedAt: "2026-05-20",
     intro:
@@ -207,7 +213,6 @@ export const EN_GUIDES: EnGuide[] = [
       "How renting works in France: the dossier, the guarantor problem, furnished vs unfurnished leases, deposits, fees and the costs newcomers miss.",
     category: "moving",
     emoji: "🔑",
-    readMinutes: 8,
     publishedAt: "2026-05-21",
     updatedAt: "2026-05-21",
     intro:
@@ -249,7 +254,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Where the sun and warmth really are in France, the heat trade-offs nobody mentions, and how to pick your spot on the warmth spectrum.",
     category: "lifestyle",
     emoji: "☀️",
-    readMinutes: 7,
     publishedAt: "2026-05-21",
     updatedAt: "2026-05-21",
     intro:
@@ -291,7 +295,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Where to study in France on a real budget: the cities that balance affordable rent, student life and good universities, plus the aid you should claim.",
     category: "budget",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-05-21",
     updatedAt: "2026-05-21",
     intro:
@@ -333,7 +336,6 @@ export const EN_GUIDES: EnGuide[] = [
       "France's three coasts compared for full-time living: Atlantic, Mediterranean and Channel, the seasonal-town trap, and what living by the sea really costs.",
     category: "lifestyle",
     emoji: "🌊",
-    readMinutes: 8,
     publishedAt: "2026-05-21",
     updatedAt: "2026-05-21",
     intro:
@@ -375,7 +377,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The real costs, the traps and the honest maths of buying property in France in 2027. From notaire fees to negotiation room and which cities are worth buying in.",
     category: "budget",
     emoji: "🏡",
-    readMinutes: 10,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -417,7 +418,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Not every French city is equally expat-friendly. Here's what actually matters — English spoken, international schools, expat community, healthcare access — and the cities that score best.",
     category: "moving",
     emoji: "🌍",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -459,7 +459,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Everyone talks about Lyon and Bordeaux. Here are the mid-size French cities that consistently deliver quality of life, affordability and character — without the hype premium.",
     category: "lifestyle",
     emoji: "🔭",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -501,7 +500,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The dream and the reality of rural France. What life actually looks like — healthcare, internet, community, isolation — before you sign for that farmhouse.",
     category: "lifestyle",
     emoji: "🌾",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -543,7 +541,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Which French cities have the lowest crime rates? SSMSI data on theft, assault and burglary by city — and why 'safe' means very different things depending on your lifestyle.",
     category: "lifestyle",
     emoji: "🛡️",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -585,7 +582,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Which French cities have built cycling infrastructure that actually works for daily commuting? An honest look beyond the promotional cycle paths.",
     category: "lifestyle",
     emoji: "🚴",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -627,7 +623,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Paris isn't the only option. Lyon, Bordeaux, Nantes, Rennes and Toulouse all have serious tech ecosystems — at half the rent.",
     category: "moving",
     emoji: "💻",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -669,7 +664,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Visas, fibre coverage, co-working costs and which French cities actually work for a location-independent lifestyle. Without the travel-blog clichés.",
     category: "remote-work",
     emoji: "🌍",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -711,7 +705,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The honest case for each major destination when you're done with Paris rents, commutes and winters. With actual numbers: rent savings, quality-of-life gains, what you give up.",
     category: "moving",
     emoji: "🚆",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -757,7 +750,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Which French cities have public transport, cycling infrastructure and daily access good enough to make car-free living genuinely comfortable? An honest ranking.",
     category: "lifestyle",
     emoji: "🚊",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -803,7 +795,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Real rents, summer crowds, wildfire risk and the best affordable alternatives: what life on the Côte d'Azur actually looks like beyond the postcard.",
     category: "lifestyle",
     emoji: "🌴",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -845,7 +836,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Visa options, FATCA awareness, English-speaking communities and international schools: where Americans actually settle in France and what makes it work.",
     category: "moving",
     emoji: "🇺🇸",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -887,7 +877,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Actual rents, food, utilities and car costs for Marseille, Montpellier, Toulon, Perpignan and Nîmes. Compare the South against Paris and see who can afford what.",
     category: "budget",
     emoji: "💶",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -929,7 +918,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Accent clarity, immersion quality, language school density and the cost of a long stay. Where serious French learners should actually go.",
     category: "lifestyle",
     emoji: "🗣️",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -971,7 +959,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Grenoble, Annecy, Pau, Chambéry: a direct comparison of French cities where the mountains, trails and outdoor culture are genuinely baked into daily life.",
     category: "lifestyle",
     emoji: "🥾",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1013,7 +1000,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Visas, healthcare, driving licences, pensions, banking: a direct post-Brexit guide to relocating from the UK to France in 2027.",
     category: "moving",
     emoji: "🇫🇷",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1055,7 +1041,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rennes, Brest, Quimper, Saint-Malo: cost of living, weather, jobs, and who Brittany actually suits. Not the tourist brochure version.",
     category: "lifestyle",
     emoji: "🌊",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1093,7 +1078,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Marseille, Aix-en-Provence, Nice, Toulon: the real trade-offs of living in the south of France in an era of accelerating Mediterranean summers.",
     category: "lifestyle",
     emoji: "☀️",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1131,7 +1115,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cost of living, neighbourhoods, food, transport and who Lyon actually suits. France's most liveable metropolis, with its real weaknesses.",
     category: "lifestyle",
     emoji: "🦁",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1169,7 +1152,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Public, private, international schools in France: a practical guide for expat and relocating families to understand the French school system, catchment areas and realistic options.",
     category: "family",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1211,7 +1193,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Notaires, frais de notaire, DPE, mortgage access for non-residents: what foreign buyers need to understand about France's property market in 2027.",
     category: "budget",
     emoji: "🏡",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1249,7 +1230,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Realistic salary benchmarks for living comfortably in Paris, Lyon, Bordeaux, Rennes and smaller French cities in 2027. Rent, food, transport and what's left over.",
     category: "budget",
     emoji: "💶",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1287,7 +1267,6 @@ export const EN_GUIDES: EnGuide[] = [
       "What living in Bordeaux is really like in 2027: cost of living, best neighbourhoods, the wine country, and who it suits (and who it doesn't).",
     category: "lifestyle",
     emoji: "🍷",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1325,7 +1304,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Which visa lets you work remotely from France legally, how French taxes apply, and the cities that make the most practical sense for non-EU remote workers.",
     category: "remote-work",
     emoji: "🌍",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1363,7 +1341,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Toulouse is France's aerospace capital and a city of 500,000 with genuine warmth, good weather and a competitive property market. Here's what to actually expect.",
     category: "lifestyle",
     emoji: "🛫",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1401,7 +1378,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nantes tops most French quality-of-life rankings. Here's a granular picture: what the scores mean in practice, what the city gets right, and what it doesn't.",
     category: "lifestyle",
     emoji: "🌿",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1439,7 +1415,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montpellier is France's fastest-growing major city. The sun is real. So is the competition for housing, the heat in summer, and the uneven quality of the suburbs.",
     category: "lifestyle",
     emoji: "🌞",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1477,7 +1452,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nice is beautiful, genuinely sunny, and expensive in ways that catch newcomers off guard. A realistic picture of what living here looks like, week to week.",
     category: "lifestyle",
     emoji: "🌊",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1515,7 +1489,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Strasbourg is bilingual, walkable, European and often overlooked. Alsace is a region where France and Germany have been arguing and collaborating for centuries — and the result is genuinely distinctive.",
     category: "lifestyle",
     emoji: "🇪🇺",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1553,7 +1526,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Post-Brexit practical guide for British nationals moving from London to France — visas, healthcare, pensions, tax, and which French cities make the most sense.",
     category: "moving",
     emoji: "🚂",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1591,7 +1563,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Healthcare, FATCA tax obligations, visas, and the cultural shifts that catch Americans off guard. A realistic guide for US nationals planning to move to France.",
     category: "moving",
     emoji: "🗽",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1629,7 +1600,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Paris metropolitan area has 12 million people. Not all of them live in expensive arrondissements. A practical guide to the suburban belt that gets the results without the price.",
     category: "budget",
     emoji: "🚇",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1667,7 +1637,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Grenoble has the lowest cost of living of any major French city with a significant tech sector, and the best mountain access in France. Here's what living there actually involves.",
     category: "lifestyle",
     emoji: "🏔️",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1705,7 +1674,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Marseille is polarising, genuinely sunny, genuinely complex and the most affordable major French city on the Mediterranean. A honest picture.",
     category: "lifestyle",
     emoji: "⚓",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1743,7 +1711,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rennes consistently ranks in France's top 5 for quality of life. A granular look at what it delivers, what it doesn't, and who it suits.",
     category: "lifestyle",
     emoji: "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1781,7 +1748,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Annecy is consistently voted France's most beautiful city. It is also one of the most expensive outside Paris. A realistic look at what living here involves.",
     category: "lifestyle",
     emoji: "🏔️",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1819,7 +1785,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Healthcare access, visa requirements, cost of living, and which parts of the south are actually affordable for retirees on a pension. The honest version.",
     category: "lifestyle",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1857,7 +1822,6 @@ export const EN_GUIDES: EnGuide[] = [
       "How the French social security system works for non-citizens — PUMA affiliation, healthcare reimbursements, unemployment rights, family allowances. What you get and when.",
     category: "moving",
     emoji: "🏥",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1895,7 +1859,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Caen, Rouen and the Normandy coast offer proximity to Paris, affordable property and strong quality of life. A granular look at what living here means.",
     category: "lifestyle",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1933,7 +1896,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lyon is France's most liveable major city on most metrics — which means leaving it is a real decision. A clear-eyed look at the most rational destinations.",
     category: "moving",
     emoji: "🦁",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -1971,7 +1933,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Tours, Orléans, Blois and the villages between. The Loire Valley is genuinely beautiful, genuinely affordable, and genuinely underrated as a place to actually live.",
     category: "lifestyle",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2009,7 +1970,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dijon is central, cheap, beautiful, and connected. It is also completely overlooked in most French city rankings. A clear-eyed case for considering it seriously.",
     category: "lifestyle",
     emoji: "🍷",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2047,7 +2007,6 @@ export const EN_GUIDES: EnGuide[] = [
       "French banks are notoriously difficult for non-residents and some EU citizens. A frank guide to which approaches actually work and what documents you'll need.",
     category: "moving",
     emoji: "🏦",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2085,7 +2044,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Reims is the best-connected city under 200,000 in France outside the Paris region. Affordable, architecturally exceptional, 45 minutes from Paris by TGV.",
     category: "lifestyle",
     emoji: "🥂",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2123,7 +2081,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Basque Country has the most distinctive regional identity in France, excellent surf, good weather and one of the highest property price growth rates in the country.",
     category: "lifestyle",
     emoji: "🌊",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2161,7 +2118,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Visa options, healthcare access, superannuation, tax obligations, and which French cities work best for Australians. The information gaps the general guides miss.",
     category: "moving",
     emoji: "🦘",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2199,7 +2155,6 @@ export const EN_GUIDES: EnGuide[] = [
       "From maternelle at 3 to baccalauréat at 18, how French education works, what international options exist, how to enrol, and what to expect language-wise.",
     category: "family",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2237,7 +2192,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Strasbourg is France's most distinctly European city — half French, half German in feel, with EU institutions, good salaries, and quality of life that punches well above its size.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2275,7 +2229,6 @@ export const EN_GUIDES: EnGuide[] = [
       "La Rochelle combines Atlantic coast access, an excellent quality of life, strong cycling infrastructure, and a diverse economy — with none of the overcrowding of Bordeaux. The honest case for and against.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2313,7 +2266,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Brest has one of France's best natural harbours, a strong naval and research economy, and housing prices that seem implausibly cheap by French standards. The weather requires managing expectations.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2351,7 +2303,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bordeaux's property market has repriced dramatically since 2016. If you're considering leaving, here are the data-backed alternatives sorted by profile — and what you actually give up by going.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2389,7 +2340,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Both are popular expat destinations. Portugal has better weather and simpler bureaucracy; France has better infrastructure and a more diverse economy. The data on what actually differs.",
     category: "moving",
     emoji: "🌍",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2427,7 +2377,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Annecy, Grenoble, Chambéry, Briançon, Gap, Moûtiers — which French mountain towns work for year-round living, remote work, and long-term relocation, beyond the ski season.",
     category: "lifestyle",
     emoji: "⛰️",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2465,7 +2414,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Talent passport, salarié visa, entrepreneur routes, freelance options — the actual French visa routes for working in France, what they require, and what the process looks like.",
     category: "moving",
     emoji: "📋",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2503,7 +2451,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nantes regularly tops French quality-of-life surveys. The reasons are real: diverse economy, strong public transport, Atlantic access, affordable housing by French metro standards. The honest caveats too.",
     category: "city-guide",
     emoji: "🚀",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2541,7 +2488,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Toulouse's tech economy and sun have driven prices up sharply. If you're weighing an exit, here are the data-backed destinations sorted by what you value most — and an honest cost-benefit.",
     category: "city-guide",
     emoji: "🌹",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2579,7 +2525,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lille is 1h from Paris by Eurostar, 35 minutes from Brussels, 1h25 from London. Its quality of life is systematically underrated. The honest account of why, and what the downsides are.",
     category: "city-guide",
     emoji: "🏗️",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2617,7 +2562,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nice's property market has repriced beyond most residents' reach. The honest guide to where the sunshine, coast, and quality of life can still be found at lower cost.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2655,7 +2599,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Germany and France are neighbours with similar income levels but very different bureaucratic cultures. What German expats find better in France, what they miss, and which cities suit German lifestyles.",
     category: "moving",
     emoji: "🇩🇪",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2693,7 +2636,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Perpignan has more sunshine than Nice, cheaper property than anywhere else on the French Mediterranean, and a Catalan identity distinct from the rest of France. The honest case for and against.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2731,7 +2673,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nantes' property prices have risen 40% since 2018. If you're weighing an exit, here's where the Atlantic quality of life can be found at lower cost — with honest trade-offs.",
     category: "city-guide",
     emoji: "🐘",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2765,7 +2706,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rennes is fast, well-connected, and affordable. The people who leave are usually seeking more sun. Here's where they go and what the trade-offs look like.",
     category: "city-guide",
     emoji: "🦊",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2795,7 +2735,6 @@ export const EN_GUIDES: EnGuide[] = [
       "French tax residency rules, the income tax scale, how to file if you arrived mid-year, social charges, double taxation treaties, and what surprises new arrivals most.",
     category: "moving",
     emoji: "🧾",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2833,7 +2772,6 @@ export const EN_GUIDES: EnGuide[] = [
       "EU freedom of movement makes the France-Ireland move administratively simple. The practical questions: which cities suit Irish lifestyles, how the tax system compares, where the communities are.",
     category: "moving",
     emoji: "🍀",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2871,7 +2809,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Metz and Nancy are 55km apart in Lorraine but have distinct characters. Metz is Luxembourg's commuter city; Nancy is the art nouveau capital with a university focus. The comparison.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2909,7 +2846,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montpellier has grown faster than its infrastructure for 15 years. If you're considering an exit, here's what the Mediterranean lifestyle looks like in cheaper, less crowded alternatives.",
     category: "city-guide",
     emoji: "🦩",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2939,7 +2875,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Visa routes, Quebec French vs European French, tax treaties, healthcare comparisons, and the French cities Canadians most commonly choose. The practical guide for the France-Canada move.",
     category: "moving",
     emoji: "🍁",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -2977,7 +2912,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Career options, social life density, dating market size, safety, and cost per square metre of social infrastructure. The cities where being single in France works best.",
     category: "lifestyle",
     emoji: "🎯",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3015,7 +2949,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Both are popular expat destinations in Western Europe. The Netherlands is more English-friendly; France has a lower cost of living outside Paris. The honest comparison on what actually matters.",
     category: "moving",
     emoji: "🌷",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3053,7 +2986,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The dream of the French farmhouse is older than social media, but the reality is specific. What rural France actually offers, what it doesn't, and which regions suit which profiles.",
     category: "lifestyle",
     emoji: "🌾",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3090,7 +3022,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "France or Spain for expats: tax regimes compared (30% exemption vs the 24% Beckham rate), visas, rents, sunshine and healthcare, with figures you can check.",
     category: "moving",
     emoji: "🌞",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-12-29",
     intro: "France and Spain attract the same people: Northern Europeans and North Americans who want more sun, a slower pace and a Western European safety net. The usual advice says Spain is cheaper and sunnier and France is better run. That is half true, and one popular claim is plainly wrong: France does have a special tax regime for newcomers. Here is the comparison on the points that change your daily life and your budget.",
@@ -3139,7 +3070,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Aix is one of France's most genuinely beautiful cities. It's also one of the most expensive outside the Riviera, with a limited private job market and a challenging rental scene. The honest account.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3177,7 +3107,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Le Havre and Caen offer some of France's best city-quality-per-euro north of the Loire. Both are 2 hours from Paris; both have harbour and sea access. The comparison.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3211,7 +3140,6 @@ export const EN_GUIDES: EnGuide[] = [
       "France has five major wine regions you can actually live in. Each has different costs, climates, and job markets. Where wine-lovers should base themselves for the vineyard lifestyle.",
     category: "lifestyle",
     emoji: "🍷",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3249,7 +3177,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Tours is 1 hour from Paris by TGV, surrounded by Châteaux de la Loire, and priced at a fraction of the cities attracting the most attention. An honest case for an underrated destination.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3283,7 +3210,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Clermont-Ferrand is affordable, volcanic, and powered by Michelin. One of France's most overlooked cities for quality-of-life value. The honest account.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3317,7 +3243,6 @@ export const EN_GUIDES: EnGuide[] = [
       "French administrative processes are genuinely complex. This guide covers the préfecture system, the key registrations in sequence, how to avoid the most common mistakes, and what to expect.",
     category: "moving",
     emoji: "📄",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3355,7 +3280,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Avignon combines medieval UNESCO heritage, the Southern Rhône wine country, and a manageable cost of living. An honest account of life inside and outside the walls.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3389,7 +3313,6 @@ export const EN_GUIDES: EnGuide[] = [
       "From finding to signing: the notaire system, compromis de vente, mandatory diagnostics, cooling-off period, and final acte de vente. What each step takes, costs, and requires.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3427,7 +3350,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Angers has wine, the Loire, 40 minutes from Nantes by TGV, and housing cheaper than any comparable French city. The honest account of why more people haven't discovered it.",
     category: "city-guide",
     emoji: "🍎",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3461,7 +3383,6 @@ export const EN_GUIDES: EnGuide[] = [
       "What to do before you leave, in your first week, and in your first three months in France. Sequenced, practical, with approximate timelines. Not a general guide — a working checklist.",
     category: "moving",
     emoji: "✅",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3499,7 +3420,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Pau is where the Pyrenees meet the city. Affordable, sunny, with genuine urban infrastructure — and the TGV arrives from Paris in 3h45. The honest case for Béarn.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 5,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3529,7 +3449,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studio space costs, cultural infrastructure density, artist communities, and quality-of-life per euro. The French cities where creative work is genuinely supported rather than merely tolerated.",
     category: "lifestyle",
     emoji: "🎨",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3567,7 +3486,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Electricity tariffs, gas costs, internet, water charges, co-ownership fees (charges de copropriété) — the real monthly costs of French housing beyond the rent or mortgage.",
     category: "budget",
     emoji: "💡",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro:
@@ -3604,7 +3522,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Dijon: TGV 1h35 to Paris, genuinely affordable housing, world-class food culture, strong university. The honest guide to living in Burgundy's capital.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Dijon is the kind of city that makes Parisians feel slightly foolish for not having moved there sooner. It is one and a half hours by TGV from Paris Gare de Lyon, with a T2 apartment for €600/month, one of the best historic centres in France, and a food culture that doesn't need to borrow prestige from anywhere. It is a city of 160,000 with the cultural weight of something twice its size: a university town (27,000 students), a legal capital, and the undisputed gastronomic capital of Burgundy. The main drawback is weather, with cold winters, humid springs, and not much sun by French standards. If you can make peace with that, Dijon rewards you generously.",
@@ -3640,7 +3557,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Housing costs, commute fatigue, neighbourhood change: the honest guide to leaving Lyon and the 8 destinations worth considering in 2027.",
     category: "moving",
     emoji: "🚀",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Lyon is genuinely excellent: France's second city in most meaningful ways, with a food culture that rivals Paris, a strong economy, and faster access to skiing and the Mediterranean than anywhere else. But its housing market has tightened significantly since 2019 (prices up 30-40% in central neighbourhoods), and the feeling of space that drew people from Paris has narrowed. If you are Lyonnais-born or an expat who landed in Lyon first and now wants to recalibrate, this guide is about what comes next: the cities that offer what Lyon offers without the friction that made you start googling.",
@@ -3676,7 +3592,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to register for French state healthcare (PUMA), what a mutuelle covers, how to find a GP, and what to expect from French hospitals. Practical guide for expats 2027.",
     category: "moving",
     emoji: "🏥",
-    readMinutes: 10,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "France has one of the best healthcare systems in the world by most objective metrics, but it works differently from the UK NHS, the US system, or most Northern European models. It is not free at the point of use (you pay and get reimbursed), it is not a pure insurance market (the state covers 70-80% of most costs), and it rewards people who understand how it is structured. This guide explains how to access it as an expat, what you will actually pay, and the situations where the French system is exceptional versus where it has gaps.",
@@ -3712,7 +3627,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Grenoble: semiconductors, ski resorts, affordable housing, grey winters. The complete honest guide for expats and remote workers considering France's most tech-dense city outside Paris.",
     category: "city-guide",
     emoji: "⛷️",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Grenoble doesn't need to be sold. It has 160,000 residents, three mountain ranges within 30 minutes, one of Europe's densest concentrations of deep tech (STMicroelectronics, Soitec, Schneider Electric, Biomérieux, MINATEC), and housing prices that make Lyon look expensive. But it has a weather pattern that is genuinely divisive: low sunshine hours, winter thermal inversions that trap pollution in the bowl formed by the mountains, and a reputation for being grey that discourages people who should probably move there. This guide is for the person who already knows they can handle imperfect weather in exchange for an exceptional everyday environment.",
@@ -3748,7 +3662,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Maternelle, CP, collège, lycée, baccalauréat, international sections: everything expat parents need to understand about French education before choosing a city or school.",
     category: "family",
     emoji: "📚",
-    readMinutes: 11,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "The French education system is free, compulsory from age 3, and produces well-educated adults, but it functions on assumptions and rhythms that are very different from British, American, or Northern European schooling. Homework starts in primaire. Assessment is out of 20, not 100 or letter grades. The teaching style is more formal and lecture-based than most Anglophone schools. Students choose a 'filière' (academic track) at 15. And the school calendar, structured around the 'grandes vacances' of July and August, means you will reorganise your professional life around the French school year once you have children in it. This guide explains each stage, flags the moments that matter most, and addresses the international school question directly.",
@@ -3784,7 +3697,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Healthcare access, warm climate, affordable housing, and cultural life: the 8 best French cities for retirees and seniors in 2027, with honest scores and real numbers.",
     category: "lifestyle",
     emoji: "🌞",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Retiring in France works very well if you make one good decision at the start: choose the right city. A retiree in the wrong French city, isolated, with poor healthcare access, in a damp climate on a fixed income, will be miserable. A retiree in the right city will have one of the best quality of life situations in Europe. The criteria are specific: healthcare proximity and quality, climate (sunshine matters more after 65 than it did at 35), affordable housing without the isolation of deep countryside, and enough cultural and social life to keep life interesting. This guide ranks the eight cities that consistently satisfy all four.",
@@ -3820,7 +3732,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to open a French bank account as a foreign resident, which banks accept expats easily, what to do while waiting, and how to transfer money internationally. Practical 2027 guide.",
     category: "moving",
     emoji: "🏦",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Opening a bank account in France as a new resident is the administrative task that surprises people the most. The system is more formal than in the UK, more bureaucratic than in Germany, and more conservative than in the Netherlands. French banks want documents, they take their time, and the process can feel circular: you need an account to set up a direct debit (prélèvement automatique) for rent, and some landlords ask for bank details before you've arrived. But there are ways through. This guide tells you which banks are easiest for new arrivals, what you absolutely need before applying, and what to do in the gap.",
@@ -3856,7 +3767,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Montpellier: best sunshine in mainland France, top medical faculty, rising housing prices, young energy. The honest guide for expats and remote workers in 2027.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Montpellier is France's fastest-growing major city by population (2x in 40 years) and consistently ranks among the sunniest, youngest, and most dynamic cities in the country. It's also genuinely more expensive than it was five years ago: the Parisian-exile effect has pushed up rents and purchase prices, and the city's charms have been thoroughly discovered. But 'more expensive than before' and 'too expensive' are different things. For a remote worker, a retiree, a student, or a family leaving a larger French city, Montpellier still delivers a strong value proposition. This guide skips the tourist-board version and gives you the numbers.",
@@ -3892,7 +3802,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Taxe foncière, taxe d'habitation on second homes, DPE-linked surcharges: what property owners in France pay and how to avoid surprises. Practical 2027 guide.",
     category: "budget",
     emoji: "💶",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "France has several property-related taxes that catch foreign buyers by surprise, not because they're hidden, but because they work differently from what most British, American, or Northern European buyers expect. The taxe foncière is paid annually regardless of whether you live in the property; the taxe d'habitation on second homes can be significant in high-demand areas; and the 2024 DPE-linked surcharges have added another layer. This guide gives you the real numbers by city type and the rules as they stand in 2026.",
@@ -3928,7 +3837,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What Swedes, Danes, Norwegians and Finns actually find when they move to France: bureaucracy, taxes, healthcare, social life, and which cities suit Scandinavian sensibilities best.",
     category: "moving",
     emoji: "🇫🇷",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Scandinavians in France occupy a particular position in the expat landscape. They are highly educated, accustomed to excellent public services and high-trust institutions, and often genuinely surprised by how much the French system asks of them in paperwork and patience before delivering a quality of life that, on balance, most find better than what they had. This guide is written for Danish, Swedish, Norwegian, and Finnish nationals (all broadly similar situations in France) who are considering or planning a move.",
@@ -3964,7 +3872,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Skiing 30 minutes away, cycling routes from your door, Atlantic surf, trail running: the 8 French cities with the best outdoor sports access. Honest 2027 guide.",
     category: "lifestyle",
     emoji: "🏔️",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "For a significant cohort of people (the ones who moved to Lyon because of Chamrousse, to Grenoble because of Alpe d'Huez, to Biarritz because the waves are real) outdoor sport access is a non-negotiable factor in city choice, not a nice-to-have. This guide ranks French cities not by quality-of-life indices but by a single, direct question: if you wake up on a Saturday morning with 4 hours and a bike, skis, or trail shoes, how good does it get?",
@@ -4000,7 +3907,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Side-by-side monthly budget comparison: Paris vs. 10 French cities. Rent, food, transport, dining out, taxes. Who saves €500/month by leaving Paris?",
     category: "budget",
     emoji: "💸",
-    readMinutes: 10,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "The Paris-versus-province cost comparison is one of the most searched topics in French relocation research, and one of the most poorly served by listicles that compare grocery prices without touching rent or transport. This guide does it properly, with a full monthly budget comparison across 11 cities (Paris plus 10 provincial) for three profiles, single professional, couple, and family of four, using real market data from 2026.",
@@ -4036,7 +3942,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you drive on your foreign licence? When do you need to exchange it? How hard is the French driving test? Honest answers for expats in France in 2027.",
     category: "moving",
     emoji: "🚗",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Driving in France on a foreign licence is one of those topics surrounded by myths and incomplete advice. The short version: EU licences are valid indefinitely, some non-EU licences can be exchanged without retaking tests, and others require the full French driving process. Here is the unvarnished picture.",
@@ -4072,7 +3977,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Caen: affordable housing, direct ferry to Portsmouth, good university, Calvados countryside. What it's genuinely like to live in Normandy's largest city.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Caen is one of the most underrated relocation options in France for British and Northern European expats, not because it's glamorous but because it works. There is a direct ferry to Portsmouth, affordable housing, a real city (250,000 metropolitan population), a solid job market, good schools, and Normandy countryside and coastline within 20 minutes. Here is the honest guide.",
@@ -4108,7 +4012,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Both are sunny, affordable-by-French-standards, and growing fast. But they attract different people and offer very different daily lives. An honest comparative guide.",
     category: "city-guide",
     emoji: "⚖️",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Toulouse and Bordeaux are both in the southwest, both substantially cheaper than Paris, both sunny, both growing fast, and both consistently at the top of French quality-of-life rankings. They are also genuinely different places that suit different people. Here is the honest comparison.",
@@ -4144,7 +4047,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Proof of income, guarantors, rental deposit, tenant rights, giving notice: everything you need to rent an apartment in France as a foreigner in 2027.",
     category: "moving",
     emoji: "🏠",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "The French rental market is highly regulated in tenant-friendly ways, but that same regulation makes it complicated to enter without the right documentation. Landlords are cautious because evicting a non-paying tenant takes 12-24 months legally. Here is what you actually need to find and sign a rental in France as a foreigner.",
@@ -4180,7 +4082,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Fibre coverage, coworking density, cost of living, climate, and community: the honest ranking of the best French cities for full-time remote workers in 2027.",
     category: "remote-work",
     emoji: "💻",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "The best city for remote work is not the same as the best city in general. Transport matters less, while internet quality, coworking culture, cost of living, and quality of life at a daily level matter more. Here is the honest ranking for 2027 with criteria that actually matter to someone who works from home most of the week.",
@@ -4224,7 +4125,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Non-EU citizen working remotely from France: the Visa Talent (Passeport Talent), the APS, auto-entrepreneur status, and the tax implications. Honest answers.",
     category: "remote-work",
     emoji: "🛂",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "France does not have a 'digital nomad visa' in the explicit sense of some countries (Portugal, Spain, Georgia). But there are several routes for non-EU nationals to work remotely from France legally. They differ in complexity, eligibility criteria, cost, and the rights they grant. Here is the honest map of your options in 2027.",
@@ -4260,7 +4160,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Nice: 300 sunny days, Italy 30 minutes away, Promenade des Anglais. But also: expensive, earthquake risk, summer crowds. The complete honest picture.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Nice is the fifth-largest city in France and the capital of the French Riviera. Its assets are famous: an exceptional climate (2,700+ hours of sunshine annually, the most of any French mainland city), the Mediterranean at your doorstep, Italy accessible in 30-40 minutes, and an international airport with 120+ direct destinations. Its costs and constraints are less publicised. Here is the full picture.",
@@ -4296,7 +4195,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Bordeaux: wine country, TGV to Paris in 2h, affordable by French standards. But also: rising prices, Atlantic rain, tech jobs outside Paris are harder to find. Full picture.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Bordeaux is one of the most-cited destinations for Parisians leaving the capital, and for good reason. It has excellent TGV connections, a renovated city centre that is genuinely beautiful, a food and wine culture that is serious without being pretentious, and housing prices that were half of Paris before the market ran up. In 2026, those prices are less cheap than they were five years ago. Here is what living there actually looks like.",
@@ -4332,7 +4230,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Lille: affordable, flat, well-connected to Paris and Brussels. But also: grey, cold, and a job market that depends heavily on which sector you work in. Full honest picture.",
     category: "city-guide",
     emoji: "🧇",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Lille is the most underrated large French city for expats. It is affordable, genuinely international (Belgium and the UK are next door), extremely well-connected (Paris in 1h, Brussels in 40 minutes, London via Eurostar in under 1h30), and has a food and nightlife scene that punches above its weight. Its downsides are real but often overstated. Here is the honest picture.",
@@ -4368,7 +4265,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Paris leavers in 2027 don't all go to Bordeaux. The data on where people actually move, what they gain, what they miss, and which French cities genuinely deliver on the promise.",
     category: "lifestyle",
     emoji: "🗼",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "About 30,000-40,000 people leave Paris each year for other French cities. The narrative is usually about Bordeaux or the countryside. The reality is more nuanced. Some go to Lyon, some to smaller cities they've never heard of, some to coastal towns that change their life in ways they didn't expect. This is an honest look at the main destinations: what you actually gain, what you actually lose, and what the data says about satisfaction rates.",
@@ -4404,7 +4300,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Montpellier: Mediterranean sun, 12km from the sea, 250,000 students, TGV to Paris. But also: summer heat, housing tension, and a job market that is narrower than it looks. Full picture.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Montpellier is France's fastest-growing city over the past 30 years, driven by its university (one of the oldest in the world, founded 1220), its Mediterranean climate, and an influx of young professionals seeking an alternative to Paris. In 2026, it has over 300,000 inhabitants and a rental market that reflects its desirability. Here is the honest picture.",
@@ -4440,7 +4335,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The best French cities for families in 2027, based on school quality, safety, housing costs, green space, and family infrastructure. The data-led ranking.",
     category: "family",
     emoji: "👨‍👩‍👧",
-    readMinutes: 8,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Choosing a French city as a family is a different calculation from choosing as a single professional. Schools matter. Green space matters. Safety matters. The commute that is tolerable for one person becomes a daily family logistics challenge. This is a ranking built around what families actually need, with honest data rather than tourist brochures.",
@@ -4476,7 +4370,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Grenoble: surrounded by three mountain ranges, Europe's leading research hub, affordable housing. But also: pollution in winter, limited nightlife, heavy industry legacy. Honest picture.",
     category: "city-guide",
     emoji: "⛰️",
-    readMinutes: 7,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Grenoble is the most under-rated large French city for a specific profile: outdoors enthusiasts, researchers, engineers, and people who prioritise mountain access above everything else. Surrounded by the Vercors, Chartreuse, and Belledonne mountain ranges, it offers skiing in winter, trail running in spring and autumn, and genuine alpine hiking in summer. Its housing costs are among the most affordable of any French city of its size. Its downsides are real but less often discussed.",
@@ -4512,7 +4405,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Clermont-Ferrand: volcanoes, Michelin, affordable housing, mountain access. And one of France's most underrated cities for quality of life. The honest expat picture for 2027.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 6,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Clermont-Ferrand is the least-known large French city that consistently surprises people who move there. It sits at the foot of the Massif Central, 30 minutes from the Puy de Dôme volcano, with skiing 30-45 minutes away in winter and an extraordinary landscape of extinct volcanoes as its backdrop. Housing is affordable by any French standard, and the university ensures a young, international community.",
@@ -4548,7 +4440,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Everything expats need to know about Strasbourg: rent, EU institutions, German border life, neighbourhoods, healthcare, and the real daily experience.",
     category: "city-guide",
     emoji: "🇪🇺",
-    readMinutes: 11,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Strasbourg is France's most international city, and not because of tourism. It hosts the European Parliament, the Council of Europe, the European Court of Human Rights, and a dozen other EU institutions. This creates an expat community unlike any other in France: diplomats, MEPs, lawyers, policy professionals, and their families from across the continent. Add a German border you can cross by tram, one of France's best cycling networks, and Alsatian food that is excellent whether you eat meat or not. The downsides exist (high rents, cold winters, crowded at Christmas) but Strasbourg earns its reputation as a genuinely liveable city.",
@@ -4588,7 +4479,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Everything expats need to know about Rennes in 2027: rent, tech industry, neighbourhoods, Breton culture, and the real daily experience.",
     category: "city-guide",
     emoji: "🦁",
-    readMinutes: 10,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Rennes flies under the radar for most international observers focused on Paris, Lyon, or the obvious coastal cities, which is precisely what makes it interesting. The capital of Brittany has quietly built one of France's strongest digital and tech ecosystems, a functioning metro system (with a second line recently completed), one of the country's best weekly markets, and a student population that gives the city an energy disproportionate to its size of 225,000. It rains more than the postcards suggest, but not as much as the Breton reputation implies. And the cost of living, while no longer bargain-basement, remains well below the French premium cities.",
@@ -4628,7 +4518,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Living in Nantes as an expat: rents around €850 for a two-room flat, free transport at weekends, international school options, neighbourhoods, grey winters.",
     category: "city-guide",
     emoji: "🐘",
-    readMinutes: 9,
     publishedAt: "2026-05-24",
     updatedAt: "2026-12-29",
     intro: "Nantes turned its closed shipyards into the most inventive cultural district in France, and people followed: the city went from 306,694 residents in 2016 to 325,070 in 2022. Rents rose with them. This guide covers what matters before you sign a lease: what a flat really costs, which neighbourhoods fit which life, where English-speaking children go to school, and the two complaints every resident will share with you, the grey winters and safety in the centre at night.",
@@ -4680,7 +4569,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "A practical guide to enrolling children in French schools as an expat. Public vs private, maternelle to lycée, bilingual options, baccalaureate, and the realities.",
     category: "moving",
     emoji: "🎒",
-    readMinutes: 12,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "The French education system has an excellent international reputation, and a rather different day-to-day reality that surprises many expat parents arriving with expectations shaped by Anglo-Saxon or Nordic schooling. It is rigorous, academic, and centralised. It is also demanding for children who arrive without French, inflexible to different learning styles, and heavy on homework by international standards. This guide gives you the structural facts and the honest reality check that the official guides don't.",
@@ -4720,7 +4608,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Complete guide to driving in France as an expat in 2027: licence exchange rules, French road laws, fines, speed cameras, motorway system, and buying a car.",
     category: "moving",
     emoji: "🚗",
-    readMinutes: 10,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Driving in France is straightforward once you understand the system, but the system has its own logic, and the consequences of getting it wrong range from a €35 fine to a suspended licence to a confiscated car. This guide covers what expats actually need to know: when you must exchange your licence, what the French roads are actually like, the rules that catch foreigners out, and how to buy and insure a car without being taken advantage of.",
@@ -4756,7 +4643,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Everything expats need to know about Toulouse in 2027: aerospace industry, rent, neighbourhoods, the Garonne, and the real experience of France's fourth city.",
     category: "city-guide",
     emoji: "🚀",
-    readMinutes: 10,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Toulouse is France's aerospace capital, home to Airbus headquarters, the CNES space agency, ATR, and a web of suppliers, engineers, and researchers that makes it the most internationally recruited city in France outside Paris. It is also the fourth-largest city in France, with 800,000 people in the metropolitan area, a distinctive pink-brick architecture, two rivers, one of Europe's best rugby cultures, and a university that has been training students since 1229. The combination is potent: an internationally minded professional community, a Mediterranean climate without the Mediterranean premium, and a city large enough to offer everything but compact enough to actually navigate.",
@@ -4796,7 +4682,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Everything expats need to know about Lyon in 2027: rent, best arrondissements, the food scene, international schools, healthcare, and the real daily experience.",
     category: "city-guide",
     emoji: "🦁",
-    readMinutes: 11,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Lyon is France's second city in everything except population, where it ranks third behind Paris and Marseille. It has the best food culture in France (a claim most French people will not dispute), a genuine economy that does not depend on tourism, an exceptional transport network, and a position at the crossroads of Europe that gives it an international character its size alone would not generate. It is also expensive: not Paris-expensive, but the gap between Lyon and other French cities has narrowed considerably over the past decade. For expats looking for a high-quality city life with real professional opportunities, Lyon is the most consistently recommended choice after Paris.",
@@ -4836,7 +4721,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The honest guide to Marseille for expats in 2027: best neighbourhoods, realistic safety picture, cost of living, port culture, and what actually makes it work.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 11,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Marseille is France's most misrepresented city. The international narrative has two modes: chaotic crime hotspot or secretly charming hidden gem, and both are caricatures. The reality is a city of 900,000 people with genuine complexity: a spectacular Mediterranean setting, France's busiest port, a diverse population unlike anywhere else in the country, some of the worst urban inequality in France, a cultural scene that punches above its weight, and neighbourhoods that vary so dramatically between each other that saying 'I live in Marseille' tells you almost nothing about the actual experience. This guide gives you the real picture.",
@@ -4876,7 +4760,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to rent a flat in France as a foreigner in 2027: what a dossier needs, guarantees, the lease, tenant rights, and traps to avoid.",
     category: "moving",
     emoji: "🔑",
-    readMinutes: 12,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Renting in France has a reputation for bureaucratic difficulty, and that reputation is partly earned. The dossier requirements are extensive, the competition in tight markets is brutal, and the tenant protection laws that make France good for renters also make landlords extremely cautious about who they accept. This guide gives you the complete picture: what landlords actually want, how to compete effectively as a foreign applicant, what your rights are once you have the keys, and the common traps that cost expats money or their deposit.",
@@ -4916,7 +4799,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The unvarnished Bordeaux expat guide for 2027: real cost of living, neighbourhoods after gentrification, the Bordeaux paradox, and what actually works long-term.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 10,
     publishedAt: "2026-05-24",
     updatedAt: "2026-05-24",
     intro: "Bordeaux has been the most talked-about city in France for a decade. The LGV (high-speed rail to Paris in 2h04), the UNESCO listing of its 18th-century urban core, the wine prestige, the Atlantic beaches 45 minutes away: the pitch is almost too good. Expats arrived in waves, especially post-Brexit British and Canadian buyers and post-COVID Parisian remote workers. The result is a city that has genuinely improved in quality and infrastructure but where housing costs have doubled since 2016, and where the tension between the pre-LGV Bordeaux and the new global-city ambitions is visible on every block. Here is what a multi-year resident actually experiences.",
@@ -4956,7 +4838,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to move your dog or cat to France in 2027: EU pet passport, rabies vaccination, microchip, airline rules, costs, vet network, and city-by-city pet-friendliness.",
     category: "moving",
     emoji: "🐾",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France is one of Europe's most pet-friendly countries: over 60% of French households own at least one pet, restaurants and cafés routinely accept dogs, and the legal status of animals (no longer 'movable property' since 2015, now 'sentient beings') is among the most progressive in the EU. But moving a pet to France from abroad still requires planning. The paperwork is real, the timelines are not flexible, and the difference between EU origin and non-EU origin (especially post-Brexit UK and the United States) is substantial. This guide gives you the complete picture in 2027.",
@@ -4996,7 +4877,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Childcare and preschool in France for expat parents: crèche, childminder or nanny, free école maternelle from 3, when and how to enrol, CAF aid, real costs.",
     category: "family",
     emoji: "👶",
-    readMinutes: 13,
     publishedAt: "2026-05-25",
     updatedAt: "2026-12-29",
     intro: "France has one of the most developed childcare and early-education systems in the world: universal free school from age 3, subsidised daycare, paid parental leave, and direct cash support for families through CAF (Caisse d'Allocations Familiales). For expat parents, the system works once you understand it, but it is dense, region-dependent, and most foreign parents underestimate how early they need to apply. This guide walks through the real options from birth to age 6, what they actually cost in 2027, and how to navigate the system from outside it.",
@@ -5044,7 +4924,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "If you are moving to France in 2027 with a 10-15 year horizon, here is what climate science says about which French regions will remain liveable, and which will struggle.",
     category: "lifestyle",
     emoji: "🌡️",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Moving to a country is a decade-plus decision. The Côte d'Azur of 2010 (sunny, mild, breezy) is not the Côte d'Azur of 2026, and neither will be the Côte d'Azur of 2040. If you are planning to settle in France, the climate trajectory matters as much as the price of bread or the commute time. This guide synthesises what Météo-France's ARPEGE projections, the GIEC reports, and Cerema risk mapping say about which regions of France will remain comfortable to live in over the next 15 years, and which will face genuine pressure. It is not alarmist; it is informed.",
@@ -5084,7 +4963,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to register as an auto-entrepreneur (micro-entreprise) in France in 2027 as an expat: eligibility, registration, social charges, VAT, ceilings, common traps.",
     category: "remote-work",
     emoji: "💼",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "The auto-entrepreneur status (officially 'micro-entreprise' since 2016, but everyone still says 'auto-entrepreneur') is France's simplified self-employment regime. It is the standard solution for foreign freelancers, consultants, and remote workers settling in France: 30-minute online registration, social charges as a flat percentage of revenue, no accounting software required, no separate bank account for revenues under €10k/year. It is genuinely the easiest way to be self-employed in Western Europe, but the ceilings, the VAT threshold, and the social-charge structure all have specific quirks expats keep tripping over. Here is the complete picture in 2027.",
@@ -5124,7 +5002,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to set up electricity (EDF), internet (Free, Orange, SFR), mobile, gas and water in France as an expat in 2027: providers, costs, contracts, billing.",
     category: "moving",
     emoji: "⚡",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Once your French lease is signed, you have roughly two weeks before your daily life depends on whether you correctly set up electricity, internet, water, and mobile service. The good news is that France's utility market is competitive, prices are reasonable by EU standards, and most providers offer online sign-up in English or with simple French. The bad news is that the contracts have quirks (engagement periods, separate landlord/tenant water systems, mobile portability rules) and the worst time to figure them out is the night you move in. Here is the complete setup playbook in 2027.",
@@ -5164,7 +5041,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How prenatal care and giving birth work in France for expats in 2027: gynae, sage-femme, hospital choice, costs, maternity leave, and birth registration.",
     category: "family",
     emoji: "🤰",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France has one of the best maternal-health outcomes in the OECD: maternal mortality is among the lowest in the world, neonatal care is widely available, and prenatal-postnatal care is largely free through Assurance Maladie. For expat women, giving birth in France is overwhelmingly a positive experience, but the system has specific cultural expectations (when to declare pregnancy, who follows you, how hospital choice works) that diverge from Anglo-American or other European norms. This guide walks through the timeline from first positive test to birth registration.",
@@ -5204,7 +5080,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to obtain French citizenship in 2027 as an expat: eligibility, residency requirement, dossier, language test, naturalisation interview, timelines.",
     category: "moving",
     emoji: "🇫🇷",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "If you have settled in France for several years, French citizenship is more than symbolic. It gives you EU freedom of movement, the right to vote, easier access to public-sector jobs, the option to pass French nationality to children, and removal of the renewal cycle for residency permits. France allows dual citizenship (with very few exceptions for some countries that themselves restrict it), so for most expats from the US, UK, Canada, Australia, and EU countries, becoming French does not mean giving up your existing nationality. The process is bureaucratic but well-defined. Here is what 2027 applicants need to know.",
@@ -5244,7 +5119,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "PACS or marriage in France in 2027? Tax, residency, inheritance, social rights compared. How expats register a PACS or get married — procedure, paperwork.",
     category: "family",
     emoji: "💍",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France has two formal recognition options for couples: civil marriage (mariage civil) and the PACS (Pacte Civil de Solidarité), a civil partnership introduced in 1999 originally for same-sex couples but now used overwhelmingly by mixed-sex couples too. In 2024, roughly 200,000 PACSes were registered against 240,000 marriages, leaving the two nearly equal in popularity. For expats, the choice matters more than for French citizens because PACS and marriage have different effects on residency rights, tax filing, healthcare, and inheritance. This guide compares them in 2027 and explains how to register either as a foreigner.",
@@ -5284,7 +5158,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to ship your furniture and belongings to France in 2027: choose a mover, sea vs air freight, customs forms, costs, what to bring and what to sell.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Shipping your life across an ocean is the single biggest logistical expense of an international move, typically 2,500 to 15,000 euros depending on volume, origin, and how much you decide to bring. The good news is that France is well-served by international removal companies, customs procedures for personal effects are reasonable for arriving residents, and the country's logistical infrastructure (the ports of Le Havre and Marseille-Fos, plus Roissy CDG) handles cross-Atlantic and intercontinental freight efficiently. Here is the complete picture in 2027: what it costs, what to ship, what to leave behind, and how to do the paperwork right.",
@@ -5324,7 +5197,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Le Mans in 2027: 55-min TGV to Paris, half the property prices, medieval Cité Plantagenêt, real cost of living.",
     category: "city-guide",
     emoji: "🏎️",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Le Mans is the secret weapon of the Loire valley: a 145,000-resident city with a UNESCO-listed medieval core, a famous 24-hour race that defines a city for a single weekend, the second-fastest TGV link to Paris in France (55 minutes), and property prices roughly half those of Tours and a third of those in Rennes. It is on the relocation radar of Parisians escaping the capital and remote workers willing to trade some city density for serious quality-of-life upgrades. For expats looking at the wider Loire region, Le Mans deserves more attention than its racing reputation suggests.",
@@ -5364,7 +5236,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Saint-Étienne in 2027: France's cheapest major city, Lyon at 40 min, UNESCO Design City, the Stade Geoffroy-Guichard pulse.",
     category: "city-guide",
     emoji: "⚙️",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Saint-Étienne is France's least-loved metropolitan city: a former coal and weapons-manufacturing capital that has spent 30 years reinventing itself as a design hub, a startup ecosystem, and (it does this quietly) the cheapest major city in France. Property is genuinely affordable in a country where 'affordable' usually means village size or northern grim. At 173,000 in the city and 514,000 in the metropolitan area, it has the scale of Bordeaux or Rennes but the price tag of a small town. For an expat willing to look past the reputation, Saint-Étienne in 2027 is one of the most rational economic decisions in France.",
@@ -5404,7 +5275,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to France as an LGBTQ+ expat in 2027: legal rights (marriage, adoption, healthcare), the most welcoming cities, communities and what to know.",
     category: "lifestyle",
     emoji: "🏳️‍🌈",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France is consistently among the EU's most LGBTQ+ friendly countries on legal protections, marriage and adoption equality, healthcare access, and broad social acceptance, but the experience differs significantly between Paris, the major regional metros, the mid-sized cities, and rural France. For LGBTQ+ expats considering a move in 2027, the legal framework is excellent, the community infrastructure is concentrated in specific cities, and a few specific issues (trans healthcare, religious-area attitudes, school environments for LGBTQ+ youth) deserve clearer explanation than most general moving-to-France guides give. This is that guide.",
@@ -5444,7 +5314,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Limoges in 2027: cheapest major city in France, central French nature, porcelain heritage, what it lacks and offers.",
     category: "city-guide",
     emoji: "🏺",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Limoges is the largest city most foreigners cannot place on a map: 130,000 residents, central France, prefecture of Haute-Vienne, capital of the historic Limousin region. It is famous for porcelain (still produced today, the Bernardaud factory is here), enamel work, and not much else internationally. For domestic relocators and a growing trickle of remote-working expats, Limoges is the country's quietest bargain. You get serious infrastructure, cheap property, stunning rural countryside all around, and a 3-hour TGV link to Paris. It is small and isolated by mainland France standards, and that is rather the point.",
@@ -5484,7 +5353,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Tours or Orléans for expats in 2027? Compared by cost of living, TGV access to Paris, neighbourhoods, expat community, schools, lifestyle.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Tours and Orléans are the two largest cities of the Loire valley. Both are regional capitals (Tours of Indre-et-Loire, Orléans of Loiret), both have TGV access to Paris, both carry serious historical heritage, and both have populations between 110,000 and 140,000. Foreign newcomers routinely confuse them and lump them together as Loire valley cities. They are, in fact, very different in feel, in connectivity, in economic specialisation, and in what makes them work for expats. This guide compares them head to head in 2027.",
@@ -5528,7 +5396,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to live in the French Alps or Pyrenees as a ski-loving expat in 2027: best resort towns, real costs, remote work, schools, year-round liveability.",
     category: "lifestyle",
     emoji: "⛷️",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France has more ski terrain than any other country in the world, more lift-served vertical drop than the entire US Rockies, and three of the world's ten largest interconnected ski areas (Trois Vallées, Paradiski, Espace Killy). For expats who define their year by the snow, France is the obvious centre of European skiing. The big question is not 'where can I ski', it is 'where can I actually live year-round'. A resort that bursts with 80,000 daily visitors in February can be a ghost town with 600 residents in October. This guide walks through the choices: pure ski resorts vs. valley towns vs. lower-altitude bases, the real economics, schools, work options, and what 'winter person' actually means as a relocation decision.",
@@ -5568,7 +5435,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Biarritz, Anglet, Saint-Jean-de-Luz, Bayonne in 2027: surf culture, real cost of living, neighbourhoods, Basque identity, year-round life.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "The French Basque coast, taking in Biarritz, Anglet, Bayonne, and Saint-Jean-de-Luz, has become one of France's most desirable expat destinations. It offers world-class surf, an Atlantic climate that is milder than the Mediterranean in summer and warmer than Brittany in winter, distinctive Basque culture, three airports within an hour (Biarritz, San Sebastián, Bilbao), and proximity to both the Pyrenees and Spain. The catch is that property prices have nearly doubled in a decade, the summer is genuinely overrun, and the local culture is more particular than guidebooks suggest. Here is what year-round Basque coast living actually looks like in 2027.",
@@ -5612,7 +5478,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to get a mortgage in France as a foreigner in 2027: non-resident vs resident, banks, rates, dossier, LTV, broker, taxes, the complete process.",
     category: "moving",
     emoji: "🏦",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France is one of the most mortgage-friendly countries in Europe for foreign buyers, with long fixed-rate loans (15-25 years standard), low rates by global standards, and clear legal protection of borrowers. But the path from foreign passport to signed mortgage involves a paperwork density that surprises Anglo-American buyers, plus a few critical distinctions (resident vs non-resident, EU vs non-EU, employed vs self-employed) that determine how much you can borrow and on what terms. Here is the complete picture in 2027, covering both expat-resident buyers and non-resident foreign investors.",
@@ -5656,7 +5521,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to bring your car to France in 2027: EU vs non-EU imports, customs, TVA, technical inspection, immatriculation, costs, timeline.",
     category: "moving",
     emoji: "🚗",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "If you are moving to France and want to bring your car with you, the process is feasible but bureaucratic. For EU expats, it is moderately straightforward. For non-EU expats from the US, the UK (post-Brexit), Canada, or further afield, the process includes customs clearance, potential VAT and duties, and a French homologation procedure for vehicles not built to EU standards. Many expats decide it is cheaper and easier to sell the car at origin and buy a French-registered vehicle on arrival. This guide walks through both decisions and how to actually do the import if you proceed.",
@@ -5696,7 +5560,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How dental and vision care work in France for expats in 2027: Assurance Maladie reimbursement, 100% Santé reform, mutuelle, costs of glasses, crowns, implants.",
     category: "lifestyle",
     emoji: "🦷",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France's healthcare reputation is built on its general-medicine and hospital care, but dental and vision care work differently. These are areas where public reimbursement is lower and where a complementary insurance (mutuelle) makes the most economic difference. The 2020 '100% Santé' (Zero Reste à Charge) reform changed the picture significantly: basic dental crowns, hearing aids, and glasses are now fully covered by Sécurité Sociale plus mutuelle for in-basket options. For expats, understanding how dental and vision work in France matters because the system is unusually structured and costs vary dramatically based on what tier of care you choose.",
@@ -5736,7 +5599,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Living in France while working in Switzerland, Germany, Luxembourg or Belgium in 2027: taxation, healthcare, transport, the best border cities, costs.",
     category: "remote-work",
     emoji: "🌍",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Cross-border work (travailleur frontalier) is a long-standing French phenomenon. Roughly 230,000 people live in France and work in Switzerland, 50,000 work in Luxembourg, 45,000 in Germany, 15,000 in Belgium, plus smaller numbers in Monaco, Spain, and Italy. The economic logic is consistent: high salaries from a higher-cost neighbour, lower living costs by living in France, but bilateral tax and social-security treaties that require careful navigation. For expats considering this lifestyle, the choice of border city matters enormously. Not all French border towns are equal in transport, infrastructure, and quality of life. Here is the complete 2027 picture for the four major corridors.",
@@ -5776,7 +5638,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Aix-en-Provence or Marseille for expats in 2027? Compared by cost of living, neighbourhoods, safety, schools, expat community, climate, and lifestyle.",
     category: "city-guide",
     emoji: "🌞",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Aix-en-Provence and Marseille are 32 km apart but feel like different countries. Aix is the elegant Provençal university town of fountains, plane trees, 18th-century mansions, students and tourists. Marseille is France's port city: chaotic, multicultural, with working-class roots, urban scale, and Mediterranean energy. Both have devoted expat communities, and each defends its choice fiercely. This guide compares them head to head for an expat trying to decide.",
@@ -5824,7 +5685,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working remotely from France for a US, UK or international employer in 2027: employer of record (EOR), contractor status, French branch, tax and social charges.",
     category: "remote-work",
     emoji: "💻",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "You found a job at a US tech firm but want to live in Lyon. Your London-based consultancy is happy for you to relocate to Bordeaux. Your Australian startup hires you while you keep your French apartment. These scenarios are increasingly common, but the legal, tax, and social-security mechanics of working in France for an employer based abroad are not as obvious as 'just keep doing what you do remotely'. Doing it wrong creates serious legal and tax risk for both you and the employer. This guide walks through the four legitimate structures in 2027 and how to pick the right one.",
@@ -5868,7 +5728,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Lille and the Hauts-de-France region in 2027: 1h to Paris, 35min to Brussels, real cost of living, neighbourhoods, the Flemish-French culture.",
     category: "city-guide",
     emoji: "🍺",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Lille is the unexpected European hub of mainland France: 1 hour to Paris by TGV, 35 minutes to Brussels, 1h20 to London by Eurostar, and on the doorstep of Belgium with the Flemish-French border barely visible in daily life. The Capitale des Flandres has reinvented itself from a declining industrial city into a thriving service-economy regional capital, with a young population, an exceptional university and student scene, distinctive Northern French and Flemish culture, and property prices that remain reasonable compared to Paris or Lyon. For expats valuing pan-European connectivity, Lille deserves serious consideration.",
@@ -5912,7 +5771,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Studying in France as a non-EU student in 2027: visa (VLS-TS), Campus France, universities, fees, accommodation, working rights, healthcare, life after graduation.",
     category: "moving",
     emoji: "🎓",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France is the world's 5th largest host of international students (around 400,000 in 2024) and the leading non-English-speaking destination. The system is structured, the public-university fees are dramatically lower than in the US or UK, the diploma is internationally recognised, and the path to staying after graduation is clearer than in many other destinations. For non-EU students considering France in 2027, the choice involves understanding the institutional landscape, the Campus France process, real costs, and the post-graduation pathway. Here is the complete picture.",
@@ -5956,7 +5814,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to move if leaving Marseille in 2027: top alternatives by profile (family, remote work, Mediterranean lover, professional). Honest comparisons.",
     category: "city-guide",
     emoji: "🧭",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Marseille is unforgettable but not for everyone. Residents leave for varying reasons: rising tension in specific neighbourhoods, the heat and dryness intensifying with climate change, the desire for a quieter rhythm, family relocations, or simply that 10+ years in the city are enough. Where they go depends on what they want to preserve from Marseille (the Mediterranean, the diversity, the urban scale, the affordability) and what they want to leave behind. This guide walks through the most common alternative cities by profile, with honest assessments of the trade-offs.",
@@ -5996,7 +5853,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Perpignan and the French Catalan coast in 2027: cheap Mediterranean property, Spain proximity, Catalan culture, climate trade-offs.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Perpignan is France's last major city before Spain: the capital of the Pyrénées-Orientales département, the heart of French Catalonia, and the cheapest Mediterranean coastal city in mainland France. With 120,000 residents, 300 days of sun per year, the Pyrénées 30 minutes inland, and Barcelona just two hours by car, the Roussillon region offers a particular Mediterranean lifestyle at a price level that the Provence coast or Côte d'Azur no longer match. It is also a city with real challenges: significant deprivation in central neighbourhoods, a weak job market, and climate change pressure in the most vulnerable French region. This guide gives the honest picture for expats considering the move.",
@@ -6040,7 +5896,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to buy rural property in France as an expat in 2027: best regions, real costs, renovation reality, water and septic, taxes, and pitfalls to avoid.",
     category: "moving",
     emoji: "🏚️",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "The dream of buying a French farmhouse for 80,000 euros and slowly renovating it is one of the most enduring expat fantasies, and one of the most regularly underestimated. Rural French property is genuinely cheap by Western European standards: substantial stone houses with land for under 100,000 euros exist in many regions in 2026. The catch is everything else: renovation costs that easily exceed purchase price, isolation that wears thin, septic and water systems with quirks city-dwellers never imagined, and a French rural community that may welcome you or may quietly tolerate you for decades. This guide gives the honest picture: where rural France is cheapest, what renovation actually costs, and the questions to answer before you sign.",
@@ -6084,7 +5939,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to move from Lyon in 2027: top alternatives by profile (family, professional, cheaper, sunnier). Honest comparisons and trade-offs.",
     category: "city-guide",
     emoji: "🧭",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Lyon is France's most well-rounded city: serious economy, sophisticated gastronomy, manageable scale, good public transport, central geographic position. Residents leave for specific reasons. Rising property prices, the heat-island effect intensifying in summer, family-driven moves, career relocations, or a desire for either a smaller city or a different lifestyle (coast, mountains, Atlantic instead of Rhône). Where they go depends on what they want to preserve and what they want to leave behind. This guide walks through the most common alternative cities by profile in 2027.",
@@ -6124,7 +5978,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest deep-dive expat guide to Annecy in 2027: lake, Alps, real cost of living, Geneva commute, neighbourhoods, schools, climate, and the reality after a year.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Annecy is the most romanticised French city of the last decade. The lake, the Alps backdrop, the 'Venice of the Alps' canals, the affluence, and the proximity to Geneva mean it ranks consistently at or near the top of France's quality-of-life surveys. For expats, the picture is mostly true and partly Instagram-myth. Annecy is a real small city with limits: property has become extremely expensive, the urban scale is genuinely small (75,000 in the city, 230,000 metro area), and the summer tourist crush is overwhelming. This deep-dive separates the marketing from the year-round reality.",
@@ -6172,7 +6025,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Step-by-step guide to buying property in France in 2027: from search to keys, the notaire system, costs, taxes, common pitfalls for foreign buyers.",
     category: "moving",
     emoji: "🔑",
-    readMinutes: 13,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Buying property in France as a foreigner is unambiguously legal: there are no restrictions on foreign ownership of French real estate, whether residential or commercial. The process is bureaucratic but well-established and protective. France has one of the world's most regulated property-transaction systems, with the notaire (state-licensed notary) handling the legal mechanics of every sale. For an expat, the surprises come not from the legality but from the specific French quirks: the 7-8% notaire fees, the diagnostics legal disclosure framework, the cooling-off periods, and the parallel cash- and mortgage-driven buyer markets. This guide walks through the process from first viewing to keys.",
@@ -6216,7 +6068,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Living in France with a disability or chronic illness as an expat in 2027: accessibility, MDPH, ALD healthcare, accessible cities, benefits, and the real picture.",
     category: "lifestyle",
     emoji: "♿",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France has progressively built a substantial framework for people with disabilities and chronic illnesses. The loi du 11 février 2005 set comprehensive obligations on accessibility, healthcare coverage of chronic illness is among the most generous in the OECD, and direct cash support exists for both disabled adults and their families. For expats considering France with a specific health or accessibility consideration, the system has real strengths but also notable gaps. Older buildings often remain inaccessible despite the law, the MDPH process is bureaucratic, and the specific reality differs significantly between major metropolitan areas and rural France. This guide gives the honest picture.",
@@ -6260,7 +6111,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to register with CPAM, declare a médecin traitant, use Doctolib and navigate the French healthcare system in 2027 as a new expat in France.",
     category: "moving",
     emoji: "🏥",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "French healthcare is consistently ranked among the world's best, but for a newly arrived expat, the first few months of navigating CPAM registration, declaring a GP (médecin traitant), getting your Carte Vitale, and figuring out how to book an appointment can feel needlessly complex. The system is well-designed once you understand the pieces. This guide walks through the practical mechanics: how to register, how to find a doctor in 2027 (genuinely harder than five years ago), how Doctolib works, and the small French conventions that make the system click.",
@@ -6304,7 +6154,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How the French pension and retirement system works for expats in 2027: regimes, totalisation with other countries, retirement age, complementary pensions, taxes.",
     category: "moving",
     emoji: "👴",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France's pension system is one of the world's most generous and most complex. The 2023 reform raised the legal retirement age and tightened contribution requirements, but the basic architecture remains the same: contributory pensions through public schemes (régime général, MSA for farmers, civil-service pensions), mandatory complementary pensions (Agirc-Arrco), and the state-guaranteed minimum (minimum vieillesse). For expats who work part of their career in France, the question of how French contributions interact with their other countries' pension systems is critical. This guide walks through the architecture, the totalisation agreements that protect your accrued rights across borders, and what an expat needs to do to maximise their retirement income.",
@@ -6348,7 +6197,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Buying a holiday home in France in 2027: best regions, tax implications, taxe d'habitation, rental income, mortgage availability for non-residents, real costs.",
     category: "moving",
     emoji: "🏖️",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "About 1.5 million French households own a 'résidence secondaire' (second home), of which approximately 300,000 are owned by foreign nationals, primarily British, Belgian, Dutch, German, Swiss, and increasingly American buyers. France's combination of relatively low property prices (in most regions), excellent infrastructure, climate variety, gastronomy, and rule of law makes it a globally attractive market for holiday homes. But the tax treatment of secondary residences (notably the taxe d'habitation sur les résidences secondaires, which has been intensified in tourist communes), the rental market regulations, and the practical realities of remote ownership are all genuinely complex. This guide walks through buying a French holiday home in 2027 specifically.",
@@ -6388,7 +6236,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to move if leaving Toulouse in 2027: top alternatives by profile (family, aerospace careers, cheaper, cooler climate). Honest comparisons.",
     category: "city-guide",
     emoji: "🧭",
-    readMinutes: 8,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Toulouse is a thriving aerospace-and-research city with significant expat communities, but residents leave for specific reasons: the increasing summer heat (a serious factor with climate change), property prices that have risen substantially since 2018, the desire for a coastal lifestyle, or career relocations within or beyond aerospace. Where Toulouse-leavers go depends on whether they want to preserve the sunny southern lifestyle, the professional sector, or simply trade for something different. Here are the dominant options in 2027.",
@@ -6428,7 +6275,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "France or Germany for expats in 2027? Comparing cost of living, salaries, taxes, healthcare, language, schools, lifestyle and career mobility honestly.",
     category: "lifestyle",
     emoji: "🇫🇷",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France and Germany are Europe's two largest economies, both founding EU members, both with strong industrial bases and high quality of life, and they are perennially compared by expats trying to choose between them. The choice is rarely arbitrary. The labour markets are structured very differently, the cost-of-living patterns diverge significantly, language matters in both but with different intensity, and lifestyle preferences cut decisively. This guide compares them across the key dimensions for an expat trying to decide in 2027.",
@@ -6472,7 +6318,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to move from Bordeaux in 2027: top alternatives by profile (Atlantic, cheaper, family, career). Honest comparisons and trade-offs.",
     category: "city-guide",
     emoji: "🧭",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Bordeaux has been France's hottest relocation destination since 2014, but a decade of price inflation, the increasing summer heat, and the original LGV-driven Parisian influx now have many established residents looking elsewhere. The Bordeaux-leaver typically wants to preserve elements of what made Bordeaux attractive (Atlantic moderation, wine culture, scale) while escaping its newer downsides (prices, summer intensity, gentrification fatigue). Here are the dominant 2027 alternatives.",
@@ -6512,7 +6357,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Reims and the Champagne region in 2027: 45 minutes TGV to Paris, the Champagne industry, cost of living, neighbourhoods, family infrastructure.",
     category: "city-guide",
     emoji: "🥂",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Reims is the unexpected sweet spot of the Paris-orbit French cities: 45 minutes from Paris-Est by TGV, the historic capital of Champagne (where French kings were crowned for 1,000 years), 200,000 in the city and 320,000 in the metropolitan area, with property prices roughly half those of Bordeaux or Lyon. For expats who want a real French regional city with serious heritage, easy Paris access, and reasonable costs, Reims deserves much more consideration than it gets. This guide gives the honest 2027 picture.",
@@ -6556,7 +6400,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Americans retiring in France in 2027: long-stay visa, Medicare and healthcare, US tax obligations, FATCA, social security, where to live, real costs.",
     category: "moving",
     emoji: "🦅",
-    readMinutes: 13,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France is one of the top three retirement destinations for Americans abroad (alongside Mexico and Portugal) and has been gaining share since 2018. The reasons are well known: climate, gastronomy, healthcare, walkability, and cultural depth. The complications are also real and specifically American: the long-stay visa, the US tax system following you everywhere, Medicare not covering you abroad, the FATCA reporting requirements, and currency hedging on a USD-denominated retirement income. This guide walks through everything an American specifically needs to know to retire in France in 2027.",
@@ -6600,7 +6443,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Vannes and the Morbihan coast in 2027: Gulf of Morbihan, mild climate, real cost of living, neighbourhoods, family infrastructure.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Vannes is the secret weapon of southern Brittany: 55,000 residents in a beautifully preserved medieval city, sitting at the head of the Gulf of Morbihan, one of the most stunning coastal bays in Europe, with 30+ islands and exceptional sailing. The climate is mild oceanic, the local culture is genuinely Breton, and the city has invested heavily in liveability over the past decade. For expats seeking Atlantic coastal life with manageable scale, real heritage, and lower prices than the Atlantic name cities (Bordeaux, La Rochelle, Nantes), Vannes deserves serious attention.",
@@ -6640,7 +6482,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How British nationals retire in France in 2027 post-Brexit: long-stay visa, NHS-to-French healthcare transition, pension, S1 form, tax, residency.",
     category: "moving",
     emoji: "🇬🇧",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Britain has the longest-standing tradition of retiring to France of any English-speaking country. The Dordogne expat villages, the Provençal stone cottages, and the Brittany cottages are largely British creations. Post-Brexit, the path has become formalised: there is no more freedom of movement, a long-stay visa is required, and the S1 healthcare arrangement now governs how British pension recipients access French healthcare. The good news is that the legal pathway is well-trodden, the WA-protected retirees who moved before December 2020 retain extensive rights, and France actively wants British retirees. This guide walks through the complete 2027 picture.",
@@ -6684,7 +6525,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Caen or Rouen for expats in 2027? Compared by cost of living, Paris access, neighbourhoods, schools, climate, lifestyle, expat community.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Caen and Rouen are the two main cities of Normandy: both prefectures of their respective départements (Calvados and Seine-Maritime), both with deep medieval heritage, both within easy Paris reach. They are routinely confused, but they are very different. Rouen is the larger, more industrial, more Paris-aligned city. Caen is the smaller, coast-adjacent, family-oriented one. For expats considering Normandy, the choice matters. This guide compares them head to head in 2027.",
@@ -6728,7 +6568,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Founding a tech startup in France as an expat in 2027: passeport talent, BPI funding, French Tech ecosystems, best cities, tax credits, real costs.",
     category: "remote-work",
     emoji: "🚀",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France has invested heavily in becoming a European startup hub over the past decade: Station F (the world's largest startup campus), the French Tech Visa program, BPI France's substantial funding presence, the CIR (Crédit d'Impôt Recherche) tax credits, and EU-level R&D incentives. For tech entrepreneurs, France in 2026 offers a credible alternative to the UK, Berlin, or Amsterdam, with specific strengths (deep technical talent, strong universities, EU market access from day 1) and weaknesses (a slower business culture in some sectors, French-language requirements outside Paris). This guide walks through what an expat tech entrepreneur actually needs to know.",
@@ -6772,7 +6611,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to move if leaving Nice or the Côte d'Azur in 2027: top alternatives by profile (Mediterranean, cheaper, family, climate). Honest comparisons.",
     category: "city-guide",
     emoji: "🧭",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Nice and the wider Côte d'Azur (Cannes, Antibes, Menton, Monaco) have been the gold standard for Mediterranean expat life for over a century. Residents leave for very specific reasons in 2027: extreme summer crowding, property prices that put even mid-tier neighbourhoods beyond ordinary reach, the rising heat and water stress, the demographic skew (retirement-heavy, fewer young families), or simply 10+ years on the Riviera being enough. Where they go depends on what they want to preserve. This guide covers the dominant alternatives.",
@@ -6812,7 +6650,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How French succession law works for expats: forced heirship, EU Regulation 650/2012, wills, inheritance tax bands, and how to plan around French rules.",
     category: "moving",
     emoji: "⚖️",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "French succession law is the single most blindsiding administrative reality for expats with assets in France. Unlike common-law countries (the UK, US, Australia, Canada), France imposes forced heirship: you cannot fully disinherit your children, and the proportion you can freely give away (the quotité disponible) is fixed by law. Combine that with French inheritance tax rates that hit 60% between unrelated parties, and the difference between good and bad estate planning is enormous. This guide covers the rules that every expat with French property or French residence needs to understand.",
@@ -6852,7 +6689,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Complete expat guide to French insurance: top-up mutuelle health, home (assurance habitation), car, and the small print that catches foreigners.",
     category: "moving",
     emoji: "🛡️",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Insurance in France works on a tiered logic that takes Anglo expats a while to absorb. Statutory health insurance (Sécurité Sociale) covers roughly 70% of most costs, and you top it up with a mutuelle. Home insurance is legally mandatory for tenants. Car insurance is mandatory, and bonus-malus (your claims history) follows you for life. This guide breaks down the three main insurance categories expats deal with monthly: the price brackets, the catches, and which providers actually work well with English-speaking expats.",
@@ -6888,7 +6724,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Living in Corsica as an expat in 2027: cost of living, where to settle (Ajaccio, Bastia, Porto-Vecchio), pros, cons, what no one tells you about island life.",
     category: "lifestyle",
     emoji: "🏝️",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Corsica is geographically French, culturally distinctive, and operationally an island. It is one of the most beautiful regions of France, a dramatic Mediterranean coastline meeting an almost-Alpine interior, but moving there full-time is a different proposition from holidaying. Expats who succeed in Corsica accept that mainland services, supply chains, and rhythms work differently here. This guide covers where to settle, what it actually costs, the seasonal extremes (3 million tourists versus 340,000 residents), and what mainland-French and foreign expats discover only after they arrive.",
@@ -6924,7 +6759,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "An honest expat guide to Paris's 20 arrondissements: who lives where, rents, lifestyle, English-friendliness, best districts for families, professionals, students.",
     category: "city-guide",
     emoji: "🗼",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Paris is a city of 20 arrondissements arranged in a clockwise spiral, but for expats the meaningful distinctions reduce to maybe eight or nine genuine choices. Each arrondissement has a distinct rhythm, demographic, price range, and English-speaking presence. This guide cuts through the postcard stereotypes (Saint-Germain is not today's Saint-Germain) and tells you what each district actually feels like to live in, which expat profiles each suits, and where the genuine value-for-money sits in 2027.",
@@ -6964,7 +6798,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Marseille vs Lyon as an expat in 2027: cost of living, salaries, climate, safety, job market, family life. Honest head-to-head between France's #2 and #3.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Marseille and Lyon are France's second and third metropolises, and they could hardly be more different. Lyon is orderly, prosperous, gastronomic, geographically central, and famous for being slightly cold (in personality, not climate). Marseille is Mediterranean, raw, dramatic, cheaper, less safe, more multicultural, and increasingly trendy. For expats considering a French move beyond Paris, this is the most-debated choice. This guide compares them honestly across the dimensions that actually matter to expat life.",
@@ -7008,7 +6841,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest 2027 guide to renovating an old French house as an expat: costs, permits, finding artisans, dealing with the Mairie, and the budget multipliers no one warns you about.",
     category: "moving",
     emoji: "🔨",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Buying a €120,000 stone house in rural France and 'doing it up' is the canonical expat fantasy. The reality is that renovation in France takes longer, costs more, and involves more administrative complexity than expats from the UK, US, or Australia expect. This guide covers what you genuinely need to know before signing for a renovation project: realistic per-m² costs, the permit hierarchy, how to find competent artisans, the protected-heritage trap (ABF), energy regulations that have teeth, and the timeline rules of thumb that hold true.",
@@ -7048,7 +6880,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The French notaire system explained for expats: what notaires do, how they differ from Anglo lawyers, fees, choosing yours, and using them for property, marriage, succession.",
     category: "moving",
     emoji: "📜",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "The notaire is one of the most distinctive features of French civil life, with no clean equivalent in the Anglo-American world. Notaires are public officers (officiers publics) who hold delegated state authority to authenticate legal acts. Their seal makes a document enforceable; their advice is binding; their archives are state property; their fees are largely tariffed by law. Expats encounter notaires on first property purchase and then keep encountering them throughout French life. This guide explains how to actually use them well.",
@@ -7088,7 +6919,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "France for serious eaters: the cities where the food scene actually merits a move. Markets, gastronomy, restaurants, wine regions, expat-friendly cooking life.",
     category: "lifestyle",
     emoji: "🍽️",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France's food culture is famously deep, but it is not uniform. Lyon is genuinely a different gastronomic universe from Marseille, and Bordeaux is its own thing from Strasbourg. For expats who eat with purpose (daily-market shoppers, restaurant-explorers, home cooks, wine drinkers, food professionals), the city you pick shapes your life enormously. This guide ranks French cities specifically on food, with attention to markets, restaurant density, regional cuisine identity, wine proximity, and expat-friendly food professional networks.",
@@ -7124,7 +6954,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to live near Paris as an expat: best Île-de-France suburbs by profile (family, professional, budget), commute realities, schools, prices, with honest neighbourhood guides.",
     category: "moving",
     emoji: "🏘️",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Île-de-France is the Parisian region: the city itself plus seven départements housing 12 million people. For many expat families and professionals, central Paris is too expensive or too dense, but the Île-de-France 'banlieue' offers properties that are larger, cheaper, often greener, and increasingly well-connected by RER, metro, and the expanding Grand Paris Express. The catch is that 'the suburbs' covers everything from Versailles (more refined than Paris itself) to seriously deprived urban zones. This guide maps the real expat-relevant options.",
@@ -7164,7 +6993,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest 2027 guide for solo female expats moving to France: best cities for safety and community, dating/social life, the practicalities, and what to expect.",
     category: "lifestyle",
     emoji: "🚺",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "A significant share of expat arrivals in France are women moving alone: retirees, mid-career professionals, students, remote workers, and divorcees building a new chapter. Solo expat life has different stress points than coupled or family relocations, and the city you choose, the social infrastructure you build, and the realistic expectations you set make the difference between thriving and quietly drifting back home. This guide covers the honest practicalities: safety, social life, dating, professional networking, healthcare access, and the cities that consistently work best for women moving alone.",
@@ -7204,7 +7032,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "France vs Italy as an expat in 2027: head-to-head on cost of living, healthcare, bureaucracy, climate, jobs, and lifestyle. Honest comparison from someone who's lived both.",
     category: "moving",
     emoji: "🇫🇷",
-    readMinutes: 11,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France and Italy are the two southern-European destinations that English-speaking expats most often weigh against each other. Both offer rich culture, food obsessions, beautiful cities, and Mediterranean climates in their southern halves. Both are EU members with comparable visa regimes. But day-to-day expat life in France and Italy is genuinely different, and the country that suits you depends heavily on what you prioritise. This guide compares them honestly across the dimensions that matter to long-term expat life.",
@@ -7244,7 +7071,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Best French cities for mountain-loving expats: Annecy, Grenoble, Chambéry, Pau, Briançon. Skiing, hiking, climbing, expat life in the Alps and Pyrenees.",
     category: "lifestyle",
     emoji: "⛰️",
-    readMinutes: 10,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France has three major mountain ranges (Alps, Pyrenees, Massif Central) and a handful of secondary ones (Vosges, Jura, Cévennes, Corsican mountains), making it Europe's strongest country for mountain-active living after Switzerland and Austria. For expats whose weekends and identities revolve around skiing, climbing, hiking, mountain biking, paragliding, or simply living among peaks, picking the right base city matters more than picking the right country. This guide covers the cities where a serious mountain life and decent urban infrastructure actually coexist.",
@@ -7284,7 +7110,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "France vs the UK as an expat in 2027: head-to-head comparison on cost of living, NHS vs CPAM, schools, jobs, taxes, lifestyle. Honest read for those weighing both.",
     category: "moving",
     emoji: "🇬🇧",
-    readMinutes: 12,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "Post-Brexit, the France-vs-UK choice has become harder for many internationally-mobile professionals and families. The UK retains English-language ease and a deep service economy but has struggled with stagnant wages, NHS strain, and political volatility. France offers stronger public services and lifestyle but with higher taxes, slower bureaucracy, and the language barrier. This guide compares them honestly across the dimensions that determine long-term expat satisfaction.",
@@ -7328,7 +7153,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Best French cities for cycling in 2027: Strasbourg, Grenoble, Bordeaux, Nantes, Rennes — bike infrastructure, daily cycling, weekend routes, cycling community.",
     category: "lifestyle",
     emoji: "🚴",
-    readMinutes: 9,
     publishedAt: "2026-05-25",
     updatedAt: "2026-05-25",
     intro: "France has transformed its cycling infrastructure dramatically in the past decade. The 'Plan Vélo' national initiative, billions of euros in dedicated lanes, and post-pandemic urban policy have pushed many cities into the European top tier for daily cycling. For expats whose lifestyle revolves around the bike (daily commute, weekend rides, road cycling, mountain biking, family cycling), picking the right French base matters. This guide covers the cities where cycling actually works as primary transport, not just a hobby.",
@@ -7370,7 +7194,6 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "🏡",
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    readMinutes: 10,
     intro: "The Dordogne, or the Périgord as the French call it, is arguably the most famous expat destination in France, and possibly in all of Europe. Since the 1970s and 80s, British, Dutch, Belgian and American buyers have been purchasing farmhouses, manoirs and village houses across the Dordogne, Corrèze and Lot-et-Garonne departments. Today the English-speaking community is well-established, property prices are still reasonable by UK or Irish standards, the countryside is beautiful, and the food is exceptional. But it is also genuinely rural, and rural France in 2027 is not the romanticised version of the Peter Mayle novels. Here is what you actually need to know.",
     sections: [
       {
@@ -7406,7 +7229,6 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "🏔️",
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    readMinutes: 9,
     intro: "The French Alps are one of the great outdoor-living destinations of Europe, and for expats who want mountains, seasons, skiing, lakes and a genuinely active lifestyle, they offer something that coastal or urban France can't replicate. Annecy is regularly ranked among the most beautiful cities in France, Chambéry is the quiet, authentic Alpine gateway, and Grenoble is the tech-and-mountains combination that draws young professionals and researchers from around the world. But mountain life has tradeoffs: higher property prices in sought-after areas, genuinely cold winters, and a social scene that can be very sports-oriented. This guide is for people considering a real move, not a second-home ski purchase.",
     sections: [
       {
@@ -7442,7 +7264,6 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "🌾",
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    readMinutes: 9,
     intro: "South of the Dordogne and east of the Basque Country lies one of the least-discovered parts of rural France for foreign residents: the triangle formed by the Lot, Aveyron and Tarn departments. Think medieval perched villages (Rocamadour, Conques, Cordes-sur-Ciel), river gorges (Lot, Célé, Aveyron, Dourdou), Roquefort cheese country, and property prices that still look extraordinary to anyone arriving from Britain, the Netherlands or the US. The downside: remote, underdoctored, and genuinely quiet. This guide is for those who know what they're asking for.",
     sections: [
       {
@@ -7478,7 +7299,6 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "🍷",
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    readMinutes: 8,
     intro: "The word Bordeaux means different things to different people. For most, it's the wine, and the wine country around the city is one of the most celebrated landscapes in the world. For expats considering a move to the wider Gironde, the question is often whether to live in Bordeaux city or in the countryside. The answer depends heavily on what kind of life you want. This guide is specifically about the wine country (the Médoc peninsula north of the city, Saint-Émilion and the Libournais to the east, and the Entre-Deux-Mers between the Garonne and Dordogne rivers) rather than the city itself.",
     sections: [
       {
@@ -7514,7 +7334,6 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "⚓",
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    readMinutes: 9,
     intro: "For expats considering a coastal life on the northern French Atlantic, the decision often comes down to two regions: Normandy and Brittany. Both are accessible from the UK (multiple ferry routes), both are affordable relative to the south of France, and both have strong regional identities, excellent seafood, and a long history of British visitors and residents. But they are genuinely different in character, climate, culture and practical logistics. This guide compares them directly for the questions that actually matter when choosing where to live.",
     sections: [
       {
@@ -7550,7 +7369,6 @@ export const EN_GUIDES: EnGuide[] = [
     emoji: "🧀",
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
-    readMinutes: 8,
     intro: "For a certain kind of person, and there are more of us than admit it, the quality of the local food market is a genuine factor in choosing where to live. France has the infrastructure for this: a covered market (halles) or an outdoor market in almost every city, a fromager who knows the difference between an Époisses at three weeks and at five, a boucher who will tell you which cut to braise and which to grill. But not all French cities are equal gastronomically. Some have markets that are tourist-oriented and expensive, and some have restaurant scenes that punched above their weight for years and are now resting on reputation. This is an honest ranking for the food-motivated mover.",
     sections: [
       {
@@ -7584,7 +7402,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Toulon, Hyères, Bandol, Sanary-sur-Mer: what the Var coast is actually like to live in. Property prices, climate, healthcare, what works and what doesn't.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 12,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Toulon sits in the shadow of its flashier neighbours, with Nice 80km east and Marseille 80km west, but it has genuine advantages that neither can match: a real working navy port, significantly lower property prices, and a Provence climate without the tourist saturation. The Var coast stretches from the Calanques to Saint-Tropez, and Toulon is its functional capital. Here is what living there actually looks like.",
@@ -7628,7 +7445,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Malo, Dinard, Dinan: what north Brittany is actually like to live in. Ferries to the UK, property prices, climate, and the honest trade-offs.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 11,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Saint-Malo is the most British-friendly city in France, and not by accident: the Brittany Ferries terminal here connects directly to Portsmouth, and the Intra-Muros (walled city) has been popular with British second-home buyers for decades. Whether that's an advantage or a warning sign depends on what you want. Here is an honest assessment of living in Saint-Malo and the north Brittany coast.",
@@ -7672,7 +7488,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Valence sits between Lyon and Provence on the Rhône corridor. Affordable, sunny, overlooked. What it's actually like to live here as an expat in 2027.",
     category: "city-guide",
     emoji: "🌻",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Valence is one of those French cities that almost no expat considers, and then they visit and wonder why. It sits on the Rhône at the exact point where southern France begins: the light changes, the vegetation shifts towards Mediterranean scrub, and the fruit markets start selling things that taste of summer rather than storage. At 45 minutes from Lyon by TGV and an hour from Marseille, it is absurdly well-connected. At €2,000 to 2,800/m², it is among the most affordable sunny French cities.",
@@ -7712,7 +7527,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Bayonne, Anglet, Biarritz: the real costs, the real character, and what it's like to actually live on the Basque coast versus just holiday there.",
     category: "city-guide",
     emoji: "🦅",
-    readMinutes: 11,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "The French Basque Country (Bayonne, Biarritz, Anglet) has one of the most distinctive regional identities in France, a coast with real Atlantic surf, and prices that are high for the southwest but manageable compared to the Côte d'Azur. Bayonne is the functional capital: the market town, the city with the ham market and the chocolate tradition, the one that actually works as a place to live rather than a resort. Here is what the Basque coast looks like from a resident rather than a holiday perspective.",
@@ -7752,7 +7566,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Arles: Roman amphitheatre, Van Gogh's Provence, the Camargue on the doorstep — and property prices that are 40% cheaper than Aix. The honest 2027 guide.",
     category: "city-guide",
     emoji: "🌾",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Arles is the Provence that painters painted and the tourist brochures reference, but very few expats actually move there, which explains why it is one of the best-value cities in the region. The Roman amphitheatre is intact and still in use, Van Gogh's hospital and his café painting location are preserved, the Camargue nature reserve begins at the city's southern edge, and LUMA Arles (a major contemporary arts foundation) is driving cultural investment. Property runs €2,000–2,800/m², roughly 40% below Aix-en-Provence.",
@@ -7792,7 +7605,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Colmar is Alsace's chocolate-box city — half-timbered streets, world-class wine, the Rhine 20 minutes away. And property prices 30% below Strasbourg. The honest guide.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Colmar (71,000 residents) is the capital of the Alsatian wine route, the city with the most intact medieval half-timbered streetscape in France, and the home of the Isenheim Altarpiece (one of the most important paintings in Europe). It is also 30% cheaper to buy property in than Strasbourg, 40 minutes from the Swiss border, and has a quality of life that consistently surprises people who expected a tourist trap and found a real city.",
@@ -7832,7 +7644,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to living in Rouen: property prices €1,900–3,200/m², rents, best quartiers, 75 minutes from Paris, healthcare, schools.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 11,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Rouen sits in a dramatic loop of the Seine, one hour and 15 minutes from Paris-Saint-Lazare by direct train, close enough to commute twice a week and far enough to get meaningfully cheaper housing. It is the capital of Normandy, a city of 110,000 (400,000 in the metropolitan area), with one of the most intact Gothic city centres in France, a serious food culture, and the kind of genuine city character that you don't find in bedroom-community suburbs. Property in the historic centre runs €2,500–3,500/m² and the residential outer quartiers €1,600–2,200/m². For expats who want a French city with real urban texture at a fraction of Île-de-France prices, Rouen is consistently underestimated.",
@@ -7876,7 +7687,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Complete expat guide to Orléans: property prices €2,200–3,400/m², trams, best quartiers, 1h05 from Paris, Loire Valley lifestyle.",
     category: "city-guide",
     emoji: "⚔️",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Orléans is the Loire Valley city that doesn't get the tourist attention of Tours or the wine prestige of Blois, which, for anyone wanting to actually live there, is an advantage. It is 117,000 people, 1h05 from Paris-Austerlitz by Intercités and under 2 hours by regional routes via Tours, with two functioning tram lines, a decent university (25,000 students), and property at €2,200–3,400/m² in the city core. The Loire riverfront has been substantially upgraded in the past decade. Orléans is a serious contender for the position of closest liveable French city to Paris at non-Île-de-France prices.",
@@ -7920,7 +7730,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest expat guide to Besançon: property €1,700–2,800/m², tram city, Swiss border lifestyle, healthcare city, Franche-Comté at its best.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Besançon is one of the most beautiful and least-discussed medium-sized cities in France. Built inside a meander of the Doubs river, dominated by a Vauban UNESCO citadel, home to 135,000 people and a university of 26,000 students, it sits 90km from Lausanne and 95km from Basel. It is a genuinely walkable, tram-connected city with property at €1,700–2,800/m² that has not yet been discovered by the remote-work wave in the same way as Annecy or Besançon's alpine neighbours. For quality of life per euro, it is difficult to beat.",
@@ -7964,7 +7773,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest guide to property investment in France as a foreigner: best cities for rental yield, LMNP tax regime, student cities, coastal vs inland, yield data by city.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 13,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "France allows non-residents to own and rent out property, with no restriction on foreign ownership of French real estate. The rental market is heavily regulated and favourable to tenants, and yields are modest compared to Eastern Europe or the UK, but the combination of low entry prices in several cities, reliable tenants (especially student populations), and the LMNP tax regime makes the numbers work in the right locations. This guide cuts through the glossy real estate brochure version and gives you what actually matters: yield data by city, the tax setup, the legal protections you'll need, and where experienced investors are actually buying.",
@@ -8008,7 +7816,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Complete guide to the French Atlantic coast for expats: La Rochelle, Nantes, Biarritz, Bayonne, Vannes. Costs, climate, surfing, lifestyle, honest comparison.",
     category: "lifestyle",
     emoji: "🌊",
-    readMinutes: 12,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "The French Atlantic coast runs 2,000km from the Channel to the Spanish border. It is not one thing: La Rochelle is a sailing city with white stone and oysters, Biarritz is a surf town with Basque identity and Spanish proximity, Nantes is a serious European metropolis 50km inland from the ocean, and Vannes is a medieval walled city in the gulf of Morbihan. What they share is ocean air, lower prices than the Mediterranean, a more relaxed pace than Paris, and a kind of practical livability that the Côte d'Azur, for all its glamour, often can't match. This guide covers the main Atlantic options with honest data.",
@@ -8052,7 +7859,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Which French cities get the most winter sunshine? Ranked and explained for expats who struggle with grey winters: Mediterranean vs Atlantic, data vs myths.",
     category: "lifestyle",
     emoji: "☀️",
-    readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Seasonal Affective Disorder is real, and for expats moving from sunnier climates, or from northern Europe in search of more light, the choice of where to live in France matters enormously. France spans genuine climatic diversity, from Paris at 1,650 sunshine hours per year to Nice at 2,720. But the data contains surprises. Several cities that expats don't immediately associate with sunshine have significantly better winter light than the headline destinations. This guide works through the actual numbers and what they mean for daily life.",
@@ -8096,7 +7902,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Aix-en-Provence at €5,000–6,500/m²: where do expats go when they leave? Avignon, Arles, Toulon, Nîmes — honest comparison for 2027.",
     category: "lifestyle",
     emoji: "🌿",
-    readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Aix-en-Provence has become one of the most expensive cities in France outside Paris and the Côte d'Azur, with purchase prices of €5,000-6,500/m² in desirable areas and rents for a T2 running €1,100-1,500/month. For expats who have been in Aix for several years and are watching their costs compound, the question is where to go while keeping the essence of Provençal life: the light, the markets, the pace, the food. The honest answer is that the essence is available elsewhere at significantly lower cost.",
@@ -8136,7 +7941,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest guide to leaving Strasbourg in 2027: Colmar, Nancy, Metz, or crossing into Germany/Switzerland. Costs, why people leave, what to expect.",
     category: "lifestyle",
     emoji: "🥨",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Strasbourg attracts a specific type of expat: EU institution workers (the European Parliament, Council of Europe, European Court of Human Rights), diplomats, international academics, and cross-border workers commuting to Germany or Switzerland. It is genuinely cosmopolitan for its size (300,000 people) and bilingual in a way that no other French city is. The reasons to leave tend to be equally specific. The EU contracts don't renew, the Germany or Switzerland option becomes more attractive, or the size starts to feel limiting after several years.",
@@ -8176,7 +7980,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest guide to leaving Grenoble for expats: Annecy, Lyon, Valence, Chambéry. Why people leave, what they find, costs. Complete 2027 guide.",
     category: "lifestyle",
     emoji: "⛷️",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Grenoble is the obvious choice for a very specific type of expat: researchers at the CEA or INRIA, engineers at STMicroelectronics or Schneider Electric, or outdoor enthusiasts who want ski resorts within 40 minutes of the city. But Grenoble has a known quality-of-life issue. The basin between three mountain massifs traps cold, polluted air in winter (particulate levels frequently exceed EU thresholds in January-February), and the fog inversions mean the valley floor can go 10 days without direct sunlight while the ski stations are perfectly clear. This specific failure mode drives a notable proportion of expats out, usually towards more sun.",
@@ -8216,7 +8019,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Annecy at €4,500–7,000/m²: honest guide to leaving when costs become unsustainable. Chambéry, Grenoble, Aix-les-Bains, Thonon-les-Bains — real alternatives.",
     category: "lifestyle",
     emoji: "🏔️",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Annecy is officially the most beautiful lake city in France, and the data consistently backs the reputation. But it is also one of the most expensive non-coastal cities in France, with purchase prices of €4,500-7,000/m² for lakeside and old-city properties, and rents for a T2 at €1,100-1,400/month for anything decent. The expat community that came for the outdoor lifestyle and the extraordinary setting is now experiencing the same inflationary pressure that afflicts other aspirational cities. The question is where to go to keep 80% of what made Annecy great at a sustainable cost.",
@@ -8256,7 +8058,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Biarritz at €5,000–7,500/m²: honest guide to leaving. Bayonne, Anglet, Saint-Jean-de-Luz, Dax — where expats go and what they find. 2027 guide.",
     category: "lifestyle",
     emoji: "🏄",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Biarritz was the definitive surf town in France a decade ago, and it still is, but the combination of Napoléon III villas, Atlantic breaks, and Basque culture has attracted a buyer class that has pushed the town into luxury territory. At €5,000-7,500/m² for seafront and old-town property, Biarritz is now out of reach for most of the surfer-lifestyle expats who originally chose it. Where do you go to keep the Basque Country experience, the proximity to good surf, and the Spanish border at 45 minutes, without the Biarritz price?",
@@ -8296,7 +8097,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest guide to leaving Lille for expats: Ghent, Brussels, Amiens, Reims, Paris. Why people leave, where they go, costs. 2027 guide.",
     category: "lifestyle",
     emoji: "🍺",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Lille attracts a specific expat demographic: Eurostar commuters to London (1h20), cross-border workers to Brussels (55min by TGV), students at Sciences Po Lille or the Université de Lille (70,000 students), and people drawn to the Flemish heritage and the extraordinary food culture (estaminets, maroilles, bières artisanales). Those who leave tend to leave for predictable reasons: the climate (one of the greyer in France, 1,650 sunshine hours, identical to Paris), the sense that the city is large enough to live in but too small to fully satisfy more ambitious professional ambitions, or the pull of either London or Paris.",
@@ -8336,7 +8136,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Nice vs Marseille for expats: honest comparison of costs, property prices, lifestyle, safety, healthcare, transport. Which Mediterranean city wins for you?",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Nice and Marseille are the two great Mediterranean cities of France, 200km apart on the same coastline, both with exceptional light and heat, both with international airports, both with serious food culture. But they are fundamentally different cities serving fundamentally different expat needs. Nice is expensive, refined, genuinely international, and small enough to feel manageable. Marseille is raw, dense, cheap by Côte d'Azur standards, and France's second city, with all the complexity that implies. Choosing between them is not about which is better but about which matches your life.",
@@ -8376,7 +8175,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Lyon vs Bordeaux for expats: costs, property, job market, lifestyle, food scene. Which of France's two most popular expat cities is right for you?",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Lyon and Bordeaux are the two cities that come up most consistently when internationally mobile people ask where they should live in France other than Paris. Both are beautiful, both have excellent food cultures, both have real international expat communities. But they serve different profiles. Lyon is a bigger, more economically productive city with a harder-edged urban character. Bordeaux is more relaxed, more visually unified, and more overtly attractive, but with a narrower economic base. Choosing is about matching your life to the right framework.",
@@ -8416,7 +8214,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Rennes vs Nantes for expats: costs, property, tech economy, lifestyle, transport. Two of France's most dynamic cities — which one is right for your profile?",
     category: "city-guide",
     emoji: "🦁",
-    readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Rennes and Nantes are the two metropolitan cities of western France, and they are in genuine competition for the title of France's most livable mid-size city. They sit 1h10 apart by TGV, they cost about the same, both run strong tech economies, and both rank in the top 5 of French quality-of-life surveys. For expats deciding between them, the differences are real but subtle. It comes down to Brittany versus Loire, tighter versus larger, and a certain difference in the texture of daily life.",
@@ -8456,7 +8253,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Montpellier vs Toulouse for expats: same rents, very different lives. Jobs, sunshine, safety, sea, transport and property prices compared with real figures.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-12-29",
     intro: "Montpellier and Toulouse are the two big cities of Occitanie, about 240 km apart, both young, both growing fast, and both on every shortlist for the south of France. The common belief is that Toulouse is the expensive one. Our figures say otherwise: rents are the same, and flats now sell for slightly more in Montpellier. The real difference is work on one side and the sea on the other.",
@@ -8504,7 +8300,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Nantes vs Bordeaux for expats: costs, jobs, lifestyle, climate, wine versus Brittany. Which Atlantic city is right for you in 2027?",
     category: "city-guide",
     emoji: "🍇",
-    readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Nantes and Bordeaux are the two great Atlantic metropolitan cities of France, 340km apart, both consistently in the top 5 of quality-of-life rankings, both attractive to expats for similar-sounding reasons (ocean proximity, food culture, lifestyle quality), and both expensive enough relative to their non-Parisian status to deserve careful comparison. They are often presented as interchangeable. In practice, they are quite different.",
@@ -8544,7 +8339,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Strasbourg vs Colmar for expats: costs, EU careers, Basel access, Alsatian life. Which Alsace city is right for your profile?",
     category: "city-guide",
     emoji: "🥨",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Alsace has two distinct expat appeal centres: Strasbourg, the EU institution city and regional capital, and Colmar, the smaller, more visually perfect medieval city to the south. They are 70km apart, connected by TER in 45 minutes, and they serve genuinely different profiles. Choosing between them depends on whether you are primarily an EU professional, a cross-border worker into Switzerland, a retiree, or a lifestyle migrant.",
@@ -8584,7 +8378,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Everything about moving to Toulouse as an expat: property prices, Airbus jobs, English-speaking community, best neighbourhoods, healthcare, schools. Honest 2027 guide.",
     category: "city-guide",
     emoji: "✈️",
-    readMinutes: 11,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Toulouse is France's fourth-largest city, and arguably its most interesting for a specific expat profile: engineers, scientists, aerospace professionals, and anyone drawn to a large, warm, well-connected southern city with a lower cost of living than Lyon or Paris. The city has a strong English-speaking community, particularly around the aerospace industry, which makes it one of the more foreigner-friendly French cities. This guide covers the practical reality of moving to and settling in Toulouse in 2027.",
@@ -8624,7 +8417,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Everything about moving to Bordeaux as an expat: property prices by quarter, English-speaking community, best neighbourhoods, lifestyle, healthcare. Honest 2027 guide.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Bordeaux is one of France's most internationally recognised cities. The wine trade has attracted English, Dutch, and Irish merchants for centuries, and the modern city has retained a cosmopolitan self-confidence that makes it easier to land in as an expat than many other French cities. It is beautiful, well-connected to Paris (2h04 TGV), and has a strong cultural scene. The cost has risen sharply since the TGV arrived in 2017, but it remains significantly cheaper than Paris and increasingly competitive with Lyon.",
@@ -8660,7 +8452,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Planning to retire in France? The cities that actually work for English-speaking retirees: healthcare access, cost of living, English community, climate. Honest comparison 2027.",
     category: "lifestyle",
     emoji: "🌅",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Retiring to France is a significant life decision that deserves more than 'the south is lovely' generalisations. The cities that work well for expat retirees combine accessible healthcare (ideally a university hospital or major regional hospital within 30 minutes), a manageable cost of living, an existing English-speaking community to ease the transition, and enough daily infrastructure to live without a car. This guide covers the cities that genuinely deliver on these criteria, plus some popular ones that disappoint.",
@@ -8700,7 +8491,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Nice or Marseille for expats? Property prices, safety, English community, beaches, careers. Two very different Mediterranean cities. Honest 2027 comparison.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Nice and Marseille are France's two great Mediterranean cities, and they are almost opposites. Nice is polished, expensive, and internationally bourgeois, with a deep history of northern European aristocracy and retirees coming south for the sun. Marseille is raw, diverse, and complex: France's oldest city, a major port, and a place with genuine urban edge that either energises or puts off potential residents. Both have the Mediterranean, the sunshine, and direct connections abroad. The choice reveals a lot about what you are actually looking for.",
@@ -8736,7 +8526,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Annecy, Grenoble, or Chambéry for expats? Property prices, jobs, mountains access, English community. Honest 2027 comparison of the three main French Alps cities.",
     category: "city-guide",
     emoji: "⛰️",
-    readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "The French Alps contain three distinct urban bases for expats: Annecy (the beautiful lake city), Grenoble (the tech and research capital), and Chambéry (the affordable alternative between the two). Each serves a fundamentally different profile. Annecy is a lifestyle purchase, and what you pay for is the lake. Grenoble is a career choice, made for the innovation ecosystem. Chambéry is the pragmatist's option, giving you both regions at a 40% discount on Annecy prices. This comparison covers the reality of all three in 2027.",
@@ -8772,7 +8561,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Everything about moving to Lyon as an expat: property prices, Presqu'île vs Croix-Rousse, food culture, English community, jobs. Honest 2027 expat guide.",
     category: "city-guide",
     emoji: "🥩",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Lyon is France's second city by economic weight, its capital of gastronomy, and one of the most liveable large cities in Europe. For expats, Lyon occupies an interesting position. It is large enough to offer genuine career opportunities and urban infrastructure, yet small enough that you can genuinely know the city within 6 months. It sits between Paris (2h TGV) and Marseille (1h45 TGV), with direct access to the Alps and the Rhône Valley. The Lyonnais reputation for cultural conservatism is somewhat overstated: the city is cosmopolitan and has a substantial international community.",
@@ -8808,7 +8596,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Visa, carte de séjour, CPAM, CAF, driving licence, bank account. French bureaucracy explained clearly for expats moving to France in 2027.",
     category: "moving",
     emoji: "📋",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "France's administrative system has a well-deserved reputation for complexity, but most of the horror stories circulate because people attempt to navigate it without understanding how it is structured. The system is logical, deeply so, once you understand its internal rules. This guide covers the administrative milestones that affect most expats in rough chronological order: arrival, registration, healthcare, social security, banking, and the car.",
@@ -8848,7 +8635,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "France, Spain or Portugal for expats? Cost of living, weather, bureaucracy, language, healthcare. A realistic three-way comparison for those considering a move.",
     category: "moving",
     emoji: "🌍",
-    readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Western Europe's three great expat-receiving countries, France, Spain, and Portugal, are often weighed against each other. Each has landed on 'best countries to retire/move to' lists for different reasons. This comparison is deliberately honest: each country has genuine advantages and genuine disadvantages, and the right choice depends entirely on your specific profile, priorities, and tolerance for different types of friction.",
@@ -8884,7 +8670,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How much does it cost to live in France? Monthly budget breakdown for single person and couple in Paris, Lyon, Bordeaux, Toulouse, Montpellier. Real numbers 2027.",
     category: "budget",
     emoji: "💶",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "The 'cost of living in France' question gets vague answers online because France contains multiples. Paris is one of Europe's more expensive capitals; Lyon is a significant but affordable metropolis; Toulouse and Montpellier are warm, well-connected, and cheaper still; and small French towns can be extraordinarily affordable. This guide gives concrete monthly budget figures for five representative cities in 2026, for both a single person living independently and a couple.",
@@ -8920,7 +8705,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Honest guide to moving to Marseille as an expat: which neighbourhoods work, what safety is actually like, costs, the cultural adjustment. 2027 reality check.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Marseille does not perform for new arrivals. It is raw, complex, sometimes chaotic, and genuinely demanding in a way that more immediately curated cities like Bordeaux or Montpellier are not. Expats who thrive in Marseille share certain characteristics: they chose it deliberately rather than as a default, they invested in learning the city rather than expecting it to adapt to them, and they tolerate, often come to love, a cultural directness and disorder that other French cities sand down. This guide is for people seriously considering Marseille, not people hoping to be talked out of it.",
@@ -8956,7 +8740,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Rennes for expats: the tech hub, Breton culture, property prices, English community, getting settled. Honest 2027 guide for anyone considering Rennes.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Rennes is one of France's most consistently underrated cities for expats. The capital of Brittany is a genuine tech hub with a serious English-speaking professional community, one of France's best transport connections to Paris (1h27 by TGV), a lively student culture (60,000 students, 30% of the city's population), and a quality of life that consistently ranks among France's top five. The Breton cultural identity, built on crêpes, fest-noz, Celtic music and a maritime relationship to the world, gives it a distinctiveness that more conventionally pretty French cities often lack.",
@@ -8992,7 +8775,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Should expats buy or rent in France? Mortgage access for foreigners, transaction costs, price trajectories, break-even periods. Honest 2027 guide.",
     category: "budget",
     emoji: "🏡",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "The buying vs renting question in France is more nuanced for expats than for French nationals, because several structural factors change the calculus in important ways: high transaction costs, mortgage access for non-residents, the potential for international relocation, and French rental market specificities. This guide works through the key variables so you can make an informed decision for your specific situation.",
@@ -9028,7 +8810,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Living in Normandy as an expat: D-Day coast, cliffs, Rouen, Caen, affordable property near Paris, English community. Honest 2027 guide.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Normandy is France's most underrated expat region. Within two hours of Paris by train, it offers a 600km coastline, some of the most affordable property prices in northern France, a deep English historical connection (the Channel coast that faced Britain for centuries), and a daily life that is genuinely provincial without being remote. The Anglo-Norman connection is historical and tangible, running from William the Conqueror to the D-Day landings and the English Channel ferry crossings, and it creates a cultural familiarity that other French regions lack.",
@@ -9064,7 +8845,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Best French cities for expats with pets: vet access, apartment regulations, parks and beaches, rental market restrictions. Honest 2027 guide.",
     category: "lifestyle",
     emoji: "🐾",
-    readMinutes: 7,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "France is officially one of Europe's most pet-friendly countries. With an estimated 17 million dogs and cats, pets are a standard part of urban life. But 'pet-friendly' means different things for different situations. The challenge for expats with pets is threefold: getting your pet into France, finding a flat that accepts animals, and ensuring your pet has a good quality of life once you're settled. This guide covers all three.",
@@ -9100,7 +8880,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Everything about working remotely from France: the best cities, internet quality, co-working spaces, visa options, tax implications. Complete 2027 guide for remote workers.",
     category: "remote-work",
     emoji: "💻",
-    readMinutes: 10,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "France is one of Europe's better-equipped countries for remote work, though it lacks the dedicated 'digital nomad visa' of Portugal, Spain, or Greece. The combination of fast fibre broadband (90%+ coverage), a well-developed co-working ecosystem, good quality of life in its secondary cities, and a temperate-to-Mediterranean climate makes it genuinely viable for location-independent workers. This guide covers the key decisions: where to base yourself, how to handle legal status, and what the daily working experience actually looks like.",
@@ -9136,7 +8915,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Nantes for expats: Atlantic city life, property prices, English community, Pays de la Loire lifestyle. Honest 2027 guide for anyone considering Nantes.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Nantes sits at the intersection of several appealing vectors for expats: a genuine major city (660,000 in the metropolitan area), Atlantic coast access (Saint-Nazaire, La Baule and the Pays de la Loire coast within 1 hour), TGV to Paris in 2h10, and a surprisingly active contemporary art and cultural scene. The Machines de l'Île and the Voyage à Nantes festival have given the city an international creative reputation that extends beyond France. For expats looking for an alternative to the more saturated Bordeaux or the Mediterranean cities, Nantes represents a genuinely interesting option.",
@@ -9172,7 +8950,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to actually learn French as an expat in France: realistic timeline, best methods, where to find classes, common pitfalls. Practical 2027 guide.",
     category: "moving",
     emoji: "🗣️",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Learning French as an adult expat is both easier and harder than most guides suggest. Easier, because you are immersed, have constant practice opportunities, and strong motivation. Harder, because daily life in France does not automatically improve your French: French colleagues switch to English, services default to written forms, and most expat social circles are English-speaking. Becoming functional in French requires deliberate effort. This guide is built from the realistic experience of adult expats who actually reached operational fluency.",
@@ -9208,7 +8985,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Best French cities for expat families: international schools, safe neighbourhoods, parks, space. Honest 2027 guide for families moving to France.",
     category: "family",
     emoji: "👨‍👩‍👧",
-    readMinutes: 9,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Moving to France with children introduces a different set of priorities than relocating as a single professional or a couple. School quality, space (for the children and for adults who need quiet), safety perception, children's social integration, and access to extracurricular activities all matter. The cities that work best for expat families are not always the same as those that work best for lifestyle migrants or career moves. This guide works through the key factors and names the cities that deliver.",
@@ -9244,7 +9020,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Grenoble for expats: CERN, CEA, ski slopes from the city, international scientific community, property prices. Honest 2027 guide.",
     category: "city-guide",
     emoji: "⛷️",
-    readMinutes: 8,
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Grenoble is one of Europe's most distinctive cities for a specific profile: scientists, engineers and researchers in deep tech, quantum physics, energy and materials science. The city hosts more fundamental research infrastructure per capita than any other in France, possibly in Europe. CERN is 100km away (1h10 by car). The French Alps are visible from the city centre. And property prices remain remarkably moderate for a city of this intellectual density. If you are moving for research or advanced tech, Grenoble is worth examining very seriously.",
@@ -9285,7 +9060,6 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "French bureaucracy is not designed to be easy for newcomers, but it is navigable once you understand the sequence. This guide walks through the key administrative steps in the order they matter: bank account, housing, health coverage, residence permit.",
-    readMinutes: 12,
     sections: [
       {
         heading: "The logic of French bureaucracy",
@@ -9333,7 +9107,6 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "France imposes no restrictions on foreign property ownership, but the purchase process, fee structure, and tax implications have specific features that catch many buyers off guard. This guide covers everything from the compromis to the acte authentique.",
-    readMinutes: 11,
     sections: [
       {
         heading: "Can foreigners buy property in France?",
@@ -9377,7 +9150,6 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Lyon and Bordeaux are the two cities most often compared by people relocating from Paris or moving to France for the first time. Both are excellent, and the right choice depends almost entirely on whether you need a local job market.",
-    readMinutes: 9,
     sections: [
       {
         heading: "The fundamental difference",
@@ -9421,7 +9193,6 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "The cost differential between Paris and provincial France is substantial, often €12,000-20,000 per year for a couple at equivalent lifestyle. This guide breaks it down by category so you can run the real numbers for your situation.",
-    readMinutes: 8,
     sections: [
       {
         heading: "Why this comparison matters",
@@ -9465,7 +9236,6 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "Living in France speeds up French acquisition, but immersion alone is not enough. Structured study, the right tools, and forcing yourself out of English-speaking environments are what separate the expats who reach B2 in a year from those who plateau at A2.",
-    readMinutes: 8,
     sections: [
       {
         heading: "How long does it actually take?",
@@ -9505,7 +9275,6 @@ export const EN_GUIDES: EnGuide[] = [
     publishedAt: "2026-05-26",
     updatedAt: "2026-05-26",
     intro: "France is one of the world's most sought-after retirement destinations, but the administrative path for non-EU nationals involves specific visa categories, income proof requirements, and tax implications that need to be understood before you book the removal van.",
-    readMinutes: 10,
     sections: [
       {
         heading: "Is France a good place to retire?",
@@ -9547,7 +9316,6 @@ export const EN_GUIDES: EnGuide[] = [
       "What's actually worth your time in Paris: the landmarks that earn the queue, the museums to skip the crowds, and the neighbourhoods where the city feels lived-in.",
     category: "city-guide",
     emoji: "🗼",
-    readMinutes: 8,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9589,7 +9357,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lyon beyond the bouchons: the Renaissance old town, the traboule passages, the hilltop Roman ruins and where to eat without the tourist markup.",
     category: "city-guide",
     emoji: "🦁",
-    readMinutes: 7,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9627,7 +9394,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nice beyond the Promenade: the old town, the hilltop views, the art museums and the easy train hops along the Côte d'Azur.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 7,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9665,7 +9431,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bordeaux beyond the vineyards: the 18th-century waterfront, the wine museum that's actually fun, and the day trips into Médoc and Saint-Émilion.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 7,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9703,7 +9468,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Marseille without the clichés: the old port, the Panier quarter, the basilica view and the turquoise Calanques on the city's doorstep.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 7,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9741,7 +9505,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Strasbourg's sandstone cathedral, the canal-laced Petite France quarter, the European institutions and the Alsace wine villages on the doorstep.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9779,7 +9542,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Toulouse beyond aerospace: the rose-brick old town, the basilica, the Canal du Midi and the riverside life of France's fourth city.",
     category: "city-guide",
     emoji: "🌹",
-    readMinutes: 7,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9817,7 +9579,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nantes beyond the castle: the giant mechanical elephant, the art trail along the Loire, the medieval centre and the estuary out to the coast.",
     category: "city-guide",
     emoji: "🐘",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9851,7 +9612,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montpellier's medieval lanes, the grand Place de la Comédie, the modern Antigone quarter and the Mediterranean beaches a tram ride away.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9885,7 +9645,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lille's Flemish old town, the grand squares, one of France's great fine-arts museums and the famous September braderie.",
     category: "city-guide",
     emoji: "🇫🇷",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9919,7 +9678,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Annecy's canal-laced old town, the clearest lake in France, the lakeside cycle path and the mountains rising straight from the water.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9953,7 +9711,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Avignon's vast papal palace, the famous half-bridge, the walled old town and the Provence villages and vineyards on its doorstep.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -9987,7 +9744,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rennes's medieval half-timbered centre, the parliament of Brittany, the Thabor gardens and the lively student-city nightlife.",
     category: "city-guide",
     emoji: "🏚️",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10021,7 +9777,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Grenoble's cable-car fortress, strong museums, the old town and the three mountain ranges that start at the end of the tram line.",
     category: "city-guide",
     emoji: "🚡",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10055,7 +9810,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Aix's elegant old town and the Cours Mirabeau, the Cézanne trail, the Provençal markets and the mountain that he painted.",
     category: "city-guide",
     emoji: "⛲",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10089,7 +9843,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dijon's ducal palace and fine-arts museum, the owl trail through the old town, the mustard and the Burgundy wine route on the doorstep.",
     category: "city-guide",
     emoji: "🦉",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10123,7 +9876,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rouen's soaring cathedral that Monet painted, the half-timbered medieval streets, the Joan of Arc story and the Normandy coast nearby.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10157,7 +9909,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Reims's coronation cathedral, the great Champagne houses and their chalk cellars, the Roman gate and an easy day trip from Paris.",
     category: "city-guide",
     emoji: "🥂",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10191,7 +9942,6 @@ export const EN_GUIDES: EnGuide[] = [
       "La Rochelle's medieval harbour towers, the arcaded old town, the aquarium and the island of Ré a bridge away.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10225,7 +9975,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Biarritz's surf beaches, the Rock of the Virgin, the Belle Époque seafront and the Basque towns along the coast.",
     category: "city-guide",
     emoji: "🏄",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10259,7 +10008,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Colmar's half-timbered old town and Little Venice canals, the Unterlinden museum's altarpiece, and the Alsace wine villages around it.",
     category: "city-guide",
     emoji: "🍇",
-    readMinutes: 6,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10293,7 +10041,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Toulon's great naval harbour, the Mont Faron cable car, the old town and the beaches and islands of the Var coast.",
     category: "city-guide",
     emoji: "🚢",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10323,7 +10070,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Perpignan's kings-of-Majorca palace, the Catalan old town, the Castillet gate and the beaches and mountains of the Pyrénées-Orientales.",
     category: "city-guide",
     emoji: "🌶️",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10353,7 +10099,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Carcassonne's double-walled medieval citadel, the castle and ramparts, the lower town and the Canal du Midi.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10383,7 +10128,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cannes past the film festival: the Croisette and beaches, the old Le Suquet quarter, and the calm Lérins islands a short boat ride out.",
     category: "city-guide",
     emoji: "🎬",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10417,7 +10161,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Antibes's ramparts and old town, the Picasso museum in the seafront castle, the Provençal market and the millionaire's Cap d'Antibes.",
     category: "city-guide",
     emoji: "🛥️",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10451,7 +10194,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Malo's walled old town and rampart walk, the tidal islands, the huge Atlantic tides and the Brittany coast around it.",
     category: "city-guide",
     emoji: "🏴‍☠️",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10485,7 +10227,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Honfleur's picture-perfect old harbour, the remarkable wooden church, the Impressionist heritage and the Normandy coast nearby.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10519,7 +10260,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Menton's pastel old town, the exotic gardens, the famous lemon festival and the last warm corner of France before Italy.",
     category: "city-guide",
     emoji: "🍋",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10553,7 +10293,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cassis's pretty fishing harbour, the turquoise calanques on its doorstep, the towering Cap Canaille cliff road and the local wine.",
     category: "city-guide",
     emoji: "🚤",
-    readMinutes: 5,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -10587,7 +10326,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Arles's Roman amphitheatre, the Van Gogh trail, the world-class photography festival and the wild Camargue on its doorstep.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 6,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10629,7 +10367,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nîmes's astonishing Roman amphitheatre and temple, the modern Musée de la Romanité, the gardens, and the Pont du Gard nearby.",
     category: "city-guide",
     emoji: "🏟️",
-    readMinutes: 6,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10671,7 +10408,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bayeux's medieval tapestry, its soaring cathedral, the spared old town, and the D-Day landing beaches and cemeteries on its doorstep.",
     category: "city-guide",
     emoji: "🧵",
-    readMinutes: 6,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10709,7 +10445,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Caen's huge medieval castle, William the Conqueror's two abbeys, the powerful Mémorial peace museum and the D-Day coast nearby.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10747,7 +10482,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Tours's handsome old town and cathedral, its lively student energy and food scene, and the great Loire Valley châteaux on its doorstep.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 6,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10789,7 +10523,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Beaune's glittering Hospices, the cellars beneath the ramparts, the Côte de Beaune vineyards and the grand cru villages all around.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10827,7 +10560,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Sarlat's honey-stone medieval centre, its famous markets and foie gras, and the castles, caves and river valleys of the Périgord around it.",
     category: "city-guide",
     emoji: "🦆",
-    readMinutes: 6,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10869,7 +10601,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Tropez's old fishing village, the Annonciade art museum, the Pampelonne beaches and the markets, past the superyacht clichés.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10907,7 +10638,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Paul-de-Vence's ramparts and galleries, the world-class Fondation Maeght, the artists' legacy and nearby Vence and the coast.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10945,7 +10675,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Ajaccio's Napoleon heritage, its old town and market, the golden beaches and the boat trip out to the Sanguinaire islands.",
     category: "city-guide",
     emoji: "🌅",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -10983,7 +10712,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Amboise's royal château above the Loire, Leonardo da Vinci's final home at Clos Lucé, the old town and the nearby Loire châteaux.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11021,7 +10749,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Blois's royal château with its famous spiral staircase, the steep old town, the house of magic, and Chambord and Chaumont nearby.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11055,7 +10782,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chinon's clifftop royal fortress where Joan of Arc met the future king, the medieval old town, and the red wines of the Vienne valley.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11093,7 +10819,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saumur's gleaming white château over the Loire, the famous Cadre Noir riding school, the sparkling-wine cellars and the troglodyte villages.",
     category: "city-guide",
     emoji: "🐎",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11131,7 +10856,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bayonne's red-and-green Basque old town, its Gothic cathedral, the famous ham and chocolate, the Basque museum and nearby Biarritz.",
     category: "city-guide",
     emoji: "🍫",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11169,7 +10893,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Jean-de-Luz's sheltered beach, the church where Louis XIV married, the lively old town and the Basque coast around it.",
     category: "city-guide",
     emoji: "🏖️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11207,7 +10930,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dinan's complete medieval ramparts, the cobbled old town and timber houses, the steep port on the Rance, and Brittany's north coast nearby.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11245,7 +10967,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vannes's medieval walls and gardens, the half-timbered old town, the harbour, and boat trips out into the island-dotted Gulf of Morbihan.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11283,7 +11004,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Quimper's twin-spired cathedral, the half-timbered old town along the Odet, the famous hand-painted faience, and the heart of Breton culture.",
     category: "city-guide",
     emoji: "🏺",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11321,7 +11041,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Gordes's tumbling stone village, the lavender abbey of Sénanque, the dry-stone Village des Bories, and the Luberon villages around it.",
     category: "city-guide",
     emoji: "🌾",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11359,7 +11078,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Metz's luminous Gothic cathedral, the Centre Pompidou-Metz, the German Imperial quarter and the gardens along the Moselle.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11397,7 +11115,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nancy's golden Place Stanislas, the Art Nouveau of the École de Nancy, the medieval old town and the ducal palace.",
     category: "city-guide",
     emoji: "✨",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11431,7 +11148,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Le Havre's UNESCO-listed Perret architecture, the light-filled MuMa museum of Impressionism, Niemeyer's Volcano, and the seafront.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11469,7 +11185,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Arcachon's belle-époque villas, the towering Dune du Pilat, the oyster ports of the bay, and boat trips to the Île aux Oiseaux.",
     category: "city-guide",
     emoji: "🦪",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11507,7 +11222,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Collioure's bell-tower harbour, the royal castle, the Fauvism trail of Matisse and Derain, the anchovies, and the Vermilion Coast.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11545,7 +11259,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Pau's royal castle birthplace of Henri IV, the mountain-view Boulevard des Pyrénées, the English-era parks and the gateway to the Pyrenees.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11583,7 +11296,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Brest's Océanopolis aquarium, the castle and maritime museum, the cable car over the harbour, and the wild tip of Brittany beyond.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11621,7 +11333,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Royan's curved 1950s architecture, the concrete Notre-Dame church, the sandy conches, and the Gironde estuary and Zoo de la Palmyre nearby.",
     category: "city-guide",
     emoji: "🏖️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11659,7 +11370,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bastia's old port and baroque churches, the citadel of Terra Nova, the grand Place Saint-Nicolas, and the wild Cap Corse beyond.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11697,7 +11407,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Calvi's Genoese citadel over the bay, the long pine-backed beach, the marina, and the hill villages of the Balagne behind.",
     category: "city-guide",
     emoji: "🏖️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11735,7 +11444,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Albi's vast brick cathedral, the Toulouse-Lautrec museum in the bishop's palace, the UNESCO old town and the banks of the Tarn.",
     category: "city-guide",
     emoji: "🧱",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11769,7 +11477,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cahors's UNESCO fortified medieval bridge, the cathedral and old town in a loop of the Lot, the black wine, and the valley beyond.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11807,7 +11514,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Périgueux's Byzantine-domed cathedral, the medieval old town, the Roman quarter and Gallo-Roman museum, and the famous Périgord markets.",
     category: "city-guide",
     emoji: "🍽️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11845,7 +11551,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chartres's UNESCO cathedral and its famous medieval stained glass, the old town on the Eure, the light festival, and an easy day from Paris.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11883,7 +11588,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Amiens's vast Gothic cathedral, the floating market gardens of the Hortillonnages, the Jules Verne house, and the Saint-Leu quarter.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11917,7 +11621,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bourges's UNESCO cathedral, the lavish Palais Jacques-Cœur, the half-timbered old town and the marshland gardens.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11951,7 +11654,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Orléans's Joan of Arc heritage, the twin-spired cathedral, the restored old town, the riverside, and the Loire châteaux nearby.",
     category: "city-guide",
     emoji: "⚜️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -11989,7 +11691,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Grasse's historic perfume houses and museum, the steep old town, the flower fields behind the Riviera, and the hill villages around.",
     category: "city-guide",
     emoji: "🌸",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12027,7 +11728,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Sète's working canals and water-jousting, the view from Mont Saint-Clair, the beaches, the oyster-rich lagoon and the famous seafood.",
     category: "city-guide",
     emoji: "🦑",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12065,7 +11765,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Narbonne's soaring unfinished cathedral, the archbishops' palace, the Roman road and underground granary, the new Narbo Via museum and the canal.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12103,7 +11802,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Angers's massive château and its medieval Apocalypse tapestry, the old town and cathedral, the Cointreau distillery, and the Loire's Anjou.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12141,7 +11839,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Le Mans's medieval Cité Plantagenêt inside Roman walls, the great cathedral, the 24 Hours racing museum, and the night-light show.",
     category: "city-guide",
     emoji: "🏎️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12179,7 +11876,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Limoges's world-famous porcelain and the Adrien Dubouché museum, the medieval old town, the cathedral, and the art-nouveau market hall.",
     category: "city-guide",
     emoji: "🏺",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12217,7 +11913,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Angoulême's comic-strip heritage and museum, the ramparts walk with valley views, the cathedral, the painted murals and the Charente river.",
     category: "city-guide",
     emoji: "💬",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12255,7 +11950,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lourdes's pilgrimage sanctuary and grotto, the hilltop castle, the Pic du Jer funicular, and the Pyrenees on the doorstep.",
     category: "city-guide",
     emoji: "🕯️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12293,7 +11987,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Hyères's medieval hilltop old town, the modernist Villa Noailles, the golden islands of Porquerolles and Port-Cros, and the salt-pan beaches.",
     category: "city-guide",
     emoji: "🌴",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12331,7 +12024,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fréjus's Roman amphitheatre and remains, the medieval cathedral cloister, the sandy beaches, and the red rocks of the Estérel nearby.",
     category: "city-guide",
     emoji: "🏟️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12369,7 +12061,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chambéry's dukes-of-Savoy castle, the arcaded old town, the famous Elephant Fountain, Rousseau's house, and the Alps and lakes around.",
     category: "city-guide",
     emoji: "🐘",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12407,7 +12098,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Aix-les-Bains's lakeside on Lac du Bourget, the thermal baths and belle-époque heritage, the Hautecombe abbey by boat, and the Alpine views.",
     category: "city-guide",
     emoji: "💧",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12445,7 +12135,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Valence's old town and cathedral, the Peynet bandstand and park, the Maison des Têtes, great food, and the gateway to Provence and the Ardèche.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12483,7 +12172,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Besançon's UNESCO Vauban citadel, the old town in a loop of the Doubs, Victor Hugo's birthplace, the astronomical clock and the green hills.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12521,7 +12209,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Le Puy's cathedral and rock-top chapel, the giant red statue, the start of the Camino pilgrim route, the lace and green lentils.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12559,7 +12246,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Millau's record-breaking viaduct, the Tarn and Jonte gorges, outdoor sports, the glove-making heritage, and Roquefort cheese caves nearby.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12597,7 +12283,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rodez's towering red sandstone cathedral, the striking Soulages museum of abstract art, the old town, and the Aveyron countryside.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12635,7 +12320,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saintes's Roman amphitheatre and triumphal arch, the Abbaye aux Dames, the riverside old town, and the Charente countryside.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12673,7 +12357,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cognac's great brandy houses and cellar tours, the old town and castle, the 'angels' share' atmosphere, and the Charente vineyards.",
     category: "city-guide",
     emoji: "🥃",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12711,7 +12394,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bourg-en-Bresse's masterpiece monastery of Brou, the old town's timbered houses, the famous AOC Bresse chicken, and the Dombes lakes nearby.",
     category: "city-guide",
     emoji: "🐔",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12749,7 +12431,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vichy's belle-époque spa architecture, the Halle des Sources and opera, the riverside lake and parks, and the famous waters and pastilles.",
     category: "city-guide",
     emoji: "💧",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12787,7 +12468,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Compiègne's vast imperial palace, the great forest, the Armistice clearing where both world wars' truces were signed, and the old town.",
     category: "city-guide",
     emoji: "👑",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12825,7 +12505,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Beauvais's audacious unfinished cathedral with the tallest Gothic choir, its astronomical clock, the tapestry heritage, and an easy hop from Paris.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12859,7 +12538,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Clermont-Ferrand's black lava cathedral, the old town, the Puy de Dôme volcano and its rack railway, and the Auvergne volcano park.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12893,7 +12571,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Carnac's vast prehistoric stone alignments, the megalith museum, the sandy beaches and the Gulf of Morbihan nearby.",
     category: "city-guide",
     emoji: "🗿",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12931,7 +12608,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chantilly's fairytale château and Condé art museum, the Great Stables and living horse museum, the gardens, and the famous cream.",
     category: "city-guide",
     emoji: "🐎",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -12969,7 +12645,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fontainebleau's vast royal château and gardens, the world-famous forest for walking and bouldering, and the artists' village of Barbizon.",
     category: "city-guide",
     emoji: "👑",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13007,7 +12682,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Poitiers's richly carved Romanesque churches, the medieval old town, the baptistery, and the Futuroscope theme park nearby.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13045,7 +12719,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Troyes's beautifully preserved half-timbered old town, its stained-glass churches, the cork-shaped medieval plan, and the famous outlet stores.",
     category: "city-guide",
     emoji: "🏘️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13083,7 +12756,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Provins's UNESCO medieval ramparts and Tour César, the underground galleries, the falconry and knights' shows, and the rose heritage.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13121,7 +12793,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Mulhouse's extraordinary car and railway museums, the painted old-town square, the printed-textile heritage, and the Alsace wine route nearby.",
     category: "city-guide",
     emoji: "🚗",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13159,7 +12830,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Concarneau's walled island old town (Ville Close), the working fishing port, the fishing museum, the beaches and the south Brittany coast.",
     category: "city-guide",
     emoji: "🐟",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13193,7 +12863,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vienne's remarkably preserved Roman temple and theatre, the medieval cathedral, the riverside old town, and the famous summer jazz festival.",
     category: "city-guide",
     emoji: "🎺",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13231,7 +12900,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Épernay's grand Avenue de Champagne and its great houses, the kilometres of cellars, tastings, and the vineyards of the Marne valley.",
     category: "city-guide",
     emoji: "🍾",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13265,7 +12933,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Arras's two arcaded Flemish squares, the UNESCO belfry, the underground tunnels, and the WWI battlefields and memorials nearby.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13303,7 +12970,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Boulogne's huge Nausicaá sea-life centre, the walled upper town and basilica, the fishing port, and the cliffs of the Opal Coast nearby.",
     category: "city-guide",
     emoji: "🐠",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13341,7 +13007,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Calais's Rodin 'Burghers' sculpture, the lace and fashion museum, the dragon machine, the beach and lighthouse, and the Opal Coast.",
     category: "city-guide",
     emoji: "🐉",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13375,7 +13040,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dunkirk's long beach at Malo-les-Bains, the Operation Dynamo war museum, the wild carnival, the port museum and the Flemish coast.",
     category: "city-guide",
     emoji: "🏖️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13413,7 +13077,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cagnes-sur-Mer's Renoir house and museum, the medieval hill village of Haut-de-Cagnes and its castle, and the Riviera beaches.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13447,7 +13110,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Raphaël's beaches and seafront, the old town and basilica, boat trips to Saint-Tropez, and the red Estérel coast for hiking and diving.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13485,7 +13147,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Martigues's colourful canals and the painters' corner, the old town on its islands, the étang de Berre, and the Côte Bleue creeks nearby.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13519,7 +13180,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Mâcon's Saône-side quays, the Lamartine heritage, the white wines of Pouilly-Fuissé, and the dramatic Rock of Solutré nearby.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13553,7 +13213,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Béziers's hilltop cathedral over the Orb, the Canal du Midi and the staircase of Fonseranes locks, the old town, and the Languedoc wine country.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13591,7 +13250,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Porto-Vecchio's world-famous beaches like Palombaggia and Santa Giulia, the hilltop old town, the salt marshes, and the wild south of Corsica.",
     category: "city-guide",
     emoji: "🏖️",
-    readMinutes: 5,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13629,7 +13287,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montauban's arcaded pink-brick Place Nationale, the Ingres Bourdelle museum, the old bridge over the Tarn, and the southwest countryside.",
     category: "city-guide",
     emoji: "🧱",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13663,7 +13320,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Foix's dramatic counts' castle, the underground river cave of Lombrives or Labouiche, the old town, and the Cathar country of the Ariège.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13701,7 +13357,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Évian's Lake Geneva promenade and boats to Switzerland, the belle-époque spa architecture, the famous water spring, and the Alps behind.",
     category: "city-guide",
     emoji: "💧",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13739,7 +13394,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Apt's famous Saturday market, the candied-fruit and ochre heritage, the Colorado Provençal and Roussillon cliffs, and the Luberon villages.",
     category: "city-guide",
     emoji: "🍑",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13777,7 +13431,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Auxerre's hillside old town and cathedral over the Yonne, the frescoed abbey crypt, the riverside quays, and the Chablis vineyards nearby.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13815,7 +13468,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Nazaire's shipyard and ocean-liner heritage, the WWII submarine base, the Escal'Atlantic experience, the beaches, and the Loire estuary.",
     category: "city-guide",
     emoji: "🚢",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13853,7 +13505,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lorient's sailing museum and Eric Tabarly heritage, the WWII submarine base, the great Interceltique festival, and the south Brittany coast.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13891,7 +13542,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chalon-sur-Saône's photography museum honouring Niépce, the half-timbered old town, the riverside and island, and the Côte Chalonnaise wines.",
     category: "city-guide",
     emoji: "📷",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13929,7 +13579,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nevers's ducal palace and cathedral, the famous blue faience pottery, the shrine of Saint Bernadette, and the Loire riverside.",
     category: "city-guide",
     emoji: "🏺",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -13967,7 +13616,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Étienne's design heritage and biennale, the modern art museum, the Cité du Design, and Le Corbusier's Firminy site nearby.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14005,7 +13653,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Belfort's colossal Bartholdi lion, the Vauban citadel and fortifications, the old town, and the gateway between the Vosges and Jura.",
     category: "city-guide",
     emoji: "🦁",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14039,7 +13686,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cherbourg's Cité de la Mer with its giant submarine and Titanic story, the famous umbrellas, the art museum, and the wild Cotentin coast.",
     category: "city-guide",
     emoji: "🌂",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14077,7 +13723,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Laon's early-Gothic cathedral with its ox towers, the long ramparts walk, the hilltop old town, and the views over the Picardy plain.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14111,7 +13756,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Tarbes's beautiful Massey garden, the national stud farm, the Foch museum, and the gateway to the high Pyrenees and Lourdes.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14149,7 +13793,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Pézenas's beautifully preserved old town, its Molière heritage, the artisan and antique workshops, the markets, and the Languedoc wine country.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14187,7 +13830,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moulins's cathedral triptych, the national stage-costume museum, the Bourbon old town and clock tower, and the Allier riverside.",
     category: "city-guide",
     emoji: "👗",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14221,7 +13863,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Castres's Goya museum of Spanish art, the colourful houses along the Agout, the Goudouli garden, and the granite Sidobre nearby.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14259,7 +13900,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Libourne's arcaded bastide square and riverside, and its role as the gateway to the Saint-Émilion and Pomerol wine country.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14297,7 +13937,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Manosque's walled old town and gates, the Giono literary heritage, the L'Occitane connection, and the lavender and gorges of high Provence.",
     category: "city-guide",
     emoji: "🌿",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14335,7 +13974,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lens's Louvre-Lens museum, the UNESCO mining basin and its slag heaps, the WWI memorials nearby, and the region's football passion.",
     category: "city-guide",
     emoji: "🖼️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14369,7 +14007,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Niort's medieval double keep, the old town and covered market, and the canals of the Marais Poitevin 'Green Venice' nearby.",
     category: "city-guide",
     emoji: "🛶",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14403,7 +14040,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Omer's Gothic cathedral and Sandelin museum, the cultivated marsh explored by boat, and La Coupole WWII bunker nearby.",
     category: "city-guide",
     emoji: "🚣",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14437,7 +14073,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Charleville-Mézières's grand Place Ducale, the Rimbaud museum, the world puppet festival and museum, and the Meuse valley of the Ardennes.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14475,7 +14110,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Digne-les-Bains's lavender, the UNESCO geological reserve and giant ammonite slab, the Alexandra David-Néel house, and the spa and mountains.",
     category: "city-guide",
     emoji: "💜",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14513,7 +14147,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montbéliard's twin-towered château, the Peugeot Adventure car museum, the colourful old town, and the famous Christmas lights festival.",
     category: "city-guide",
     emoji: "🚙",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14551,7 +14184,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Châlons-en-Champagne's cathedral and Notre-Dame-en-Vaux, the canals and 'Petite Venise', the half-timbered houses, and the champagne country.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14589,7 +14221,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Auch's cathedral with its carved choir and Renaissance glass, the monumental staircase and d'Artagnan statue, the old town, and Gascony around.",
     category: "city-guide",
     emoji: "⚔️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14627,7 +14258,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Brieuc's cathedral and old town, the great bay with its huge tides, the coastal path and beaches, and the pink granite coast nearby.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14665,7 +14295,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Gap's lively old town, the Domaine de Charance gardens and lake, the surrounding mountains and lakes, and the gateway to the Écrins.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14699,7 +14328,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Sisteron's dramatic citadel and folded rock over the Durance, the old town's narrow andrônes, and the gateway between the Alps and Provence.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14733,7 +14361,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Agen's fine-arts museum with its Goya and Venus, the great canal bridge over the Garonne, the old town, and the famous prunes.",
     category: "city-guide",
     emoji: "🍑",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14767,7 +14394,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Mende's grand cathedral and medieval old town, the old Pont Notre-Dame, and the gateway to the Tarn gorges, Aubrac and Cévennes.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14801,7 +14427,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Roanne's celebrated food scene, the riverside and port, the museum, and the Loire gorges and Roannais wine country nearby.",
     category: "city-guide",
     emoji: "🍽️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14835,7 +14460,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Épinal's famous imagerie print workshop and image museum, the old town and basilica on the Moselle, the park, and the Vosges nearby.",
     category: "city-guide",
     emoji: "🖼️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14873,7 +14497,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Pontarlier's absinthe heritage, the old town gate, the dramatic Cluse de Joux fortress, and the lakes and slopes of the high Jura.",
     category: "city-guide",
     emoji: "🌿",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14911,7 +14534,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Dié's cathedral and cloister, its claim as the 'godmother of America', the Pierre d'Appel and Camp Celtique, and the Vosges around.",
     category: "city-guide",
     emoji: "🗺️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14949,7 +14571,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Évreux's cathedral with its famous stained glass, the belfry, the riverside gardens along the Iton, and the museum in the bishops' palace.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -14983,7 +14604,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Laval's old and new castles, the naïve-art museum honouring Henri Rousseau, the riverboats on the Mayenne, and the old town.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15017,7 +14637,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Aurillac's old town and castle keep, the famous international street-theatre festival, the Cantal cheese, and the volcanic mountains around.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15051,7 +14670,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Alençon's UNESCO-listed needle lace and its museum, the old town and basilica, the ducal castle, and the forests of the Normandie-Maine.",
     category: "city-guide",
     emoji: "🧵",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15085,7 +14703,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Lô's surviving ramparts and rebuilt centre, the national stud farm, the art museum, and the Normandy bocage and D-Day sites nearby.",
     category: "city-guide",
     emoji: "🐎",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15119,7 +14736,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cholet's history and textile museums, the red handkerchief heritage, the Vendée wars story, and the Lac de Ribou for outdoor leisure.",
     category: "city-guide",
     emoji: "🧣",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15153,7 +14769,6 @@ export const EN_GUIDES: EnGuide[] = [
       "La Roche-sur-Yon's pentagonal Napoleonic plan and grand square, the animated animal statues, the haras, and the Vendée coast nearby.",
     category: "city-guide",
     emoji: "🐎",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15191,7 +14806,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Châteauroux's old town and the Raymond Bertrand museum, the riverside, the Déols abbey nearby, and George Sand's Berry countryside.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15225,7 +14839,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montluçon's hilltop medieval old town and ducal castle, the MuPop popular-music museum, the canal, and the Bourbonnais countryside.",
     category: "city-guide",
     emoji: "🎵",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15259,7 +14872,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Riom's elegant black-lava old town and carved mascarons, the Madonna with a bird, the law-courts heritage, and the Auvergne volcanoes nearby.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15293,7 +14905,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Draguignan's old town and clock tower, the giant Pierre de la Fée dolmen, the American war cemetery, and the Verdon and Var country nearby.",
     category: "city-guide",
     emoji: "🗿",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15331,7 +14942,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Mont-de-Marsan's confluence of rivers and old town, the figurative-sculpture museum, the férias, and the Landes forest and coast nearby.",
     category: "city-guide",
     emoji: "🗿",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15369,7 +14979,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Annonay's Montgolfier balloon heritage and museum, the old town and viaducts, the paper-making history, and the northern Ardèche hills.",
     category: "city-guide",
     emoji: "🎈",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15407,7 +15016,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Privas's old town and bridge, its famous candied chestnuts (marrons glacés), and the wild Ardèche mountains and gorges around.",
     category: "city-guide",
     emoji: "🌰",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15441,7 +15049,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lons-le-Saunier's arcaded old town, the Rouget de Lisle and Marseillaise heritage, the salt-spa past, and the Jura vineyards and lakes nearby.",
     category: "city-guide",
     emoji: "🎶",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15479,7 +15086,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vesoul's old town and museum, the hilltop chapel of La Motte, the leisure lake, and the green Haute-Saône countryside around.",
     category: "city-guide",
     emoji: "⛰️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15513,7 +15119,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Tulle's cathedral and cloister, the lace ('poinct de Tulle') and accordion-making heritage, the stepped old town, and the green Corrèze valleys.",
     category: "city-guide",
     emoji: "🪗",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15551,7 +15156,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Guéret's old town and art museum, the nearby Loups de Chabrières wolf park, the maze and arboretum, and the unspoiled Creuse countryside.",
     category: "city-guide",
     emoji: "🐺",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15589,7 +15193,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bar-le-Duc's remarkable Renaissance upper town, Ligier Richier's macabre skeleton statue, the famous seeded redcurrant jam, and the Meuse.",
     category: "city-guide",
     emoji: "🍓",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15627,7 +15230,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chaumont's monumental railway viaduct, the Le Signe graphic-design centre and poster biennial, the old town and keep, and the Haute-Marne.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15665,7 +15267,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bressuire's vast medieval castle ruins, the old town and church, the market, and the Vendée wars heritage of the bocage country.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15699,7 +15300,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Clermont-l'Hérault's old town and Gothic church, the striking red shores of the Lac du Salagou, the dolomite chaos of Mourèze, and the Languedoc wine.",
     category: "city-guide",
     emoji: "🏞️",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15737,7 +15337,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Châtellerault's monumental Pont Henri IV, the automobile and industrial museum in the old arms factory, the old town, and the Vienne valley.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 4,
     publishedAt: "2026-06-02",
     updatedAt: "2026-06-02",
     intro:
@@ -15775,7 +15374,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Anglet's chain of surf beaches, the Pignada pine forest, the Chiberta links course, and Bayonne and Biarritz both a tram ride away.",
     category: "city-guide",
     emoji: "🏄",
-    readMinutes: 5,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -15817,7 +15415,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Marcel Pagnol's home town: the Garlaban hills he wrote about, the santon workshops, the Foreign Legion museum, and Cassis 20 km away.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 5,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -15855,7 +15452,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Autun's Roman theatre and gates, the signed Romanesque tympanum of Saint-Lazare, the Gaulish hillfort of Bibracte, and the Morvan park.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 5,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -15893,7 +15489,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Pic du Midi observatory, the Grand Tourmalet ski area, the Médous and Esparros caves, the Payolle lake and a Roman-era spa tradition.",
     category: "city-guide",
     emoji: "⛰️",
-    readMinutes: 5,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -15935,7 +15530,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Réunion's capital: the Barachois seafront, creole houses on the rue de Paris, the botanical garden, and the Mafate and Salazie cirques above town.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 6,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -15981,7 +15575,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Ermitage lagoon, the seafront market, the pirate's grave in the marine cemetery, the Maïdo viewpoint over Mafate, and humpback whale season.",
     category: "city-guide",
     emoji: "🏝️",
-    readMinutes: 6,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -16027,7 +15620,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Pierre's Saturday market and seafront, the rum museum, the wild south and its lava flows, and the mountain roads to Cilaos and the volcano.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 6,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -16073,7 +15665,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Schœlcher library, the covered market, the Balata botanical garden, Aimé Césaire's city, the ferry to Trois-Îlets and Martinique's AOC rum.",
     category: "city-guide",
     emoji: "🌺",
-    readMinutes: 6,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -16119,7 +15710,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Mémorial ACTe slavery museum, the spice market, the creole centre, ferries to Les Saintes and Marie-Galante, and the Soufrière volcano.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 6,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -16165,7 +15755,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cayenne's place des Palmistes and creole centre, the market, the Kourou space centre, the penal-colony islands, and the Kaw marshes.",
     category: "city-guide",
     emoji: "🚀",
-    readMinutes: 6,
     publishedAt: "2026-08-01",
     updatedAt: "2026-08-01",
     intro:
@@ -16215,7 +15804,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A realistic 7-day Provence itinerary: Avignon, the Luberon villages, Aix, Marseille and the calanques, with honest pacing and where to base yourself.",
     category: "lifestyle",
     emoji: "🌿",
-    readMinutes: 8,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -16257,7 +15845,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A practical Côte d'Azur itinerary from Nice: the three corniche roads, Cannes, Antibes, Menton and the perched villages, with honest advice on driving vs the train.",
     category: "lifestyle",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -16295,7 +15882,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A realistic Loire Valley castle route: Chambord, Chenonceau, Amboise, Blois and Chinon, with how many châteaux are too many and where to base yourself.",
     category: "lifestyle",
     emoji: "🏰",
-    readMinutes: 8,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -16333,7 +15919,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A practical Alsace Wine Route itinerary: Strasbourg, Colmar and the prettiest wine villages, with how to taste, where to base and the best season.",
     category: "lifestyle",
     emoji: "🍷",
-    readMinutes: 7,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -16371,7 +15956,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A practical Brittany coastal itinerary: Saint-Malo, the pink granite coast, the wild west capes, Quimper and Vannes, with honest pacing and food stops.",
     category: "lifestyle",
     emoji: "🦪",
-    readMinutes: 8,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -16409,7 +15993,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A realistic first-time Paris itinerary over three days: the essential landmarks, two museums not ten, and time to actually enjoy a neighbourhood.",
     category: "lifestyle",
     emoji: "🥐",
-    readMinutes: 8,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
     intro:
@@ -16450,7 +16033,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What Paris actually costs in 2027: rent €900-2,200, Navigo €86.40/mo, groceries €300-650. A single comfortable life runs €2,500-3,000/month.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Paris gets called one of the most expensive cities on earth, and that's only half true. It can be brutal or merely steep depending on your arrondissement, your habits and how much you cook at home. Here's what a normal urban life actually costs in 2027: a comfortable single budget lands around €2,500-3,000 a month, most of it rent.",
@@ -16490,7 +16072,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What Lyon actually costs in 2027: rent by neighbourhood, the TCL pass, groceries, eating out and honest single/couple monthly budgets for expats.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Lyon gets sold as the sweet spot between Paris (too expensive) and the rest of France (too far from everything). It's mostly true, but the averages hide a split: the central districts now hit near-Paris rents, while Villeurbanne and the outer arrondissements stay genuinely affordable. The upside Lyon delivers that Paris doesn't is food — better quality for less money, consistently. Here's what your euros actually buy in 2026, the French-specific things newcomers trip over (the CAF housing aid, the TCL pass), and honest monthly totals for one person and for a couple.",
@@ -16530,7 +16111,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Real 2027 numbers for living in Bordeaux: rent by neighbourhood, the 57 €/month TBM pass, groceries, wine and the monthly budgets singles and couples need.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Bordeaux used to be France's great value play. Then the TGV arrived in 2017, cut the trip to Paris to roughly two hours, and prices took off. Five years on, the city is no longer the bargain it was for first-time buyers, but it stays clearly cheaper than Paris while throwing in food, wine and Atlantic beaches that Paris can't match. Here are the real 2026 numbers you'll plan an expat budget around, all in euros, with the French context that actually changes what you pay.",
@@ -16570,7 +16150,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What living in Toulouse actually costs in 2027: rent by neighbourhood, the Tisséo pass, CAF aid, groceries, and aerospace salaries. Real euro figures.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Toulouse is the French city most people end up rating on its rapport qualité-prix: sun, jobs, and rents that still sit below Lyon or Bordeaux. The \"Pink City\" runs on aerospace (Airbus and its supply chain) plus a big tech and student population, which keeps the rental market churning and the cassoulet flowing. If you're moving here for an Airbus contract or a tech job, here's what a month actually costs in 2026, in euros, with the French quirks (CAF housing aid, the Tisséo pass) explained as you go.",
@@ -16610,7 +16189,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What it really costs to live in Montpellier in 2027: rent by neighbourhood, the TaM tram pass, groceries, and monthly budgets for singles and couples in euros.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Montpellier is the most affordable of France's big Mediterranean cities. It's cheaper than Nice, roughly on par with Marseille but seen as safer, and a notch below Bordeaux — all with the sea 12 km away and over 300 days of sun a year. That combination is why it's growing so fast: around 350,000 people today, with projections near 500,000 by 2040. This guide lays out what it actually costs to live here in 2027, in real euros, for an expat working out whether the numbers add up. Two things to flag up front: this is a young, student-heavy city, and the local job market is tighter than the lifestyle would suggest.",
@@ -16650,7 +16228,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Real 2027 costs of living in Nice: rent by neighbourhood, the €17 Lignes d'Azur pass, groceries, going out, and what a single or couple needs to earn.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Nice is one of the most expensive cities in France, roughly third behind Paris and its immediate satellites. The Riviera charges a premium, and you pay it whether you want to or not. What you get in return is hard to argue with: the Promenade des Anglais, the old town, around 2,800 hours of sun a year, Monaco 22 minutes away by train and Italy just past Ventimiglia. The catch is that the local economy leans hard on tourism, which means wages are lower than you'd expect for a city this pricey. That gap between high rent and modest pay is the thing every expat needs to plan around. Here are the real numbers for living in Nice.",
@@ -16690,7 +16267,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Real 2027 costs for living in Nantes: rent by neighbourhood, TAN tram pass, groceries, CAF aid and full monthly budgets for singles and couples.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Nantes is the cheapest of the big Atlantic-coast cities, and it knows it. Sitting on the Loire about 50 km from the ocean, it is less polished than Bordeaux and less student-dominated than Rennes, but bigger and economically broader than either. For expats that combination is the whole pitch: a real metropolis with tram lines, an airport and tech employers, priced well below Paris or Lyon, with beaches an hour away. This guide lays out the actual euro figures you need to budget a life here in 2027, plus the French quirks that catch newcomers out, like the housing aid you can claim and how the transport pass works.",
@@ -16730,7 +16306,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Real 2027 monthly budgets for living in Rennes: rent by neighbourhood, the STAR transport pass, groceries, tech salaries and single vs couple totals.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Rennes is the capital of Brittany and quietly one of the best value-for-money cities in France. It has a genuine tech scene, 60,000 students, and a direct TGV that puts you in central Paris in 1h27 — one of the best provincial rail links in the country. Prices crept up after 2020 as Paris professionals discovered they could keep their jobs and move west, but Rennes is still far cheaper than the capital, and the quality of life (markets, cycling, the Breton coast an hour away) is hard to beat. Here is what it actually costs to live here in 2027, in euros, with no padding.",
@@ -16770,7 +16345,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Real 2027 costs for Strasbourg: rent by district, the CTS tram pass, groceries, EU-institution salaries and cross-border work in Germany. Honest euro figures.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Strasbourg is the one French city where \"European\" isn't a slogan. The European Parliament, the Council of Europe and the European Court of Human Rights all sit here, which gives the place a genuinely cosmopolitan, multilingual feel and a rental market that stays tight year-round. For an expat, that cuts two ways: salaries in the EU orbit are good, and Germany is a two-kilometre tram ride away, but the institutional demand props up rents in the smarter districts. The upside is that Strasbourg is still noticeably cheaper than Lyon or Bordeaux, roughly on par with Rennes, and you get one of the best tram networks and the best cycling infrastructure in France thrown in. Here's what it actually costs to live here in 2027, in real euros, with the French admin you'll need to navigate explained as you go.",
@@ -16810,7 +16384,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What it really costs to live in Lille in 2027: rent by neighbourhood, the Ilevia pass, groceries, going out and the salary you need. Real euro figures.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Lille is the quiet bargain of French cities. You get a genuine European metropolis at roughly 40% below Paris prices, with the rare advantage of being able to reach Paris, Brussels and London by train in under two hours. It is young, student-heavy and famously sociable, which keeps rents reasonable and nightlife cheap. This guide lays out the real 2026 euro figures so you can work out whether your salary stretches here, and where the money actually goes.",
@@ -16850,7 +16423,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Paris averages ~€10,500/m² in 2027 after a ~7% dip. Arrondissement-by-arrondissement prices, what your budget buys, and the process for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Paris is still one of the most expensive property markets in Europe, but the ~7% slide of 2024–2026 has cracked a window open. The city averages roughly €10,500/m², though that single number hides a 1-to-2.2 spread between arrondissements: a flat in the 6th costs more than double the same square metres in the 19th. This guide maps where the money sits, where the discount is real versus temporary, and how the buying process works if you're coming from abroad.",
@@ -16890,7 +16462,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy in Lyon in 2027: arrondissement prices per m², premium vs value areas, what each budget buys, and how foreign buyers purchase property in France.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Lyon is France's second-most expensive major city after Paris, with prices roughly 2.2 times higher than 15 years ago. A 2024-2026 dip of around 5% has cracked the door open, but the market is still tight and apartments here run small (the city average is about 60 m² per home versus 75 m² in Toulouse). This guide is for buyers coming from abroad: where to look by arrondissement, what each budget actually gets you, and how the French purchase works when you don't live here yet. All figures are euros per square metre on the resale market in 2026.",
@@ -16930,7 +16501,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "District-by-district guide to buying property in Marseille in 2027: real €/m² by arrondissement, seafront vs north, fees, and the foreign-buyer process.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Marseille has the widest price spread of any major French city. The same €/m² can roughly double between two arrondissements, and a single street can shift the price by 30%. For a foreign buyer that is both the opportunity and the trap: you can still get a family flat in a genuinely good neighbourhood for under €350k, but only if you read the micro-geography correctly. This guide walks through the 2027 market arrondissement by arrondissement, what your budget actually buys, and how the French purchase process works when you live abroad. No residency requirement, no hype, real figures.",
@@ -16970,7 +16540,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy property in Toulouse in 2027: real €/m² by neighbourhood, what your budget buys, and how foreigners purchase French property step by step.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Toulouse is the city most international buyers underestimate. France's aerospace capital — Airbus, Thales, the CNES space agency — pulls in thousands of relocating engineers every year, yet prices stay well below Paris, Lyon or Bordeaux. At roughly 4,000 €/m² on average, you can still buy a family house with a garden under 800,000 €, something that has become near-impossible in the bigger metros. This guide breaks down where to buy, what each budget actually gets you, and how the French purchase process works when you don't yet live here.",
@@ -17010,7 +16579,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy in Lille in 2027: real €/m² by neighbourhood, what your budget buys, and the French buying process and fees explained for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Lille is one of the best-value big cities in France, and one of the easiest to reach. The TGV puts Paris an hour away, Brussels is 35 minutes, and the Eurostar runs direct to London. Prices sit at roughly half what you'd pay in the capital, yet you get a proper metropolitan economy, two metro lines, 110,000 students and a steady stream of urban renewal. This guide walks through what property actually costs by neighbourhood in 2027, what your money buys, and how the French purchase works if you're buying from abroad.",
@@ -17050,7 +16618,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy property in Bordeaux in 2027: real prices per neighbourhood, value picks, what your budget buys, and the buying process for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Bordeaux is the city the high-speed train made fashionable, then briefly overheated, and is now letting cool. The 2017 LGV line that put Paris two hours away triggered a decade of double-digit price growth, an influx of Parisian remote workers, and a reputation as the place city-leavers go. Prices have since corrected — roughly 9% off the 2022 peak — which makes 2026 a more reasonable entry point than any year since the boom. For an international buyer, Bordeaux offers a walkable UNESCO-listed centre, a mild climate, wine country on the doorstep, and an airport with direct links across Europe. Here is where the money actually goes, neighbourhood by neighbourhood, and what it takes to buy as a foreigner.",
@@ -17090,7 +16657,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy property in Nantes in 2027: per-neighbourhood prices, value picks, what your budget buys, plus the buying process for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Nantes is the value play of France's Atlantic west: a city of about 320,000 with the working economy of a much bigger one (digital, biotech, agri-food, the old naval yards), an hour from the coast and two hours from Paris by TGV. Prices climbed roughly 45% over a decade through 2022, then gave back about 6% in 2024-2025. That correction is your window. This guide maps Nantes neighbourhood by neighbourhood, in euros per square metre, and explains how the French buying process actually works if you are coming from abroad. No residency is required to buy, the figures here are real, and nothing is dressed up.",
@@ -17130,7 +16696,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy in Strasbourg in 2027: neighbourhood prices per m², what your budget gets, and how foreigners buy property in France. Direct, no fluff.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Strasbourg is one of the easier French cities for a foreign buyer to like. It runs on EU-institution salaries (Council of Europe, the European Parliament), a solid white-collar job market in pharma, biotech and research, and a quality of life that consistently rates well. Prices are moderate by big-city standards, the German border is a tram ride or a walk away, and Paris is 1h45 by TGV. After a mild correction in 2024 (around -3%), 2026 looks balanced rather than frothy. This guide maps the city by neighbourhood and price, then walks through how the French purchase actually works when you don't live here.",
@@ -17170,7 +16735,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Rennes property prices by neighbourhood in 2027, what your budget really buys, and how foreigners buy in France: notaire fees, mortgages and timeline.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Rennes is the Brittany city that keeps showing up on \"best place to live in France\" lists, and for once the hype holds up. A genuine tech and biotech cluster keeps salaries and rental demand healthy, the TGV puts you in central Paris in 1h25, and the metro makes a car optional rather than essential. Prices climbed roughly 50% over the decade to 2022, then gave back around 5% in 2024-2025, so 2026 is a calmer, more negotiable market than it was at the peak. This guide walks through what property actually costs by neighbourhood, what your budget buys, and the practical bits of buying in France as a foreigner: notaire fees, the offre-compromis-acte timeline, and non-resident mortgages.",
@@ -17210,7 +16774,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy property in Montpellier in 2027: real prices per m² by neighbourhood, what each budget buys, and how foreign buyers purchase in France today.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Montpellier is the fastest-growing city in France, and the property market reflects it. A decade of population growth and a small tech scene pushed prices up around 38% over ten years before a mild 2024-2025 correction took some heat off. For a foreign buyer, the appeal is easy to state: sunshine, the Mediterranean fifteen minutes away, a free tram network, and a young, lively university town of roughly 80,000 students. The catch is the job market, which is softer than the population suggests. This guide maps the city neighbourhood by neighbourhood with real 2026 prices, shows what each budget actually buys, and walks through how the French purchase works when you are not French.",
@@ -17250,7 +16813,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy in Nice in 2027: real €/m² by neighbourhood, the Riviera premium, value areas, what your budget buys, and the buying process for foreigners.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Nice is one of the most expensive housing markets in France outside Paris, and it is also one of the most opaque. International demand, including permanent foreign residents, British and Italian buyers, and wealth-preservation funds, creates micro-markets that behave nothing like an ordinary residential market. A seafront apartment is priced as a capital asset, not on rental yield. This guide gives you the real per-neighbourhood prices, what your money actually buys, which areas are overvalued, and exactly how the purchase works if you are buying from abroad.",
@@ -17290,7 +16852,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy property in Grenoble in 2027: neighbourhood prices per m², budget tiers, the air-quality caveat, and the buying process for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Grenoble is one of the best-value mid-to-large cities in France for buyers who want a serious job market and mountains on the doorstep. Average prices sit around 3,200 €/m², well below Lyon or Bordeaux, yet the city carries a world-class research and engineering ecosystem (CEA, CNRS, Inria, STMicroelectronics) and puts ski lifts inside 45 minutes. For an international buyer chasing a research or tech salary plus an Alpine lifestyle, the maths is unusually friendly. The catch is that 'affordable' here also means uneven: a handful of districts have well-documented social issues, others are rising fast on tech demand, and the valley's winter air quality is a genuine variable. This guide walks you through it, neighbourhood by neighbourhood, with real numbers.",
@@ -17330,7 +16891,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy property in Annecy in 2027: real €/m² by area, lakefront vs better-value zones, what your budget buys, and how foreign buyers buy in France.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Annecy is, after Paris and a couple of Lyon's smartest arrondissements, the most expensive city in France to buy property. The drivers are simple and not going away: a lake with almost no developable land left, a 45-minute commute to Geneva that fills the town with cross-border workers paid in Swiss francs, and an international reputation as one of Europe's best places to live. Together those forces have pushed prices to levels that bear little relation to local French salaries. This guide gives you the real numbers by area, where the (relative) value still sits, what each budget actually buys, and how the French purchase process works when you are buying from abroad. No invented figures.",
@@ -17370,7 +16930,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "A foreign buyer's guide to Aix-en-Provence property in 2027: neighbourhood prices per m², premium vs value areas, notaire fees, mortgages and the buying process.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Aix-en-Provence is one of the most expensive markets in France outside Paris and the Riviera, and it knows it. A handsome 18th-century centre, a serious cultural pedigree, and a 25-minute drive to both Marseille and the Aix TGV station keep demand permanently ahead of supply. For an international buyer, that combination is the draw and the trap: you are paying for an established brand, not a bargain. This guide walks through what the market actually costs in 2027, which areas suit which budgets, and what buying here looks like from abroad.",
@@ -17410,7 +16969,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "A foreign buyer's guide to Biarritz property in 2027: neighbourhood prices per m², what your budget buys, notaire fees and the French buying process.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Biarritz is one of the most expensive places to buy property in France outside Paris and the Riviera, and it knows it. A town of roughly 26,000 people on the Basque coast, it runs from about 4,500 to 8,000 € per square metre depending on the street and whether you can see the Atlantic. The surf, the Belle Epoque architecture and the steady pull of international second-home buyers keep demand well ahead of a small, fixed supply. If you are buying here, you are almost certainly buying a holiday home, a remote-work base or a long-term asset rather than a cheap place to live. This guide covers what each area costs, what your money actually gets you, and how the French purchase process works when you are a foreigner. For an affordable primary home in the same region, Bayonne and Anglet are the smarter plays, and we point to them below.",
@@ -17450,7 +17008,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Living in Paris without a car in 2027: the metro and RER network, the Navigo pass at ~925 €/year, Vélib', cycling, and the best no-car neighbourhoods.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Paris is the easiest big French city to live in without a car, and most residents of the inner arrondissements already do. Fourteen metro lines, five RER lines, eight tram lines and roughly 200 km of protected bike lanes mean you rarely need four wheels. But car-free is not cost-free. Here is the honest 2027 picture for an expat: what you pay, where to live, and the moments you'll still wish you had a car.",
@@ -17490,7 +17047,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live in Lyon without a car? Yes — and easily. TCL transport, Vélo'v, the best no-car neighbourhoods, real costs and when you'll still want wheels.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Lyon is, after Paris, the easiest French city to live in without owning a car — and arguably the more pleasant of the two for it. Four metro lines, seven tram lines, two funiculars, around 5,000 Vélo'v bikes and a dense Citiz car-share network mean most expats here never bother buying wheels. The metropolitan low-emission zone (ZFE) makes driving a car into the centre increasingly painful anyway, which tilts the maths even further toward going car-free. This guide walks through what it actually costs, where to live, and the handful of situations where you'll still want a vehicle.",
@@ -17530,7 +17086,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "France's #1 cycling city, decoded for expats: CTS trams, 600 km of bike paths, the best car-free neighbourhoods, and when you'll still want a car.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Strasbourg is the easiest place in France to live without a car, and it isn't close. Roughly 16% of all trips here happen on a bike, the highest cycling modal share of any French city, on top of 600 km of protected cycle paths and a six-line tram network. Add a low-emission zone (ZFE) that keeps squeezing everyday car use, and the maths tips hard against owning a vehicle. This guide is the practical version for someone moving in: what the tram pass costs, why the cycling culture is real and not just marketing, which neighbourhoods make car-free life effortless, and the handful of situations where you'll still want four wheels.",
@@ -17570,7 +17125,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live in Bordeaux without a car? Tram, riverboats, V³ bikes and flat terrain make it easy in the centre. Where it works and where you'll need wheels.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Bordeaux is one of the easier French cities to live in without a car. A four-line tram network, a flat city centre, year-round mild weather and a cheap bike-share scheme mean most central residents never miss the keys. The catch is the same one that draws people here in the first place: the wine country and the Atlantic coast. Those are car-shaped problems. This guide lays out what the trams and bikes actually cover, which neighbourhoods make car-free life painless, and the few weekends a year you'll wish you had a boot. The car-free shift here is real, not aspirational: the share of trips made by car fell from 56% in 2009 to 39% in 2024.",
@@ -17610,7 +17164,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live in Nantes without a car? Tram, Busway, river shuttles, flat bike paths, the best car-free neighbourhoods and what a year really costs you.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Nantes is the city that brought the tram back to France: in 1985 it opened the country's first modern network, and four decades later it still feels built around it. Three tram lines, a high-frequency Busway, the Navibus shuttles crossing the Loire, the Bicloo bike-share scheme and the Marguerite car-club give you a full mobility stack without owning anything with wheels. The city is flat, compact and mild, which means walking and cycling do a lot of the daily work. If you're moving here from abroad and wondering whether you can skip the car entirely, this is the honest 2027 rundown: what works, what's annoying, and what a car-free year actually costs.",
@@ -17650,7 +17203,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live in Toulouse without a car in 2027? Honest expat guide to the Tisséo metro, Line C, cycling, the best car-free neighbourhoods and real costs.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Toulouse is one of the easier French cities to live in without a car, and if you settle in the right place you may never miss owning one. Two metro lines, a tram, eight express bus routes, the VélôToulouse bike-share scheme, the Citiz car-sharing network and a mild climate that keeps cycling realistic almost year-round all stack up in your favour. A third metro line, Line C, is due in 2028 and will widen the car-free zone considerably. As an expat, your real question is whether your daily life lands inside the metro corridor or out in the suburban sprawl, because that single fact decides everything. Here is the honest 2027 picture: what works, what costs, where to live, and the days you will still wish you had a car.",
@@ -17690,7 +17242,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live car-free in Grenoble? A flat valley, 5 tram lines and 480 km of cycle paths say yes. Honest expat guide to transport, bikes and the ski catch.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Grenoble is one of the easiest cities in France to live in without a car, and the geography is the reason. The city sits dead flat in a valley floor, ringed by mountains it never has to climb. That single fact does more for cycling here than any policy could: there are no hills to grind up, just a wide grid of streets and around 480 km of cycle paths. Add five tram lines, a low-emission zone pushing cars out of the centre, and a bike modal share near 12 percent (second only to Strasbourg nationally), and you get a place where ditching the car is the default, not the sacrifice. The catch, as you'd expect, is the Alps on the doorstep. Here's the honest 2027 picture for an arriving expat.",
@@ -17730,7 +17281,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live in Rennes without a car? Two driverless metro lines, cheap STAR passes, dense bike paths and a compact centre. The honest 2027 expat take.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Rennes is one of the easiest French cities its size to live in without a car. It is compact, flat in the centre, and it punches well above its weight on transport: two fully automated metro lines, a dense STAR bus network, the cheapest big-city travel pass in France, and TER trains that put most of Brittany within reach. The climate is mild and wet rather than harsh. For an expat arriving without a French driving licence, that combination removes most of the friction. Here is the honest 2027 picture: where car-free genuinely works, where it does not, and the one thing that will eventually have you eyeing the rail timetable rather than a steering wheel.",
@@ -17770,7 +17320,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Montpellier made public transport free for residents. Here is the honest expat guide to living car-free in 2027: trams, Vélomagg, neighbourhoods and limits.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Montpellier did something almost no other city in Europe has done: it made the entire tram and bus network free for everyone who lives in the metro area. Add roughly 2,580 hours of sun a year, a compact flat city centre and a culture that already half-assumes you cycle, and you get one of the easiest places in France to live without a car. This is the practical 2027 rundown for an expat deciding whether to skip the parking headache entirely.",
@@ -17810,7 +17359,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live car-free in Nice? Trams, coastal trains, Vélo Bleu and the Promenade make it easy along the coast. Costs, neighbourhoods and limits.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Nice is one of the easiest big French cities to live in without a car, and most of that comes down to geography and weather. The city is strung out in a long line along the coast, so the things you need sit within a narrow corridor served by trams. Add roughly 2,700 hours of sunshine and only about 63 rainy days a year, and you have a place where cycling works almost every month. Three tram lines, the Vélo Bleu bike share, and an excellent regional rail link along the Riviera do most of the heavy lifting. The catch is the back-country: once you head into the hills behind town, public transport thins out fast. Here is the honest 2027 picture for an arriving expat.",
@@ -17850,7 +17398,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live in Lille without a car? The driverless VAL metro, trams, V'Lille bikes and flat terrain say yes. An expat's honest 2027 guide.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Lille rarely tops the French mobility rankings, losing the spotlight to flashier names like Bordeaux and Nantes. That's a mistake. The city runs the oldest fully automated metro on the planet, a tram network that predates most of Europe's, and a cycle plan that has tripled in a decade. The terrain is dead flat and the centre is genuinely walkable. If you're moving here from abroad and wondering whether you need to buy a car, the honest answer for most people living inside Lille proper is no. This guide walks through how the network actually performs day to day, what the Ilévia pass costs, where the cycling is good and where it isn't, and the handful of situations where you'll still wish you had four wheels (and the cases where the TGV solves the problem better than any car could).",
@@ -17890,7 +17437,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live in Annecy without a car? An honest 2027 guide for expats: SIBRA buses, the lakeside cycle path, the best car-free areas, and when you'll still want one.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Annecy gets ranked among France's most bike-friendly cities, and the headline is true: this is a compact alpine town of roughly 135,000 people wrapped around one of Europe's cleanest lakes, with a famous cycle path to match. But \"bike-friendly\" and \"car-free\" aren't the same thing. Annecy has buses but no tram and no metro, a stunning lakeside route that's mostly recreational, and a retail-and-mountain periphery built squarely around the car. Here's what going without a car actually looks like here in 2027 — the parts that work effortlessly, and the parts where you'll quietly start eyeing a rental.",
@@ -17930,7 +17476,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Can you live in Dijon without a car? An honest expat guide to the Divia tram, DiviaVélo bikes, flat cycling, costs, and the best car-free neighbourhoods.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Dijon is one of the easiest mid-sized French cities to live in without owning a car, and that's not marketing fluff. It's a flat, compact city of roughly 250,000 in the wider area, with a walkable historic core, a tram-and-bus network that punches above its weight, and a cheap public bike scheme. For an expat arriving without a French driving setup, that combination removes most of the friction. This guide walks through how car-free Dijon actually works day to day, what it costs, where to live, and the one situation where you'll wish you had a car.",
@@ -17970,7 +17515,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What it's really like to live in the Dordogne in 2027: the four Périgords, property prices, the British community, climate, transport and the honest trade-offs.",
     category: "moving",
     emoji: "🌻",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "The Dordogne, known in French as the Périgord, is one of the most photogenic corners of rural France: medieval châteaux, limestone cliffs, the Vézère and Dordogne rivers, oak forests, and listed villages like Beynac, La Roque-Gageac and Rocamadour. It is also one of the few places left where a stone house with a garden still changes hands for well under the price of a city flat. That combination has made it the single biggest draw for British and other expats in rural France for forty years. This guide walks through where to base yourself, what your money buys, and the trade-offs nobody puts on the postcard.",
@@ -18010,7 +17554,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to the French Basque Country in 2027? Honest guide to Bayonne, Biarritz, Anglet, prices, climate, surf and the steep coastal premium.",
     category: "moving",
     emoji: "🌊",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "The French Basque Country has quietly become one of the most coveted, and most expensive, corners of France. Atlantic surf, green mountains, a fiercely distinct Basque culture, and some of the best food in the country have pulled in wave after wave of Parisians, remote workers and foreign buyers, and the property market has been reshaped in the process. Prices have climbed 80 to 120 percent over the past decade depending on the sector. This guide is written for people actually thinking about moving here, and it tries to be honest about who can still afford it, what daily life is really like, and where the cheaper alternatives are.",
@@ -18050,7 +17593,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What it's really like to live on the French Riviera in 2027: where to base yourself, property prices, climate, getting around, and exactly who it suits.",
     category: "moving",
     emoji: "☀️",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "The Côte d'Azur is the sunniest stretch of coast in France and the most expensive place to live outside Paris. It draws a very specific crowd: comfortable retirees from France and abroad, Monaco cross-border workers, returning expats, and a smaller number of remote workers funded from elsewhere. If you arrive expecting a cheap corner of France with sunshine thrown in, you'll be disappointed. If you understand what you're buying into, it's hard to beat. Here's the honest picture for anyone thinking of moving here.",
@@ -18090,7 +17632,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to the Var in 2027? An honest expat guide to the pricey coast vs affordable interior, property prices, climate, fire risk, transport and who it suits.",
     category: "moving",
     emoji: "🌿",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "The Var is the most underrated stretch of the French Riviera. Most people only know its two famous bookends, Toulon and Saint-Tropez, and assume the rest is either a naval port or a billionaire's playground. The reality is far more varied. This is a department of contrasts: a pricey coastline, an affordable green interior, vast forested hills, and the quiet Provence villages around Brignoles. If you are weighing up a move to southern France and want the Mediterranean light without Côte d'Azur price tags, the Var deserves a proper look. Here is the honest panorama, what it costs, what it feels like day to day, and the one risk you cannot ignore.",
@@ -18130,7 +17671,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Alsace? An honest 2027 expat guide to Strasbourg, Colmar and Mulhouse — property prices, cross-border work, climate and who the region suits.",
     category: "moving",
     emoji: "🍇",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Alsace sits in France's far north-east, pressed against the Rhine and the German border, and it feels different from anywhere else in the country. The architecture, the food, the place names and even a slice of the local law are visibly Germanic, yet the region is unmistakably French. For an expat that combination is the draw: you get France's healthcare, schools and lifestyle, plus genuine cross-border access to higher-paying jobs in Germany and Switzerland. This guide walks through where Alsace actually is, the three cities you'd realistically base yourself in, what property and daily life cost, and the trade-offs nobody mentions on the postcards.",
@@ -18170,7 +17710,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Brittany? Honest 2027 guide to Rennes, the coast, property prices in €/m², the famous wet weather, ferries to the UK, and who it suits.",
     category: "moving",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Brittany is the region French people most often name without prompting when asked where the quality of life is best. The sea is everywhere, the regional identity runs deep, and there is a real sense of belonging here that you do not find in many parts of France. For an English-speaking newcomer it has an extra pull: the ferry links to Plymouth and Portsmouth, a long-established British presence in the rural interior, and house prices that, away from the hot coastal spots, remain among the most affordable in the country. The trade-off is honest and well known: it rains, the far west is genuinely remote, and outside Rennes the qualified job market is thin. This guide walks through where Brittany is, where to base yourself, what property actually costs, and who the region really suits.",
@@ -18210,7 +17749,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Normandy? Rouen, Caen, the chic coast and cheap bocage interior, property prices, ferries to the UK and what daily life is really like.",
     category: "moving",
     emoji: "🐄",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Normandy is the closest French region to Paris and, oddly, one of the least understood. Rouen sits about 1h20 from Paris-Saint-Lazare, Caen around 2h, Le Havre near 2h10. You get roughly 600 km of coastline, the chalk cliffs of Étretat, the D-Day beaches, camembert and cider country, and some of the most affordable property of any region within easy reach of Paris. For anyone who wants the sea, space and a genuine change of pace without moving to the other end of France, Normandy is quietly one of the best-kept secrets going.",
@@ -18250,7 +17788,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Charente-Maritime? Real 2027 property prices, climate, La Rochelle vs Royan, the Île de Ré premium, and who this Atlantic coast suits.",
     category: "moving",
     emoji: "🦪",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Charente-Maritime (department 17) is one of the better-value stretches of French coastline for foreigners who want the Atlantic without paying Riviera prices. La Rochelle, the main city of around 80,000 people, is its centre of gravity: a sailing town, a university town, and one of the most photogenic ports in France. Royan and Rochefort sit a little inland or down the coast as cheaper alternatives, each with a distinct character. The Île de Ré and Île d'Oléron, both connected to the mainland by bridge, deliver island life at very different price points. This guide gives you the real numbers, not the postcard.",
@@ -18290,7 +17827,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Haute-Savoie? Annecy, Chamonix and the Lake Geneva towns, French Alps property prices, the Swiss frontalier commute and who it really suits.",
     category: "moving",
     emoji: "🏔️",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Haute-Savoie is the corner of France that fills postcards: Mont Blanc on the skyline, Lake Annecy and Lake Geneva in the valleys, and the Swiss border a short drive away. For decades it has pulled in people chasing mountains, clean air and outdoor life, plus a large share who come for one specific reason: access to high-paying jobs in Geneva. The trade-off is blunt. Property here rivals Paris in the most sought-after areas, the quality of life is genuinely high, and getting around without a car is a real challenge. If you are weighing a move from abroad, here is the honest picture.",
@@ -18330,7 +17866,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Occitanie? An honest expat guide to Toulouse, Montpellier, the Med coast and the Pyrenees — sunshine, property prices, costs and downsides.",
     category: "moving",
     emoji: "☀️",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "If you picture the south of France as sunshine, vineyards, mountains and the Mediterranean within an hour's drive, you're picturing Occitanie. It's mainland France's largest region by area — 72,724 km² stretching from Toulouse out to both the Pyrenees and the Med — and the sunniest, with roughly 300 days of sun a year. It also has the strongest positive net migration of any French region since 2015: people keep moving here, and for good reasons. This guide walks through where to base yourself, what property and daily life actually cost, and the honest trade-offs an expat should weigh before committing to the deep south.",
@@ -18370,7 +17905,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Roussillon in 2027: Perpignan, the Côte Vermeille and Collioure, € property levels, France's sunniest mild winters, plus the honest downsides.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Roussillon is the French Catalan strip wedged between the Mediterranean, the Pyrenees and the Spanish border — roughly the département of the Pyrénées-Orientales. It is the sunniest corner of France, with around 3,000 hours of sunshine a year (more than Nice), one of the cheapest stretches of the Midi, and one of the most overlooked by relocation guides. This is a clear-eyed look at what it is actually like to live here in 2027 — where to base yourself, what property costs, and what no one warns you about before you sign.",
@@ -18410,7 +17944,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Lille, Amiens, Arras and the Opal Coast. Cheap property, unbeatable UK and Belgium links, and the grey-sky truth before you move to the north of France.",
     category: "moving",
     emoji: "🌾",
-    readMinutes: 7,
     publishedAt: "2026-06-03",
     updatedAt: "2026-06-03",
     intro: "Hauts-de-France carries a reputation it never quite shakes off: grey skies, post-industrial towns, a hard-luck story. Some of that is fair, because pockets of real deprivation exist. Most of it is dated. This is the closest French region to the UK and Belgium, with property prices among the cheapest in the country and a capital, Lille, that behaves more like a small European metropolis than a provincial city. If your budget is modest, your job is in London or Brussels, or you simply want a house with a garden you can actually afford, the north deserves an honest look. Here is what it is really like to live here in 2027.",
@@ -18450,7 +17983,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Buying in Amiens 2027: €1,800-2,800/m² across the city, Saint-Leu, Montplaisir and the periphery. Foreign-buyer process, fees and budgets explained.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Amiens is one of the most rational places to buy north of Paris, sitting 1h05 from Paris-Nord by TGV with a property market that runs roughly €1,800-2,800/m² depending on the district. The city averages around €2,200/m², well below Greater Paris for an equivalent flat, and prices have been stable since 2022 after a 15-20% climb between 2019 and 2022. That stability makes it a reasonable entry point for buyers coming from abroad who want a house with a garden within commuting reach of the capital. The split between the historic core and the outer communes is wide, so the district matters more than the headline figure. All figures are euros per square metre on the resale market in 2026.",
@@ -18490,7 +18022,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Buying in Angers 2027: €2,600-3,200/m² medians, La Doutre, Belle-Beille, Roseraie. Foreign-buyer process, fees and realistic budgets explained.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Angers, the capital of Maine-et-Loire, is one of the French cities that has quietly risen the most over the past decade, sitting 1h35 from Paris by TGV with median flat prices of €2,600-3,200/m². Prices have climbed +22% over five years, though the 2024-2025 slowdown partly corrected the overheating, and the city averages around €3,000/m². A large university of 35,000 students, a dynamic economy and a tight rental market keep demand firm. For buyers coming from abroad it offers a still-reasonable alternative to Nantes, 50 minutes away by train but 30-40% more expensive. All figures are euros per square metre on the resale market in 2026.",
@@ -18530,7 +18061,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Buying in Arles 2027: €1,900-3,500/m², UNESCO centre, Trinquetaille, Griffeuille. Foreign-buyer process, fees and a realistic budget worked through.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Arles, a city of 52,000 in the Bouches-du-Rhône, is one of the most affordable Provençal towns of the Midi, with prices between €1,900 and €3,500/m² and an average near €3,200/m². The opening of the LUMA foundation in 2021 turned it into a serious cultural destination for photography and contemporary art, which has pulled prices up in the best districts. The Camargue, the Alpilles, Marseille 45 km away and Avignon 35 km away are all within reach. For buyers coming from abroad it is the way into Mediterranean Provence without paying Aix or Avignon prices. All figures are euros per square metre on the resale market in 2026.",
@@ -18570,7 +18100,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Buying in Avignon 2027: €2,800-3,800/m² medians, intra-muros, Monclar, Montfavet. Foreign-buyer process, fees and realistic budgets explained.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Avignon is a city of property paradoxes: the Palais des Papes, the bridge, the ramparts and a world-famous festival, yet median prices of €2,800-3,800/m² that stay well below Marseille, Aix or Nice for a comparable quality of life. Averaging around €3,000/m², the market runs on a double logic, the walled intra-muros for heritage and character and the extra-muros for residential space at more reasonable prices. The Avignon TGV station puts Marseille 35 minutes away and Paris 2h40. For buyers coming from abroad it offers Provence, sun and high-speed rail at a real discount to Aix. All figures are euros per square metre on the resale market in 2026.",
@@ -18610,7 +18139,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Buying in Bayonne 2027: €3,200-4,000/m² for older flats, Grand Bayonne, Saint-Esprit. Foreign-buyer process, fees and Basque Country budgets explained.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Bayonne is the gateway to the French Basque Country, one of the most strained property markets in France. Since 2019, buyers from Paris and Bordeaux chasing the surf, the ham, the rugby and the Atlantic have pushed prices up across the whole coast. Older flats in Bayonne run €3,200-4,000/m², with the wider area averaging higher still, but the city holds up better than Biarritz or Saint-Jean-de-Luz: more than 50,000 residents, a real local economy and some still-accessible districts. For buyers coming from abroad it is the most liveable entry point into the Basque coast, though waiting tends to cost money here. All figures are euros per square metre on the resale market in 2026.",
@@ -18650,7 +18178,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Buying in Besançon 2027: €1,700-2,800/m² across the city, La Boucle, Battant, Mouillère. Foreign-buyer process, fees and budgets explained.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Besançon is one of the most underrated mid-sized French cities for buyers. The capital of Franche-Comté, UNESCO-listed for its Vauban fortifications and set in a loop of the Doubs river, it pairs real architectural beauty and quality of life with prices that stay accessible at €1,700-2,800/m² depending on the district, averaging around €2,300/m², where Annecy or Grenoble pass €4,500/m² for a comparable setting. The Swiss border, with Basel 95 km away, also makes it an attractive base for cross-border workers. For buyers coming from abroad it offers heritage, a tramway and a university city at a fraction of Alpine prices. All figures are euros per square metre on the resale market in 2026.",
@@ -18690,7 +18217,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Brest property prices run 1,700-2,500 €/m² in 2027, among the lowest of any large French city. Where to buy by area and how foreign buyers purchase.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Brest is regularly named the most affordable large city in France, and the figures back it up: median apartment prices of 1,700-2,200 €/m² for a city of 215,000 with a tramway, a teaching hospital, a 25,000-student university and direct access to one of Europe's finest coastlines. The market held steady through 2023-2025 and is edging up only in the renovated districts. A decent three-room flat still sits under 180,000 €. This guide is for buyers coming from abroad who want a foothold on the Atlantic without metropolitan prices. All figures are euros per square metre on the resale market in 2026.",
@@ -18730,7 +18256,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Caen property prices run 1,200-3,500 €/m² in 2027, well below most regional capitals. Where to buy by area and how foreign buyers purchase in Normandy.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Caen is one of the better-value finds in the Normandy property market for buyers who do their homework. It sits under two hours from Paris, 20 minutes from the Normandy beaches and the sea, and it is consistently one of the safest cities in France for its size. Prices run well below the average for large regional capitals, with apartments spanning 1,200-3,500 €/m² depending on the district. This guide is for buyers coming from abroad who want the Normandy coast within reach without paying coastal prices. All figures are euros per square metre on the resale market in 2026."
@@ -18771,7 +18296,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Chambéry property prices run 2,000-3,600 €/m² in 2027, far below Annecy. Where to buy by area and how foreign buyers purchase in the Savoie Alps.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Chambéry, the 60,000-strong capital of Savoie, has become the serious alternative for buyers in the Alps who can no longer afford Annecy. At 2,000-3,600 €/m² it is 40-50% cheaper than Annecy, where prices run 4,500-7,000 €/m². It lacks the lake, but it has an authentic medieval old town, direct ski access to the Chartreuse, Beaufortain and Vanoise within an hour, and an employment base of its own. This guide is for buyers coming from abroad who want the mountains without Annecy's pricing. All figures are euros per square metre on the resale market in 2026.",
@@ -18811,7 +18335,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Chartres property prices run 1,900-3,200 €/m² in 2027, about 40% below Orléans. Where to buy by area and how foreign buyers purchase near Paris.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Chartres, a town of 38,000 just 1h08 from Paris-Montparnasse by Intercités train, is one of the best-placed towns in the wider Paris orbit for a first purchase. At 1,900-3,200 €/m² you buy roughly 40% cheaper than in Orléans. The UNESCO cathedral and the Eure valley are the heritage draws; against that, the local job market is limited and the town leans on the train. This guide is for buyers coming from abroad who want commuter access to Paris without Paris prices. All figures are euros per square metre on the resale market in 2026.",
@@ -18851,7 +18374,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Clermont-Ferrand property prices run 1,200-3,500 €/m² in 2027, among France's most affordable big cities. Where to buy by area and how foreign buyers purchase.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Clermont-Ferrand is one of the most underrated big-city property markets in France. Three hours from Paris by TGV, it offers real quality of life with the volcanoes on the doorstep, skiing 30 km away, an industrial job market anchored by Michelin and a large university, all at prices that look unreal to a Parisian. Apartments span 1,200-3,500 €/m² depending on district. This guide is for buyers coming from abroad who want a genuine city at modest prices. All figures are euros per square metre on the resale market in 2026.",
@@ -18891,7 +18413,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Colmar property prices run 1,900-3,800 €/m² in 2027, below Strasbourg. Where to buy by area and how foreign buyers and cross-border workers purchase in Alsace.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Colmar, a town of 68,000, pairs maximal medieval charm, with its Petite Venise canals and half-timbered houses, with access to the cross-border job market: Basel is 70 km away and Freiburg im Breisgau 40 km. At 1,900-3,800 €/m² it is meaningfully cheaper than Strasbourg, where prices run 3,000-5,500 €/m². For cross-border workers and overseas buyers who want a French base, Colmar is a balance of charm, access and budget. This guide is for buyers coming from abroad. All figures are euros per square metre on the resale market in 2026.",
@@ -18931,7 +18452,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Dijon property prices run roughly €1,600–€3,500/m² by area in 2027. Where to buy, what your budget gets, and how the process works for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Dijon is one of the best value-for-money property markets in France for a city this well connected, with a direct TGV to Paris in 1h35 and a stable, locally anchored economy. Prices average around €2,600/m² and run roughly €1,600 to €3,500/m² depending on the area. They rose after 2019 but stayed moderate against other regional capitals, and the local demand is residential rather than speculative, which keeps the market steady. This guide is for buyers coming from abroad who want a solid medium-sized French city without metropolitan prices. All figures are euros per square metre on the resale market in 2026.",
@@ -18971,7 +18491,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "La Rochelle property runs €3,200–€5,000/m² by area in 2027 after the post-Covid surge. Where to buy, budgets, and how the process works for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "La Rochelle is the textbook case of post-Covid coastal demand: from 2021 thousands of remote workers left Paris, Nantes and Bordeaux for the Atlantic coast, and prices rose 25-35% in three years in the most sought-after areas. By 2026 the surge has cooled but not reversed. Older flats average around €4,200/m² and run from roughly €2,200/m² in the cheaper quarters to €5,000/m² in the old port. It is an expensive city relative to its local job market, with prices justified by lifestyle more than rental return. This guide is for buyers coming from abroad who want to go in with eyes open. All figures are euros per square metre on the resale market in 2026.",
@@ -19011,7 +18530,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Le Havre property runs €1,000–€4,500/m² by area in 2027, with UNESCO Perret stock around €1,800–€2,800/m². Where to buy and how it works for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Le Havre is the UNESCO city few people talk about. The post-war reconstruction by Auguste Perret, listed since 2005, is unique in France, the seafront is dramatic, and the property market stays accessible at €1,500 to €2,500/m² overall (city average around €2,000/m²) despite Paris being two hours away by Intercités train. Prices range from roughly €1,000/m² in the working-class northern quarters to €4,500/m² on the clifftop at Sainte-Adresse. This guide is for buyers coming from abroad who want the sea, Normandy and a reasonable budget. All figures are euros per square metre on the resale market in 2026.",
@@ -19051,7 +18569,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Le Mans property runs €1,200–€2,600/m² by area in 2027, with a 56-minute TGV to Paris. Where to buy, what your budget gets, and how it works for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Le Mans, a city of 143,000 people, is one of the most affordable places in France with a direct TGV to Paris: 56 minutes to Montparnasse, and property prices between €1,400 and €2,600/m² (city average around €1,900/m²). For buyers who cannot stretch to Paris, Tours or even Orléans, it is a serious and often overlooked option. World-famous for the 24-hour race, the city also has an exceptional medieval quarter, the Cité Plantagenêt. This guide is for buyers coming from abroad who want space and a fast Paris link for a modest budget. All figures are euros per square metre on the resale market in 2026.",
@@ -19091,7 +18608,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Limoges has some of France's lowest city prices, €1,000–€2,200/m² in 2027. Where to buy, what your budget gets, and how the process works for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Limoges has some of the lowest property prices of any French city over 130,000 people: €1,100 to €1,800/m² depending on the area (city average around €1,600/m²), which means three-room flats at €100,000 to €160,000 and houses with gardens from €120,000. The prices reflect a slow-moving market in a region whose population is not growing, but also a quality of life that holds up well. This guide is for buyers coming from abroad on a small budget, location-independent remote workers, and retirees who want the most space per euro in France. All figures are euros per square metre on the resale market in 2026.",
@@ -19131,7 +18647,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Lorient property runs €1,400–€3,800/m² by area in 2027, cheaper than Rennes or Brest. Where to buy, what your budget gets, and how it works for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Lorient, with 57,000 people in its built-up area, is one of the most affordable port cities in Brittany. Prices run between €1,600 and €2,800/m² (city average around €2,800/m²), which is 25-35% cheaper than Rennes and even below Brest. The city is known for its Interceltic Festival and its working fishing port, and was rebuilt entirely after the Second World War: reconstruction architecture that divides opinion, but a building stock in generally good condition. This guide is for buyers coming from abroad who want coastal Brittany without the Rennes price tag. All figures are euros per square metre on the resale market in 2026.",
@@ -19171,7 +18686,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Metz property in 2027 runs roughly 2,100-2,400 €/m². Neighbourhood prices, budget tiers and the buying process for foreign buyers, including non-resident mortgages.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Metz, the capital of the Moselle, is one of the better-value mid-size cities in eastern France: a gothic cathedral, a rising cultural scene around the Centre Pompidou-Metz, and resale prices that never overheated the way Strasbourg or Bordeaux did. Median apartment prices sit around 2,100-2,400 €/m², and the market is liquid, with rental demand from 15,000 students plus civil servants and cross-border workers commuting to Luxembourg. For a buyer coming from abroad it offers heritage stock at prices that are out of reach in most large French cities. The trend is a gentle upward drift rather than a spike. All figures are euros per square metre on the resale market in 2026.",
@@ -19211,7 +18725,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Mulhouse property in 2027 ranges roughly 900-2,400 €/m² by area, with Basel 25 km away. Neighbourhood prices, budgets and the buying process for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Mulhouse is the cheapest of the Alsace cities and the most unfairly maligned. With a developed tram network, technical museums, and Basel in Switzerland just 25 km away, it offers rental yields that are rare in the region, built on a workforce that earns in Swiss francs and lives on the French side. Prices range widely, from roughly 900 to 2,400 €/m² depending on the neighbourhood, which makes area choice decisive here more than anywhere else on this list. The city average sits around 1,700 €/m². This is a market for a buyer coming from abroad who wants entry-level prices and strong gross yields, provided they do the legwork on which street they are buying on. All figures are euros per square metre on the resale market in 2026.",
@@ -19251,7 +18764,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Nancy property in 2027 runs roughly 1,900-2,300 €/m². Neighbourhood prices, budget tiers and the buying process for foreign buyers, including non-resident mortgages.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Nancy is the university city of Lorraine, with 50,000 students in a metro area of 300,000 and a UNESCO-listed Place Stanislas as its showpiece. Behind the baroque decor is a market in transition: industrial departures weighed on prices while the university reinforced a residential, student-driven economy, and some quarters are genuinely cheap for the quality of life. Older apartments trade around 1,900-2,300 €/m², a touch below Metz on standard surfaces and well below Strasbourg. For a buyer coming from abroad it offers heritage stock and strong student rental demand at moderate prices. The 2026 trend is a modest rise on the most sought-after central stock rather than a broad surge. All figures are euros per square metre on the resale market in 2026.",
@@ -19291,7 +18803,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Nîmes property in 2027 runs roughly 2,000-2,700 €/m². Neighbourhood prices, budget tiers and the buying process for foreign buyers, including non-resident mortgages.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Nîmes is an anomaly in the southern market. Under 90 minutes from Montpellier and an hour from Marseille, in an increasingly attractive Languedoc, it stays markedly cheaper than its Mediterranean neighbours. Exceptional Roman heritage, 2,700 hours of sun a year and a human scale of 150,000 people make it a market worth watching for a buyer who wants the south without the prices of the Var or the Bouches-du-Rhône. Median apartment prices run 2,000-2,700 €/m² depending on the area. For a buyer coming from abroad it is the value entry point to the sunny south-east, with gross rental yields of 5.5-7%. The 2026 trend is stabilisation after the 2020-2023 surge. All figures are euros per square metre on the resale market in 2026.",
@@ -19331,7 +18842,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Orléans property in 2027 runs roughly 2,000-3,200 €/m², just over an hour from Paris by train. Neighbourhood prices, budgets and the buying process for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Orléans is the largest city within an hour of Paris by train, 1h05 from Paris-Austerlitz, with a market around 2,500 €/m², less than half of Paris. For a Paris professional who can tolerate the commute, the arbitrage is large, and the local market is shaped by that commuter demand plus a real economy in cosmetics, healthcare and a busy university. Prices range roughly 2,000-3,200 €/m² across the city depending on the quarter. For a buyer coming from abroad it offers a Loire-valley city with fast Paris access at a fraction of capital prices. The 2026 trend is steady, supported by the post-Covid shift to part-time office presence. All figures are euros per square metre on the resale market in 2026.",
@@ -19371,7 +18881,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Pau property in 2027 runs roughly 1,500-3,800 €/m² by area, with the Pyrenees nearby. Neighbourhood prices, budgets and the buying process for foreign buyers.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Pau is the capital of the Pyrénées-Atlantiques, 30 km from the first ski resorts and 50 km from Bayonne and Biarritz. Its Boulevard des Pyrénées offers one of the finest mountain panoramas in France, and the market stays accessible compared with the big south-western metros. Prices range from roughly 1,500 €/m² in the outer communes to 3,800 €/m² for the best residential villas, with a city average near 2,400 €/m². A solid employer base in energy and aerospace, TotalEnergies and Safran among them, underpins demand. For a buyer coming from abroad it offers mountain-and-ocean access from one home at prices well below Annecy or Grenoble. The market is steady rather than hot. All figures are euros per square metre on the resale market in 2026.",
@@ -19411,7 +18920,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Perpignan property guide 2027: neighbourhood prices from 1,600 to 2,600 €/m², the cheapest Mediterranean city in France, and how foreign buyers purchase.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Perpignan is, alongside Brest, one of the most affordable large cities in France, which is hard to square with a Mediterranean town of 125,000 people sitting 15 km from the sea and an hour by train from Barcelona. Median prices run 1,600 to 2,300 €/m² depending on the district, well below Montpellier or Nîmes. The market has risen about 18% over five years but remains accessible, held back by a fragile local economy and the reputation of some neighbourhoods. For buyers coming from abroad who know where to look, the value is unusual for the coast. All figures are euros per square metre on the resale market in 2026.",
@@ -19451,7 +18959,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Poitiers property guide 2027: neighbourhood prices from 1,300 to 2,500 €/m², a student city 1h20 from Paris by TGV, and how foreign buyers purchase.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Poitiers (95,000 people, 140,000 in the wider area) is one of the French cities where buying still makes plain financial sense. It has a medieval historic centre, 30,000 students, Paris in 1h20 by TGV, and prices that sit between 1,400 and 2,500 €/m² depending on the area. The image is a touch dull, but the fundamentals of a solid university town are here, with a predictable student rental market underneath. For buyers coming from abroad it offers a low entry price and dependable demand on small units. All figures are euros per square metre on the resale market in 2026.",
@@ -19491,7 +18998,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Reims property guide 2027: neighbourhood prices from 1,600 to 3,200 €/m², the champagne capital 45 minutes from Paris by TGV, and how foreign buyers purchase.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Reims carries an unfair image problem. The champagne capital has a UNESCO-listed Gothic cathedral, a rising cultural scene, and, the decisive point in 2026, a TGV that reaches Paris in 45 minutes. That makes it one of the best-placed cities for buyers who want heritage, space and affordable prices without cutting the link to the capital. Flats run 2,000 to 2,600 €/m² across most of the city, well below Strasbourg or Bordeaux. The market has seen an inflow of first-time and Paris-based buyers since 2021, but it remains reasonable. All figures are euros per square metre on the resale market in 2026.",
@@ -19531,7 +19037,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Rouen property guide 2027: neighbourhood prices from 1,500 to 4,000 €/m², a Norman capital 1h20 from Paris, and how foreign buyers purchase.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Rouen is one of the best-connected Norman cities to Paris, 1h20 from Saint-Lazare, with a property market clearly cheaper than the Paris region. The geography is complicated, though: the Seine splits the city in two and the hills create very different micro-markets, so a city average around 2,600 €/m² hides a range from 1,500 to 4,000 €/m². For buyers coming from abroad it offers genuine medieval and timber-framed character at a fraction of Paris prices, provided you read the districts carefully. All figures are euros per square metre on the resale market in 2026.",
@@ -19571,7 +19076,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Étienne property guide 2027: neighbourhood prices from under 600 to 1,500 €/m², the cheapest large city in France, and how foreign buyers purchase.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Saint-Étienne is probably the cheapest large city in France to buy in: two-beds change hands at 40,000 to 60,000 €, three-beds at 70,000 to 100,000 €, and houses with a garden at 80,000 to 150,000 €. The prices reflect a hard economic story after the collapse of heavy industry, but also a city in transformation, with the MAMC modern-art museum, the design school, a new tram line and investors betting on the turnaround. With a city average near 1,500 €/m², the headline numbers are unmatched. For buyers coming from abroad it is the highest-yield, highest-risk entry point in the country. All figures are euros per square metre on the resale market in 2026.",
@@ -19611,7 +19115,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Toulon property guide 2027: neighbourhood prices from 1,800 to 5,500 €/m², the cheapest entry to the Côte d'Azur, and how foreign buyers purchase.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Toulon is the most accessible large city on the Côte d'Azur in property terms. An hour from Marseille by TGV and 1h30 from Nice, it offers the sea, the Mediterranean sun and prices that still appeal to buyers used to Paris. But the districts vary enormously, and a city average near 3,200 €/m² hides a range from 1,800 to 5,500 €/m² where the gap between neighbourhoods can reach 100%. For buyers coming from abroad it is the cheapest realistic way onto the French Riviera, provided you pick the area with care. All figures are euros per square metre on the resale market in 2026.",
@@ -19651,7 +19154,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Tours property guide for foreign buyers: prices run 1,800–4,000 €/m² by district, with the city average near 2,700 €/m². Where to buy and how the process works.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Tours is the main city of the Loire Valley, an hour from Paris by high-speed train, and it has kept one of the more reasonable property markets for a place of its quality of life. The city average sits around 2,700 €/m², with districts running from roughly 1,800 to 4,000 €/m² depending on location and condition. A 2024–2025 correction trimmed prices 5–8% off the 2022–2023 peak, which has opened a window for buyers coming from abroad. If you want provincial quality of life without losing easy access to Paris, Tours is one of the better-value entries in France. All figures are euros per square metre on the resale market in 2026.",
@@ -19691,7 +19193,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Troyes property guide for foreign buyers: prices run 1,400–2,800 €/m² by district, city average near 2,000 €/m². Where to buy and how the process works.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Troyes is one of the best-preserved medieval centres in France, an hour and a half from Paris-Est by Intercités train, with prices that stay among the most affordable for a city of this architectural quality. The city average sits around 2,000 €/m², and districts run from roughly 1,400 to 2,800 €/m². It has been on the radar of Paris-based remote workers since 2020, but values have not climbed the way they have in better-known towns. For a buyer coming from abroad who wants timber-framed charm at modest cost, Troyes is a serious option. All figures are euros per square metre on the resale market in 2026.",
@@ -19731,7 +19232,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Valence property guide for foreign buyers: prices run 1,200–2,800 €/m² by district, city average near 2,400 €/m². Where to buy and how the process works.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Valence sits at a crossroads: it is the prefecture of the Drôme with a still-affordable market, and the northern gateway to Provence with around 2,200 hours of sunshine a year. The city average is near 2,400 €/m², and districts run from roughly 1,200 to 2,800 €/m². Lyon is 35 minutes away by high-speed train, so the combination of southern sun at provincial prices makes Valence a regular feature in the calculations of remote workers and active retirees. For a buyer coming from abroad who wants sun without Riviera pricing, it is worth a close look. All figures are euros per square metre on the resale market in 2026.",
@@ -19771,7 +19271,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Vannes property guide for foreign buyers: prices run 2,500–4,800 €/m² by district, city average near 3,900 €/m². Where to buy and how the process works.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Vannes is the capital of the Morbihan and one of the most sought-after towns in Brittany for quality of life, with intact medieval ramparts and direct access to the Gulf of Morbihan. The city average is near 3,900 €/m², and districts run from roughly 2,500 to 4,800 €/m². Prices have appreciated sharply since 2018, accelerating after the pandemic, and the market is now tight. For a buyer coming from abroad who wants a coastal Breton town and is prepared to pay for it, Vannes is a prime target, but not a bargain. All figures are euros per square metre on the resale market in 2026.",
@@ -19811,7 +19310,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Clermont-Ferrand is a car town with one tram line. Car-free works in the centre and along the T1, but the periphery and the volcanic relief push back.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Clermont-Ferrand is one of the French cities where the car is most deeply embedded, both culturally and in the way the city is built. The tram that opened in 2019 was a real step forward, but it is a single line, and the rest of the network thins out fast. Whether you can live here without a car depends almost entirely on your address. In the centre and along the tram it is workable; in the outer districts and surrounding towns it is not.",
@@ -19851,7 +19349,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Marseille without a car is possible but not easy. Two metro lines and trams cover the core; the northern districts and calanques still need wheels.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Marseille is the French city where giving up the car is hardest. The RTM network of metro, tram and bus exists, but its geographic coverage is very uneven. Whole districts, especially the 15th and 16th and anything near the calanques, are close to impossible to live in without a car. Others, around the Vieux-Port and the metro, manage perfectly well. The honest summary is that it is possible, but it depends entirely on your address. Choose the neighbourhood first; the car decision follows from it.",
@@ -19891,7 +19388,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Angers has three tram lines since July 2023 and a €750 two-room flat on our rent estimate. Network, rents, limits, and how it compares with Tours and Nantes.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Yes, you can live in Angers without a car: three tram lines have served the city since July 2023, and a two-room flat (T2) costs €750 a month on our rent estimate. Our transport score is 7.0/10, ranked 131st of 593 cities in a tie with 43 others, so good without matching Nantes or Rennes (8.1/10, 43rd). The real trade-off sits elsewhere: Angers is the most expensive city of this batch to rent in, and the network does not spare you the train once you leave the urban area.",
@@ -19931,7 +19427,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Tours has one tram line, but a €700 T2 on our rent estimate and a compact centre. Fil Bleu network, rents and limits, with Angers and Orléans.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Living in Tours without a car is possible but rests on a single tram line: line A, in service since 31 August 2013, backed by Fil Bleu buses and by bicycles. In exchange, rents stay gentle, at €700 a month for a two-room flat (T2) on our rent estimate. Our transport score is 7.0/10, ranked 131st of 593 in a tie with 43 other cities, the same level as Angers, which has three lines. The question is less \"is there a tram?\" than \"are my home and my job on line A?\"",
@@ -19971,7 +19466,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Caen has had three rail tram lines since July 2019 and a €700 T2 on our rent estimate. Network, rents, limits, with Rouen and Le Havre.",
     category: "lifestyle",
     emoji: "🚊",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Caen became easier to live in without a car on 27 July 2019, when a three-line rail tramway (T1, T2, T3) replaced the old rubber-tyred tram. A two-room flat (T2) costs €700 a month on our rent estimate, €20 less than in Rouen. Our transport score is 7.0/10, ranked 131st of 593 in a tie with 43 other cities, which puts Caen ahead of Rouen (6.7/10) and Le Havre (6.2/10) in the region.",
@@ -20011,7 +19505,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Brest has had a tram since 2012, an urban cable car since 2016 and line B since February 2026. €650 T2 on our rent estimate. Compared with Rennes.",
     category: "lifestyle",
     emoji: "🚠",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Brest is the only city in this batch where an urban cable car is part of the transport network, and rent is the lowest of the batch alongside Le Mans: €650 for a two-room flat (T2) on our rent estimate, against €820 in Rennes. Tram line A dates from 2012, the cable car from 2016, and line B opened on 14 February 2026. Our transport score is 6.4/10, ranked 200th of 593 in a tie with 47 other cities: service is weaker than in Angers or Caen, but housing costs far less.",
@@ -20051,7 +19544,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Le Mans has two tram lines and a €650 T2 on our rent estimate, but a transport score of 6.1/10. Setram network, rents, limits, with Tours and Angers.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Living in Le Mans without a car is possible if you live and work along the two tram lines, T1 and T2, and a two-room flat (T2) costs just €650 a month on our rent estimate, against €700 in Tours and €750 in Angers. But our transport score is only 6.1/10, ranked 281st of 593 in a tie with 19 other cities: the weakest of the batch. Le Mans is the budget choice, not the service choice.",
@@ -20091,7 +19583,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Rouen has a metro, TEOR buses and a bike-share, but a transport score of 6.7/10 and a €720 T2. Astuce network, rents, limits, with Caen.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Rouen has a metro, bus rapid transit lines (TEOR and Fast) and a bike-share, making it the only city in this batch with a metro. Our transport score is still 6.7/10, ranked 185th of 593 in a tie with 12 other cities, below Caen (7.0/10). A two-room flat (T2) costs €720 a month on our rent estimate, €20 more than in Caen. The city is worth it if you work along the metro axis, less so if you live on the outskirts.",
@@ -20132,7 +19623,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Orléans has two tram lines (2000 and 2012) and a €700 T2 on our rent estimate, the same as Tours. Transport score 6.4/10. Tao network, limits, verdict.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Living in Orléans without a car works along the axis of its two tram lines, and a two-room flat (T2) costs €700 a month on our rent estimate, exactly as in Tours. Our transport score is only 6.4/10, ranked 200th of 593 in a tie with 47 other cities, against 7.0/10 for Tours: for the same rent, service is a notch lower. Orléans suits people who live and work along the tram, less so those on the outskirts.",
@@ -20172,7 +19662,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Reims has had two tram lines since 2011 and a €680 T2 on our rent estimate. Transport score 6.4/10, 200th of 593. Compared with Nancy and Dijon.",
     category: "lifestyle",
     emoji: "🚊",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Reims is the biggest city of this batch (178,478 inhabitants in 2022), and its two tram lines, A and B, opened in April 2011, cover about 11 km: enough to do without a car along the axis, not across the whole urban area. A two-room flat (T2) costs €680 a month on our rent estimate, against €710 in Nancy and €720 in Dijon. Our transport score is 6.4/10, ranked 200th of 593 in a tie with 47 other cities, 0.6 points below Nancy and Dijon.",
@@ -20212,7 +19701,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Nancy replaced its TVR with a T1 trolleybus in April 2025. Transport score 7.0/10, €710 T2 on our rent estimate. Stan network, limits, with Metz and Reims.",
     category: "lifestyle",
     emoji: "🚎",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Nancy is the only city of this batch to have dropped its rubber-tyred tram: the TVR stopped on 12 March 2023 and a double-articulated trolleybus on line T1 replaced it in April 2025. Our transport score is 7.0/10, ranked 131st of 593 in a tie with 43 other cities, and a two-room flat (T2) costs €710 a month on our rent estimate. The city works well without a car, as long as you accept a trolleybus rather than a rail tram.",
@@ -20252,7 +19740,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Étienne runs France's oldest tram, on three lines, and a €580 T2 on our rent estimate. Transport score 6.7/10. Compared with Lyon.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Saint-Étienne has the lowest rent of this batch, €580 for a two-room flat (T2) on our rent estimate, and a tram running without a break since 1881, making it the oldest network still in operation in France. Our transport score is 6.7/10, ranked 185th of 593 in a tie with 12 other cities. Against Lyon, where a T2 is €1,000, the gap is €420 a month: the city is a genuine budget choice, with safety to look at closely.",
@@ -20292,7 +19779,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Besançon has had two tram lines since 2014 and the best nature score of the batch (6.4/10). €680 T2 on our rent estimate. Ginko network, limits, with Dijon.",
     category: "lifestyle",
     emoji: "🚃",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Besançon has two tram lines, T1 and T2, opened on 30 August 2014 over nearly 14.5 km, and a two-room flat (T2) costs €680 a month on our rent estimate, against €720 in Dijon. Our transport score is 7.0/10, ranked 131st of 593 in a tie with 43 other cities, as is Dijon. With a nature score of 6.4/10, it is the city of the batch where you can best combine a car-free life with access to the outdoors.",
@@ -20332,7 +19818,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Avignon has a single tram line (T1, 2019) and a €750 T2 on our rent estimate. Transport score 6.1/10, 281st of 593. Orizo network, limits, with Nîmes.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Avignon has just one tram line, the T1, opened on 19 October 2019 over 5.2 km and 10 stops, and it is the dearest city of the batch for housing: €750 for a two-room flat (T2) on our rent estimate, against €720 in Nîmes. Our transport score is 6.1/10, ranked 281st of 593 in a tie with 19 other cities. Car-free living in Avignon is therefore limited to the centre and the T1 axis.",
@@ -20373,7 +19858,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Le Havre has a two-line tram (23 stops) and a €650 T2 on our rent estimate. Transport score 6.2/10, 248th of 593. Compared with Rouen, limits, verdict.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Le Havre is one of the cheapest car-free bets in Normandy: €650 for a two-room flat (T2) on our rent estimate, €70 less than in Rouen, with a two-line tram and 23 stops that opened on 12 December 2012. Our transport score is 6.2/10, ranked 248th of 593 in a tie with 32 other cities. The tram covers the centre and the seafront; the rest of the urban area relies on buses.",
@@ -20414,7 +19898,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Metz relies on the Mettis (bus rapid transit, 2013) and a €680 T2 on our rent estimate. Transport score 6.7/10, 185th of 593. Compared with Nancy, limits, verdict.",
     category: "lifestyle",
     emoji: "🚌",
-    readMinutes: 6,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Car-free living in Metz rests on the Mettis, a bus rapid transit line in dedicated lanes that started running in October 2013, and on a €680 two-room flat (T2) on our rent estimate, €30 less than in Nancy. Our transport score is 6.7/10, ranked 185th of 593 in a tie with 12 other cities. There is a backbone network, but no tram.",
@@ -20455,7 +19938,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Amiens bets on the electric Nemo bus rapid transit (2019) and a €680 T2 on our rent estimate. Transport score 6.1/10, 281st of 593. Compared with Lille.",
     category: "lifestyle",
     emoji: "🚌",
-    readMinutes: 6,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "In Amiens a two-room flat (T2) costs €680 on our rent estimate, €120 less than in Lille, and the network is built on electric high-capacity buses, the Nemo, launched in 2019. Our transport score is 6.1/10, ranked 281st of 593 in a tie with 19 other cities. Car-free, Amiens works in the centre and along the Nemo axes, not beyond them.",
@@ -20496,7 +19978,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Dunkirk the DK'Bus network has been free since 2018 and a T2 is €560 on our rent estimate. Transport score 6.1/10, 281st of 593. Compared with Lille.",
     category: "lifestyle",
     emoji: "🆓",
-    readMinutes: 6,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Dunkirk (Dunkerque) has something almost no other city of its size offers: its DK'Bus network has been free for everyone since 1 September 2018, and a two-room flat (T2) is €560 on our rent estimate, €240 less than in Lille. Our transport score is 6.1/10, ranked 281st of 593 in a tie with 19 other cities. Free does not mean dense: there is no tram here.",
@@ -20537,7 +20018,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Valenciennes has had a tram since 2006 and the cheapest T2 of this batch: €490 on our rent estimate. Transport score 6.1/10, 281st of 593. Compared with Lille.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Valenciennes pairs a tram that opened on 3 July 2006 with the lowest rent of this series: €490 for a two-room flat (T2) on our rent estimate, €310 less than in Lille. Our transport score is 6.1/10, ranked 281st of 593 in a tie with 19 other cities. The tram is enough for the main axis, not for the whole metropolitan area.",
@@ -20578,7 +20058,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In La Rochelle, shared bikes and sea buses make a car optional, but a T2 is €820 on our rent estimate. Transport score 7.0/10. Compared with Poitiers.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "La Rochelle works without a car thanks to its compact centre and the Yélo network, which combines buses, shared bikes and boats (a ferry and the sea bus), but it is the dearest city of this batch: €820 for a two-room flat (T2) on our rent estimate, €160 more than in Poitiers. Our transport score is 7.0/10, ranked 131st of 593 in a tie with 43 other cities.",
@@ -20618,7 +20097,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Villeurbanne, metro line A and two tram lines make a car optional, with a T2 at €870, €130 less than Lyon. Transport score 9.0/10. Figures compared.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "Villeurbanne works very well without a car: metro line A crosses the city (Gratte-Ciel, République-Villeurbanne, Flachet) and trams T1 and T4 serve the La Doua campus. A two-room flat (T2) costs €870 a month on our rent estimate, €130 less than in Lyon, and our transport score reaches 9.0/10, ranked 1st in a tie with 22 other cities out of 593.",
@@ -20658,7 +20136,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Créteil, metro line 8 links you to Paris without a car and a T2 is €950, €850 less than Paris. Transport score 9.0/10. Figures and limits compared.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "Créteil works without a car thanks to Paris metro line 8, which serves Créteil-L'Échat, Créteil-Préfecture and Pointe du Lac, and a two-room flat (T2) is €950 a month on our rent estimate, €850 less than in Paris. Our transport score is 9.0/10, ranked 1st in a tie with 22 other cities out of 593; nature, however, scores only 3.6/10.",
@@ -20698,7 +20175,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Versailles, three train stations link you to Paris without a car, but a T2 is €1,200 on our rent estimate. Transport score 8.4/10. Versus Paris, Nanterre.",
     category: "lifestyle",
     emoji: "🚆",
-    readMinutes: 6,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "Versailles works without a car thanks to its three stations: Versailles-Chantiers, Versailles Rive Droite and Versailles Château Rive Gauche. A two-room flat (T2) costs €1,200 a month on our rent estimate, €600 less than in Paris but €150 more than in Nanterre. Our transport score is 8.4/10, ranked 28th of 593 in a tie with 13 other cities.",
@@ -20738,7 +20214,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Nîmes, the Tango tram-bus network makes a car optional in town, with a T2 at €720. Transport score 6.1/10. Compared with Montpellier and Avignon.",
     category: "lifestyle",
     emoji: "🚌",
-    readMinutes: 6,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "Nîmes can be lived in without a car in the centre, with a two-room flat (T2) at €720 a month on our rent estimate, €130 less than in Montpellier. But our transport score is only 6.1/10, ranked 281st of 593 in a tie with 19 other cities: this is a tram-bus network, not a metro.",
@@ -20778,7 +20253,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Aix-en-Provence, a compact centre and a bus station make a car optional, but a T2 is €1,050. Transport score 6.1/10. Compared with Marseille.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "Aix-en-Provence works without a car in its compact centre, but not cheaply: a two-room flat (T2) is €1,050 a month on our rent estimate, €230 more than in Marseille. Our transport score is 6.1/10, ranked 281st of 593 in a tie with 19 other cities: the city has neither a metro nor a tram.",
@@ -20818,7 +20292,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Limoges, a trolleybus network and a €600 T2 make a car optional. Transport score 6.1/10. Compared with Clermont-Ferrand.",
     category: "lifestyle",
     emoji: "🚎",
-    readMinutes: 6,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "Limoges works without a car on a very small budget: a two-room flat (T2) is €600 a month on our rent estimate, €80 less than in Clermont-Ferrand, with a trolleybus network that few French cities have kept. Our transport score is 6.1/10, ranked 281st of 593 in a tie with 19 other cities.",
@@ -20858,7 +20331,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Poitiers, the Vitalis bus network and the TGV make a car optional, with a T2 at €660. Transport score 6.4/10. Compared with Tours and Limoges.",
     category: "lifestyle",
     emoji: "🚌",
-    readMinutes: 6,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "Poitiers works without a car: the Vitalis bus network serves the station, where TGV trains run to Paris and Bordeaux, and a two-room flat (T2) is €660 a month on our rent estimate. Our transport score is 6.4/10, ranked 200th of 593 in a tie with 47 other cities.",
@@ -20898,7 +20370,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Roubaix, Lille metro line 2 makes a car optional, with a T2 at €520. Transport score 7.7/10. Compared with Lille and Tourcoing.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro: "Roubaix works without a car: line 2 of the Lille metro runs through the city, with a Gare Jean Lebas station, and a two-room flat (T2) is €520 a month on our rent estimate, against €800 in Lille. Our transport score is 7.7/10, ranked 59th of 593 in a tie with 36 other cities.",
@@ -20938,7 +20409,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Tourcoing, metro line 2 ends at CH Dron and a T2 costs €550. Transport score 7.7/10. Compared with Roubaix and Lille, for car-free living.",
     category: "lifestyle",
     emoji: "🚊",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro: "In Tourcoing the car is optional if you work along the metro: line 2 ends here at CH Dron, and the Tourcoing station sits on the route. A two-room flat (T2) is €550 a month on our rent estimate, €250 less than in Lille. Transport score: 7.7/10, ranked 59th of 593 in a tie with 36 other cities.",
@@ -20978,7 +20448,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Mérignac, tram A reaches Bordeaux and the airport since 2023, with a T2 at €800. Transport score 7.7/10. Compared with Bordeaux.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro: "Mérignac works without a car along tram A, extended to the airport in April 2023. A two-room flat (T2) is €800 a month on our rent estimate, €100 less than in Bordeaux. Our transport score is 7.7/10, ranked 59th of 593 in a tie with 36 other cities.",
@@ -21018,7 +20487,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Saint-Herblain, tram 1 links Atlantis to Nantes and a T2 costs €670. Transport score 7.7/10. Compared with Nantes, for car-free living.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro: "Saint-Herblain works without a car along Nantes tram line 1, which ends here at François-Mitterrand. A two-room flat (T2) is €670 a month on our rent estimate, €180 less than in Nantes. Our transport score is 7.7/10, ranked 59th of 593 in a tie with 36 other cities.",
@@ -21058,7 +20526,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Annemasse, the Léman Express and tram 17 make a car optional, with a T2 at €1,000. Transport score 9.0/10. Compared with Annecy.",
     category: "lifestyle",
     emoji: "🚆",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro: "Annemasse is one of the best-rated cities on our site for going without a car: 9.0/10 on transport, ranked 1st of 593 in a tie with 22 other cities. The station on the Léman Express and tram 17 towards Geneva make a car optional; a two-room flat (T2) is €1,000 a month on our rent estimate.",
@@ -21098,7 +20565,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Saint-Martin-d'Hères, three tram lines serve the Grenoble campus and a T2 costs €670. Transport score 8.4/10. Compared with Grenoble.",
     category: "lifestyle",
     emoji: "🚋",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro: "Saint-Martin-d'Hères works without a car thanks to a campus served by several Grenoble tram lines, and a two-room flat (T2) is €670 a month on our rent estimate, €80 less than in Grenoble. Our transport score is 8.4/10, ranked 28th of 593 in a tie with 13 other cities, ahead of Grenoble (8.1/10).",
@@ -21139,7 +20605,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Boulogne-Billancourt has metro lines 9 and 10, so a car is optional, but a T2 costs €1,400 (€400 below Paris). Transport 9/10. Compared with Issy and Paris.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Boulogne-Billancourt is easy to live in without a car: our transport score is 9/10, ranked 1st of 593 in a tie with 22 other cities, and two metro lines serve the town. The catch is rent: a one-bedroom flat (T2) is €1,400 a month on our rent estimate, €400 less than in Paris but €100 more than in Issy-les-Moulineaux.",
@@ -21179,7 +20644,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Montreuil, metro lines 9 and 11 make a car optional, with a T2 at €1,050 against €1,800 in Paris. Transport 9/10. Compared with Pantin and Paris.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "In Montreuil a car is optional: a one-bedroom flat (T2) is €1,050 a month on our rent estimate, €750 less than in Paris, with a transport score of 9/10, ranked 1st of 593 in a tie with 22 other cities. That is €9,000 a year saved, for metro lines that run straight into Paris.",
@@ -21219,7 +20683,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Vincennes, metro line 1 takes you to Paris without a car, but a T2 costs €1,300. Transport 9/10, schools 8.7/10. Compared with Montreuil and Paris.",
     category: "lifestyle",
     emoji: "🌳",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Vincennes is one of the inner-ring towns where a car is hardest to justify: metro line 1 runs in a straight line from Paris and our transport score is 9/10, ranked 1st of 593 in a tie with 22 other cities. The price is a one-bedroom flat (T2) at €1,300 a month on our rent estimate, €250 more than in Montreuil.",
@@ -21259,7 +20722,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Saint-Denis, metro lines 13 and 14 and RER D make a car unnecessary, with a €950 T2. Transport 9/10, but safety 2.2/10. Compared with Pantin and Paris.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Saint-Denis pairs excellent access with real weaknesses: transport 9/10, ranked 1st of 593 in a tie with 22 other cities, but safety of 2.2/10 and schools at 2.4/10 on our city profile. A one-bedroom flat (T2) is €950 a month on our rent estimate, €850 less than in Paris, or €10,200 a year.",
@@ -21299,7 +20761,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Pantin, metro line 5 makes a car optional, with a T2 at €1,050 against €1,800 in Paris. Transport 9/10, population up 10%. Compared with Montreuil.",
     category: "lifestyle",
     emoji: "🚲",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Pantin is the fastest-growing town in this batch: up 10.1% in inhabitants since 2016, with a transport score of 9/10, ranked 1st of 593 in a tie with 22 other cities. A one-bedroom flat (T2) is €1,050 a month on our rent estimate, €750 less than in Paris.",
@@ -21339,7 +20800,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Nanterre, the RER A and the RER E (extended in 2024) make a car optional, with a €1,050 T2. Transport 9/10. Compared with Boulogne and Paris.",
     category: "lifestyle",
     emoji: "🚆",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Nanterre works without a car thanks to the RER rather than the metro: our transport score is 9/10, ranked 1st of 593 in a tie with 22 other cities, for a one-bedroom flat (T2) at €1,050 a month on our rent estimate, €350 less than in Boulogne-Billancourt. Since 6 May 2024 the RER E stops there too.",
@@ -21379,7 +20839,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Issy-les-Moulineaux without a car: metro 12, tram T2 and RER C, transport 9/10, a €1,300 T2, €100 less than Boulogne-Billancourt.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "In Issy-les-Moulineaux a car is optional: three rail modes share the town (metro 12, tram T2 and RER C) and our transport score is 9/10, ranked 1st of 593 in a tie with 22 other cities. The price of that network is €1,300 a month for a one-bedroom flat (T2) on our rent estimate: €500 less than Paris, but €250 more than Nanterre.",
@@ -21419,7 +20878,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Levallois-Perret, metro line 3 links the town to Paris: transport 9/10, a €1,400 T2, population up 7.8% since 2016. Compared with Clichy.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Levallois-Perret runs on a single line: metro 3, whose Pont de Levallois–Bécon station is the western terminus. Our transport score is 9/10, ranked 1st of 593 in a tie with 22 other cities, but a one-bedroom flat (T2) costs €1,400 a month on our rent estimate, €220 more than in neighbouring Clichy, where transport is rated 8.4/10.",
@@ -21459,7 +20917,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Neuilly-sur-Seine without a car: metro 1 at Les Sablons and Pont de Neuilly, transport 9/10, a €1,700 T2, median living standard €48,010.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Neuilly-sur-Seine is easy to live in without a car, but not without a budget: transport scores 9/10, ranked 1st of 593 in a tie with 22 other cities, and a one-bedroom flat (T2) is €1,700 a month on our rent estimate, barely €100 under Paris. Metro 1 is the backbone, yet it is not the network that sets the price, it is the town.",
@@ -21499,7 +20956,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Ivry-sur-Seine without a car: metro 7 and RER C, transport 9/10, a €1,000 T2, €800 less than Paris. Compared with Vitry and Issy.",
     category: "lifestyle",
     emoji: "🚇",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "In Ivry-sur-Seine a one-bedroom flat (T2) at €1,000 a month on our rent estimate gets you onto metro line 7: that is €800 less than Paris, €9,600 a year, for a transport score of 9/10, ranked 1st of 593 in a tie with 22 other cities. The flip side: safety 5.2/10, schools 5.5/10 and 28% poverty.",
@@ -21539,7 +20995,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In Vitry-sur-Seine, the RER C and a €980 T2: transport 9/10, €820 less than Paris. What metro 15 will change, and the limits today.",
     category: "lifestyle",
     emoji: "🚆",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Vitry-sur-Seine is the cheapest town in this Paris-area comparison: a one-bedroom flat (T2) is €980 a month on our rent estimate, €820 less than Paris, with a transport score of 9/10, ranked 1st of 593 in a tie with 22 other cities. The service rests on the RER C and on buses rather than the metro, and that is the point to check before signing.",
@@ -21579,7 +21034,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Courbevoie without a car: La Défense, metro 1, RER A and tram T2, transport 9/10, a €1,250 T2, €150 less than Boulogne-Billancourt.",
     category: "lifestyle",
     emoji: "🚆",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Courbevoie is the town of La Défense, which is what makes it liveable without a car: transport scores 9/10, ranked 1st of 593 in a tie with 22 other cities, and a one-bedroom flat (T2) is €1,250 a month on our rent estimate, €150 less than in Boulogne-Billancourt. For anyone working at La Défense it is an address from which you can walk to the office.",
@@ -21619,7 +21073,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to live around Paris in 2027. An honest look at Paris intra-muros, the leafy suburbs of Versailles and Vincennes, and cheaper Cergy and Montreuil.",
     category: "moving",
     emoji: "🏙️",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Île-de-France is the densest, most expensive and most complicated region in France, and also the one with by far the highest concentration of jobs, culture and public transport. Most expats who move to France for work end up here, at least to begin with. The real decision is rarely whether to live in the region, but where within it: inside Paris itself, in the prosperous inner suburbs, or further out where space is cheaper and commutes are longer. This guide walks through those trade-offs city by city, with property prices and travel times, so you can find a base that matches your budget and your tolerance for the daily grind.",
@@ -21659,7 +21112,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to live in Auvergne-Rhône-Alpes in 2027. An honest guide to Lyon, Grenoble, Annecy, Chambéry, Valence and Clermont-Ferrand: jobs, prices and mountain life.",
     category: "moving",
     emoji: "🏔️",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Auvergne-Rhône-Alpes is the most varied region in France, running from the high Alps through the Rhône valley to the volcanoes of the Auvergne. That range is the draw: you can have a serious city career and ski at weekends, or trade a little of the salary for a town at the foot of the mountains. Lyon is the economic engine, but Grenoble, Annecy, Chambéry, Valence and Clermont-Ferrand each offer a distinct balance of quality of life against cost. This guide compares those options for someone relocating: who they suit, what housing costs, and the honest drawbacks of mountain living, so you can pick the base that fits your work and your budget.",
@@ -21699,7 +21151,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Nouvelle-Aquitaine? An honest expat guide to Bordeaux, Pau, La Rochelle and Poitiers — Atlantic coast, property prices, costs and the trade-offs.",
     category: "moving",
     emoji: "🌊",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Nouvelle-Aquitaine is the largest region in France by area, running from the beaches of the Bassin d'Arcachon all the way to the foothills of the Pyrenees. Bordeaux is the obvious metropolis, but the real story for an incomer is the spread of cheaper, equally appealing alternatives behind it: Pau for the mountains, La Rochelle for the Atlantic, Poitiers for student energy and a fast train to Paris, and the Charente towns for slow-living value. People move here for the ocean climate, the wine country and a genuinely good quality of life that still costs less than Paris or the Riviera. This guide covers where to base yourself, what property and daily life actually cost, and the honest downsides to weigh first.",
@@ -21739,7 +21190,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Provence-Alpes-Côte d'Azur? An honest expat guide to Nice, Marseille, Aix-en-Provence and Toulon — sun, sea, property prices and the real downsides.",
     category: "moving",
     emoji: "☀️",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Provence-Alpes-Côte d'Azur — PACA — is the France of the postcard: sun, sea, lavender, the Riviera and a food culture to match. It's also one of the most in-demand and most expensive corners of the country, where the dream collides with a strained property market, sharp inequality and chronic traffic. The region runs from Marseille and the calanques across to glamorous Nice, up through Aix-en-Provence and the Var, and back into the Southern Alps. This guide sorts the appeal from the trade-offs across the main cities, covers what property and daily life actually cost, and is honest about the red flags an incomer should check before committing to the deep south-east.",
@@ -21779,7 +21229,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Grand Est? An honest expat guide to Strasbourg, Nancy, Metz and Reims — cross-border work, property prices, costs and the real downsides.",
     category: "moving",
     emoji: "🥨",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Grand Est is France's north-eastern border region, sitting at the crossroads of Germany, Luxembourg and Switzerland. For an incoming expat that location is the whole point: Strasbourg is a working European capital, Nancy and Metz offer real-city culture at modest rents, Reims puts Paris 45 minutes away by TGV, and tens of thousands of residents cross a border every morning to earn a foreign salary. It also carries a Franco-German identity all its own, from choucroute to Christmas markets. This guide covers where to base yourself, what property and daily life actually cost, and the honest trade-offs — including a genuinely hard winter — before you commit to the east.",
@@ -21819,7 +21268,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Pays de la Loire? An honest expat guide to Nantes, Angers, Le Mans and Saint-Nazaire — jobs, property prices, costs and the real downsides.",
     category: "moving",
     emoji: "⛵",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Pays de la Loire is the Atlantic-facing region west of Paris, and it has become one of the most popular landing spots for people leaving the capital in search of a better quality of life. Nantes, regularly voted one of France's most liveable cities, is the headline, but Angers, Le Mans, Laval and Saint-Nazaire each offer a convincing alternative at noticeably gentler prices. The region runs from the Loire valley out to the ocean, with a diversified economy spanning aerospace, food production and tech. This guide covers where to base yourself, what property and daily life actually cost, and the honest trade-offs before you commit to the Atlantic west.",
@@ -21859,7 +21307,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Bourgogne-Franche-Comté? An honest expat guide to Dijon, Besançon and Auxerre — wine, the Jura, some of the most affordable property in France, and the trade-offs.",
     category: "moving",
     emoji: "🍷",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Bourgogne-Franche-Comté is one of the regions overseas buyers consistently overlook, which is precisely why it can be such good value. Most people know it for two things — Burgundy wine and Dijon mustard — but the region also holds Besançon, regularly ranked among the greenest and most liveable cities in France, and a stretch of the Jura that feels closer to Switzerland than to Paris. Property here is among the most affordable in mainland France, and the quality of life is high if you want a slower, food-and-nature-led rhythm. The catch is the job market: outside Dijon it is thin, so this is a region that rewards remote workers, frontaliers and the semi-retired far more than local job-seekers. This guide covers where to base yourself, what property and daily life actually cost, and the honest downsides.",
@@ -21899,7 +21346,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to Centre-Val de Loire? An honest expat guide to Tours, Orléans and Blois — châteaux, vineyards, an hour from Paris by train, affordable property, and the catch.",
     category: "moving",
     emoji: "🏰",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Centre-Val de Loire is the region relocation guides forget, and probably the most logical of all for anyone who wants to leave Paris without truly cutting the cord. Tours is 1h05 from Paris by TGV, Orléans about an hour by Intercités, and Blois 1h20 — close enough to keep one foot in the capital. Property is still reasonable by French standards, the UNESCO-listed Loire valley runs through the middle of the region, and the Renaissance châteaux are not just film sets: they are part of everyday surroundings. The honest catch is the local economy, which is solid in Tours but thins quickly elsewhere. This guide covers where to base yourself, what property and daily life cost, and who the region genuinely suits.",
@@ -21939,7 +21385,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to move in France if you want bilingual sections, international lycées or English-language schooling for your children. Ranked, with fees and trade-offs.",
     category: "family",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "If you are relocating to France with children, schooling is often the decision that anchors which city you pick. France runs two parallel tracks: public bilingual sections (sections européennes, immersive setups) that are free, and private international schools that teach a foreign curriculum but charge serious fees. The catch is that quality and availability are spread very unevenly across the country: a handful of académies concentrate the strong bilingual programmes, while many provincial towns offer little more than a reinforced-English option. This guide ranks the French cities best equipped for bilingual and international education, weighing the public network, the international offer, fees and how easy it is to keep one continuous language track from maternelle through lycée.",
@@ -21979,7 +21424,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "CHU teaching hospitals, GP density and medical deserts: where to move in France for the best access to care. Ranked for families, retirees and newcomers.",
     category: "lifestyle",
     emoji: "🏥",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "France has one of the best healthcare systems in the world, but access to it is not evenly spread, and that surprises a lot of newcomers. Medical desertification is a genuine fear for anyone moving to the provinces, yet the map holds counterintuitive results: some mid-sized towns have a far higher density of doctors than the big metros, while certain agglomerations of 100,000 people are in real difficulty. If you are relocating, especially over 60 or with a chronic condition, proximity to care should weigh heavily in your city choice. This guide ranks French cities on three things that actually determine day-to-day access: distance to a CHU teaching hospital for serious care, the density of GPs you can register with, and whether the surrounding area is flagged as a medical desert.",
@@ -22019,7 +21463,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where LGBT+ people actually feel at home in France: scene, Pride, family healthcare and safety, ranked honestly for anyone moving here in 2027.",
     category: "lifestyle",
     emoji: "🏳️‍🌈",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "France legalised same-sex marriage in 2013, but day-to-day quality of life for LGBT+ people varies enormously depending on where you land. National averages hide sharp local contrasts, and SOS Homophobie reporting shows LGBT-phobic incidents rising in several cities since 2020. If you are moving to France, the city matters more than the country. This guide ranks where the community genuinely feels at ease, judged on five things: density of LGBT+ associations, social and cultural venues, family healthcare and schooling for same-sex parents, public visibility, and felt safety in everyday life. We are honest about the trade-offs, including the fact that small-town France is a very different experience from the metros.",
@@ -22059,7 +21502,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to live in France if wine is a passion: vineyards on the doorstep, serious wine merchants and buying direct, ranked for anyone moving here in 2027.",
     category: "lifestyle",
     emoji: "🍷",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "France is the world's leading wine nation, but not every French city is equally good to live in if wine is a genuine passion rather than a souvenir. For the serious enthusiast, you want a combination of things: vineyards close enough for a day trip, independent wine merchants who actually know their stock, restaurants where the sommelier understands food-and-wine pairing, and a community of fellow drinkers, because wine is fundamentally a social pleasure. If you are moving to France with a cellar in mind, where you settle decides what you can buy, learn and pour. This guide ranks the cities on proximity to vineyards, the quality of independent caves, public wine events and the ability to buy direct from the estate within a reasonable radius.",
@@ -22099,7 +21541,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where buy-to-let actually pays in France: student-share cities, high-yield mid-size markets, gross vs net yields, and the foreign-buyer process explained.",
     category: "budget",
     emoji: "📈",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Property investment in France splits into two clean strategies, and confusing them is how foreign buyers lose money. The first is student-share rentals (colocation) in university cities, where you divide a large flat between several tenants. The second is furnished lets in mid-size towns with a structural housing shortage, where the purchase-price-to-rent ratio is simply better than in Paris or Lyon. This guide ranks the markets where the numbers work, using real gross yields and €/m² prices rather than agency optimism. The headline figures are gross; we explain below why your net is several points lower, and why that is fine if you go in with eyes open.",
@@ -22135,7 +21576,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to live in France to surf before work or sail at the weekend: the breaks, the seasons, the cost of living, and an honest look at the winter reality.",
     category: "lifestyle",
     emoji: "🏄",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Moving to France to surf before work or take the kayak out at the weekend is no longer a retirement fantasy; remote work has made it a viable choice from your mid-thirties. But coastal cities are not interchangeable. Wave quality, the density of usable spots outside the summer season, the depth of the local club and rental scene, and the cost of living next to the water all vary enormously from one town to the next. This guide ranks the realistic places to base yourself for a watersports life, and it does not get sentimental about the postcard view. The single most overlooked question, covered at the end, is what the spot actually feels like in December.",
@@ -22175,7 +21615,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to France on a plant-based diet? A ranked, honest guide to the cities with the best vegan restaurants, organic shops, markets and community.",
     category: "lifestyle",
     emoji: "🌱",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "France has the most carnivorous culinary reputation in Europe, and it is partly earned. If you are moving here as a vegan or vegetarian, that reputation matters: it shapes how easy daily life will be, from a Tuesday-night dinner out to your weekly food shop. The good news is that since 2019 the supply of fully plant-based restaurants, organic shops and zero-waste grocers has grown fast in the larger cities. The bad news is that the gap between the big metros and rural France is real and stubborn. This guide ranks where to settle, based on restaurant density, organic and bulk-food shops, the strength of the local vegan community, how easy plant-based products are to find in mainstream supermarkets, and cost of living.",
@@ -22215,7 +21654,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to France for the arts? A ranked, honest guide to the cities with the strongest theatre, music, film and contemporary-art scenes, by type.",
     category: "lifestyle",
     emoji: "🎭",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Culture is rarely a tie-breaker when choosing where to live in France; for a lot of people relocating here, it is the deciding factor. The trouble is that 'cultural life' is a catch-all term. A jazz obsessive, a contemporary-theatre regular and a film buff are chasing very different things, and a city that suits one can bore another. This guide breaks the country down by type of culture and ranks the cities that genuinely deliver, not the ones that happen to own a large auditorium that sits empty 300 days a year. If you are moving for the arts, the question is not whether a city is 'cultural' but whether its scene matches what you actually go out to see, and whether it runs year-round or only during one festival.",
@@ -22255,7 +21693,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Ranking the best French cities for a wellness lifestyle in 2027: thermal towns, thalassotherapy, yoga and nature access, with real prices and trade-offs.",
     category: "lifestyle",
     emoji: "💆",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "France's wellness market doubled in a decade, reaching €6.6 billion in 2025 according to Xerfi, and the gravity has shifted out of Paris. Several provincial cities are now genuine capitals of the spa, the thermal cure or the active outdoor life, which matters a great deal if you are choosing where to settle rather than just where to holiday. This ranking weighs five things: the presence of working thermal baths, the density of yoga, pilates and meditation studios, access to nature (mountains, lakes, sea), air quality on the Atmo index, and green space per resident. None of these cities is perfect; the real divide is cost, so each entry names the rent and the price per m² you should expect. Read it as a relocation guide, not a brochure.",
@@ -22295,7 +21732,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Ranking the French cities with the cleanest air and best nature access in 2027, plus an honest look at where pollution and Alpine winter inversions are real.",
     category: "lifestyle",
     emoji: "🌬️",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Air quality and access to nature have become deciding factors when people choose a French city, not afterthoughts. After years of Paris smog and urban heatwaves, anyone planning a move now checks pollution and greenery before signing a lease. If you are relocating to France with children, asthma, or simply a preference for breathing clean coastal or mountain air, the differences between cities are large and worth understanding. This guide ranks the cities with the best combination of air quality, accessible nature and a livable urban scale, using ATMO France data, the national air-monitoring network. It is also honest about the other side: several otherwise attractive cities have genuine pollution problems, and the Alpine winter inversion is a real issue you should not ignore.",
@@ -22335,7 +21771,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to buy in France on a budget: the cheapest viable cities ranked by €/m², what €150k actually gets you, and the foreign first-time-buyer process.",
     category: "budget",
     emoji: "🔑",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Affordability in France varies more than almost anywhere in Western Europe. A 65 m² flat that costs over half a million euros in Paris or Nice trades for a tenth of that in a quiet préfecture town two hours away. This guide is for the budget buyer and first-time owner moving to France, ranked on one honest filter: what a 65 m² two-bed (a French T3) costs per square metre, and what a sub-€150k budget actually buys. The catch is consistent and worth saying upfront: the cheapest towns usually have the thinnest local job market. If your income comes from outside the town (remote work, a transfer, a pension), the cheap cities are a gift. If you need to find work locally, the trade-off changes everything, so each tier flags it. None of the figures here are invented; they come from our French property data and €/m² benchmarks.",
@@ -22375,7 +21810,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to start a company in France: Paris vs Bordeaux, Nantes, Rennes, Grenoble and Toulouse. Ecosystems, talent, funding, cost and the French Tech Visa.",
     category: "remote-work",
     emoji: "🚀",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "France is the leading country in continental Europe for startup funding, with around €13 billion raised in 2025 (Bpifrance) and more than 40 unicorns. The scene is no longer Paris-only: since 2015 the French Tech label has pushed credible ecosystems out to Bordeaux, Nantes, Rennes, Grenoble and Toulouse, each with a clear specialism. This guide ranks French cities for foreign founders on five things that actually move the needle: a live ecosystem, local talent, access to investors, the cost of an office and a flat, and whether you can operate in English. The honest headline first: Paris dominates capital, the regions are far cheaper but thinner on late-stage money. Where you land should follow your sector and your stage, not the brochure.",
@@ -22415,7 +21849,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Accessible trams, smooth pavements, building access and disability services: the most accessible French cities for wheelchair and reduced-mobility residents in 2027.",
     category: "lifestyle",
     emoji: "♿",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "Accessibility in France varies enormously from one city to the next. A modern tram network with low-floor cars and lifts at every stop is a completely different daily reality from a medieval centre paved with cobbles and built on a hill. France is regularly criticised for lagging here: parliamentary reports found that fewer than 40% of public-facing buildings met accessibility standards in 2025, and the landmark 2005 accessibility law is applied very unevenly on the ground. This guide is for anyone with a mobility, sensory or cognitive disability choosing where to settle. It ranks cities on five honest criteria: accessible public transport, terrain and pavement quality, building and public-space access, and the strength of local disability services. No euphemisms — where a beautiful town is genuinely hard to get around in a wheelchair, this guide says so.",
@@ -22455,7 +21888,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Which French cities have actually built green space, soft mobility, bulk shops and biowaste collection? A ranked, honest guide for eco-conscious movers.",
     category: "lifestyle",
     emoji: "♻️",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "A sustainable city is not the one with the boldest 2030 slogan, it is the one where you can actually live with a smaller footprint today: buy in bulk within a ten-minute walk, compost without a car, cycle to work on a separated lane, and find a working local-food basket year-round. This guide is for people relocating to France who weigh green policy the way others weigh rent. The ranking leans on concrete, public indicators rather than communication: cycling network density, separate biowaste collection, shared composters and community gardens, bulk and organic-shop coverage, AMAP local-food schemes, and renewable and local-food initiatives on the ground. None of these cities is perfect, and we name the trade-offs. If lowering your daily impact is non-negotiable, start here, then verify on the ground before you sign anything.",
@@ -22499,7 +21931,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where to study in France as a foreign student: international reputation, English-taught programmes, visa-friendly préfectures, CROUS housing, CAF aid and cost.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "France hosts roughly 430,000 international students a year, which makes it the world's sixth-largest study destination according to Campus France. But the experience varies enormously by city: the préfecture that issues your residence permit can be smooth or a nightmare, housing can be affordable or impossible, the international student community can be visible or diluted, and English-taught programmes can be plentiful or non-existent. This guide is for non-French students choosing where to study, not French school-leavers. It ranks cities on the things that actually shape a foreign student's life: international reputation and English-taught options, the cost of living on a student budget, how visa-friendly the local préfecture is, the strength of the international community, and the realities of student housing (CROUS versus private, and the CAF aid most newcomers don't know they qualify for).",
@@ -22539,7 +21970,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to the Ariège in 2027: Foix, Pamiers and Saint-Girons, the cheapest property in the Pyrenees, mountain life, and the honest rural downsides.",
     category: "moving",
     emoji: "🏔️",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "The Ariège is the quiet end of the French Pyrenees — a deep-rural department in the southwest, part of the Occitanie region, that almost no relocation guide bothers to mention. That is exactly its appeal. It pairs some of the lowest property prices in the whole Pyrenean arc with proper mountains, paleolithic caves and reachable access to Toulouse, 80 km north. This is not a place for everyone: the medical deserts, the winter isolation and the thin private job market are real and worth saying out loud. But for the right profile — a full remote worker, a tradesperson, an active early retiree — it is a rare kind of value. This is an honest look at where to base yourself, what it costs, and what you genuinely will not find here.",
@@ -22579,7 +22009,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to the Creuse in 2027: village houses from €40,000, deep-rural calm, Guéret and Aubusson, plus the medical deserts and isolation no one warns you about.",
     category: "moving",
     emoji: "🌿",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "The Creuse is the emptiest department in mainland France save for the Lozère — around 110,000 people spread over 5,500 km², roughly 20 inhabitants per square kilometre. It is also where French property gets about as cheap as it ever does: three-bedroom village houses with a garden are listed regularly at €40,000 to €80,000, and farms with outbuildings rarely top €150,000. Part of the historic Limousin and now of the wider Nouvelle-Aquitaine region, it sits in what the French call the 'diagonale du vide' — the empty diagonal of thinly-peopled, economically slow departments that nonetheless hold a quiet natural beauty cities cannot buy. This guide is for anyone seriously weighing the move — remote workers, early retirees, makers, back-to-the-landers — who wants the facts before an irreversible decision.",
@@ -22619,7 +22048,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to the Berry in 2027: Bourges, Châteauroux, some of France's lowest property prices, UNESCO heritage, the rural calm — and the honest downsides.",
     category: "moving",
     emoji: "🌾",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "The Berry is one of the least-known and most affordable corners of France, and the two facts are related. Sitting in the middle of the country between the Loire and the Creuse, it covers the Cher and the Indre departments and forms the southern half of the administrative Centre-Val de Loire region. This is a land of farming plains and bocage hedgerows, anchored by two towns the post-Covid relocation rush has barely touched: Bourges, with a UNESCO-listed Gothic cathedral and a quiet but solid industrial base, and Châteauroux, smaller and cheaper still. If you want space, calm and property prices that no longer exist elsewhere, the Berry deserves a serious look — provided you go in clear-eyed about what it does not offer.",
@@ -22659,7 +22087,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to the Poitou in 2027: Poitiers, Niort, Châtellerault — affordable property, a fast Paris TGV, real jobs in insurance, plus the honest trade-offs.",
     category: "moving",
     emoji: "🏞️",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "The Poitou is the part of France people drive through on the way to somewhere else, and that's its core image problem. Sitting between the Loire and the Charentes, between the Atlantic and the Massif Central, it's a province of plains and bocage now folded into the Nouvelle-Aquitaine region, covering the Vienne and Deux-Sèvres departments. It holds three towns that deserve better than their reputation: Poitiers, with a 30,000-strong student population and a stunning historic core; Niort, home to an unusual cluster of France's big mutual insurers; and the quieter Châtellerault, playing an industry-and-heritage hand. For anyone after accessible, affordable inland France, the reality is better than the word of mouth.",
@@ -22699,7 +22126,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moving to the Ardennes or Meuse in 2027: Charleville-Mézières, Verdun, Sedan, Bar-le-Duc, France's lowest property prices, cross-border work and the honest downsides.",
     category: "moving",
     emoji: "🌲",
-    readMinutes: 8,
     publishedAt: "2026-06-04",
     updatedAt: "2026-06-04",
     intro: "The Ardennes and the Meuse are two of the most overlooked départements in France, tucked into the northern edge of the Grand Est region against the Belgian border. This is forest country: huge wooded massifs, the winding valleys of the Meuse and the Semoy, and villages where a house can cost less than a second-hand car. Population density is thin — around 53 people per km² in the Ardennes and just 30 in the Meuse, against a national average of 119. Lifestyle magazines never feature these places, yet a growing trickle of remote workers, retirees and families chasing space choose them deliberately, not for lack of options. This guide is honest about the deal: what you gain (some of the lowest property prices in mainland France), what you give up (a thin job market, medical deserts, distance from the big cities), and who actually thrives here.",
@@ -22740,7 +22166,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The palace and Le Nôtre's gardens, Trianon and the Queen's Hamlet, the King's Kitchen Garden, the Tennis Court, the Notre-Dame market — half of it free.",
     category: "city-guide",
     emoji: "👑",
-    readMinutes: 7,
     publishedAt: "2026-08-05",
     updatedAt: "2026-08-05",
     intro:
@@ -22790,7 +22215,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The basilica where Gothic architecture was invented, the royal necropolis, the Paul-Éluard museum, the market, the Stade de France and the Olympic pool.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-08-05",
     updatedAt: "2026-08-05",
     intro:
@@ -22840,7 +22264,6 @@ export const EN_GUIDES: EnGuide[] = [
       "La Piscine in a 1930s Art Deco swimming pool, the Manufacture, the Condition Publique, Parc Barbieux, the Villa Cavrois and the Paris-Roubaix velodrome.",
     category: "city-guide",
     emoji: "🏊",
-    readMinutes: 7,
     publishedAt: "2026-08-05",
     updatedAt: "2026-08-05",
     intro:
@@ -22890,7 +22313,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The MUba Eugène-Leroy, Le Fresnoy art school, the Hospice d'Havré cloister, the Saint-Christophe carillon and the bunker that intercepted the Verlaine message.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 6,
     publishedAt: "2026-08-05",
     updatedAt: "2026-08-05",
     intro:
@@ -22940,7 +22362,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Albert-Kahn museum and its gardens, La Seine Musicale on the Île Seguin, the Museum of the 1930s, the Paul-Belmondo museum and the Escudier market.",
     category: "city-guide",
     emoji: "🌿",
-    readMinutes: 6,
     publishedAt: "2026-08-05",
     updatedAt: "2026-08-05",
     intro:
@@ -22990,7 +22411,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The 1934 Gratte-Ciel towers, the Théâtre National Populaire, the Institut d'art contemporain, Le Rize, the Feyssine park and the TASE silk works.",
     category: "city-guide",
     emoji: "🏙️",
-    readMinutes: 6,
     publishedAt: "2026-08-05",
     updatedAt: "2026-08-05",
     intro:
@@ -23040,7 +22460,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Piton de la Fournaise, the Plaine des Sables, the Cité du Volcan, Grand Bassin, the Bois-Court viewpoint and the Miel Vert fair in Réunion's highlands.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 7,
     publishedAt: "2026-08-05",
     updatedAt: "2026-08-05",
     intro:
@@ -23090,7 +22509,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Puces flea market and its dozen halls, rue des Rosiers gypsy jazz, the château park, the Docks park and the converted Olympic village.",
     category: "city-guide",
     emoji: "🪑",
-    readMinutes: 7,
     publishedAt: "2026-08-08",
     updatedAt: "2026-08-08",
     intro:
@@ -23140,7 +22558,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The MAC VAL contemporary art museum, hundreds of street works including C215's stencils, the Exploradôme, the Parc des Lilas and the Seine banks.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 7,
     publishedAt: "2026-08-08",
     updatedAt: "2026-08-08",
     intro:
@@ -23190,7 +22607,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The peach walls, the Méliès cinema, the Croix-de-Chavaux market, Parc des Beaumonts, the museum of living history and hundreds of artists' studios.",
     category: "city-guide",
     emoji: "🍑",
-    readMinutes: 7,
     publishedAt: "2026-08-08",
     updatedAt: "2026-08-08",
     intro:
@@ -23240,7 +22656,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Monet's Seine basin, the basilica and the Holy Tunic, Héloïse's abbey, the Orgemont hill, rowing on the river and the famous Argenteuil asparagus.",
     category: "city-guide",
     emoji: "🖼️",
-    readMinutes: 7,
     publishedAt: "2026-08-08",
     updatedAt: "2026-08-08",
     intro:
@@ -23290,7 +22705,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Seurat's Grande Jatte island, the historical axis from the Arc de Triomphe to La Défense, the Folie Saint-James, the Bois de Boulogne and the quays.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 7,
     publishedAt: "2026-08-08",
     updatedAt: "2026-08-08",
     intro:
@@ -23340,7 +22754,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Ourcq canal towpath, the Grands Moulins, the National Dance Centre, the Magasins généraux, free art galleries and the Parc de la Bergère.",
     category: "city-guide",
     emoji: "🩰",
-    readMinutes: 7,
     publishedAt: "2026-08-08",
     updatedAt: "2026-08-08",
     intro:
@@ -23390,7 +22803,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Europe's largest First World War collection, the Gothic cathedral where Bossuet is buried, the bishop's garden, Brie de Meaux, mustard and the Pâtis park.",
     category: "city-guide",
     emoji: "🧀",
-    readMinutes: 7,
     publishedAt: "2026-08-08",
     updatedAt: "2026-08-08",
     intro:
@@ -23440,7 +22852,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A 3.2 km land-art walk by Dani Karavan, the first marina in the Paris region, a surviving wine-growers' village and a cable-tow lake, all on the RER A.",
     category: "city-guide",
     emoji: "🗼",
-    readMinutes: 7,
     publishedAt: "2026-08-12",
     updatedAt: "2026-08-12",
     intro:
@@ -23490,7 +22901,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dubuffet's walk-in Tour aux Figures, the only playing-card museum in France, an island park on the Seine and a fort turned eco-district.",
     category: "city-guide",
     emoji: "🃏",
-    readMinutes: 7,
     publishedAt: "2026-08-12",
     updatedAt: "2026-08-12",
     intro:
@@ -23540,7 +22950,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chanel's free 19M gallery, a listed pilgrimage church, Renée Gailhoustet's Maladrerie estate, the Saint-Denis canal street-art route and the Condorcet campus.",
     category: "city-guide",
     emoji: "🧵",
-    readMinutes: 7,
     publishedAt: "2026-08-12",
     updatedAt: "2026-08-12",
     intro:
@@ -23590,7 +22999,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bourran park and its château, the neoclassical Maison Carrée d'Arlac, a Romanesque church turned gallery and an urban Pessac-Léognan vineyard.",
     category: "city-guide",
     emoji: "✈️",
-    readMinutes: 7,
     publishedAt: "2026-08-12",
     updatedAt: "2026-08-12",
     intro:
@@ -23640,7 +23048,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A UNESCO-listed Le Corbusier estate you can go inside, Château Haut-Brion and Pape Clément, and a forest reclaimed from a former landfill.",
     category: "city-guide",
     emoji: "🏡",
-    readMinutes: 7,
     publishedAt: "2026-08-12",
     updatedAt: "2026-08-12",
     intro:
@@ -23690,7 +23097,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A 187-hectare park with a racecourse inside it, a fifteenth-century bell tower, the oldest street in town and the birthplace of the 1983 March for Equality.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 6,
     publishedAt: "2026-08-12",
     updatedAt: "2026-08-12",
     intro:
@@ -23739,7 +23145,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Paris in 2027: T3 rent at €2,800, dense state schools, sliding-scale canteens, and which arrondissements actually work.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Paris is the densest French city for public schools, after-school care, GPs and child activities — and the most expensive. If you are moving to Paris solo with a child, the question is not \"Paris or somewhere else\" — it is \"which arrondissement, what type of lease, and what do you give up\". The numbers set the frame. A T3 (a 3-room flat, i.e. two bedrooms plus a living room) averages €2,800/month in rent (source: our rent estimate), against a cost-of-living score of 2.2/10 — the lowest in France, level with a handful of inner-suburb communes. Transport scores 9.0/10 and schools 7.9/10 (source: our city profile), which is the reason people still make it work. This guide is for arbitrage, not reassurance.",
@@ -23779,7 +23184,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Lyon in 2027: T3 at €1,380, four metro lines, dense state schools. Probably the best big French metro for a single parent.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Lyon ticks nearly every box for a single parent. Transport 9.0/10, schools 8.9/10, safety 5.1/10 (source: our city profile), and a T3 (two-bedroom flat) at €1,380/month on average (source: our rent estimate). That is 51% below Paris for equivalent housing, on a network that actually lets you live without a car. The arbitrage is picking the right arrondissement: the Presqu'île and Croix-Rousse push T3 rent above €1,600, while Villeurbanne and the 8e hold it under €1,200. Honest guide for the profile that has to count every euro and every school-run minute.",
@@ -23819,7 +23223,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Marseille in 2027: T3 at €1,100, a short but useful metro, and a safety map that varies sharply by arrondissement.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Marseille is probably the French city with the widest quality-of-life gap between two adjacent streets. For a single parent, the real arbitrage is not the city — it is the arrondissement, the street, and the school. Marseille offers a T3 at €1,100/month on average (source: our rent estimate), a middling cost-of-living score (5.4/10), exceptional nature (the Calanques are 20 minutes by metro plus bus) — but a safety score of 2.7/10, the lowest of France's ten biggest metros (source: our city profile). This guide does not sugar-coat that. It maps where and at what price this becomes rational.",
@@ -23859,7 +23262,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Toulouse in 2027: T3 at €1,150, two metro lines, decent state schools — and one big question: can you live car-free?",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Toulouse is the fourth-largest French metro, propped up by Airbus and the wider aerospace supply chain. It scores 5.3/10 on cost, 7.5/10 on transport, 9.0/10 on schools and 4.3/10 on safety (source: our city profile), with a T3 at €1,150/month on average (source: our rent estimate). On paper, the Toulouse budget for a single parent looks better than Bordeaux or Lyon. In practice, one variable decides whether that holds: can you live along a metro or tram line, or do you fall back on a car? A car adds €250–450/month and can erase the entire price advantage over Lyon.",
@@ -23899,7 +23301,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Nice in 2027: T3 at €1,500, two tram lines, low pollution — but the €2,500 net floor that decides whether Nice works.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Nice sits at the top of the French metros on climate and Mediterranean lifestyle, and near the bottom on cost. The T3 averages €1,500/month (source: our rent estimate), the cost score is 3.3/10, transport is 6.7/10, safety is 5.1/10, schools are 5.3/10 (source: our city profile). For a single parent, the honest floor is close to €2,500 net/month. Below that, Nice does not close mathematically. Above it, you get a coastal metro with two tram lines, one of the lowest pollution rates in France, and a real bilingual schools ecosystem that no other French city of this size matches.",
@@ -23939,7 +23340,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Nantes in 2027: T3 at €1,150, dense tram + Chronobus, strong state schools. Nantes rivals Lyon on nearly every single-parent axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Nantes is the strongest single-parent candidate in western France, and quietly rivals Lyon on nearly every axis except climate. The T3 averages €1,150/month (source: our rent estimate) — 17% below Lyon. Transport scores 8.1/10, schools 7.9/10, safety 4.6/10, cost 5.3/10 (source: our city profile). The city runs three tram lines and the Chronobus (high-frequency bus corridors), and adds the Navibus (river shuttle) for the Loire crossing. For a single parent moving to France on remote income or a local job, Nantes offers the Lyon package with fewer Alps and more Atlantic weather.",
@@ -23979,7 +23379,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Montpellier in 2027: T3 at €1,150, five tram lines, 300 sunny days — the Mediterranean bet that actually adds up on one income.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Montpellier is the affordable Mediterranean single-parent bet, and unlike Nice, the maths actually add up on one middle-income salary. T3 rent averages €1,150/month (source: our rent estimate) — 23% below Nice for the same climate. Transport scores 7.7/10, schools 7.0/10, safety 3.7/10, cost 4.7/10, nature 6.4/10 (source: our city profile). Five tram lines run through a compact, flat, cyclable city, and the sea is 12 km away on tram Line 3 plus a short bus. This is a strong choice for a single expat parent — with two caveats that this guide names honestly.",
@@ -24019,7 +23418,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Strasbourg in 2027: T3 at €1,080, six tram lines, France's best cycling city, solid state schools. Quietly excellent.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Strasbourg is the quietest strong single-parent bet in France: joint-cheapest T3 rent in the top-10 metros with Lille (€1,080/month, per our rent estimate), France's best cycling infrastructure, six tram lines, and a schools score of 8.7/10 (source: our city profile). Cost 5.6/10, safety 5.3/10, transport 9.0/10. Add a genuine European-city cultural offer (opera, museums, Christmas markets), border access to Germany, and a decent bilingual-schools ecosystem, and Strasbourg becomes one of the strongest single-parent picks that nobody talks about.",
@@ -24059,7 +23457,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Bordeaux in 2027: T3 at €1,200, four tram lines, decent state schools — and the post-TGV rent that changed the maths.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Bordeaux is the French metro where the single-parent calculus changed the most after the 2017 TGV. Rents rose ~30% in five years, pushing the T3 average to €1,200/month (source: our rent estimate) — no longer the value pick it was for a young family. The city still holds a solid quality-of-life score (6.9/10 global, 7.2/10 life, per our city profile), a schools score of 7.4/10, transport 7.8/10, safety 5.1/10. For a single parent, Bordeaux now works clearly above €2,200 net, and requires more careful district choice than it used to. Here is the honest post-TGV single-parent map.",
@@ -24099,7 +23496,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Lille in 2027: T3 at €1,080, two metro lines, cost score 5.4/10, near the top of the big-10 — cheap rent, with a real safety-by-district filter.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-09",
     updatedAt: "2026-08-09",
     intro: "Lille is among the cheapest top-10 French metros for a single parent — cost score 5.4/10, just behind Strasbourg, with T3 rent averaging €1,080/month (source: our rent estimate), tied with Strasbourg for the lowest in the top-10. Transport 8.7/10 (two automated metro lines, two tram lines, buses), schools 7.9/10, safety 3.9/10 (source: our city profile). The safety score is the lowest of the top-10 outside Marseille, and — like Marseille — the citywide average hides real district variance. For a single parent, Lille is a strong bet if you filter by district before signing, and pick a metro-served corridor.",
@@ -24139,7 +23535,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Rennes in 2027: T3 at €1,100, two automated metro lines, schools 9.0/10, safety 5.9/10 — probably the best mid-size French bet.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Rennes stacks four things that rarely come together in one French city: a T3 (two bedrooms plus a living room) at €1,100/month on average (source: our rent estimate), two automated metro lines since line b opened in 2022, schools 9.0/10 and safety 5.9/10 (source: our city profile). For a single parent, that is probably the strongest non-Paris, non-Lyon package in France — cheaper than Lyon, better served than Nantes, safer than Bordeaux. The honest downsides: 1,700 hours of sunshine a year with steady rain, and a job market concentrated in tech, public administration and the university.",
@@ -24179,7 +23574,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Nancy in 2027: T3 at €950, cost 6.2/10, schools 7.4/10, culture 7.6/10 — the best cost-to-quality ratio in the Grand Est.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Nancy is probably the most underrated French city of its size for a single parent: a T3 at €950/month on average (source: our rent estimate), cost 6.2/10, schools 7.4/10, culture 7.6/10 and safety 5.1/10 (source: our city profile). The baroque core around Place Stanislas — UNESCO-listed since 1983 — is compact enough that daily life happens within a fifteen-minute walk, the tram and Chronobus cover the rest, and Paris is 1h30 by TGV. The trade-offs are a continental climate (hard winters, 1,700 hours of sunshine) and a senior job market shallower than Lyon or Strasbourg. If you work in public administration, education or healthcare, the value is hard to beat.",
@@ -24219,7 +23613,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Angers in 2027: T3 at €1,000, two tram lines, schools 7.9/10, safety 5.7/10 — France's quality-of-life leader, on one income.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Angers regularly tops French quality-of-life rankings, and for a single parent that converts into concrete numbers: a T3 at €1,000/month on average (source: our rent estimate), overall 6.7/10, safety 5.7/10, schools 7.9/10 and cost 6.2/10 (source: our city profile). Two tram lines — A since 2011, B since 2023 — now cover the city east-west and north-south, the parks are exceptional, and Paris is 1h30 by TGV. The limits are honest: a senior job market shallower than Nantes or Rennes, and a mild but damp climate at 1,920 hours of sunshine.",
@@ -24259,7 +23652,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Grenoble in 2027: T3 at €1,020, five tram lines, schools 9.0/10, and winter air pollution you should factor in honestly.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Grenoble combines a T3 at €1,020/month on average (source: our rent estimate), five tram lines, and one of the strongest school scores among mid-size French cities at 9.0/10 (source: our city profile). The city is flat, dense in cycle lanes, and the tram reaches nearly every residential district, so car-free single parenting is realistic. The point to take seriously rather than gloss over: winter temperature inversions trap pollution in the valley, which matters if your child is asthmatic. Safety at 4.3/10 is acceptable but needs district-by-district filtering, and nature at 8.4/10 is literal — three mountain ranges sit within an hour by tram and bus.",
@@ -24299,7 +23691,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Dijon in 2027: T3 at €950, two tram lines, schools 7.4/10, culture 7.3/10, Paris 1h40 by TGV — the real arbitrage.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Dijon lines up a T3 at €950/month on average (source: our rent estimate), two tram lines opened in 2012, a 97-hectare protected historic quarter that makes the centre entirely walkable, and schools at 7.4/10 (source: our city profile). For a single parent it is one of the few French cities of 160,000 where you can drop the car entirely without degrading your child's daily life. Paris is 1h40 by TGV, Beaune 25 minutes by regional train, and the cycle network is dense. The trade-offs: cold winters at 1,820 hours of sunshine, and a senior job market thinner than neighbouring Lyon's.",
@@ -24339,7 +23730,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Metz in 2027: T3 at €910, two Mettis BHNS lines, cost 6.2/10, and a cross-border job market 45 minutes away by train.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Metz offers a T3 at €910/month on average (source: our rent estimate) — among the cheapest of any French regional capital — with cost 6.2/10, culture 7.3/10 and safety 5.3/10 (source: our city profile). The Mettis, two BHNS lines (bus rapid transit on dedicated lanes, effectively a tram on tyres) opened in 2013, covers the structural axes, and the historic centre and the Saulcy island are largely pedestrian. For a single parent the city is workable without a car provided your flat sits on a Mettis corridor. The strategic asset: Luxembourg is 45 minutes away by regional train, which opens a cross-border job market to anyone willing to commute. The trade-off is a continental climate at 1,640 hours of sunshine.",
@@ -24379,7 +23769,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Reims in 2027: T3 at €900, two tram lines, Paris 45 minutes by TGV — the best rent-to-Paris-access ratio in France.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Reims offers a T3 at €900/month on average (source: our rent estimate), two tram lines opened in 2011, a UNESCO cathedral at the heart of a pedestrian centre, and above all a 45-minute high-speed train to Paris. For a single parent who needs or wants to keep a foot in Paris — an employer, a family network, a professional circle — without paying Paris rent, this is probably the best trade in France. The caveat is honest: safety scores 5.1/10 (source: our city profile) and needs district-by-district filtering, and the local senior job market is thinner than Metz or Nancy.",
@@ -24419,7 +23808,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Aix-en-Provence in 2027: T3 at €1,400, safety 5.9/10, schools 8.3/10, but cost 3.6/10 — the tightest budget in this series.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Aix-en-Provence is the expensive exception in this series: a T3 at €1,400/month on average (source: our rent estimate) and cost 3.6/10 (source: our city profile), the tightest budget of the ten cities covered here. What you buy with it: safety 5.9/10, schools 8.3/10, culture 8.4/10, around 2,900 hours of sunshine a year, and a pedestrian old town a child can cross on foot. The question is not whether Aix works for a single parent — it is whether your income follows. Below €2,500 net the answer is hard; above it, Aix becomes one of the best quality-of-life bets in France.",
@@ -24459,7 +23847,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Rouen in 2027: T3 at €950, a metro line plus four trams, schools 6.6/10, safety 4.7/10 — the Normandy city to filter carefully.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Rouen lines up a T3 at €950/month on average (source: our rent estimate), a metro line running since 1994 under the Seine, a largely pedestrian medieval centre, and Paris 1h15 away by conventional train. Schools at 6.6/10 are adequate rather than outstanding, culture at 7.3/10 rests on the cathedral Monet painted thirty times and a strong fine-arts museum, and the Normandy climate is what it is at 1,680 hours of sunshine. The point to take honestly: safety scores 4.7/10 (source: our city profile), the third-lowest of the ten cities in this series after Toulon and Grenoble, and it demands tight district-by-district filtering.",
@@ -24499,7 +23886,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Toulon in 2027: T3 at €1,050, 2,750 hours of sun, schools 4.5/10, safety 4.1/10 — the Mediterranean alternative to Nice, with filters.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-10",
     updatedAt: "2026-08-10",
     intro: "Toulon offers a T3 at €1,050/month on average (source: our rent estimate) — around 30% below Nice for a near-identical climate, 2,750 hours of sunshine against 2,800. Nature scores 7.0/10 (the harbour, Mont Faron, the calanques near Sanary), cost 5.5/10 and transport 5.5/10 (source: our city profile). The real arbitrage is double: schools at 4.5/10 and safety at 4.1/10 are the lowest of the ten cities in this series on both counts. Toulon demands tight district filtering and a deliberate school choice — some state groups are solid, but the coverage is less uniformly good than Nantes or Rennes. If you are weighing sun and sea against perceived safety, this is the honest version of that trade.",
@@ -24539,7 +23925,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Villeurbanne in 2027: transport 9.0/10, schools 7.7/10, T3 at €1,150 and a €3,500 net floor. The trade-off, in figures.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-25",
     intro: "Villeurbanne scores 6.8/10 on the site's single-parent composite, joint 16th of the 416 French communes above 20,000 inhabitants that we rank. The breakdown is deliberately lopsided: transport 9.0/10, the top of the scale, schools 7.7/10, safety 5.7/10, but cost of living only 5.4/10 (source: our city profile). The city solves the mobility problem brilliantly when there is nobody else to collect the child, and it charges for it. A T3 (living room plus two bedrooms, the standard French family flat) averages €1,150/month (source: our rent estimate), which puts the estimated minimum net income at €3,500/month under the one-third rule applied by our single-parent calculator. That is the highest entry threshold of the nine cities in this batch, and it is the first number to look at.",
@@ -24579,7 +23964,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Besançon in 2027: T3 at €900, schools 7.4/10, a tram since 2014, €2,750 net floor. No weak axis below 5.7/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-25",
     intro: "Besançon scores 6.6/10 on the single-parent composite, joint 27th of the 416 communes above 20,000 inhabitants. It is a rare profile because it has no hole in it: cost 6.4/10, transport 7.0/10, schools 7.4/10, safety 5.7/10 (source: our city profile). None of the four drops below 5.7, which is exactly what you want when you are the only one carrying everything and a single weak point is enough to derail a week. The average T3 is €900 and the purchase price €2,300 per square metre (source: our rent estimate), setting the estimated minimum net income at €2,750/month. That is €750 less than Villeurbanne, in exchange for three points of transport.",
@@ -24619,7 +24003,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Caen in 2027: safety 5.9/10, schools 7.4/10, T3 at €930, €2,800 net floor. The best-balanced file of the nine.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-25",
     intro: "Caen scores 6.6/10 on the single-parent composite, joint 27th of 416 ranked communes. Its main argument is one figure: 5.9/10 on safety, the best of the nine cities in this batch after Limoges, and the best among those above 100,000 inhabitants (source: our city profile). The rest follows without a weak spot: schools 7.4/10, transport 7.0/10, cost of living 6.2/10. The average T3 is €930 and the purchase price €2,500 per square metre (source: our rent estimate), putting the estimated minimum net income at €2,800/month. Fifteen kilometres from the sea, with a steel-rail tram since 2019 and a teaching hospital anchoring local employment, it is one of the best-balanced files in the ranking.",
@@ -24659,7 +24042,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "€115 of rent per point of school score, the best in the ranking. T3 at €850, €2,600 net floor, schools 7.4/10. The catch is the map, not the numbers.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-28",
     intro: "Brest scores 6.5/10 on the single-parent composite and ranks joint 37th of the 416 communes above 20,000 inhabitants, in a tier of fourteen. The figure that sets it apart is not in the composite: it is the relation between its school score, 7.4/10, and its average T3 rent, €850 (sources: our city profile and our rent estimate). That is €115 of rent per point of school score, the best ratio of the nine cities here, ahead of Tours at €119 and Besançon at €122. The estimated minimum net income drops to €2,600/month, €900 below Villeurbanne. The catch is not in the scores, it is geographic: Brest is at the tip of Finistère, and that is not a detail when you organise a child's life alone.",
@@ -24699,7 +24081,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Tours in 2027: schools 7.9/10, the best of the batch, T3 at €940, €2,850 net floor and Paris one hour away by TGV.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-26",
     intro: "Tours scores 6.5/10 on the single-parent composite, joint 37th of the 416 communes above 20,000 inhabitants ranked. Its strength is unambiguous: 7.9/10 on schools, the best of the nine cities here and one of the highest in France (source: our city profile). The rest holds, with transport 7.0/10 and safety 5.5/10, but cost of living slips to 5.9/10. The average T3 is €940 and the purchase price €2,700 per square metre (source: our rent estimate), setting the estimated minimum net income at €2,850/month. One hour from Paris by high-speed train, with a tram since 2013, Tours is the most complete « well-equipped mid-size city that is not cut off from the capital » in the batch.",
@@ -24739,7 +24120,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The only city in the batch where cost (7.1/10) and safety (6.1/10) both clear 6. T3 at €800, €2,400 net floor, buying at €1,600 per square metre.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-25",
     intro: "Limoges scores 6.4/10 on the single-parent composite, joint 51st of the 416 ranked communes. Its distinguishing feature is a crossing that most affordable cities fail: cost of living 7.1/10 and safety 6.1/10 (source: our city profile). It is the only one of the nine cities in this batch where both clear 6, and its safety is the best of the nine. The average T3 is €800 and the purchase price €1,600 per square metre, the second-lowest in the batch (source: our rent estimate); the estimated minimum net income falls to €2,400/month. What Limoges does not supply is transport (6.1/10) and schools (6.2/10), and that is where the trade-off sits.",
@@ -24779,7 +24159,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Clermont-Ferrand in 2027: T3 at €900, schools 7.0/10, nature 7.2/10, €2,750 net floor. What the terrain changes day to day.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-28",
     intro: "Clermont-Ferrand scores 6.3/10 on the single-parent composite, joint 64th of the 416 communes above 20,000 inhabitants ranked, in the « Correct » band. The breakdown is balanced without excelling: cost 6.4/10, transport 6.4/10, schools 7.0/10, safety 5.5/10 (source: our city profile). What sets it apart in this batch shows on an axis that does not count in the composite but counts in real life, nature at 7.2/10, the best of the nine cities. The average T3 is €900 and the purchase price €2,400 per square metre (source: our rent estimate), for an estimated minimum net income of €2,750/month, identical to Besançon.",
@@ -24819,7 +24198,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "T3 at €770 and a €2,350 net floor, the lowest of the nine cities compared. But safety 4.3/10 and schools 5.8/10. The trade-off in figures, without softening.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-26",
     intro: "Saint-Étienne scores 6.0/10 on the single-parent composite, joint 106th of the 416 communes above 20,000 inhabitants ranked. The file is frontally asymmetric: cost of living 7.1/10, the best of the batch level with Limoges, and safety 4.3/10, the lowest of the nine (source: our city profile). Between them, transport 6.7/10 and schools 5.8/10. The average T3 is €770 and a square metre to buy €1,500, both the lowest prices in the batch (source: our rent estimate); the estimated minimum net income drops to €2,350/month. This is a real choice, not an obvious one, and it deserves to be set out in figures rather than impressions.",
@@ -24859,7 +24237,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Raising a child alone in Le Havre in 2027: T3 at €870, buying at €2,000 per square metre, but safety 4.5/10 and schools 5.8/10. The honest maths.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-15",
     updatedAt: "2026-10-28",
     intro: "Le Havre is the most populous city in this batch at 172,000 inhabitants, and the lowest ranked: 5.7/10 on the single-parent composite, joint 156th of the 416 communes above 20,000 inhabitants, three tenths above the ranking's median of 5.4/10. The breakdown explains why: cost of living 6.3/10 and transport 6.2/10 are decent, but schools 5.8/10 and safety 4.5/10 weigh heavily, since those two axes together carry half the composite (source: our city profile). The average T3 is €870 and a square metre to buy €2,000 (source: our rent estimate), for an estimated minimum net income of €2,650/month. Here is what those figures imply, without rounding the corners.",
@@ -24901,7 +24278,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Paris has around 700,000 students and the worst student housing odds in France. Universities, CROUS reality, visa steps and the honest monthly budget.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -24950,7 +24326,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Around 175,000 students, studios at €500-700 and a metro that works. Lyon universities, CROUS odds, what foreign students can claim, and the traps.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -24999,7 +24374,6 @@ export const EN_GUIDES: EnGuide[] = [
       "France's third student city: 130,000 students, studios at €450-600, ISAE-Supaéro and TSE. Universities, CROUS odds and what foreign students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25048,7 +24422,6 @@ export const EN_GUIDES: EnGuide[] = [
       "120,000 students, studios from €420 and an all-in budget of €800-1,050. Lille universities, EDHEC, CROUS odds, and what a foreign student can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25097,7 +24470,6 @@ export const EN_GUIDES: EnGuide[] = [
       "100,000 students, studios at €550-720, and a rental market squeezed since the 2017 high-speed line. Universities, CROUS odds and what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25146,7 +24518,6 @@ export const EN_GUIDES: EnGuide[] = [
       "75,000 students, studios at €500-650, and the oldest working medical faculty in Europe. Universities, CROUS odds and what a foreign student can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25195,7 +24566,6 @@ export const EN_GUIDES: EnGuide[] = [
       "70,000 students, a 7.4/10 overall score, studios at €490-620 and a metro that works. Rennes universities, CROUS odds and what foreign students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25244,7 +24614,6 @@ export const EN_GUIDES: EnGuide[] = [
       "55,000 students, France's fourth-best Shanghai ranking, studios at €480-620 and Germany 3 km away. Universities, CROUS odds and what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25293,7 +24662,6 @@ export const EN_GUIDES: EnGuide[] = [
       "55,000 students, Centrale and Audencia, studios at €520-680. Nantes universities, CROUS odds, what foreign students can claim, and the commute to check.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25342,7 +24710,6 @@ export const EN_GUIDES: EnGuide[] = [
       "65,000 students, Europe's largest urban campus outside capitals, CROUS rooms from €170 and the Alps at 30 minutes. Universities, costs and the traps.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25390,7 +24757,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Aix-Marseille is France's largest university, with a campus inside a national park. Costs, the neighbourhood rule, and what a foreign student can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25439,7 +24805,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Université Côte d'Azur, EDHEC, SKEMA and Sophia Antipolis. Studios at €620-780, the summer letting trap, and what a foreign student can actually claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25488,7 +24853,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Aix-Marseille Université, Sciences Po Aix and the IAE. Studios at €620-750, the Aix-Marseille double commute, and what a foreign student can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25537,7 +24901,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Université Clermont Auvergne, SIGMA and ESC Clermont. Studios at €380-500, the rail isolation nobody mentions, and what a foreign student can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25586,7 +24949,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Université de Lorraine, Mines Nancy, ARTEM and Sciences Po Nancy. Studios at €380-500, the Luxembourg border mirage, and what foreign students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25635,7 +24997,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Université de Bourgogne, BSB, Sciences Po Dijon and Institut Agro. Studios at €400-520, the vendanges job clash, and what foreign students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 9,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25684,7 +25045,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Université d'Angers, UCO, ESSCA and ESA. Rooms in a flatshare at €350-450, the public-versus-private fee gap, and what foreign students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25733,7 +25093,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Université de Caen Normandie, ENSICAEN and the GANIL accelerator. Studios at €470-510, the sea 15 km away, and what foreign students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25782,7 +25141,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Université de Tours, the Renaissance studies centre and Polytech. Studios at €480-540, Paris 1h06 away, and what a foreign student can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25831,7 +25189,6 @@ export const EN_GUIDES: EnGuide[] = [
       "One resident in three is a student. Studios at €400-480, a monthly budget from €620, a university founded in 1431, and what foreign students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25880,7 +25237,6 @@ export const EN_GUIDES: EnGuide[] = [
       "30,000 students, canal-side Saint-Leu, studios at €470-510 and Paris 1h05 away. What a foreign student can claim, and the honest weak points.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25929,7 +25285,6 @@ export const EN_GUIDES: EnGuide[] = [
       "France's capital for teaching French as a foreign language, plus microtechnology and the Swiss border an hour away. Rooms from €320, and what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -25978,7 +25333,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The lowest student budget in France: rooms at €280-380, €600-840 a month all in, a full university and a leading materials lab. What you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-08-11",
     updatedAt: "2026-08-11",
     intro:
@@ -26027,7 +25381,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A third of Rouen is aged 15-29. Studios around €520, an all-in budget near €910, a split campus map, and what a foreign student can actually claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26069,7 +25422,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Paris is 45 minutes away by TGV. Studios around €490, a budget near €860, Sciences Po's Reims campus, and what a foreign student can actually claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26111,7 +25463,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Joint 6th in France's 2026 student-city ranking. Studios around €480, a budget near €850, ocean sciences, a tram and a cable car. The honest guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26153,7 +25504,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €510, Paris an hour by train, and a main campus 25 minutes from the centre by tram. Budget, housing and what foreign students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26195,7 +25545,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €500, a campus on an island in the Moselle, Georgia Tech Europe, and Luxembourg under an hour away. Budget, housing and what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26237,7 +25586,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €420, among the lowest in our series, Lyon about 50 minutes away, Mines Saint-Étienne and UNESCO design city status. Budget, housing, traps.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26279,7 +25627,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €470, Paris under an hour by TGV, a world-class acoustics lab and a tram to campus. Who Le Mans suits, what it costs, what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26321,7 +25668,6 @@ export const EN_GUIDES: EnGuide[] = [
       "2,750 hours of sun, the sea 15 km away, Barcelona by train and studios around €470. The budget, the campus and the social figures you should know.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26363,7 +25709,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €490, a budget near €850, skiing an hour away and the Basque coast a little further. What studying at UPPA costs and what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26405,7 +25750,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A campus facing the ocean, studios around €600 because students share the market with holidaymakers, and a budget near €960. The honest guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26447,7 +25791,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €560, well below Nice or Aix, a campus at La Garde, water buses across the harbour, and a defence and maritime job market. The honest guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26489,7 +25832,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A campus inside the city walls, studios around €540, a budget near €910, and the Festival every July. Culture, housing and what a foreign student can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26531,7 +25873,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Université Savoie Mont Blanc, studios around €590, Lac du Bourget and the ski resorts on the doorstep. What it costs, where to live, what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26573,7 +25914,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €360, the lowest in our series, a 7.1/10 student-life score, INSA and the Rubika animation school, Lille 40 minutes away. The honest guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26615,7 +25955,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €420, Basel 20 minutes away, chemistry and textile engineering, and the Eucor network. The budget, the border and the figures to know.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26657,7 +25996,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €470, a campus in the centre, Sciences Po's Asia campus, the merchant-navy school and a beach in town. Budget, housing, what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26699,7 +26037,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios around €520, campuses in the town centre including a Vauban citadel, Montpellier 30 minutes away. The budget, the flood risk and what you can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -26741,7 +26078,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Studios at €750 on our estimate, the Annecy-le-Vieux campus, €160 more than Chambéry. Budget, housing and what international students can claim.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -26783,7 +26119,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €620 on our estimate, dearer than Rennes. The Tohannic campus, the ENSIBS engineering school and the Gulf of Morbihan: what it really costs.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -26825,7 +26160,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €500 on our estimate, Université Bretagne Sud, the IUT and ENSIBS, a fishing port and sailing. The cheapest half of the university, honestly.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -26867,7 +26201,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €510 on our estimate, the Pierre-Jakez Hélias campus, the IUT and 2,824 UBO students. A calm Breton town, with the numbers.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -26909,7 +26242,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €470 on our estimate, the UTT technology university and the IUT, 24.6% of residents aged 15-29, but a 30% poverty rate. The honest guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 8,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -26951,7 +26283,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €440 on our estimate, the Nantes Université campus at La Courtaisière, budget and limits. The cheapest studio of this batch.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -26993,7 +26324,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €460 on our estimate, a University of Poitiers pole, the IUT and an insurance track tied to the mutual insurers. The honest guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -27035,7 +26365,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €600 on our estimate, CY Cergy Paris University, the ESSEC campus and the RER A to Paris. The honest, figure-by-figure guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -27077,7 +26406,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €600 on our estimate, the University of Évry Paris-Saclay and about 11,000 students. The honest, figure-by-figure student guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -27119,7 +26447,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €530 on our estimate, the University of Technology (UTC) and a direct train to Paris. The honest, figure-by-figure student guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -27161,7 +26488,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €450 on our estimate, IMT Mines Albi and the Champollion university institute, with Toulouse as the benchmark. The honest guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -27203,7 +26529,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €450 on our estimate, the image campus, the European art school (EESI) and an IUT. The honest, figure-by-figure student guide.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -27245,7 +26570,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €660 on our estimate, the Bayonne and Basque Country IUT, the UPPA and Anglet. The honest, figure-by-figure guide, with Pau as the benchmark.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -27287,7 +26611,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €420 on our estimate, the IUT and the Rennes 1 and Rennes 2 branches at the Mazier campus. The figure-by-figure guide, with Lorient as the benchmark.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -27329,7 +26652,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €390 on our estimate, the seat of the Université d'Artois, arts, languages and law. The figure-by-figure guide, with Lens and Lille.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -27371,7 +26693,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €380 on our estimate, the UTBM engineering university on its Belfort and Sevenans sites. The figure-by-figure guide, with Besançon and Mulhouse.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -27413,7 +26734,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €350 on our estimate, the Aisne IUT and the INSSET engineering school (UPJV). The figure-by-figure guide, with Amiens and Compiègne.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -27455,7 +26775,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €400 on our estimate, the Université du Littoral Côte d'Opale and its IUT. The figure-by-figure guide, with Lille and Calais as benchmarks.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -27497,7 +26816,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €490 on our estimate, the UGA Briffaut campus, the IUT and ESISAR. The figure-by-figure guide, with Grenoble and Avignon as benchmarks.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -27539,7 +26857,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €600 on our estimate, the La Doua campus, tram T1 and T4. The figure-by-figure guide, with Lyon and Grenoble as benchmarks.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -27581,7 +26898,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €800 on our estimate, the architecture and landscape schools. The figure-by-figure guide, with Paris and Cergy as benchmarks.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -27623,7 +26939,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €650 on our estimate, Paris-Est Créteil University and metro line 8. The figure-by-figure guide, with Paris and Nanterre.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -27665,7 +26980,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €720 on our estimate, Paris Nanterre University and the RER A. The figure-by-figure guide, with Paris and Créteil.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -27707,7 +27021,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €700 on our estimate, €500 less than Paris, metro lines 9 and 11. The figure-by-figure guide, with Paris and Saint-Denis.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -27749,7 +27062,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €470 on our estimate, UniLaSalle and the Oise IUT. The figure-by-figure guide, with Amiens and Compiègne as benchmarks.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -27791,7 +27103,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €380 on our estimate, IUT de Lille, ESMOD and ENSAIT. The figure-by-figure student guide, with Tourcoing and Lille as benchmarks.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-19",
     updatedAt: "2026-11-19",
     intro:
@@ -27833,7 +27144,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €400 on our estimate, IUT de Lille on rue Sainte-Barbe. The student budget in figures, against Roubaix and Lille.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-19",
     updatedAt: "2026-11-19",
     intro:
@@ -27875,7 +27185,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €450 on our estimate, an IUT and the ESIX engineering school. The student guide in figures, with Caen as the benchmark.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-19",
     updatedAt: "2026-11-19",
     intro:
@@ -27917,7 +27226,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €380 on our estimate, an IUT and a university outpost. The student guide in figures, with Montpellier and Narbonne as benchmarks.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-19",
     updatedAt: "2026-11-19",
     intro:
@@ -27959,7 +27267,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €390 on our estimate, the ISAT engineering school and an IUT. The student guide in figures, with Bourges and Auxerre.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-19",
     updatedAt: "2026-11-19",
     intro:
@@ -28001,7 +27308,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A studio at €390, Arts et Métiers and the IUT Reims-Châlons-Charleville. The student budget in figures, with Reims and Troyes.",
     category: "lifestyle",
     emoji: "🎓",
-    readMinutes: 7,
     publishedAt: "2026-11-19",
     updatedAt: "2026-11-19",
     intro:
@@ -28043,7 +27349,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Paris on your own: neighbourhoods that are alive on a Tuesday, business hotels to dodge the single supplement, and getting home after the last metro.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-13",
     intro:
@@ -28093,7 +27398,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lyon on your own: eating at the counter in a bouchon, which quarter to sleep in, night trams and buses, and dodging the single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-13",
     intro:
@@ -28143,7 +27447,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bordeaux on your own: wine bars where you drink at the counter, which quarter to sleep in, trams until 1am, and how to soften the single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-13",
     intro:
@@ -28193,7 +27496,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lille on your own: 80 minutes from London, estaminets where eating alone is normal, driverless metro past midnight, and a mild single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-13",
     intro:
@@ -28243,7 +27545,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Strasbourg on your own: shared tables in a winstub, which quarter to sleep in, trams until half past midnight, and Germany ten minutes away by bike.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-13",
     intro:
@@ -28293,7 +27594,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Toulouse on your own: wine bars in the Carmes, rugby nights where strangers talk, metro to midnight, and a single supplement softened by student studios.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-13",
     intro:
@@ -28343,7 +27643,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montpellier on your own: a medieval centre you cross in twenty minutes, terraces open from March to November, late trams, and a mild single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-13",
     intro:
@@ -28393,7 +27692,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nantes on your own: a pedestrian centre where the bars run midweek, trams past midnight, the ocean forty minutes away, and a soft single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-08-13",
     updatedAt: "2026-08-13",
     intro:
@@ -28442,7 +27740,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rennes on your own: a compact medieval centre, 60,000 students who go out midweek, a metro running past midnight, and a mild single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-14",
     updatedAt: "2026-08-14",
     intro:
@@ -28491,7 +27788,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bayonne on your own: Basque pintxo bars where eating alone is normal, a walkable old town, direct TGV from Paris, and a gentle single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-14",
     updatedAt: "2026-08-14",
     intro:
@@ -28540,7 +27836,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Aix alone: 40,000 students keep the old town alive midweek all year, the Cours Mirabeau is walkable, and the single supplement needs planning for.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-08-14",
     updatedAt: "2026-08-14",
     intro:
@@ -28589,7 +27884,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Angers alone: 40,000 students, Le Chabada for gigs, 90 minutes from Paris, a recent tramway, and one of the mildest single supplements in France.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-14",
     updatedAt: "2026-08-14",
     intro:
@@ -28638,7 +27932,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Grenoble alone: 60,000 students, five tram lines running past midnight, the Bastille cable car, and one of the mildest single supplements in France.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-14",
     updatedAt: "2026-08-14",
     intro:
@@ -28687,7 +27980,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dijon alone: a pedestrian UNESCO centre, Burgundy wine bars where drinking at the counter is normal, 90 minutes from Paris, and a manageable single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-14",
     updatedAt: "2026-08-14",
     intro:
@@ -28736,7 +28028,6 @@ export const EN_GUIDES: EnGuide[] = [
       "La Rochelle alone: a port town that stays awake off-season thanks to 15,000 students, a walkable Vieux Port, and softer rates outside July and August.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-14",
     updatedAt: "2026-08-14",
     intro:
@@ -28785,7 +28076,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nancy alone: 36.4% of residents aged 15 to 29, a pedestrian old town around place Stanislas, direct TGV from Paris, and how to keep the single supplement down.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-23",
     updatedAt: "2026-08-23",
     intro:
@@ -28834,7 +28124,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Poitiers alone: 36% of residents aged 15 to 29, a fully pedestrian central plateau, direct TGV from Paris, the Confort Moderne, and a gentle single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-23",
     updatedAt: "2026-08-23",
     intro:
@@ -28883,7 +28172,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rouen alone: 33.4% of residents aged 15 to 29, a pedestrian medieval centre, the 106 on the quays, an hour and a half from Paris-Saint-Lazare, no TGV.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-23",
     updatedAt: "2026-08-23",
     intro:
@@ -28932,7 +28220,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Caen alone: 33.3% of residents aged 15 to 29, the safest city in this series, three tram lines since 2019, and the Normandy coast a short train ride away.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-23",
     updatedAt: "2026-08-23",
     intro:
@@ -28981,7 +28268,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Clermont-Ferrand alone: 31.5% of residents aged 15 to 29, the Coopérative de Mai, a rack railway up the puy de Dôme, and no TGV from Paris.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-23",
     updatedAt: "2026-08-23",
     intro:
@@ -29030,7 +28316,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Tours alone: 29.7% of residents aged 15 to 29, direct TGV from Paris, terraces on place Plumereau that fill midweek, and Loire chateaux by regional train.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-23",
     updatedAt: "2026-08-23",
     intro:
@@ -29079,7 +28364,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Besançon alone: 28.9% of residents aged 15 to 29, a historic centre inside a river loop, the Battant bar quarter, and a TGV trap worth knowing before you book.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-08-23",
     updatedAt: "2026-08-23",
     intro:
@@ -29129,7 +28413,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Brest alone: 28.8% of residents aged 15 to 29, 24th in France, a tram, a cable car you board on an ordinary ticket, and how to keep the single supplement down.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -29181,7 +28464,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chambéry alone: 22.7% aged 15 to 29, the best everyday-life, safety and nature scores of this batch, the worst on cost, and how to book around that.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -29232,7 +28514,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Metz alone: 25.6% aged 15 to 29, a culture score of 7.3/10, three concert halls under one organisation, the Centre Pompidou-Metz and direct TGV from Paris.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -29284,7 +28565,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Orléans alone: 25.6% aged 15 to 29, the youngest age structure of this batch, two tram lines, an hour by train from Paris, and one calendar trap to avoid.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -29336,7 +28616,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Pau alone: 24.1% aged 15 to 29, a nature score of 7.0/10, a free funicular from the station to the centre, the Hédas at night and the single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -29388,7 +28667,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Reims alone: 27.5% aged 15 to 29, a culture score of 7.6/10, the highest of this batch, a tram, direct TGV from Paris-Est, and cellar visits for one person.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -29439,7 +28717,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Troyes alone: 24.6% aged 15 to 29, a cost score of 7.1/10, the best of this batch, a medieval centre you cross on foot, and direct trains from Paris-Est.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -29490,7 +28767,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Le Mans alone: a walled medieval quarter, two tram lines, free light projections every summer evening, and the one June weekend to book around.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-12",
     updatedAt: "2026-09-12",
     intro:
@@ -29541,7 +28817,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Quimper alone: the safest city in this batch, a medieval centre on the Odet, fest-noz sessions you can walk into, and a direct TGV from Paris.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-12",
     updatedAt: "2026-09-12",
     intro:
@@ -29592,7 +28867,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Valence alone, and not Valencia: the best transport and cost scores in this batch, a walkable Rhône-side centre, and two stations ten kilometres apart.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-12",
     updatedAt: "2026-09-12",
     intro:
@@ -29643,7 +28917,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Avignon alone: the highest culture score in this batch at 9.0/10, a walled centre you cross on foot, and a July festival to plan around.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-12",
     updatedAt: "2026-09-12",
     intro:
@@ -29694,7 +28967,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Mulhouse alone: three tram lines, the world's largest car collection, the cheapest rooms in this batch after Bourges, and Basel twenty minutes away by train.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-12",
     updatedAt: "2026-09-12",
     intro:
@@ -29745,7 +29017,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bourges alone: the lowest rents in this batch, a Gothic cathedral on the UNESCO list, an April music festival, and European Capital of Culture status in 2028.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-12",
     updatedAt: "2026-09-12",
     intro:
@@ -29796,7 +29067,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Denis de La Réunion alone: the best everyday-life and nature scores in this batch, inverted seasons, no railway, and a visa rule that is not Schengen.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-12",
     updatedAt: "2026-09-12",
     intro:
@@ -29847,7 +29117,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Camp de la Transportation, red-brick penal architecture, pirogues across to Suriname, upriver trips on the Maroni and leatherbacks at Awala-Yalimapo.",
     category: "city-guide",
     emoji: "🛶",
-    readMinutes: 7,
     publishedAt: "2026-08-15",
     updatedAt: "2026-08-15",
     intro:
@@ -29903,7 +29172,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The covered market, the barge to Petite-Terre, the Dziani Dzaha crater lake, a double-barrier lagoon and humpback whales — and what to check before booking.",
     category: "city-guide",
     emoji: "🐋",
-    readMinutes: 7,
     publishedAt: "2026-08-15",
     updatedAt: "2026-08-15",
     intro:
@@ -29953,7 +29221,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Sandbanks you can stand on far from shore, Joséphine's Bathtub, the îlets Oscar and Thierry, Habitation Clément and its art foundation, and round yoles.",
     category: "city-guide",
     emoji: "🏝️",
-    readMinutes: 7,
     publishedAt: "2026-08-15",
     updatedAt: "2026-08-15",
     intro:
@@ -30003,7 +29270,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The havre du Robert, îlet Chancel and its Lesser Antillean iguanas, quieter fonds blancs, kayaking in the mangrove and the Caravelle peninsula nearby.",
     category: "city-guide",
     emoji: "🦎",
-    readMinutes: 7,
     publishedAt: "2026-08-15",
     updatedAt: "2026-08-15",
     intro:
@@ -30053,7 +29319,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Takamaka's ramparts, the Grand Étang, the bassin La Paix, whitewater rafting, the extraordinary Sainte-Anne church — and the swimming rule with no exception.",
     category: "city-guide",
     emoji: "💦",
-    readMinutes: 7,
     publishedAt: "2026-08-15",
     updatedAt: "2026-08-15",
     intro:
@@ -30108,7 +29373,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Colosse Tamil temple, the Dipavali festival, a working sugar mill and rum distillery, a church wrecked by a cyclone, and the most Indian town in France.",
     category: "city-guide",
     emoji: "🪔",
-    readMinutes: 7,
     publishedAt: "2026-08-15",
     updatedAt: "2026-08-15",
     intro:
@@ -30163,7 +29427,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Taonaba mangrove house, a boardwalk through swamp forest, the canal Perrin, the Grand Cul-de-Sac Marin and the Grands-Fonds — minutes from the airport.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 7,
     publishedAt: "2026-08-15",
     updatedAt: "2026-08-15",
     intro:
@@ -30213,7 +29476,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Morne-Cabri mangrove, kayaking the baie de Génipa, a steam-driven rum distillery and the Nèg Mawon, on Martinique's largest agricultural plain.",
     category: "city-guide",
     emoji: "🌿",
-    readMinutes: 7,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -30263,7 +29525,6 @@ export const EN_GUIDES: EnGuide[] = [
       "An Ali Tur church listed since 2017, the Grand Cul-de-Sac Marin mangrove, the maison de Wonche and the Gabarre bridge, in Guadeloupe's crossroads commune.",
     category: "city-guide",
     emoji: "🛶",
-    readMinutes: 7,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -30313,7 +29574,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Réunion's oldest Hindu temple, a working sugar mill, the Gol wetland, the Makes observatory and the window onto Cilaos, plus the island's swimming rule.",
     category: "city-guide",
     emoji: "🛕",
-    readMinutes: 7,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -30363,7 +29623,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Grand Galet falls, the Langevin river pools, Manapany and its endemic gecko, Grand Coude tea and Plaine des Grègues turmeric, in Réunion's wild south.",
     category: "city-guide",
     emoji: "🦎",
-    readMinutes: 7,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -30413,7 +29672,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Remblai, the Vendée Globe start at Port-Olona, the shell mosaics of île Penotte, La Chaume and the Arundel tower, the MASC and the Puits d'Enfer.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 7,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -30463,7 +29721,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A royal keep, a Sainte-Chapelle, moats with a heavy history, an Art Deco church in concrete, and the bois, which belongs to Paris and not to Vincennes.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -30513,7 +29770,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Royan: five town beaches, property at €2,900/m², 7°C winters, and the hospital distances to work out before you buy. Honest numbers.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-16",
     updatedAt: "2026-08-16",
     intro:
@@ -30565,7 +29821,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Les Sables-d'Olonne: €3,500/m², a flat seafront, 8°C winters and a solid hospital. What it costs and what August is really like.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-16",
     updatedAt: "2026-08-16",
     intro:
@@ -30617,7 +29872,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring on the Île de Ré: €7,500/m², no hospital on the island, 100km of flat cycle paths. The numbers and the constraints, stated plainly.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-16",
     updatedAt: "2026-10-22",
     intro:
@@ -30669,7 +29923,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Dinan: safety 8.7/10, property at €2,300/m², the sea 30 minutes away and Rennes teaching hospital under an hour. The honest guide.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-16",
     updatedAt: "2026-08-16",
     intro:
@@ -30721,7 +29974,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Lannion: the Pink Granite Coast 15 minutes away, €600 two-beds, €2,100/m², a hospital in town. And a 19°C July you should know about.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-16",
     updatedAt: "2026-08-16",
     intro:
@@ -30773,7 +30025,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Vitré: safety 8.5/10, €600 two-beds, €2,200/m², Rennes in 35 minutes and a direct TGV to Paris. The rational Breton choice, examined.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-16",
     updatedAt: "2026-10-22",
     intro:
@@ -30825,7 +30076,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Anglet: 9°C winters, ocean beaches, a major hospital next door and a tram-bus network. It costs €4,300/m². Whether that adds up.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-16",
     updatedAt: "2026-08-16",
     intro:
@@ -30877,7 +30127,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Hendaye: 10.5°C in January, 3km of gently shelving beach, Spain five minutes away, €3,700/m². The border effect, and the isolation.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-16",
     updatedAt: "2026-08-16",
     intro:
@@ -30929,7 +30178,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Le Puy-en-Velay: culture 8.7/10, safety 8.1/10, a two-bed at €530, €1,600/m² to buy and a real hospital in town. The winters, examined.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-10-22",
     intro:
@@ -30981,7 +30229,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Fontainebleau: a UNESCO château, nature 8.5/10 in the Paris region, trains to Gare de Lyon in 40 minutes, €3,800/m². What it costs.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31033,7 +30280,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Challans: safety 8.3/10, a two-bed at €640, €2,100/m², beaches 20 minutes away and a hospital in town. The Vendée value case.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31085,7 +30331,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Tulle: cost 8/10, a two-bed at €530, €1,400/m² to buy, gorges on the doorstep and a hospital in town. The rural limits, stated.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-10-22",
     intro:
@@ -31137,7 +30382,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Pontarlier: nature 8.5/10, safety 8.1/10, cross-border pressure at €2,400/m² and winters averaging −0.5°C. Whether it adds up.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31189,7 +30433,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Saint-Dié-des-Vosges: cost 8.5/10, nature 8.5/10, a two-bed at €500 and €1,100/m² to buy. The Vosges winter, stated plainly.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-10-22",
     intro:
@@ -31241,7 +30484,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Château-Gontier-sur-Mayenne: safety 8.7/10, a two-bed at €520, €1,300/m², three hospitals within 80 minutes. Very quiet, deliberately.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31293,7 +30535,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Albertville: nature 8.5/10, transport 6.4/10, ski valleys within an hour, €2,800/m². Cheaper than Annecy, and why that is the point.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31345,7 +30586,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Gaillac: 2,200 hours of sun, safety 8.1/10, a two-bed at €600, €1,800/m², Albi 25 minutes and Toulouse an hour. Summers included.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31397,7 +30637,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Vendôme: TGV to Paris in 45 minutes, transport 7.1/10, a two-bed at €540 and €1,500/m² to buy. The Paris-province compromise, tested.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31449,7 +30688,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Marmande: 2,100 hours of sun, 25.5°C in July, a two-bed at €560 and €1,500/m², Bordeaux an hour away. The summer heat, stated.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31501,7 +30739,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Saint-Lô: safety 8.2/10, a two-bed at €570, €1,600/m², the main Manche hospital in town and Cherbourg ferries at 75 minutes.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro:
@@ -31553,7 +30790,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Montpellier: a university hospital on site, free public transport for residents, a one-bed at €850, summer heat. The honest guide.",
     category: "moving",
     emoji: "☀️",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31601,7 +30837,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Bordeaux: a university hospital on site, a one-bed at €900, the ocean an hour away, a UNESCO-listed centre. Health, budget, limits.",
     category: "moving",
     emoji: "🍷",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31649,7 +30884,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Nice: 10.5°C in January, a university hospital on site, but a one-bed at €1,100. Health, monthly budget and honest limits.",
     category: "moving",
     emoji: "🌴",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31697,7 +30931,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Perpignan: sun, the sea 15 km away, a one-bed at €650, but no university hospital on site. Health, budget and limits, stated.",
     category: "moving",
     emoji: "🌞",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31745,7 +30978,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in La Rochelle: a flat city by the ocean, 2,190 hours of sun, a one-bed at €820, tight specialist access. Budget and limits.",
     category: "moving",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31793,7 +31025,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Pau: views of the Pyrenees, a one-bed at €680, mild winters, a university hospital far away. Health, monthly budget and limits.",
     category: "moving",
     emoji: "🏔️",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31841,7 +31072,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Toulon: 2,750 hours of sun, a one-bed at €780, the bay and Mont Faron, a university hospital 50 km away. Budget and limits.",
     category: "moving",
     emoji: "⛵",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31889,7 +31119,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Vannes: Gulf of Morbihan, retirement score 7/10, a one-bed at €850, tight specialist access. Health, budget and limits.",
     category: "moving",
     emoji: "⛵",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31937,7 +31166,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Angers: a university hospital on site, a tram, a one-bed at €750, Paris in about 1h30 by train. Health, budget and limits.",
     category: "moving",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -31985,7 +31213,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Hyères: 2,900 hours of sun, 9°C in January, the Îles d'Or, a one-bed at €950. Health, monthly budget and honest limits.",
     category: "moving",
     emoji: "🌴",
-    readMinutes: 7,
     publishedAt: "2026-10-20",
     updatedAt: "2026-10-20",
     intro:
@@ -32034,7 +31261,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Biarritz: 44.6% aged 60+, a two-bed at €1,000, €6,500/m², nearest CHU 165 km away. Health, monthly budget and honest limits.",
     category: "moving",
     emoji: "🏄",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32083,7 +31309,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Arcachon: 60.4% aged 60+, a two-bed at €1,100, €6,800/m², hospital in La Teste. Health, monthly budget and the limits of the bay.",
     category: "moving",
     emoji: "🌲",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32132,7 +31357,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Saint-Malo: retirement score 7.3/10, a two-bed at €800, €4,000/m², 41.2% aged 60+, Broussais hospital. Budget and limits.",
     category: "moving",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32181,7 +31405,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Annecy: 25.7% aged 60+, a two-bed at €1,100, €5,500/m², January at 2.3°C, CHU in Grenoble. Budget, health and limits.",
     category: "moving",
     emoji: "🏔️",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32230,7 +31453,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Sète: 41% aged 60+, a two-bed at €680, €2,600/m², 2,800 hours of sun, CHU in Montpellier. Health, budget and limits.",
     category: "moving",
     emoji: "🛥️",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32279,7 +31501,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Narbonne: a two-bed at €680, €2,400/m², 2,900 hours of sun, 32.6% aged 60+, CHU in Montpellier. Budget and limits.",
     category: "moving",
     emoji: "🏛️",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32328,7 +31549,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Nîmes: CHU in town, a two-bed at €720, €2,800/m², 27.4% aged 60+, 2,700 hours of sun. Budget, health and limits.",
     category: "moving",
     emoji: "🏟️",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32377,7 +31597,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Quimper: two-bed at €700, €2,800/m², 28.7% aged 60+, Brest CHU 52 km away, safety 6.1/10. Budget and limits.",
     category: "moving",
     emoji: "🥞",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32426,7 +31645,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Lorient: two-bed at €680, €2,800/m², 28.9% aged 60+, Brest CHU 110 km away, 21% poverty rate. Budget and limits.",
     category: "moving",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32475,7 +31693,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Saint-Brieuc: two-bed at €580, €1,800/m², 28.8% aged 60+, Rennes CHU 92 km away, 2,000 hours of sun. Budget and limits.",
     category: "moving",
     emoji: "🌊",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32524,7 +31741,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Menton: 2,950 hours of sun, 12°C in January, two-bed at €1,050, €5,200/m², 32.1% aged 60+, Nice CHU 20 km away.",
     category: "moving",
     emoji: "🍋",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32573,7 +31789,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Dax: two-bed at €580, €2,200/m², 36.1% aged 60+, a spa town in the Landes, Bordeaux CHU 127 km away. Budget and limits.",
     category: "moving",
     emoji: "♨️",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32622,7 +31837,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Bayonne: two-bed at €900, €4,500/m², 26.7% aged 60+, healthcare access 7.0/10, hospital in town. Budget and limits.",
     category: "moving",
     emoji: "🐟",
-    readMinutes: 7,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro:
@@ -32671,7 +31885,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Antibes: two-bed at €1,050, €5,200/m², 33.8% aged 60+, healthcare access 7.2/10, Nice university hospital 18 km away. Budget and limits.",
     category: "moving",
     emoji: "⛵",
-    readMinutes: 7,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro:
@@ -32720,7 +31933,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Cannes: two-bed at €1,250, €6,500/m², 36.6% aged 60+, 21% poverty, healthcare access 7.2/10, hospital in town. Budget and limits.",
     category: "moving",
     emoji: "🎬",
-    readMinutes: 7,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro:
@@ -32769,7 +31981,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Fréjus: two-bed at €850, €3,800/m², 36% aged 60+, 2,900 hours of sun, healthcare access 6.2/10, Nice CHU 52 km away. Budget and limits.",
     category: "moving",
     emoji: "🏛️",
-    readMinutes: 7,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro:
@@ -32818,7 +32029,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Aix-en-Provence: two-bed at €1,050, €5,000/m², 24.9% aged 60+, culture 8.4/10, healthcare access 7.2/10. Budget and limits.",
     category: "moving",
     emoji: "🌳",
-    readMinutes: 7,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro:
@@ -32867,7 +32077,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Avignon: two-bed at €750, €3,000/m², culture 9.0/10, 33% poverty, healthcare access 6.4/10, Nîmes CHU 38 km away. Budget and limits.",
     category: "moving",
     emoji: "🌉",
-    readMinutes: 7,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro:
@@ -32916,7 +32125,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Béziers: two-bed at €530, €1,500/m², 29.6% aged 60+, healthcare access 6.1/10, Montpellier CHU 61 km away. Budget and limits.",
     category: "moving",
     emoji: "🚢",
-    readMinutes: 7,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro:
@@ -32965,7 +32173,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Reims: two-bed at €680, €2,300/m², 21.9% aged 60+, healthcare access 7.9/10, university hospital in town. Monthly budget and limits.",
     category: "moving",
     emoji: "🥂",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33014,7 +32221,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Saint-Étienne: two-bed at €580, €1,500/m², 25.7% aged 60+, healthcare access 7.2/10, university hospital in town. Budget, hills and limits.",
     category: "moving",
     emoji: "🚋",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33063,7 +32269,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Dijon: two-bed at €720, €2,600/m², 22.9% aged 60+, healthcare access 7.6/10, university hospital in town. Monthly budget and limits.",
     category: "moving",
     emoji: "🍇",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33112,7 +32317,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Grenoble: two-bed at €750, €3,200/m², 19.6% aged 60+, healthcare access 7.5/10, nature 8.4/10. Monthly budget and limits.",
     category: "moving",
     emoji: "🏔️",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33161,7 +32365,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Clermont-Ferrand: two-bed at €680, €2,400/m², 21% aged 60+, healthcare access 7.5/10, nature 7.2/10. Monthly budget and limits.",
     category: "moving",
     emoji: "🌋",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33210,7 +32413,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Brest: two-bed at €650, €2,500/m², 22.5% aged 60+, healthcare access 7.9/10, January at 6.2 °C. Monthly budget and limits.",
     category: "moving",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33259,7 +32461,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Limoges: two-bed at €600, €1,600/m², healthcare access 7.9/10, three emergency departments. Real budget and the limits of a shrinking town.",
     category: "moving",
     emoji: "🏺",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33302,7 +32503,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Tours: two-bed at €700, €2,700/m², healthcare access 7.9/10, 23.5% aged 60+, 1,880 hours of sun. Monthly budget and limits.",
     category: "moving",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33345,7 +32545,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Amiens: two-bed at €680, €2,200/m², healthcare access 8.1/10, 1,570 hours of sun, January at 3.2 °C. Budget and limits.",
     category: "moving",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33388,7 +32587,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Metz: two-bed at €680, €2,300/m², healthcare access 7.2/10, population up 3.2% since 2016, January at 2.7 °C. Budget and limits.",
     category: "moving",
     emoji: "🎨",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33431,7 +32629,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Besançon: two-bed at €680, €2,300/m², healthcare access 7.9/10, population up 3.1%, January at 2.1 °C. Budget and limits.",
     category: "moving",
     emoji: "🏔️",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33474,7 +32671,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Le Havre: two-bed at €650, €2,000/m², healthcare access 6.4/10, 26.6% aged 60+, 1,590 hours of sun. Budget and limits.",
     category: "moving",
     emoji: "🚢",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -33518,7 +32714,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Albi: two-bed at €620, €2,200/m², retirement score 7.5/10, healthcare access 6.6/10, university hospital in Toulouse 67 km away.",
     category: "moving",
     emoji: "🧱",
-    readMinutes: 7,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro:
@@ -33561,7 +32756,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Carcassonne: two-bed at €530, €1,500/m², 2,500 hours of sun, healthcare access 6.1/10, CHU in Toulouse 85 km away. Budget and limits.",
     category: "moving",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro:
@@ -33604,7 +32798,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Saint-Raphaël: two-bed at €970, €4,500/m², 48.5% aged 60+, no emergency department in town (Fréjus, 5 km). Budget and limits.",
     category: "moving",
     emoji: "🌊",
-    readMinutes: 7,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro:
@@ -33647,7 +32840,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Cagnes-sur-Mer: two-bed at €920, €3,800/m², GP access 5.11, CHU in Nice 10 km away. Budget and how it compares with Antibes.",
     category: "moving",
     emoji: "🖼️",
-    readMinutes: 7,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro:
@@ -33690,7 +32882,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Poitiers: two-bed at €660, €2,100/m², healthcare access 7.8/10, university hospital and 101 GPs. Budget and the limits of a young town.",
     category: "moving",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro:
@@ -33733,7 +32924,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Valence (Drôme): two-bed at €680, €2,400/m², 2,310 hours of sun, healthcare access 6.1/10. Budget, care and a comparison with Montélimar.",
     category: "moving",
     emoji: "🌅",
-    readMinutes: 7,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro:
@@ -33776,7 +32966,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Retiring in Saint-Nazaire: two-bed at €640, €2,200/m², +4.9% residents, 89 GPs, CHU in Nantes 50 km away. Budget and how it compares.",
     category: "moving",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro:
@@ -33818,7 +33007,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Caen: two-bed at €700, €2,500/m², health access 8.1/10, CHU in town, +2.8% residents, January at 5.6 °C. Budget and limits.",
     category: "moving",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Caen rents a two-bedroom for €700 and sells a square metre at €2,500, about €150,000 for 60 m² (our rent estimate), with health access of 8.1/10, an \"easy\" level, and a CHU (centre hospitalier universitaire, a university hospital) inside the town. Its retirement score is 6.1/10, in a 22-way tie, behind 286 other towns. It is a town of 108,398 people (INSEE census 2022) that ticks most boxes for a retiree: the hospital at the foot of the building, mid-sized-town rents and an oceanic climate without extremes.",
@@ -33859,7 +33047,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Rennes: two-bed at €820, €3,800/m², health access 7.6/10, +5.3% residents, only 18.6% aged 60+. Budget and limits.",
     category: "moving",
     emoji: "🥞",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Rennes asks €820 for a two-bedroom and €3,800 a square metre, about €228,000 for 60 m² (our rent estimate): a single person's budget climbs to about €1,510 a month, above an average pension of €1,500 net. Its retirement score is still 6.3/10, in a 16-way tie, behind 244 other towns. The city has gained 11,562 residents since 2016 (+5.3%, to 227,830, INSEE census 2022): a young metropolis, not a retirement town.",
@@ -33900,7 +33087,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Strasbourg: two-bed at €800, €3,800/m², 463 GPs, health access 8.0/10, +4.4% residents, January at 2.5 °C. Budget and limits.",
     category: "moving",
     emoji: "🥨",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Strasbourg has the best GP access among comparable towns (6.53 accessible consultations per resident per year according to DREES, against 3.72 nationally) with 463 private GPs in the town, but asks €800 for a two-bedroom and €3,800 a square metre, about €228,000 for 60 m² (our rent estimate). Its retirement score is 6.1/10, in a 22-way tie, behind 286 other towns. The city has gained 12,425 residents since 2016 (+4.4%, to 291,709, INSEE census 2022).",
@@ -33941,7 +33127,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Rouen: two-bed at €720, €2,600/m², health access 8.0/10, +5.6% residents, safety 4.7/10. Budget and limits before you choose.",
     category: "moving",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Rouen asks €720 for a two-bedroom and €2,600 a square metre, about €156,000 for 60 m² (our rent estimate), and offers health access of 8.0/10 with a CHU (university hospital) in the town. Its retirement score stays modest at 5.4/10, in a 35-way tie, behind 411 other towns. The brake is safety, at 4.7/10 on our city sheet. The city has gained 6,214 residents since 2016 (+5.6%, to 116,331, INSEE census 2022).",
@@ -33982,7 +33167,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Nancy: two-bed at €710, €2,400/m², health access 8.0/10, CHU in town, stable population (-0.2%). Budget and comparison with Metz.",
     category: "moving",
     emoji: "🏛️",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Nancy rents its two-bedroom for €710 and sells a square metre at €2,400, about €144,000 for 60 m² (our rent estimate), with health access of 8.0/10 and a CHU (university hospital) in the town. Its retirement score is 5.7/10, in a 23-way tie, behind 351 other towns. Its population is flat: 104,387 residents, 205 fewer than in 2016 (−0.2%, INSEE census 2022), against Metz, which has grown by 3.2%.",
@@ -34023,7 +33207,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Cherbourg: two-bed at €620, €1,900/m², 28.3% aged 60+, health access 5.9/10, CHU in Caen 104 km away. Budget and limits.",
     category: "moving",
     emoji: "🚢",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Cherbourg-en-Cotentin rents its two-bedroom for €620 and sells a square metre at €1,900, about €114,000 for 60 m² (our rent estimate), the lightest budget of this batch of Norman towns: about €1,310 a month for a single person. The catch is medical: health access of 5.9/10, a \"decent\" level, and the nearest CHU (university hospital) is in Caen, 104 km as the crow flies. Retirement score: 5.7/10, in a 23-way tie, behind 351 other towns. The population is shrinking: 78,028 residents, 2,048 fewer than in 2016 (−2.6%, INSEE census 2022).",
@@ -34064,7 +33247,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Orléans: two-bed at €700, €2,400/m², CHU in town, 21.1% aged 60+, tram line A to the hospital. Budget and limits.",
     category: "moving",
     emoji: "⚜️",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Orléans asks €700 for a two-bedroom and €2,400 a square metre, about €144,000 for 60 m² (our rent estimate): a single person lives on about €1,390 a month, against an average pension of €1,500 net. Its retirement score is 5.5/10, in a 20-way tie, behind 391 other towns: an average mark, but the university hospital (CHU) is inside the town. Population: 116,344, up 1.4% since 2016 (INSEE census 2022).",
@@ -34105,7 +33287,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Dunkirk: two-bed at €560, €1,800/m², 28.7% aged 60+, health access 6.1/10, Lille CHU 66 km away. Budget and limits.",
     category: "moving",
     emoji: "🌬️",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Dunkirk rents its two-bedroom for €560 and sells a square metre at €1,800, about €108,000 for 60 m² (our rent estimate): a single person lives on about €1,250 a month, leaving about €250 of margin on an average pension of €1,500 net. The catch: the nearest CHU (university hospital) is in Lille, 66 km away, and the population is falling (87,013 residents, −1.2% since 2016, INSEE census 2022). Retirement score: 5.4/10, in a 35-way tie, behind 411 other towns.",
@@ -34146,7 +33327,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Nantes: two-bed at €850, €4,200/m², 384 GPs, health access 7.6/10, 18.5% aged 60+. Budget and limits.",
     category: "moving",
     emoji: "🐘",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Nantes rents its two-bedroom for €850 and sells a square metre at €4,200, about €252,000 for 60 m² (our rent estimate): a single person's budget climbs to about €1,540 a month, €40 above an average pension of €1,500 net. Its retirement score is 5.0/10, in an 18-way tie, behind 481 other towns: Nantes is a metropolis of 325,070 residents, up 6.0% since 2016 (INSEE census 2022), built for the working-age more than for retirees. What it offers: a university hospital and transport scored 8.1/10.",
@@ -34187,7 +33367,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Lyon: two-bed at €1,000, €5,000/m², 709 GPs, health access 7.7/10, 19.0% aged 60+. Budget and limits.",
     category: "moving",
     emoji: "🦁",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Lyon rents its two-bedroom for €1,000 and sells a square metre at €5,000, about €300,000 for 60 m² (our rent estimate): a single person lives on about €1,690 a month, €190 more than an average pension of €1,500 net. It is the dearest town of this batch and the lowest ranked: retirement score 4.7/10, in a 6-way tie, behind 527 other towns. In return, 709 private GPs, 5 emergency departments and a CHU in town, for 520,774 residents (+1.0% since 2016, INSEE census 2022).",
@@ -34228,7 +33407,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Toulouse: two-bed at €850, €4,000/m², health access 7.6/10, 559 GPs, +7.6% residents, 2,075 sun hours. Budget.",
     category: "moving",
     emoji: "🧱",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Toulouse rents its two-bedroom for €850 and sells a square metre at €4,000, about €240,000 for 60 m² (our rent estimate): a single person's budget climbs to about €1,540 a month, €40 above an average pension of €1,500 net. Its retirement score is 5.0/10, in an 18-way tie, behind 481 other towns. The town is growing fast: 511,684 residents, 36,246 more than in 2016, or +7.6% (INSEE census 2022), and it gets roughly 2,075 hours of sun a year.",
@@ -34269,7 +33447,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Retiring in Lille: two-bed at €800, €3,500/m², health access 8.1/10, 309 GPs, 14.6% aged 60+. Budget and limits.",
     category: "moving",
     emoji: "🧇",
-    readMinutes: 7,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Lille has the best GP access of this batch (DREES measures 6.21 accessible consultations per resident per year, against 3.72 nationally, with 309 private GPs in the town), for a two-bedroom at €800 and a square metre at €3,500, about €210,000 for 60 m² (our rent estimate). A single person's budget is about €1,490 a month, right on the edge of a €1,500 net pension. Retirement score: 4.9/10, in a 17-way tie, behind 499 other towns: the town is young (14.6% aged 60+) and dense, with 238,695 residents (+2.7% since 2016, INSEE census 2022).",
@@ -34311,7 +33488,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.3/10, joint 228th of 416, below the median. T3 at €960, schools 5.3/10, safety 3.9/10: €181 of rent per point. The trade-off, unrounded.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-10-28",
     intro:
@@ -34354,7 +33530,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 4.8/10, joint 319th of 416. Cost 4.1/10 and transport 4.7/10, the lowest here, on a T3 at €900. The first overseas guide in the series.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-11-16",
     intro:
@@ -34397,7 +33572,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.0/10, joint 106th of 416. T3 at €870, buying at €1,900 per square metre, tram and high-speed rail. Schools 6.2/10, safety 5.3/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-10-28",
     intro:
@@ -34440,7 +33614,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, joint 118th of 416. T3 at €900 and schools 6.6/10, so €136 per point. But safety 4.5/10: the trade-off on a single income.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-10-25",
     intro:
@@ -34483,7 +33656,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.2/10, joint 80th of 416. Schools 8.7/10 and safety 7.3/10, the best here. But a T3 at €1,450: the entry floor is €4,150 net a month.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-10-25",
     intro:
@@ -34526,7 +33698,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.0/10, joint 289th of 416. Schools 4.5/10 and safety 3.7/10, the lowest here, on a T3 at €870. What the cheap rent does not offset.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-10-28",
     intro:
@@ -34569,7 +33740,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, joint 93rd of 416. T3 at €930, schools 6.6/10, transport 6.4/10 and two tram lines. On one income and one driver.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-10-28",
     intro:
@@ -34612,7 +33782,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, joint 118th of 416. T3 at €780 and buying at €1,700 per square metre, the lowest here. Transport 7.0/10, safety 4.5/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-10-25",
     intro:
@@ -34655,7 +33824,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10, joint 37th of 416. T3 at €880, schools 7.4/10: €119 of rent per point, the best ratio in this batch. On one income.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-11-09",
     intro:
@@ -34698,7 +33866,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, joint 156th of 416. T3 at €750 and a €2,250 entry floor, the lowest here. Buses free since 2018, safety 4.5/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-17",
     updatedAt: "2026-10-25",
     intro:
@@ -34740,7 +33907,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10, joint 51st of 416, the strongest file in this batch. T3 at €900, a €2,750 entry floor, schools 7.4/10 for €122 a point.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-11-09",
     intro:
@@ -34782,7 +33948,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10, joint 64th of 416. Best schools and safety in this batch, and the highest entry floor: €3,150 net a month for a €1,100 T3.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-10-29",
     intro:
@@ -34824,7 +33989,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, joint 156th of 416. T3 at €820 and a €2,500 entry floor. Transport 4.9/10, and 3,662 fewer residents than in 2011.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-10-29",
     intro:
@@ -34866,7 +34030,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.3/10, joint 228th of 416. T3 at €1,080 and schools 5.5/10, when Pessac gives 6.6 at the same rent. The Bordeaux-metro trade-off, costed.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-11-09",
     intro:
@@ -34908,7 +34071,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.3/10, joint 228th of 416. Culture at 9/10 counts for nothing on this profile; safety at 4.3/10 counts for a quarter. T3 €1,000.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-11-09",
     intro:
@@ -34950,7 +34112,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 4.7/10, joint 333rd of 416 and 22nd of 22 in Occitanie. Entry floor €2,200, the lowest here. Schools 3.6/10, safety 3.5/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-10-25",
     intro:
@@ -34992,7 +34153,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 4.9/10, joint 303rd of 416 — the best file on Réunion and still in the bottom third. T3 €840, entry floor €2,400, schools 5.5/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-11-16",
     intro:
@@ -35034,7 +34194,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 4.5/10, joint 344th of 416. The commune lost 11,588 residents since 2011. T3 €960, entry floor €2,750, safety 4.2/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-11-02",
     intro:
@@ -35076,7 +34235,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 4.4/10, joint 360th of 416, last in this batch. All four axes below average. T3 €900, entry floor €2,550, transport 4.0/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-25",
     updatedAt: "2026-11-16",
     intro:
@@ -35117,7 +34275,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Paris in 2027: job market 6.6/10, median living standard €2,480 a month, T2 rent €1,800. The sectors that hire and the traps.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Paris is the only French city where almost any professional field has real depth. Headquarters, consultancies, banks, luxury houses, hospitals and ministries sit within a few metro stops of each other, and the volume of managerial hiring has no equivalent elsewhere in the country. It is also the city where a good salary buys the least: a two-bed averages €1,800 a month and buying costs €10,500 per square metre. This guide covers what the local job market actually looks like, how a foreign candidate gets into it, and the traps that catch people who moved for the job title.",
@@ -35165,7 +34322,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Lyon in 2027: job market 6.6/10, T2 rent €1,000. Pharma, chemicals, banking, tech, and the traps.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Lyon is the one French city outside Paris where a specialist can change employer without changing region. Pharmaceuticals, industrial chemistry, banking, logistics and software all have genuine depth here, the transport score is 9/10, and a two-bed rents for €1,000 against €1,800 in Paris. On our job-market score it sits joint 31st of the 363 communes above 20,000 residents, level with Paris, Bordeaux and seven others, which says less than a headline rank would and deserves to be unpacked. This guide covers who hires, how the local market is entered from abroad, and what the ranking does not capture.",
@@ -35213,7 +34369,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Marseille in 2027: job market 6.0/10, poverty rate 26%, T2 rent €820. Shipping, health, tech, and what the ranking hides.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Marseille has the port, the second largest teaching hospital group in France and a technology cluster shared with Aix-en-Provence, and it has an unemployment problem that has not moved in a generation. Both things are true at once, and any guide that only reports one of them is selling something. Rents are among the lowest of the large French cities at €820 for a two-bed, which is what makes the city viable on a modest salary. This guide covers who hires, how the Aix axis changes the picture, and what a newcomer without a local network should expect.",
@@ -35261,7 +34416,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Toulouse in 2027: job market 6.3/10, T2 rent €850, schools 9/10. Airbus, space, IT, and the cost of a single-industry city.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Toulouse has something no other European city has: the assembly lines of Airbus, the civil satellite industry and the French space agency within twenty kilometres of each other, surrounded by a supply chain of a couple of thousand firms. For an aerospace engineer it is one of the few places on the continent where a career can be built without moving country. For everyone else the picture is narrower than the reputation suggests, and the city has grown faster than its infrastructure. This guide covers who hires, what a foreign candidate needs, and the concentration risk nobody mentions at the interview.",
@@ -35309,7 +34463,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Bordeaux in 2027: job market 6.6/10, T2 rent €900, buying €4,500/m². Aerospace, tech, wine, and the Paris commuter effect.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Bordeaux is the clearest example in France of what a two-hour train to Paris does to a city. Since the high-speed line opened in 2017, a large population of Paris-employed managers has settled here and works from home three or four days a week, which lifted local pay expectations, tightened the property market and added competition for the good local jobs. Underneath that, the real Bordeaux economy is narrower than the noise: aerospace and defence, software, health research and wine. This guide covers who hires, what a foreign candidate needs, and where the reputation outruns the market.",
@@ -35357,7 +34510,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Lille in 2027: job market 5.7/10, T2 rent €800, Brussels 35 minutes. Retail head offices, EuraTechnologies, and the traps.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Lille holds something unusual for a city of its size: a cluster of global retail head offices, built by one family of local companies, sitting beside the largest startup incubator in France outside Paris. It also has the weakest labour market of the ten cities in this series, which is not a contradiction but the whole point. Rents are low at €800 for a two-bed, transport scores 8.7/10, and Brussels is thirty-five minutes away by train. This guide covers who hires, how a foreign candidate gets in, and why the headline unemployment figure deserves reading closely.",
@@ -35405,7 +34557,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Strasbourg in 2027: job market 5.5/10, T2 rent €800. EU institutions, pharma, cross-border work.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Strasbourg is the only French city where three job markets overlap in one place: a French one, a European institutional one and a German one that starts across the river. The European Parliament, the Council of Europe and the European Court of Human Rights sit here, the pharmaceutical industry has been established for decades, and tens of thousands of Alsatians cross the border every morning for wages well above French levels. All three have entry conditions that are stricter than they look. This guide covers who hires, what German and English actually buy you here, and where people misjudge the border.",
@@ -35453,7 +34604,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Montpellier in 2027: job market 5.5/10, poverty rate 28%, T2 rent €850. Health, tech and research, in an oversubscribed city.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Montpellier is the fastest-growing city in this series, up 9.1% in population between 2016 and 2022, and it has the weakest income figures of the ten. Those two facts are connected. People move here for the climate, the university and the sea, faster than the local economy creates work for them, and the result is a labour market where good jobs draw very large numbers of applications. There is real substance underneath, in hospital medicine, biotechnology, software and research. This guide covers who hires, and what a newcomer is walking into.",
@@ -35501,7 +34651,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Nice in 2027: job market 6.0/10, T2 rent €1,100, buying €5,200/m². Sophia Antipolis, tourism, Monaco, and the traps.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Nice is a city where the jobs are not where the people are. The largest technology campus in Europe sits in a forest twenty-five kilometres west, Monaco is twenty-five kilometres east, and the city itself lives substantially on tourism, health and retail. Housing costs are the second highest in France after Paris, at €1,100 for a two-bed and €5,200 per square metre to buy, while local pay is well below Paris levels. This guide covers who hires, how a foreign candidate reads the Sophia Antipolis market, and how people get the geography wrong.",
@@ -35549,7 +34698,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Rennes in 2027: job market 6.1/10, T2 rent €820, remote work 9/10. Tech, cyber, agrifood.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-18",
     updatedAt: "2026-08-18",
     intro: "Rennes has quietly become one of the most balanced places to work in France: a low unemployment department, a real technology sector, the national centre of gravity for cyber defence, an agrifood and insurance base, and Paris at an hour and a half by train. Rents are moderate at €820 for a two-bed, remote work scores 9/10 and schools 9/10. The catch is specialisation, and for a foreign candidate one of the two flagship sectors is largely closed. This guide covers who hires, what the clearance question means in practice, and where the market thins out.",
@@ -35597,7 +34745,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Grenoble in 2027: job market 5.8/10, T2 rent €750, schools 9/10. STMicroelectronics, CEA, Soitec, and the cost of specialising.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Grenoble is the densest research and engineering basin in France outside Paris: our French guide to the same market counts about 32,000 researchers and engineers across the metropolitan area, and the semiconductor cluster in the valley to the north-east is one of the few in Europe that can employ a specialist for a whole career. That is the case for coming. The case against is in the same sentence: the market is deep in a narrow band and thin everywhere else. This guide covers who hires, what the ranking says, and what a foreign engineer should check before signing.",
@@ -35645,7 +34792,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Rouen in 2027: job market 5.2/10, T2 rent €720, €2,600 per m². Sanofi, Renault Cléon, the port, and an industry in transition.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Rouen is the largest employment basin in Normandy and the closest real city to Paris that is not a suburb of it, an hour and a quarter from Saint-Lazare. Its economy is split in two: a service sector in the centre that is stable and hiring, and a chemical and refining valley along the Seine that is going through an energy transition and will not look the same in ten years. Rents are moderate and the square metre is cheap by metropolitan standards. This guide covers who hires, what the ranking hides, and how the Paris connection changes the calculation.",
@@ -35693,7 +34839,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Reims in 2027: job market 4.9/10, T2 rent €680, €2,300 per m². Champagne houses, regional banking, and a two-tier salary market.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Reims has one industry the whole world has heard of and a local economy that most people never look at. The champagne houses are real employers with real career ladders, but they hire a few hundred managers a year through networks that take a foreign candidate a long time to enter. Around them sit regional banking, food processing, glass and packaging, and a teaching hospital. The other structural fact is the train: Paris Est is forty-five minutes away, which quietly created a second, better-paid labour market inside the same city. This guide covers both.",
@@ -35741,7 +34886,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Saint-Étienne in 2027: job market 4.1/10, T2 rent €580, €1,500 per m². Design, industry, and the lowest housing costs of any big French city.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Saint-Étienne has the cheapest housing of any large city in metropolitan France, a UNESCO City of Design label that is genuine, and a poverty rate of 28% that is the highest in this series. All three facts are load-bearing. It is also fifty minutes from Lyon, which makes it either the smartest arbitrage in the Rhône valley or a commuter town depending on what you do. This guide covers who hires, what the design label does and does not mean for a job search, and why the cost-of-living advantage is smaller than the rent table suggests.",
@@ -35789,7 +34933,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Toulon in 2027: job market 5.3/10, T2 rent €780, €3,200 per m². Naval Group, the fleet, marine research, and a clearance problem.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Toulon is the main base of the French fleet and the arsenal that maintains it, and that single fact organises the local economy more completely than any employer organises any other city in this series. For a naval engineer it is the place. For a foreign candidate it is the hardest market in this batch, because most of the good jobs sit behind a security clearance. Rents are Mediterranean and salaries are not. This guide covers who hires, what the clearance actually involves, and what is left if you cannot get one.",
@@ -35837,7 +34980,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Angers in 2027: job market 5.3/10, T2 rent €750, schools 7.9/10. Végépolys, Atos, the teaching hospital, and a narrow specialism.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Angers is a place most foreign readers have probably not heard of, and its jobs grew faster than in any other city in this batch: +13.6% between 2017 and 2023. It is the leading horticultural and plant-breeding cluster in France, it has a substantial electronics and IT site, a teaching hospital, and an hour and a half of high-speed train to Paris. It is also a narrow market: the specialisms that make it strong do not transfer easily, and the sedentary local labour market is slow to open. This guide covers who hires, what the ranking means, and where the ceiling is.",
@@ -35885,7 +35027,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Dijon in 2027: job market 5.6/10, poverty rate 17%, T2 rent €720. Food processing, the teaching hospital, and a very sedentary market.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Dijon has the highest median standard of living and the lowest poverty rate of the ten cities in this batch, a teaching hospital among the largest in France, a premium food industry with names people recognise, and a train that reaches Paris in an hour and thirty-five minutes. It is also one of the least liquid job markets in the country: people here stay in post for the better part of a decade, which is pleasant once you are in and slow while you are outside. This guide covers who hires, how the market really opens, and what the train does and does not solve.",
@@ -35933,7 +35074,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Nancy in 2027: job market 4.4/10, T2 rent €710, €2,400 per m². The teaching hospital, public research, and a graduate surplus.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Nancy trains more engineers and managers per resident than almost anywhere in France outside Paris and Toulouse, and it cannot employ them. That single mismatch explains most of what a newcomer will experience here: a young, well-qualified city with a thin senior private market, a very large teaching hospital, dense public research, and a steady outflow of graduates towards Paris, Lyon and Luxembourg. It is also cheap, handsome and forty minutes from Metz. This guide covers who actually hires, and who the city is a good move for.",
@@ -35981,7 +35121,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Clermont-Ferrand in 2027: job market 5.4/10, T2 rent €680, nature 7.2/10. Michelin, Limagrain, and the risk of a single employer.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Clermont-Ferrand is a company town that has spent twenty years trying not to be one, with partial success. Michelin has its world headquarters and its main research centre here and employs around 10,000 people in the basin; the third largest seed company in the world is fifteen kilometres away; the teaching hospital is large. Rents are among the lowest of any French metropolitan area and the volcanoes start at the edge of town. The catch is concentration, and the second catch is that the city is genuinely hard to reach. This guide covers both.",
@@ -36029,7 +35168,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Working in Metz in 2027: job market 4.7/10, T2 rent €680, €2,300 per m². Local industry, and the 34-day tax cap on cross-border remote work.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro: "Metz has an ordinary regional economy and one extraordinary feature: around 55,000 residents of the Moselle cross into Luxembourg every working day, for salaries that run forty to eighty per cent above French grids. Any honest guide to working here has to describe two markets, because they pay differently, hire differently and are taxed differently. The local one is a mid-sized industrial and administrative basin still finishing a steel-era conversion. The cross-border one is a financial and corporate centre with a hard limit on how much of the work can be done from your French sofa. This guide covers both, and the tax rule that catches people out.",
@@ -36078,7 +35216,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Caen in 2027: job market 5.1/10, T2 rent €700, €2,500 per m². The teaching hospital, Normandy dairy, GANIL, and no direct TGV to Paris.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36128,7 +35265,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Brest in 2027: job market 5.4/10, T2 rent €650, €2,500 per m². Naval Group, the navy, Ifremer, and the clearance that gates half the jobs.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36178,7 +35314,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Tours in 2027: job market 5.3/10, T2 rent €700, €2,700 per m². The teaching hospital, Michelin, Sanofi, and a two-tier commuter market.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36228,7 +35363,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Orléans in 2027: job market 4.9/10, T2 rent €700, €2,400 per m². Servier research, the BRGM, Dior cosmetics, and a one-hour Paris line.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36278,7 +35412,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Le Mans in 2027: job market 4.8/10, T2 rent €650, €1,900 per m². Covéa and mutual insurance, car components, and 55 minutes to Paris.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36328,7 +35461,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Amiens in 2027: job market 4.4/10, T2 rent €680, €2,200 per m². Sugar and food processing, the teaching hospital, and cheap rent with hard maths.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36378,7 +35510,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Le Havre in 2027: job market 4.6/10, T2 rent €650, €2,000 per m². France's leading container port, refining in transition, and shift work.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36428,7 +35559,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Nîmes in 2027: job market 4.3/10, T2 rent €720, €2,800 per m². Food processing, public administration, high unemployment, and 40°C summers.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36478,7 +35608,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Aix-en-Provence in 2027: job market 6.5/10, T2 rent €1,050, €5,000 per m². Audit and law firms, Airbus Helicopters, ITER, and the housing squeeze.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-20",
     updatedAt: "2026-08-20",
     intro:
@@ -36534,7 +35663,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Working in Nantes in 2027: job market 6.4/10, aerospace and shipbuilding, French Tech, €850 two-bed, remote work 9/10.",
     category: "moving",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-08-23",
     updatedAt: "2026-08-23",
     intro:
@@ -36590,7 +35718,6 @@ export const EN_GUIDES: EnGuide[] = [
       "La Rochelle alone with the kids: 2h30 by TGV, the aquarium opposite the station, Yélo bikes, beaches by bus, and the weeks that price you out.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro:
@@ -36638,7 +35765,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Strasbourg alone with the kids: 1h50 by TGV, six tram lines, a UNESCO island you cross on foot, Le Vaisseau, and how to do the Christmas markets.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro:
@@ -36686,7 +35812,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nantes alone with the kids: 2h05 by TGV, three tram lines and a river shuttle, the Machines de l'Île, and the June weekend to plan around.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro:
@@ -36734,7 +35859,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rennes alone with the kids: 1h25 by TGV, two metro lines, the Thabor park, and day trips to Saint-Malo, Dinan and Vitré by regional train.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro:
@@ -36782,7 +35906,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vannes alone with the kids: 2h30 by TGV, a walled town you cross in ten minutes, boats to the Gulf islands — and the light local bus network.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro:
@@ -36830,7 +35953,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nancy alone with the kids: 1h30 by TGV, a UNESCO square 500 m from the station, Art Nouveau, a 23-hectare park — and the cheapest cost axis here.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro:
@@ -36878,7 +36000,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dijon alone with the kids: 1h35 by TGV, a 22-stop owl trail through the old town, free permanent collections, and Beaune 25 minutes away.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-19",
     updatedAt: "2026-08-19",
     intro:
@@ -36926,7 +36047,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Lyon in 2027: which districts work, how school enrolment really happens, a €1,380 T3, and the childcare gap nobody warns you about.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -36972,7 +36092,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Nantes in 2027: a €1,150 T3, houses at €4,128/m², schools in the national top 40, and the ring communes families actually buy in.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37018,7 +36137,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Bordeaux in 2027: a €1,200 T3, flats at €4,171/m², and the lowest child share of this series. Where families actually end up.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37064,7 +36182,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Toulouse in 2027: schools tied for first of 593, a €1,150 T3, flats at €3,222/m², and why the family market is in the ring communes.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37110,7 +36227,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Rennes in 2027: schools tied for first of 593, a €1,100 T3, houses at €4,529/m², and the sea 55 minutes away by train.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37156,7 +36272,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Strasbourg in 2027: free German-French bilingual state schooling, a €1,080 T3, cargo bikes, and Germany a tram ride away.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37202,7 +36317,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Lille in 2027: houses at €2,815/m², cheaper per m² than flats, a €1,080 T3, and three capitals within 90 minutes.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37248,7 +36362,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Montpellier in 2027: a €1,150 T3, flats at €3,354/m², the Mediterranean after school, and the widest school gaps in this series.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37294,7 +36407,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Marseille in 2027: the most children of any city in this series, the weakest schools ranking, and the method families use to make it work.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37340,7 +36452,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Nice in 2027: the most expensive housing in this series at €1,500 a T3 and €4,802/m², international schools, and winters spent outdoors.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-24",
     updatedAt: "2026-08-24",
     intro:
@@ -37386,7 +36497,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Angers in 2027: schools in the national top 40, a €1,000 T3, and houses at €3,235/m² against flats at €3,143. The full picture.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37432,7 +36542,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Caen in 2027: a €930 T3, houses at €3,545/m², the Channel 15 km away, and the lowest child share of any city in this series.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37478,7 +36587,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Dijon in 2027: a €950 T3, flats at €2,625/m², the lowest poverty rate in this series, and the ring communes families buy in.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37524,7 +36632,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Tours in 2027: schools in the national top 40, a €940 T3, flats at €2,827/m², and the classes for children who arrive without French.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37570,7 +36677,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Metz in 2027: a €910 T3, the Alsace-Moselle local law that changes school and health cover, and what Luxembourg does to a family budget.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37616,7 +36722,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Clermont-Ferrand in 2027: flats at €2,105/m², a €900 T3, volcanoes on the doorstep, and the highest poverty rate in this batch.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37662,7 +36767,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Orléans in 2027: the only city in this batch above the national child share, houses at €2,572/m², a €930 T3, and the Paris commute.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37708,7 +36812,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Pau in 2027: a €900 T3, flats at €2,135/m², ski resorts an hour away, and the oldest population of any city in this series.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37754,7 +36857,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Besançon in 2027: a €900 T3, flats at €2,178/m², a UNESCO citadel with a zoo in it, and what working in Switzerland really involves.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 9,
     publishedAt: "2026-08-25",
     updatedAt: "2026-08-25",
     intro:
@@ -37800,7 +36902,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Grenoble in 2027: a €1,020 T3, a top-band schools score, mountains at the end of the street, and a safety score that deserves a second look.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -37842,7 +36943,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Reims in 2027: a €900 T3, houses priced the same per m² as flats, 16.2% of residents under 15, and how Reims compares with Châlons.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -37884,7 +36984,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Rouen in 2027: a €950 T3, 5.6% more residents since 2016, schooling score 6.6, and how Rouen compares with Le Havre.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -37926,7 +37025,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Brest in 2027: a €850 T3, schooling score 7.4, a decent 5.7 on safety, and the sea within reach. Figures, Quimper and Lorient compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -37968,7 +37066,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Saint-Étienne in 2027: a €770 T3, flats at €1,197/m², 17.1% of residents under 15. The figures, and the reservations, plainly.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -38010,7 +37107,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Limoges in 2027: a €800 T3, safety scored 6.1, cost of living 7.1 but few children (13.9%). Figures, Poitiers and Brive compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -38052,7 +37148,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Amiens in 2027: a €900 T3, houses cheaper than flats (€2,273 vs €2,491 per m²), 16.2% of residents under 15. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -38094,7 +37189,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Perpignan in 2027: a €870 T3, houses at €2,181 per m² against €1,500 for flats, 17.5% under 15. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-24",
     updatedAt: "2026-10-24",
     intro:
@@ -38136,7 +37230,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Annecy in 2027: a €1,450 T3, flats at €5,092 per m², schools scored 8.7 and daily life 9.0, but cost of living 3.1. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-24",
     updatedAt: "2026-10-24",
     intro:
@@ -38178,7 +37271,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in La Rochelle in 2027: a €1,100 T3, flats at €4,844 per m² (dearer than houses), 12.9% under 15, population up 5.6% since 2016.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-24",
     updatedAt: "2026-10-24",
     intro:
@@ -38220,7 +37312,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Poitiers in 2027: a €880 T3, flats at €2,200 per m², schools scored 7.4 but safety 5.7, 13.9% under 15. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-24",
     updatedAt: "2026-10-24",
     intro:
@@ -38262,7 +37353,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Nancy in 2027: a €950 T3, flats at €2,282 per m² (houses €2,610), 12.2% under 15, schools scored 7.4. Figures and verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-24",
     updatedAt: "2026-10-24",
     intro:
@@ -38304,7 +37394,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Vannes in 2027: a €1,150 T3, flats at €3,864 per m² (houses €4,112), safety 6.9, schools 7.4, 12.7% under 15. Figures, verdict.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-24",
     updatedAt: "2026-10-24",
     intro:
@@ -38346,7 +37435,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Le Havre in 2027: a €870 T3, flats at €2,237 per m², 17.7% under 15, but population down 2.3% since 2016 and safety 4.5.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-24",
     updatedAt: "2026-10-24",
     intro:
@@ -38388,7 +37476,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Quimper in 2027: a €940 T3, flats at €2,122 per m², houses at €2,259, 14.3% under 15, schools 6.6 and safety 6.1.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro:
@@ -38430,7 +37517,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Valence in 2027: a €900 T3, flats at €1,989 per m², houses at €2,510, 16.3% under 15, safety 5.2, cost of living 6.7.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro:
@@ -38472,7 +37558,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Bayonne in 2027: a €1,200 T3, flats at €4,039 per m², schools 7.0, daily life 7.0, but cost of living 3.8 and 13.0% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro:
@@ -38514,7 +37599,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Chambéry in 2027: a €1,100 T3, flats at €2,895 per m², houses at €3,817, nature 8.1, schools 7.4, 17.0% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro:
@@ -38556,7 +37640,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Avignon in 2027: a €1,000 T3, flats at €2,321 per m², 19.3% under 15, but schools 5.3, safety 4.3 and 33% poverty.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro:
@@ -38598,7 +37681,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Nîmes in 2027: a €960 T3, flats at €2,106 per m², houses at €2,852, 16.9% under 15, schools 5.3, safety 3.9.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro:
@@ -38640,7 +37722,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Toulon in 2027: a €1,050 T3, flats at €2,667 per m², houses at €4,518, nature 7.0 but schools 4.5 and safety 4.1.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro:
@@ -38682,7 +37763,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Aix-en-Provence in 2027: a €1,400 T3, flats at €4,819 per m², schools 8.3 (rank 30), 15% poverty. The price of the top score.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -38724,7 +37804,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Montauban in 2027: a €860 T3, flats at €1,983 per m², houses at €2,233, 17% under 15, schools 6.2 and safety 5.5.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -38766,7 +37845,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Troyes in 2027: a €860 T3, flats at €1,586 per m², 17.4% under 15, schools 6.4 (rank 215) but 30% poverty. Verdict by profile.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -38808,7 +37886,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Angoulême in 2027: a €820 T3, flats at €1,597 per m², schools 6.2, safety 5.1, 26% poverty and a population down 1.2% since 2016.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -38850,7 +37927,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Lorient in 2027: a €900 T3, flats at €2,574 per m², houses at €3,016, schools 6.6, nature 6.4 and 21% poverty.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -38892,7 +37968,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Arles in 2027: a €930 T3, flats at €2,586 per m², houses at €2,903, schools 4.5 (rank 442), safety 4.1, population down 3.2% since 2016.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -38934,7 +38009,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Cherbourg-en-Cotentin in 2027: an €820 T3, flats at €2,264 per m², 14% poverty, 15.4% under 15, but 2.6% fewer residents.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -38976,7 +38050,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Bourges in 2027: a €760 T3, flats at €1,570 per m², houses at €1,738, schools 5.8, safety 5.3, but 2% fewer residents since 2016.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -39018,7 +38091,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in La Roche-sur-Yon in 2027: an €800 T3, flats at €2,404 per m², schools 7.7 (rank 38), safety 8.0 (rank 72), 15% poverty, population +1.8%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -39060,7 +38132,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Niort in 2027: an €860 T3, flats at €2,000 per m², houses at €2,021, schools 6.6, safety 5.9, living standard €23,120, population up 1.8%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -39102,7 +38173,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Chartres in 2027: an €890 T3, flats at €2,438 per m², schools 6.6, safety 5.5, living standard €22,770, 16% poverty, population down 2%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -39144,7 +38214,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Blois in 2027: an €820 T3, flats at €1,814 per m², schools 6.2, safety 5.3, 18.5% under 15, 27% poverty, population up 3.1%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -39186,7 +38255,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Auxerre in 2027: a €660 T3, flats at €1,568 per m², houses at €1,831, schools 6.6, safety 5.7, 22% poverty, population up 1.1%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -39228,7 +38296,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Saint-Brieuc in 2027: a €780 T3, flats at €1,760 per m², houses at €1,988, schools 6.2, nature 6.4, transport 4.9, 15.7% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -39270,7 +38337,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Nevers in 2027: a €710 T3, flats at €1,050 per m², houses at €1,362, cost 8.2, schools 5.5, 23% poverty, population steady (-0.2%).",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-10-27",
     updatedAt: "2026-10-27",
     intro:
@@ -39312,7 +38378,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Cholet in 2027: a €800 T3, flats at €2,007 per m², houses at €2,106, schools 7.7, safety 7.1, 14% poverty, 16.9% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-27",
     updatedAt: "2026-10-27",
     intro:
@@ -39354,7 +38419,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Albi in 2027: a €840 T3, flats at €2,392 per m², houses at €2,018, schools 7.7, safety 6.7, population up 3.2%, 20% poverty.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-27",
     updatedAt: "2026-10-27",
     intro:
@@ -39396,7 +38460,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Laval in 2027: a €660 T3, flats at €2,035 per m², houses at €2,164, safety 6.8, schools 6.6, 18% poverty, 16% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-10-27",
     updatedAt: "2026-10-27",
     intro:
@@ -39438,7 +38501,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Saint-Malo in 2027: a €1,080 T3, flats at €4,531 per m², nature 7.2, schools 6.2, cost 5.0, 13% poverty, 11.9% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 7,
     publishedAt: "2026-10-27",
     updatedAt: "2026-10-27",
     intro:
@@ -39480,7 +38542,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Belfort in 2027: a €690 T3, flats at €1,275 per m², houses at €1,655, schools 6.6, transport 6.2, 29% poverty, population down 6.8%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-10-27",
     updatedAt: "2026-10-27",
     intro:
@@ -39522,7 +38583,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Villeurbanne in 2027: a €1,150 T3, flats at €3,554 per m², schools 7.7, transport 9.0, 21% poverty, 16.6% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39564,7 +38624,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Versailles in 2027: a €1,700 T3, flats at €6,491 per m², schools 9.0, safety 6.3, 7% poverty, 18.0% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39606,7 +38665,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Boulogne-Billancourt in 2027: a €2,000 T3, flats at €8,243 per m², schools 8.7, transport 9.0, 9% poverty, 16.1% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39648,7 +38706,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Dunkerque in 2027: a €750 T3, flats at €2,227 per m², houses at €2,027, schools 5.8, 22% poverty, population down 1.2%.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39690,7 +38747,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Créteil in 2027: a €1,250 T3, flats at €3,495 per m², schools 5.3, transport 9.0, 21% poverty, 19.7% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39732,7 +38788,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Montreuil in 2027: a €1,400 T3, flats at €5,938 per m², schools 5.3, transport 9.0, 25% poverty, 19.4% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39774,7 +38829,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Nanterre in 2027: a €1,400 T3, flats at €4,996 per m², schools 5.8, transport 9.0, 22% poverty, 19.6% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39816,7 +38870,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Mérignac in 2027: a €1,080 T3, flats at €3,439 per m², schools 5.5, transport 7.7, 16.1% under 15, Bourgailh forest.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39858,7 +38911,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Pessac in 2027: a €1,080 T3, flats at €3,482 per m², schools 6.6, transport 7.7, 13% poverty, 15.6% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39900,7 +38952,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Saint-Nazaire in 2027: a €850 T3, flats at €2,849 per m², schools 6.6, safety 5.5, cost 6.3, 30.5% aged 60 and over.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39942,7 +38993,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Antibes in 2027: a €1,450 T3, flats at €5,149 per m², nature 7.0, schools 5.3, 13.8% under 15, 33.8% aged 60 and over.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -39984,7 +39034,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Rueil-Malmaison in 2027: schools 9.0 (rank 1), a €1,600 T3, flats at €5,478 per m², safety 7.2, 19.2% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -40026,7 +39075,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Cergy in 2027: a €1,150 T3, flats at €3,192 per m², transport 8.4, schools 6.6, safety 4.4, 23.4% under 15.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -40068,7 +39116,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Béziers in 2027: a €720 T3, flats at €1,667 per m², but schools 3.6, safety 3.5 and 36% poverty. Figures and nearby options.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro:
@@ -40110,7 +39157,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Compiègne in 2027: a €980 T3, flats at €2,273 per m², schools 7.7, safety 6.2. Budget, forest, parks and nearby towns compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -40152,7 +39198,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Les Sables-d'Olonne in 2027: a €1,050 T3, flats at €4,647 per m², safety 8.0, nature 8.5, but only 10% under 15. Figures and options.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -40194,7 +39239,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Anglet in 2027: a €1,200 T3, flats at €5,188 per m², schools 8.7, safety 7.2, cost 4.5. Beaches, forest, Bayonne and Biarritz compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -40236,7 +39280,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Saint-Germain-en-Laye in 2027: schools 9.0, a €1,600 T3, flats at €6,429 per m², RER A to Paris. Budget and Poissy, Rueil compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -40278,7 +39321,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Arras in 2027: a €720 T3, flats at €2,450 per m², schools 6.6, safety 5.3, nature 4.2. Budget, places and Lens, Douai, Cambrai compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -40320,7 +39362,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Bourg-en-Bresse in 2027: a €840 T3, flats at €1,866 per m², schools 6.6, safety 5.5. Budget, Bouvent park and Mâcon, Villefranche compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -40362,7 +39403,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Brive-la-Gaillarde in 2027: a €780 T3, flats at €1,834 per m², schools 6.6, safety 6.7. Budget, parks and Limoges, Périgueux compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-21",
     intro:
@@ -40404,7 +39444,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Castres in 2027: a €700 T3, flats at €1,695 per m², schools 6.6, transport 5.5. Budget, Gourjade park and Albi, Toulouse compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-21",
     intro:
@@ -40446,7 +39485,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Annemasse in 2027: a €1,350 T3, flats at €3,506 per m², schools 7.7, transport 9.0, cost 3.4. Budget and Annecy, Thonon, Cluses compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-21",
     intro:
@@ -40488,7 +39526,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Issy-les-Moulineaux in 2027: a €1,800 T3, flats at €7,511 per m², schools 9.0, nature 4.3. Budget, parks, metro and Vanves, Meudon compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-21",
     intro:
@@ -40530,7 +39567,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Villefranche-sur-Saône in 2027: a €1,070 T3, flats at €2,439 per m², schools 8.7, safety 6.3. Budget, train to Lyon and Mâcon, Bourg compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-21",
     intro:
@@ -40572,7 +39608,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Montélimar in 2027: a €780 T3, flats at €1,760 per m², schools 6.6, nature 6.4, safety 5.7. Budget and Valence, Orange, Bagnols compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-21",
     updatedAt: "2026-11-21",
     intro:
@@ -40614,7 +39649,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Colomiers in 2027: a €1,010 T3, flats at €2,623 per m², schools 6.2, remote work 6.3. Budget and Tournefeuille, Blagnac, Toulouse compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro:
@@ -40656,7 +39690,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Saint-Médard-en-Jalles in 2027: a €1,080 T3, flats at €3,577 per m², schools 6.2, cost 4.0. Eysines, Mérignac, Pessac, Bordeaux compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro:
@@ -40698,7 +39731,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Thonon-les-Bains in 2027: a €1,200 T3, flats at €3,594 per m², nature 7.8, schools 5.8. Annemasse and Annecy compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro:
@@ -40740,7 +39772,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Gap in 2027: a €900 T3, flats at €2,276 per m², nature 7.8, cost 5.5, schools 5.8. Budget and Grenoble, Manosque compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro:
@@ -40782,7 +39813,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Évreux in 2027: an €820 T3, flats at €1,750 per m², cost 6.3, schools 5.5, safety 4.7. Vernon, Dreux and Mantes-la-Jolie compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro:
@@ -40824,7 +39854,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Chalon-sur-Saône in 2027: a €740 T3, flats at €1,381 per m², cost 7.2, schools 6.2. Beaune, Mâcon and Dijon compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro:
@@ -40866,7 +39895,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Agen in 2027: a €750 T3, flats at €1,719 per m², cost 6.4, schools 5.3, safety 4.7. Villeneuve-sur-Lot and Montauban compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro:
@@ -40908,7 +39936,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Raising children in Mont-de-Marsan in 2027: a €740 T3, flats at €2,101 per m², cost 6.2, safety 5.7. Dax, Pau and Bayonne compared.",
     category: "family",
     emoji: "👨‍👩‍👧‍👦",
-    readMinutes: 6,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro:
@@ -40950,7 +39977,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A tenth-century fortress, Nostradamus's house and tomb, a mossy fountain, a working soap works, and the home base of the French air force display team.",
     category: "city-guide",
     emoji: "🔮",
-    readMinutes: 7,
     publishedAt: "2026-08-26",
     updatedAt: "2026-08-26",
     intro:
@@ -41000,7 +40026,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A vast Gothic basilica, a town rebuilt in Art Deco after 1918, the world's largest collection of La Tour pastels, and a marsh reserve inside the town.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 7,
     publishedAt: "2026-08-26",
     updatedAt: "2026-08-26",
     intro:
@@ -41050,7 +40075,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A working market hall, a free archaeological crypt, a Renaissance museum, a walnut distillery running since 1839, and the red villages an hour away.",
     category: "city-guide",
     emoji: "🛒",
-    readMinutes: 7,
     publishedAt: "2026-08-26",
     updatedAt: "2026-08-26",
     intro:
@@ -41100,7 +40124,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A listed lifting bridge, a seventeenth-century fort, an Ottoman-flavoured seaside quarter, a Pouillon hamlet, and a commuter boat across the bay of Toulon.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-08-26",
     updatedAt: "2026-08-26",
     intro:
@@ -41150,7 +40173,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A fine arts museum well above the town's weight, two major artists born here, an intact pre-Revolution library, and a Flemish pawnshop of 1622.",
     category: "city-guide",
     emoji: "🖼️",
-    readMinutes: 7,
     publishedAt: "2026-08-26",
     updatedAt: "2026-08-26",
     intro:
@@ -41200,7 +40222,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A fourteen-sided keep, a belfry rebuilt by three states, a German fort of 1899, the largest Maginot Line work, and Luxembourg half an hour away.",
     category: "city-guide",
     emoji: "🛡️",
-    readMinutes: 7,
     publishedAt: "2026-08-26",
     updatedAt: "2026-08-26",
     intro:
@@ -41250,7 +40271,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lyon alone with the kids: transport scores 9/10, so no hire car — but it is the priciest city in this series. The months and districts that hold up.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-27",
     updatedAt: "2026-08-27",
     intro:
@@ -41298,7 +40318,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Angers alone with the kids: the same composite as Lyon at a far lower price level, a TGV station in the centre, and crowding at 1 out of 5 in April.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-27",
     updatedAt: "2026-08-27",
     intro:
@@ -41346,7 +40365,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bordeaux alone with the kids: trams everywhere, the mildest winter in this series at 6.9 °C — but cost 4.5/10 and crowding at 5 out of 5 in July.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-27",
     updatedAt: "2026-08-27",
     intro:
@@ -41394,7 +40412,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Besançon alone with the kids: the Citadel holds a natural history museum, zoo, insectarium and aquarium on one ticket. The tightest grouping in this series.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-27",
     updatedAt: "2026-08-27",
     intro:
@@ -41442,7 +40459,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Grenoble alone with the kids: nature 8.4/10, the best in this series, trams and a cable car from the centre. But safety 4.3/10, and the peaks need a car.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-27",
     updatedAt: "2026-08-27",
     intro:
@@ -41490,7 +40506,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Brest alone with the kids: the lowest price level in this series, a cable car that is a bus route, and an indoor plan B that is not optional. July at 18.6 °C.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-27",
     updatedAt: "2026-08-27",
     intro:
@@ -41538,7 +40553,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Tours alone with the kids: Chenonceaux has its own station 400 m from the château, Amboise by regional train — and the Saint-Pierre-des-Corps arrival trap.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-27",
     updatedAt: "2026-08-27",
     intro:
@@ -41586,7 +40600,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Valence alone with the kids: the only €€ destination in this series, cost 6.7/10, July at 25.8 °C. But no tram, and the TGV station is outside town.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-08-27",
     updatedAt: "2026-08-27",
     intro:
@@ -41634,7 +40647,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Vaucluse? Honest 2027 guide to Avignon, the Luberon and Carpentras: rents, €/m², the mistral, 40 °C summers, doctors and who it suits.",
     category: "moving",
     emoji: "🌻",
-    readMinutes: 8,
     publishedAt: "2026-08-28",
     updatedAt: "2026-08-28",
     intro:
@@ -41676,7 +40688,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Gard? Honest 2027 guide to Nîmes, Uzès and Alès: property prices, 2,700 hours of sun, flash-flood risk, ferias and who the department suits.",
     category: "moving",
     emoji: "🏛️",
-    readMinutes: 8,
     publishedAt: "2026-08-28",
     updatedAt: "2026-08-28",
     intro:
@@ -41718,7 +40729,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Gers? Honest 2027 guide to Auch, Condom and Lectoure: property from €1,000/m², 2,000 hours of sun, no motorway, no TGV, and who it suits.",
     category: "moving",
     emoji: "🦆",
-    readMinutes: 8,
     publishedAt: "2026-08-28",
     updatedAt: "2026-08-28",
     intro:
@@ -41760,7 +40770,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Landes? Honest 2027 guide to Dax, Mont-de-Marsan and the surf coast: rents, €/m², forest fire risk, rip currents and who it suits.",
     category: "moving",
     emoji: "🌲",
-    readMinutes: 8,
     publishedAt: "2026-08-28",
     updatedAt: "2026-08-28",
     intro:
@@ -41802,7 +40811,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Vendée? Honest 2027 guide to La Roche-sur-Yon, Les Sables-d'Olonne and Challans: rents, €/m², 2,100 hours of sun, jobs and who it suits.",
     category: "moving",
     emoji: "🌊",
-    readMinutes: 8,
     publishedAt: "2026-08-28",
     updatedAt: "2026-08-28",
     intro:
@@ -41844,7 +40852,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Limousin? Honest 2027 guide to Limoges, Brive and Tulle: houses from €80,000, real train times, medical access and the resale question.",
     category: "moving",
     emoji: "🌿",
-    readMinutes: 8,
     publishedAt: "2026-08-28",
     updatedAt: "2026-08-28",
     intro:
@@ -41886,7 +40893,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Ain? Honest 2027 guide to the Pays de Gex and Geneva cross-border work: rents, €/m², where you pay tax, health cover and who it suits.",
     category: "moving",
     emoji: "🐔",
-    readMinutes: 9,
     publishedAt: "2026-08-28",
     updatedAt: "2026-08-28",
     intro:
@@ -41928,7 +40934,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Ardèche or Drôme? Honest 2027 guide to Valence, Montélimar, Die and Aubenas: rents, €/m², 2,400 hours of sun and the rail problem.",
     category: "moving",
     emoji: "☀️",
-    readMinutes: 8,
     publishedAt: "2026-08-28",
     updatedAt: "2026-08-28",
     intro:
@@ -41970,7 +40975,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Pyrenees? Honest 2027 guide to Pau, Bayonne, Tarbes, Foix and Perpignan: rents, €/m², mountain and sea access, and who each town suits.",
     category: "moving",
     emoji: "⛰️",
-    readMinutes: 10,
     publishedAt: "2026-08-29",
     updatedAt: "2026-08-29",
     intro:
@@ -42016,7 +41020,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Lorraine? Honest 2027 guide to Metz, Nancy, Thionville and Épinal: rents, €/m², Luxembourg cross-border work, tax and remote-work limits.",
     category: "moving",
     emoji: "⚜️",
-    readMinutes: 11,
     publishedAt: "2026-08-29",
     updatedAt: "2026-08-29",
     intro:
@@ -42062,7 +41065,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Sarthe? Honest 2027 guide to Le Mans, La Flèche and Sablé: rents, €/m², 55 minutes to Paris by TGV, and who the department suits.",
     category: "moving",
     emoji: "🏎️",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-08-29",
     intro:
@@ -42104,7 +41106,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to the Auvergne? Honest 2027 guide to Clermont-Ferrand, Vichy, Thiers and Aurillac: rents, €/m², the volcano country and who it suits.",
     category: "moving",
     emoji: "🌋",
-    readMinutes: 10,
     publishedAt: "2026-08-29",
     updatedAt: "2026-08-29",
     intro:
@@ -42146,7 +41147,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Brittany away from the coast: Pontivy, Loudéac and Carhaix. Houses under €150,000, near-total fibre, mild winters, and the medical problem nobody mentions.",
     category: "moving",
     emoji: "🍀",
-    readMinutes: 9,
     publishedAt: "2026-08-29",
     updatedAt: "2026-08-29",
     intro:
@@ -42188,7 +41188,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Réunion, Martinique, Guadeloupe, Guiana and Mayotte: cost of living, visas, salaries, healthcare and schooling. What moving to the DROM is really like.",
     category: "moving",
     emoji: "🌴",
-    readMinutes: 12,
     publishedAt: "2026-08-29",
     updatedAt: "2026-08-29",
     intro:
@@ -42238,7 +41237,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10, joint 51st of 416, the strongest file in this batch. T3 €900, entry floor €2,750, transport 7.4/10, safety 5.2/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-11-09",
     intro:
@@ -42280,7 +41278,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10, joint 64th of 416. All four axes above 6, a T3 at €1,000, and a population down 2,539 since 2016. The arithmetic on one income.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-11-02",
     intro:
@@ -42322,7 +41319,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.2/10, joint 80th of 416. T3 €850 and €129 per school point, the best ratio in this batch, and why four Pays de la Loire towns beat it.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-11-23",
     intro:
@@ -42364,7 +41360,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, joint 93rd of 416. Schools 7.4/10 and safety 6.3/10, the two best in this batch, for a €3,350 entry floor. The full calculation.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-10-29",
     intro:
@@ -42406,7 +41401,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, joint 138th of 416. T3 €760, entry floor €2,300, €1,900 a square metre: the city in this batch where buying on one income still adds up.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-10-29",
     intro:
@@ -42448,7 +41442,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, 170th of 363. Same T3 and same square metre as Mérignac for 1.1 points more of schools, with the best transport in this batch.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-08-29",
     intro:
@@ -42490,7 +41483,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.2/10, joint 246th of 416. T3 €640, €1,350 a square metre, entry floor €1,950: the lowest figures in this series, and the two axes that pay for them.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-10-29",
     intro:
@@ -42532,7 +41524,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 4.9/10, joint 303rd of 416, yet first of Réunion's ten communes. T3 €780, floor €2,250, transport 3.7/10: the calculation on one income.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-11-16",
     intro:
@@ -42574,7 +41565,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 4.4/10, joint 360th of 416. An entry floor of €3,650 net, higher than Bordeaux, for schools at 4.1/10 and transport at 4.0/10. The full calculation.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-08-29",
     updatedAt: "2026-11-02",
     intro:
@@ -42616,7 +41606,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The only Roman theatre in the West with its stage wall intact, a triumphal arch, the best-preserved Roman land registers, and France's oldest festival.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 7,
     publishedAt: "2026-08-30",
     updatedAt: "2026-08-30",
     intro:
@@ -42666,7 +41655,6 @@ export const EN_GUIDES: EnGuide[] = [
       "France's national archaeology museum in a royal château, a 2.4 km Le Nôtre terrace, Debussy's birthplace and the Nabis at home, 40 minutes from central Paris.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-08-30",
     updatedAt: "2026-08-30",
     intro:
@@ -42716,7 +41704,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The world's oldest working cinema, the town where pétanque was invented in 1907, the Bec de l'Aigle, the Mugel park and the Figuerolles calanque.",
     category: "city-guide",
     emoji: "🎬",
-    readMinutes: 7,
     publishedAt: "2026-08-30",
     updatedAt: "2026-08-30",
     intro:
@@ -42766,7 +41753,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A 374-metre rope factory, the last transporter bridge in France, Pierre Loti's house reopened in 2025, and why the Hermione is not here any more.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-08-30",
     updatedAt: "2026-08-30",
     intro:
@@ -42816,7 +41802,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Sea bathing began here in 1824, the largest ivory collection in Europe, a working fishing port, the Canadian memory of 19 August 1942, and a ferry to England.",
     category: "city-guide",
     emoji: "🪁",
-    readMinutes: 7,
     publishedAt: "2026-08-30",
     updatedAt: "2026-08-30",
     intro:
@@ -42866,7 +41851,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A UNESCO belfry, the largest carillon in France with 62 bells, giants paraded since 1530, a national-rank museum, and the Lewarde mining centre next door.",
     category: "city-guide",
     emoji: "🔔",
-    readMinutes: 7,
     publishedAt: "2026-08-30",
     updatedAt: "2026-08-30",
     intro:
@@ -42916,7 +41900,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The first gothic cathedral ever built, the architect who went on to rebuild Canterbury, Thomas Becket's vestments, and an 1882 market hall, an hour from Paris.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-08-30",
     updatedAt: "2026-08-30",
     intro:
@@ -42966,7 +41949,6 @@ export const EN_GUIDES: EnGuide[] = [
       "What Provence, the Riviera and Languedoc look like by 2040: 50 days above 30 C, water restrictions, a six-month fire season, and which towns hold up.",
     category: "lifestyle",
     emoji: "🥵",
-    readMinutes: 9,
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
     intro:
@@ -43008,7 +41990,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Sea level, storms and coastal erosion on France's Atlantic coast by 2040: which stretches to avoid, which inland towns hold up, and what to check first.",
     category: "lifestyle",
     emoji: "🌊",
-    readMinutes: 9,
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
     intro:
@@ -43050,7 +42031,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Toulouse at 40 days above 30 C, Aquitaine drought, the Basque coast and the Pyrenees as a climate refuge: where to settle in south-west France by 2040.",
     category: "lifestyle",
     emoji: "🌞",
-    readMinutes: 10,
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
     intro:
@@ -43092,7 +42072,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Brittany is France's obvious climate bet for 2040, and not for the reason most people think. Summer drought, storms and where to buy, without the postcard.",
     category: "lifestyle",
     emoji: "🌧️",
-    readMinutes: 9,
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
     intro:
@@ -43134,7 +42113,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Warm valleys, altitude refuges and the end of mid-mountain skiing: what the French Alps look like by 2040, and where a purchase still makes sense.",
     category: "lifestyle",
     emoji: "🏔️",
-    readMinutes: 10,
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
     intro:
@@ -43176,7 +42154,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Normandy is one of France's best-placed regions for 2040, but the strength is inland. Cliff retreat, Channel storms and where to buy, coast by coast.",
     category: "lifestyle",
     emoji: "🐄",
-    readMinutes: 9,
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
     intro:
@@ -43218,7 +42195,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Paris heads for 35 days above 30 C by 2040 with an 8 C urban heat island. Which arrondissements and suburbs stay liveable, and what to check before you sign.",
     category: "lifestyle",
     emoji: "🌡️",
-    readMinutes: 9,
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
     intro:
@@ -43260,7 +42236,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Heat, ozone and drought make the Lyon-Valence-Avignon corridor France's most trapped axis by 2040. Where to live along it, and the refuges either side.",
     category: "lifestyle",
     emoji: "🌡️",
-    readMinutes: 10,
     publishedAt: "2026-08-31",
     updatedAt: "2026-08-31",
     intro:
@@ -43302,7 +42277,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Villa Savoye, the collegiate church where Saint Louis was baptised, a toy museum in a medieval gatehouse, and a park a painter chose to live beside.",
     category: "city-guide",
     emoji: "🏗️",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -43352,7 +42326,6 @@ export const EN_GUIDES: EnGuide[] = [
       "An imperial residence with its furniture, Joséphine's rose garden and tomb, a seventeen-hectare park, and a Cavaillé-Coll organ, all on the RER A.",
     category: "city-guide",
     emoji: "👑",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -43402,7 +42375,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A timber mill on a medieval bridge, a keep of Philip Augustus, an impressionist museum renamed in 2024, and Giverny five kilometres away.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -43452,7 +42424,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Pasteur's birthplace on a tanners' canal, a 73-metre belfry that was once taller, a hospital turned library, and France's second-largest broadleaf forest.",
     category: "city-guide",
     emoji: "🔬",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -43502,7 +42473,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Two abbey towers standing in front of nothing, a Gothic cathedral with a Rubens hanging free to view, a rounded transept found almost nowhere else in France.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -43552,7 +42522,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A UNESCO-listed belfry, a cathedral that was an abbey, an underrated museum, and the 1917 battle for which British church bells rang.",
     category: "city-guide",
     emoji: "🔔",
-    readMinutes: 8,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -43602,7 +42571,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A synagogue of 1367 still in use, a cathedral built for an antipope, a library-museum without equivalent, and one of the great markets of Provence.",
     category: "city-guide",
     emoji: "🕍",
-    readMinutes: 7,
     publishedAt: "2026-09-01",
     updatedAt: "2026-09-01",
     intro:
@@ -43653,7 +42621,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 7.5/10, 1st of 363 and the only city rated Excellent. T3 at €800, entry floor €2,400, €104 of rent per school point. The full file.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-09-02",
     intro:
@@ -43701,7 +42668,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 7.2/10, joint 2nd of 416. T3 at €780, €1,800 a square metre, entry floor €2,350 and €101 of rent per school point: the best ratio of the 66 guides.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-11-02",
     intro:
@@ -43749,7 +42715,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 7.2/10, joint 2nd of 416. Safety 8.2/10 and schools 7.7/10 for a €800 T3, but transport at 4.9: the car is a budget line, not an option.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-11-02",
     intro:
@@ -43798,7 +42763,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 7.1/10, 4th of 363. The best safety mark of the 363 ranked cities, a T3 at €860, floor €2,600, and the growth that stretches childcare.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-09-02",
     intro:
@@ -43847,7 +42811,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 7.1/10, joint 4th of 416. The cheapest square metre and the second lowest entry floor in the series, against the second steepest decline. The trade-off.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-11-23",
     intro:
@@ -43896,7 +42859,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 7.0/10, joint 7th of 416 and 1st in Occitanie. T3 at €840, entry floor €2,550, €109 of rent per school point, against €3,500 at Toulouse.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-10-29",
     intro:
@@ -43945,7 +42907,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 7.0/10, joint 7th of 416. T3 at €800, entry floor €2,400, €104 of rent per school point: €650 less monthly income than Angers, at equal provision.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-10-29",
     intro:
@@ -43994,7 +42955,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 7.0/10, joint 7th of 416 and 1st in Hauts-de-France. T3 at €740, €1,400 a square metre, floor €2,250, against Soissons and Saint-Quentin next door.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-11-02",
     intro:
@@ -44043,7 +43003,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.9/10, 11th of 363 and 1st in Nouvelle-Aquitaine. Same T3 and same floor as Bayonne for 1.7 more points of schools, and the floor is the lenient one.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-02",
     updatedAt: "2026-09-02",
     intro:
@@ -44091,7 +43050,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Toulouse alone with the kids: transport 7.5/10, the best of this batch, because nothing children want is central. And safety 4.3/10, the series low.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44139,7 +43097,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Pau alone with the kids: a free funicular lifts you from the station to the centre, nature 7.0/10. But transport 6.1 — the Pyrenees need a plan.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44187,7 +43144,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Mâcon alone with the kids: the cheapest of the twenty-two destinations in this series, 800 € for a three-room flat. But the TGV stops at Loché, 7 km out.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44235,7 +43191,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Aix alone with the kids: the priciest of the twenty-two destinations here, 1,400 € for a three-room flat. What quality of life 7.8 and culture 8.4 buy.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44283,7 +43238,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Poitiers alone with the kids: the Futuroscope has its own TGV station and a city bus. A big theme park without hiring a car, at 2,100 € per square metre.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44331,7 +43285,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Raphaël alone with the kids: the station is central, the beach minutes away on foot. Best safety of this batch at 6.2/10, and the second-highest price.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44379,7 +43332,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Metz alone with the kids: the station's south exit opens onto the Centre Pompidou-Metz forecourt. No connection with the bags, and 910 € for a three-room flat.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44427,7 +43379,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Le Mans alone with the kids: a Roman wall 1,300 m round, safety 5.3/10 and 870 € for a three-room flat. But check the June race dates before booking.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-10",
     updatedAt: "2026-09-10",
     intro:
@@ -44474,7 +43425,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Reims alone with the kids: the tram passes the station and reaches the cathedral, 900 € a three-room flat. But nature scores 4.2/10, second lowest of thirty.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-10",
     updatedAt: "2026-09-10",
     intro:
@@ -44521,7 +43471,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lille alone with the kids: transport 8.7/10, third of thirty, and two stations 500 m apart. Against that, nature 3.4/10, the lowest score in the series.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-10",
     updatedAt: "2026-09-10",
     intro:
@@ -44569,7 +43518,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Mulhouse alone with the kids: the world's largest car museum and Europe's largest railway museum, in the second cheapest destination of the thirty.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-10",
     updatedAt: "2026-09-10",
     intro:
@@ -44617,7 +43565,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Étienne alone with the kids: the cheapest destination of the thirty at 770 € a flat, and the lowest on quality of life and culture. Both faces, in order.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-10",
     updatedAt: "2026-09-10",
     intro:
@@ -44664,7 +43611,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Angoulême alone with the kids: transport 5.2/10, the lowest of thirty, on a walled plateau you cross on foot. And the comics festival did not run in 2026.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-10",
     updatedAt: "2026-09-10",
     intro:
@@ -44711,7 +43657,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montpellier alone with the kids: the network is free only for metropolitan residents, on a named pass. Transport 7.7/10, and safety 3.7/10, lowest of thirty.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-09-10",
     updatedAt: "2026-09-10",
     intro:
@@ -44759,7 +43704,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Avignon alone with the kids: the TGV station is 6 km out, but a five-minute shuttle train reaches the centre. Culture 9.0/10, the best of the thirty.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-10",
     updatedAt: "2026-09-10",
     intro:
@@ -44806,7 +43750,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A seventeenth-century cloister, the only tobacco museum in France, flat-bottomed boats on the Dordogne, and the truth about Cyrano.",
     category: "city-guide",
     emoji: "🍇",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44856,7 +43799,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A cathedral of black volcanic stone, an extinct volcano, a Greek bronze pulled from the river, and the round lock on the Canal du Midi.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44906,7 +43848,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A funicular running since 1888, the château de Ripaille, late Maurice Denis murals, and a boat across Lake Geneva to Lausanne.",
     category: "city-guide",
     emoji: "🚡",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -44962,7 +43903,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The château where François I died, Marie-Antoinette's dairy, the merino flock behind an American sheep breed, and the 1999 Kosovo talks.",
     category: "city-guide",
     emoji: "🐑",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -45012,7 +43952,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A UNESCO belfry, a Grand-Place rebuilt in Art Deco after the town burned in 1918, a national drama centre and the Ring of Remembrance.",
     category: "city-guide",
     emoji: "🐉",
-    readMinutes: 8,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -45062,7 +44001,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nougat with a protected geographical indication, a twelfth-century castle turned art centre, and the point where Provence begins.",
     category: "city-guide",
     emoji: "🍬",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -45112,7 +44050,6 @@ export const EN_GUIDES: EnGuide[] = [
       "An eighteenth-century synagogue, a Roman arch moved stone by stone, a hill fort above the plain, and the melons Alexandre Dumas took as a fee.",
     category: "city-guide",
     emoji: "🍈",
-    readMinutes: 7,
     publishedAt: "2026-09-03",
     updatedAt: "2026-09-03",
     intro:
@@ -45163,7 +44100,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Where a two-room flat rents for under €600 in a town that still works: 22 French cities ranked by rent, with the ones we deliberately left out.",
     category: "budget",
     emoji: "💸",
-    readMinutes: 8,
     publishedAt: "2026-09-04",
     updatedAt: "2026-09-04",
     intro:
@@ -45216,7 +44152,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Sun, sea and a rent under €700: the Mediterranean towns where retiring cheaply in France still works, and the honest reason they cost less.",
     category: "budget",
     emoji: "☀️",
-    readMinutes: 9,
     publishedAt: "2026-09-04",
     updatedAt: "2026-09-04",
     intro:
@@ -45269,7 +44204,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Good schools, high safety and a three-room rent under €800: the French towns that work for a family without a metropolitan income, and the real catch.",
     category: "family",
     emoji: "👨‍👩‍👧",
-    readMinutes: 9,
     publishedAt: "2026-09-04",
     updatedAt: "2026-09-04",
     intro:
@@ -45322,7 +44256,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Where the French tech jobs actually are outside Paris: Lyon, Toulouse, Grenoble, Rennes and Nantes compared on rent, and which ones work in English.",
     category: "moving",
     emoji: "💻",
-    readMinutes: 9,
     publishedAt: "2026-09-04",
     updatedAt: "2026-09-04",
     intro:
@@ -45379,7 +44312,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The import rules that catch people out, the breeds France bans outright, and the French cities that actually suit a large dog — with rents.",
     category: "lifestyle",
     emoji: "🐕",
-    readMinutes: 9,
     publishedAt: "2026-09-04",
     updatedAt: "2026-09-04",
     intro:
@@ -45432,7 +44364,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Recorded sale prices for the Alpine valley towns, from €2,278/m² in Albertville to €5,092 in Annecy, plus what a foreign buyer actually pays on top.",
     category: "budget",
     emoji: "⛷️",
-    readMinutes: 9,
     publishedAt: "2026-09-04",
     updatedAt: "2026-09-04",
     intro:
@@ -45485,7 +44416,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Precision machining, cutlery, shipbuilding, electronics: the French towns with real industrial labour shortages and apartments from €703 per m².",
     category: "moving",
     emoji: "🏭",
-    readMinutes: 9,
     publishedAt: "2026-09-04",
     updatedAt: "2026-09-04",
     intro:
@@ -45537,7 +44467,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The French towns where €200,000 still buys a family house with land, ranked from recorded sale prices, and the ones that are cheap for a bad reason.",
     category: "budget",
     emoji: "🏡",
-    readMinutes: 9,
     publishedAt: "2026-09-05",
     updatedAt: "2026-10-21",
     intro:
@@ -45601,7 +44530,6 @@ export const EN_GUIDES: EnGuide[] = [
       "French towns just inland from the coast sell for a third less per m² than the shoreline, measured. Where the discount is real, and where it is not.",
     category: "budget",
     emoji: "🌊",
-    readMinutes: 9,
     publishedAt: "2026-09-05",
     updatedAt: "2026-10-21",
     intro:
@@ -45665,7 +44593,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A room in a French flatshare costs about a third less than a studio almost everywhere. What changes is the euro figure, and the lease you sign.",
     category: "budget",
     emoji: "🚪",
-    readMinutes: 8,
     publishedAt: "2026-09-05",
     updatedAt: "2026-09-05",
     intro:
@@ -45725,7 +44652,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Two people working from home need a third room. Here is what that room costs in each French city, and what each foreign employer has to do about it.",
     category: "remote-work",
     emoji: "💻",
-    readMinutes: 8,
     publishedAt: "2026-09-05",
     updatedAt: "2026-09-05",
     intro:
@@ -45785,7 +44711,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Ranked on the four things that decide a single-parent household: cost, transport, schools and safety, with the income each city's three-room rent needs.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-09-05",
     updatedAt: "2026-09-05",
     intro:
@@ -45849,7 +44774,6 @@ export const EN_GUIDES: EnGuide[] = [
       "How much land within 15 km of each French city is legally protected, measured on the national mapping. The national median is 6.8%. Some cities are at 0.",
     category: "lifestyle",
     emoji: "🌿",
-    readMinutes: 8,
     publishedAt: "2026-09-05",
     updatedAt: "2026-09-05",
     intro:
@@ -45914,7 +44838,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.9/10, unranked since December 2026: 15,787 residents, under the 20,000 bar. T3 €1,200, floor €3,450, schools 8.7/10 without the Hauts-de-Seine price.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-12-29",
     intro:
@@ -45963,7 +44886,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.9/10, joint 11th of 416 and second in Hauts-de-France. T3 €930, floor €2,800, but €141 of rent per point of schools: the worst ratio in the top 15.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-11-23",
     intro:
@@ -46012,7 +44934,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.9/10, 14th of 363 and first of 39 in Auvergne-Rhône-Alpes. T3 €940, floor €2,850, transport and schools both 7.7/10. Safety 5.7 is the reserve.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-09-06",
     intro:
@@ -46061,7 +44982,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.9/10, 15th of 363. Schools 8.7/10, the level of Strasbourg and Annecy, for a floor of €3,250 against €3,950 at Lyon. But the population is falling.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-09-06",
     intro:
@@ -46110,7 +45030,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.8/10, 16th of 363. T3 €640, floor €1,950 and €97 of rent per point of schools, the best ratio in the series. Transport 4.2/10 is the counterpart.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-09-06",
     intro:
@@ -46159,7 +45078,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.8/10, 17th of 363. The cheapest square metre in the ranking at €950, that is €61,750 for 65 m². Schools 5.5/10 and a falling population: the two reserves.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-09-06",
     intro:
@@ -46208,7 +45126,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.8/10, joint 16th of 416 and third in Hauts-de-France. Transport 7.7/10 and schools 7.7/10, one of only five in the top 20 to do both. Cost 5.9 in reserve.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-11-02",
     intro:
@@ -46257,7 +45174,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.8/10, 19th of 363 and fourth in Pays de la Loire. Safety 8.0/10 and schools 7.7/10, but La Roche-sur-Yon offers as much for €800 less income.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-09-06",
     intro:
@@ -46306,7 +45222,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.8/10, 20th of 363 and second in Bourgogne-Franche-Comté. None of the four axes under 6.4/10: the second most even profile in the top 20.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-06",
     updatedAt: "2026-09-06",
     intro:
@@ -46355,7 +45270,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.7/10, 22nd of 363 and first in Normandy. €94 of rent per point of school provision, the lowest of the ranking, against 4.2/10 of transport.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46404,7 +45318,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.7/10, 24th of 363 and second in Nouvelle-Aquitaine. 0.4 of a point separates its best axis from its weakest: the narrowest spread of the ranking.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46453,7 +45366,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.7/10, 25th of 363 and second of the 115 ranked Paris-region communes. Schools 7.7/10, but an entry floor of €3,400: the Paris region is paid for.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46502,7 +45414,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.7/10, 26th of 363 and fourth in Auvergne-Rhône-Alpes. One of the three best rent-to-schools ratios of the ranking, in a very old commune.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46551,7 +45462,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.6/10, joint 27th of 416 and third in Bourgogne-Franche-Comté. Schools 7.7/10 and safety 8.1/10, for a cost of living sitting exactly on 5.0/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-10-27",
     intro:
@@ -46600,7 +45510,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.6/10, 30th of 363 and first of the 5 ranked communes of Seine-Maritime. An almost flat profile, in a commune losing 8.2 per cent of its residents.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46649,7 +45558,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.6/10, 31st of 363 and first of the 11 ranked communes of Centre-Val de Loire. Transport 7.0/10, and a safety mark of 5.7/10 that caps the file.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46698,7 +45606,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.6/10, 33rd of 363 and sixth of the 14 ranked communes of Pays de la Loire. One of the five best rent-to-schools ratios, in a very dense region.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46747,7 +45654,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.6/10, 35th of 363 and first of the 3 ranked communes of the Loire, ahead of Saint-Étienne. Cost of living 7.7/10, safety 5.7/10: the trade is clear.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46796,7 +45702,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.6/10, 36th of 363 and fourth in Hauts-de-France. Cost 8.3/10 and transport 7.7/10, against 5.5/10 of schools and 4.7/10 of safety.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-07",
     updatedAt: "2026-09-07",
     intro:
@@ -46844,7 +45749,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A twelfth-century cathedral, a Gothic townhouse turned museum, the world's largest Otto Freundlich holding, and the hillside Pissarro painted.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -46895,7 +45799,6 @@ export const EN_GUIDES: EnGuide[] = [
       "An emperor's palace that no longer exists, the largest jointly owned forest in France, and a luggage museum with no equivalent in Europe.",
     category: "city-guide",
     emoji: "🌲",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -46946,7 +45849,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The largest visitable mine network in France, a fort from the Camisard war, a museum built by Picasso's printer, and the valleys Stevenson walked.",
     category: "city-guide",
     emoji: "⛏️",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -46997,7 +45899,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dozens of Renaissance courtyards hidden behind an ordinary shopping street, a 72-metre spire, and the capital of Beaujolais half an hour from Lyon.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47054,7 +45955,6 @@ export const EN_GUIDES: EnGuide[] = [
       "An early Christian chapel, a Louis Bréa polyptych, and a cape falling 358 metres into the sea, with the fire-season rule that decides your walking day.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47111,7 +46011,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The only place in France where you can walk into a Concorde flight deck and look down on a working A350 assembly line, plus the brick village underneath.",
     category: "city-guide",
     emoji: "✈️",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47162,7 +46061,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Le Cannet is not Cannes: a separate town in the hills with no coastline, the world's only Bonnard museum, a Tobiasse chapel and a sixteenth-century tower.",
     category: "city-guide",
     emoji: "🖼️",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47213,7 +46111,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A collegiate church founded by Robert the Pious, a church built crooked, an eighteen-week siege by Henry V, and the château that is not in the town.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47264,7 +46161,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The town William the Conqueror burned in 1087, a collegiate church begun with Notre-Dame de Paris, and France's largest public Maximilien Luce holding.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 8,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47321,7 +46217,6 @@ export const EN_GUIDES: EnGuide[] = [
       "An Iron Age hill fort over a 220-hectare lagoon, a 50-metre water jet, life-size dinosaurs, and the runway NASA kept as a shuttle abort site.",
     category: "city-guide",
     emoji: "🏞️",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47372,7 +46267,6 @@ export const EN_GUIDES: EnGuide[] = [
       "An eleventh-century keep, the national museum of inland waterways, and a chapel barge moored since 1936, at the confluence of the Oise and the Seine.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47429,7 +46323,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A buried nineteenth-century fort open one Sunday a month, an aviation museum inside it, and 178 hectares of park, on the eastern edge of Lyon.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47480,7 +46373,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A 15-metre planetarium dome, a listed artificial-silk factory of 1924, and 2,200 hectares of riverside park, on the eastern edge of Lyon.",
     category: "city-guide",
     emoji: "🔭",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47537,7 +46429,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A fourteenth-century fortified house turned château, a Popular Front legacy of civic buildings, and a village centre inside the Lyon metropolis.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 7,
     publishedAt: "2026-09-08",
     updatedAt: "2026-09-08",
     intro:
@@ -47594,7 +46485,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The practical side of moving to Paris: rent control, the tenancy file when your payslips are foreign, kerb permits, furniture lifts and what landing costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
@@ -47651,7 +46541,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Lyon: rent control, the tenancy file when your payslips are foreign, the Croix-Rousse slopes, the low-emission zone and what landing really costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
@@ -47708,7 +46597,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Marseille: why you never rent here from photos, the districts that work for a first lease, narrow-street logistics and what landing actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
@@ -47765,7 +46653,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Bordeaux: the rent cap, the tenancy file when your payslips are foreign, narrow stone streets, the ring road trap and what landing actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
@@ -47822,7 +46709,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Toulouse: why the month you arrive decides everything, where to land, the ring road trap, moving-day rules and what the arrival actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
@@ -47879,7 +46765,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Nice: how holiday lets squeeze year-round leases, the districts that work, hillside access problems and what the arrival actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
@@ -47936,7 +46821,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Strasbourg: the UNESCO island's delivery rules, EU-institution rental pressure, Alsace-Moselle local law and what the arrival actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
@@ -47993,7 +46877,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Lille: the rent cap, the narrow 1930s houses and their staircases, cobbled Vieux-Lille permits and what the arrival actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-09",
     updatedAt: "2026-09-09",
     intro:
@@ -48050,7 +46933,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Nantes: why the queue matters more than the rent, the districts that work for a first lease, an easy moving day and what the arrival costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-15",
     updatedAt: "2026-09-15",
     intro:
@@ -48107,7 +46989,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Montpellier: the rent cap worth checking, the August rush to avoid, the pedestrian Écusson on moving day and what the arrival really costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-15",
     updatedAt: "2026-09-15",
     intro:
@@ -48164,7 +47045,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Aix-en-Provence: what the lease really costs, the September student crush, the mistral and the heat on moving day, and the local traps.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
     intro:
@@ -48221,7 +47101,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Antibes: rents, the seasonal-let squeeze on long leases, the Sophia-Antipolis commute, moving day inside the ramparts and what it all costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
     intro:
@@ -48278,7 +47157,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Reims: 45 minutes from Paris by TGV, a two-room flat at €680, the September squeeze, moving day around the cathedral and what arriving costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
     intro:
@@ -48335,7 +47213,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Tours: 55 minutes from Paris by TGV, a two-room flat at €700, a relaxed rental market, moving day in the old town and what arriving costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
     intro:
@@ -48392,7 +47269,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Caen: a two-room flat at €700, three tram lines, the sea fifteen minutes away, the Portsmouth ferry, moving day and what arriving really costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
     intro:
@@ -48449,7 +47325,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Le Havre: a two-room flat at €650, a UNESCO-listed centre, Paris in 2h05, the wind that dictates moving day, and what the arrival really costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
     intro:
@@ -48506,7 +47381,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Nîmes: a two-room flat at €720, Roman monuments, the summer heat that dictates moving day, Cévennes flood risk and what arriving really costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
     intro:
@@ -48563,7 +47437,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Clermont-Ferrand: a two-room flat at €680, a relaxed market, the volcanoes fifteen minutes away, moving day in the black-stone centre, real costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
     intro:
@@ -48620,7 +47493,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Rennes: a rental market that moves in days, the districts that work, medieval streets on moving day and what the arrival actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-15",
     updatedAt: "2026-09-15",
     intro:
@@ -48677,7 +47549,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Grenoble: a strict low-emission zone, winter inversions in the bowl, the districts that work for a first lease and what the arrival costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-15",
     updatedAt: "2026-09-15",
     intro:
@@ -48734,7 +47605,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Toulon: Mediterranean rents well below Nice, seasonal lets disguised as year-round leases, the mistral on moving day and the real arrival cost.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-15",
     updatedAt: "2026-09-15",
     intro:
@@ -48791,7 +47661,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Rouen: an unusually relaxed rental market, choosing between the two banks, half-timbered logistics and what the arrival actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-15",
     updatedAt: "2026-09-15",
     intro:
@@ -48848,7 +47717,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Angers: a market that tightened since 2019, why the tram corridor decides your district, timber-framed logistics and the real arrival cost.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-15",
     updatedAt: "2026-09-15",
     intro:
@@ -48905,7 +47773,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Dijon: a genuinely relaxed rental market, a continental winter that the postcard hides, pedestrian-centre permits and what the arrival costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-09-15",
     updatedAt: "2026-09-15",
     intro:
@@ -48962,7 +47829,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Seven kilometres of galleries under the citadel, a cathedral consecrated in 1147, and the battlefield that lies ten kilometres outside the town.",
     category: "city-guide",
     emoji: "🕊️",
-    readMinutes: 8,
     publishedAt: "2026-09-11",
     updatedAt: "2026-09-11",
     intro:
@@ -49013,7 +47879,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fifteen hectares of Roman remains, a bridge that survived the 1992 flood, and a medieval town on the rock above: how to plan a day in Vaison.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 7,
     publishedAt: "2026-09-11",
     updatedAt: "2026-09-11",
     intro:
@@ -49064,7 +47929,6 @@ export const EN_GUIDES: EnGuide[] = [
       "One of the first Gothic cathedrals, a Roman wall still almost complete, and the castle where Hugh Capet was elected king in 987, an hour from Paris.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-09-11",
     updatedAt: "2026-09-11",
     intro:
@@ -49115,7 +47979,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Hundreds of Belle Epoque villas, an Anglican church from 1871, a clifftop promenade and a British film festival, on Brittany's Emerald Coast.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 7,
     publishedAt: "2026-09-11",
     updatedAt: "2026-09-11",
     intro:
@@ -49166,7 +48029,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A walled town at 1,326 metres, Vauban fortifications on the UNESCO list since 2008, and a single-span bridge finished in 1731 over the Durance gorge.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 7,
     publishedAt: "2026-09-11",
     updatedAt: "2026-09-11",
     intro:
@@ -49217,7 +48079,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Champollion's birthplace, a courtyard paved with the Rosetta Stone inscription, and medieval merchant houses with open drying lofts under the roof.",
     category: "city-guide",
     emoji: "📜",
-    readMinutes: 7,
     publishedAt: "2026-09-11",
     updatedAt: "2026-09-11",
     intro:
@@ -49268,7 +48129,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A walled town the English built in 1440 to besiege Mont-Saint-Michel, Christian Dior's childhood home, and a carnival on the UNESCO heritage list.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 7,
     publishedAt: "2026-09-11",
     updatedAt: "2026-09-11",
     intro:
@@ -49319,7 +48179,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Annecy alone: the best everyday-life, safety and nature scores in the series, the second worst cost score, and a new animation museum open 362 days a year.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-13",
     updatedAt: "2026-09-13",
     intro:
@@ -49368,7 +48227,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Colmar alone: the best culture score in this batch level with Nice, and a calendar that peaks in December against every other guide in this series.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-13",
     updatedAt: "2026-09-13",
     intro:
@@ -49417,7 +48275,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fort-de-France alone: the lowest share of under-30s in the series, a national theatre staging 160 shows a season, and entry rules that are not Schengen.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-13",
     updatedAt: "2026-09-13",
     intro:
@@ -49466,7 +48323,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montauban alone: the best cost score of the 43 destinations in this series, a share of under-30s below the national median, and Toulouse 35 minutes away.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-13",
     updatedAt: "2026-09-13",
     intro:
@@ -49515,7 +48371,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nice alone: the best transport score in this batch, a tram that runs until one in the morning, the highest rents of the seven, and a carnival in February.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-13",
     updatedAt: "2026-09-13",
     intro:
@@ -49564,7 +48419,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Niort alone: no tourist reputation, more than ten thousand mutual insurance jobs, the lowest rents of the seven, and a keep begun by Henry II of England.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 7,
     publishedAt: "2026-09-13",
     updatedAt: "2026-09-13",
     intro:
@@ -49613,7 +48467,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Pierre alone: the youngest population of the seven, the cheapest studio, no railway on the island, and the rule about where you are allowed to swim.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-13",
     updatedAt: "2026-09-13",
     intro:
@@ -49663,7 +48516,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10, in the 14-commune band sharing that mark. The lowest entry floor of the band, €1,950 net for a €640 T3, and transport at 7.7/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -49711,7 +48563,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10. The second cheapest square metre of the 363 ranked communes, €65,000 for 65 sq m, against a population down 8.5% in six years.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -49759,7 +48610,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10. The best cost-of-living axis in the ranking sits beside a 30% poverty rate: the two figures describe the same local economy.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -49807,7 +48657,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10, third in Occitanie. €106 of rent per school point, 13th of 363, and the only province town in this batch gaining residents.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -49855,7 +48704,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10. Just 1.7 points between its best and weakest axis, €109 of rent per school point, but the floor of the file is safety at 5.5/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -49903,7 +48751,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10, first in the Somme. The cost axis ranks it 14th of 416, its rent ranks it 89th: the two figures do not measure the same thing.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-10-27",
     intro:
@@ -49951,7 +48798,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10. Safety 7.4/10, 10th of 363 and the only commune at that exact level, plus the highest local income of the eight province towns.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -49999,7 +48845,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10, 1.2 points ahead of Agen. Safety 7.0/10, but transport in the last thirty ranks of 363 and 37.0% of residents aged 60 or over.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -50047,7 +48892,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10. The ranking maximum on transport and schools, its minimum on cost, and a €5,150 entry floor for the same mark as Châtellerault.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -50095,7 +48939,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.5/10, the same mark as Châtellerault for almost three times the income. The band runs from €1,950 to €5,700: a band is not a shortlist.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-14",
     updatedAt: "2026-09-14",
     intro:
@@ -50144,7 +48987,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Champigny-sur-Marne: a two-room flat at €980, the metro that is now autumn 2027 and not next year, the Marne flood zone, and what arriving costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 9,
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
     intro:
@@ -50201,7 +49043,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Saint-Maur-des-Fossés: four RER A stations, six village districts, Belle Epoque houses that cost a fortune to heat, and what arriving really costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 9,
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
     intro:
@@ -50258,7 +49099,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Créteil: the best floor area per euro in the inner suburbs, a metro with four stations, a lake, a university, and the service charges to check first.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 9,
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
     intro:
@@ -50315,7 +49155,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Vitry-sur-Seine: France's street-art capital, a major contemporary art museum, two metro stations due in 2027, and what the arrival actually costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 9,
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
     intro:
@@ -50372,7 +49211,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Colombes: ten minutes from La Défense by tram, the 1924 Olympic stadium, and the Grand Paris metro that arrives in 2031 rather than next year.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 9,
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
     intro:
@@ -50429,7 +49267,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Asnières-sur-Seine: eight minutes to Paris Saint-Lazare, the summer Van Gogh painted here, a sharp north-south divide, and what arriving costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 9,
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
     intro:
@@ -50486,7 +49323,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Courbevoie: three districts with nothing in common, the service charges that are not in the advertised rent, and what arriving at La Défense costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 9,
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
     intro:
@@ -50543,7 +49379,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Rueil-Malmaison: the best-rated commune in this series, ten minutes from La Défense, 14.7 km² that you must read district by district.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 9,
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
     intro:
@@ -50600,7 +49435,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A 3.5 km rampart circuit with no gap in it, the birthplace of Diderot, a washed-rind cheese with a crater, and four lakes dug to feed a canal.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-09-17",
     updatedAt: "2026-09-17",
     intro:
@@ -50651,7 +49485,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A Roman town that slept under an olive grove, the asylum where Van Gogh painted over 140 canvases in a year, and Nostradamus, born here in 1503.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 7,
     publishedAt: "2026-09-17",
     updatedAt: "2026-09-17",
     intro:
@@ -50708,7 +49541,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A village buried under sand, a pine forest planted to stop it, nine kilometres of beach shared by three communes, and 6,871 protected buildings.",
     category: "city-guide",
     emoji: "🏖️",
-    readMinutes: 7,
     publishedAt: "2026-09-17",
     updatedAt: "2026-09-17",
     intro:
@@ -50759,7 +49591,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A 62 m railway viaduct over the town centre, a house type found almost nowhere else, a buried river, and a town motto England earned in 1522.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 8,
     publishedAt: "2026-09-17",
     updatedAt: "2026-09-17",
     intro:
@@ -50810,7 +49641,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Not the stock index: a town in the Landes where a spring runs 2.4 million litres a day at 64 degrees, with 320 m of Roman wall still standing.",
     category: "city-guide",
     emoji: "♨️",
-    readMinutes: 7,
     publishedAt: "2026-09-17",
     updatedAt: "2026-09-17",
     intro:
@@ -50861,7 +49691,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A flamboyant Gothic front by the man who built the north spire at Chartres, seven centuries of pilgrimage, and the Loir, which is not the Loire.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 7,
     publishedAt: "2026-09-17",
     updatedAt: "2026-09-17",
     intro:
@@ -50912,7 +49741,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Canvases long filed under the Pont-Neuf in Paris show a bridge here. Plus a record-breaking 1341 arch, 78 Picassos, and the cherries sent to the Élysée.",
     category: "city-guide",
     emoji: "🍒",
-    readMinutes: 7,
     publishedAt: "2026-09-17",
     updatedAt: "2026-09-17",
     intro:
@@ -50962,7 +49790,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Arras alone: the lowest studio, one-bed and two-bed rents of the fifty destinations in this series, 24.53% of residents aged 15 to 29, Paris in 49 minutes.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-20",
     intro:
@@ -51020,7 +49847,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Angoulême alone: the 2026 comics festival was cancelled, so what carries the town is the year-round venue. Where to stay, going out, the single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-20",
     intro:
@@ -51076,7 +49902,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Compiègne alone: a bus network free since 1975, 39 minutes from Paris-Nord direct, 23.89% of residents aged 15 to 29, and the glade where 1918 ended.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-20",
     intro:
@@ -51136,7 +49961,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Albi alone: the best cost score of the fifty destinations in this series and the highest share of over-60s. Where to stay, going out, single supplement.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-20",
     intro:
@@ -51196,7 +50020,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lorient alone: a contemporary music venue built inside a submarine bunker, 21.80% of residents aged 15 to 29, and ten days in summer to avoid or plan for.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-20",
     intro:
@@ -51253,7 +50076,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vannes alone: the best quality of life in this batch, a two-bed flat at Nantes prices, and a contemporary music venue in a different commune altogether.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-20",
     intro:
@@ -51312,7 +50134,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Beauvais alone: 21.38% of residents aged 15 to 29, a Gothic vault 48.50 m high, the best transport in this batch and the thinnest studio market here.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-20",
     updatedAt: "2026-09-20",
     intro:
@@ -51372,7 +50193,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Marseille alone: culture 9.0/10, nightlife 9.0/10 at the Cours Julien, the lowest daily-life score of the fifty-six, and a metro that stops at 21:30 midweek.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-27",
     updatedAt: "2026-09-27",
     intro:
@@ -51434,7 +50254,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Villeurbanne alone: 8.00 average nightlife across three districts, the first French Capital of Culture, metro line A, and Part-Dieu station two stops away.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-27",
     updatedAt: "2026-09-27",
     intro:
@@ -51496,7 +50315,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Paul on Réunion alone: Saint-Gilles-les-Bains at 8.5/10 for nightlife, swimming lawful in the lagoon only, inverted seasons, and no Schengen visa here.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-27",
     updatedAt: "2026-09-27",
     intro:
@@ -51558,7 +50376,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nîmes alone: the Arènes district at 8/10 for nightlife, 21.12% aged 15 to 29, a Roman temple listed in 2023, and a TGV station that is in two other communes.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-27",
     updatedAt: "2026-09-27",
     intro:
@@ -51620,7 +50437,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bastia alone: Terra Vecchia at 8/10 for nightlife, a working port that lives out of season, the lowest transport score in the series, and Nelson besieged it.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-27",
     updatedAt: "2026-09-27",
     intro:
@@ -51681,7 +50497,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Amiens alone: Saint-Leu at 8/10 for nightlife, a new 500-seat music venue since September 2026, 28.98% aged 15 to 29, and the best cost score in this batch.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 8,
     publishedAt: "2026-09-27",
     updatedAt: "2026-09-27",
     intro:
@@ -51739,7 +50554,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Vienne (Isère) alone: 37.1% aged 15 to 29, culture 9/10, a two-room flat reference of 700 €, and Lyon on the same railway line. Where to stay, when to come.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 6,
     publishedAt: "2026-10-15",
     updatedAt: "2026-10-15",
     intro: "Vienne here is the Roman town of 31,555 people on the Rhône south of Lyon, not the Austrian capital, and it is one of the youngest-looking towns in this series: 37.1% of residents were aged 15 to 29 at the 2022 census, against 25.5% aged 60 or over. It has gained 2,101 residents since 2016, a rise of 7.1%. Our culture score is 9/10, the highest value the corpus awards, and the cost score is 6.7/10. The trap to set aside at once: Vienne is not a small Lyon for going out every night. It is a town where you sleep at a moderate price and have Lyon on the same railway line. This guide says what that changes.",
@@ -51779,7 +50593,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Anglet alone: daily life 8.7/10, the Plages district at 8/10 for evenings, but cost 4.5/10 and 37.3% aged 60 or over. Who it suits, where to stay, when to go.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 6,
     publishedAt: "2026-10-15",
     updatedAt: "2026-10-15",
     intro: "Anglet is the destination in this batch with the most to be forgiven, and it sells itself badly as a postcard. Its daily-life score is 8.7/10, the top of the batch, and its Plages district reaches 8/10 for evenings. But 37.3% of its 42,288 residents are aged 60 or over, and its cost score of 4.5/10 makes it the most expensive destination of the batch. This guide does not sell it: it says who it suits, which is anyone who comes for the surf and the beach atmosphere and accepts paying the supplement. Anglet is the French Basque coast, next to Biarritz and Bayonne.",
@@ -51819,7 +50632,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Limoges alone: 39.5% aged 15 to 29, a 600 € two-room flat reference, a town of 129,754 that lives all year. Where to stay and how to go out.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 6,
     publishedAt: "2026-10-15",
     updatedAt: "2026-10-15",
     intro: "Limoges is a town nobody names for a holiday, and that is its advantage. It has 129,754 residents, 39.5% of them aged 15 to 29 at the 2022 census, and a two-room flat reference of 600 €: the opposite of a resort. Its overall score is 6.1/10, its daily-life and culture scores are 5.9/10, and this guide gives them as they are. The town has lost 2,906 residents since 2016, a fall of 2.2%, and that is stated too. For someone looking for company rather than scenery, the question is not \"is it pretty\" but \"is anything happening on a Tuesday in November\". Here, yes.",
@@ -51859,7 +50671,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Étienne alone: 40.9% aged 15 to 29, a 580 € two-room flat reference, tram and TGV. Safety 4.3/10: what that changes and where to stay.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 6,
     publishedAt: "2026-10-15",
     updatedAt: "2026-10-15",
     intro: "Saint-Étienne is the town in this batch with the highest share of 15 to 29 year olds: 40.9% of its 172,569 residents were in that bracket at the 2022 census, and its population is stable (+0.4% since 2016). The two-room flat reference is 580 €. Its overall score is 5.5/10 and its safety score 4.3/10, which is a fact and not a reason to rule the town out: the question is where to stay. The guide says where. Saint-Étienne is an industrial town south-west of Lyon, well known in France for its football club and for design.",
@@ -51899,7 +50710,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Dunkirk alone: 34.6% aged 15 to 29, a 560 € two-room flat reference, the winter carnival and Malo-les-Bains. Where to stay, when to go, the budget.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 6,
     publishedAt: "2026-10-15",
     updatedAt: "2026-10-15",
     intro: "Dunkerque, which English speakers call Dunkirk, is the cheapest town of this batch on the two-room flat, at 560 €, and the least sunny, at 1,620 hours a year. It has 87,013 residents, 34.6% of them aged 15 to 29, and a population down slightly, by 1.2% since 2016. Its argument for a trip about company rather than scenery rests on a cultural fact our records carry as a tag: the carnival, held in winter, at the season when seaside resorts are empty. It is the anti-ghost-resort in the literal sense: a seaside town that is alive in February.",
@@ -51939,7 +50749,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Brive alone: culture 7.5/10, 32.1% aged 15 to 29, covered market, rugby, a 580 € two-room flat reference. A Corrèze town that lives all year.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 6,
     publishedAt: "2026-10-15",
     updatedAt: "2026-10-15",
     intro: "Brive-la-Gaillarde has 46,769 residents and the most gastronomic set of tags in this batch: rugby, black Périgord, gastronomy, Corrèze, authenticity, market. Its culture score is 7.5/10, its cost score 6.7/10 and its two-room flat reference 580 €. The figures that temper this: 34.4% of residents are aged 60 or over, and the 15 to 29 share is 32.1%. This is a mid-sized town that lives all year, not a party destination: you come for a market and rugby-ground atmosphere, among locals.",
@@ -51979,7 +50788,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Talence alone: 36.5% aged 15 to 29, tram B into Bordeaux, transport 8.1/10. But cost 3.6/10 and a two-room flat at 850 €.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro: "Talence has 45,869 residents and a very large share of people aged 15 to 29: 36.5%, against 17.4% aged 60 or over. It is a campus town stuck to the edge of Bordeaux, and it runs on the university calendar rather than on tourist seasons. Its transport score is 8.1/10 thanks to tram line B. The catch is money: its cost score falls to 3.6/10 and the reference two-room flat is 850 €. Talence is not a destination in itself, it is a base for anyone who wants Bordeaux without paying Bordeaux city-centre prices.",
@@ -52019,7 +50827,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Valenciennes alone: culture 6.2/10, 26% aged 15 to 29, a two-room flat at 490 €, regional trains to Lille and Brussels.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro: "Valenciennes has 42,979 residents and a balanced profile: 26% aged 15 to 29, 23% aged 60 or over, and a reference two-room flat at 490 €. Its culture score is 6.2/10 and its cost score 6.4/10. The figures that temper this: a population down 1.6% since 2016 and a safety score of 4.3/10 on our profile. It is a university, museum and industrial town, not a beach or party destination, and that is exactly why it is alive in October.",
@@ -52059,7 +50866,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Belfort alone: cost 7.2/10, a TGV station, a centre scoring 7/10 for evenings, a two-room flat at 520 €. A town losing residents.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro: "Belfort has 45,646 residents and a cost score of 7.2/10. Its reference two-room flat is 520 €, its share of 15 to 29 year-olds 24.4% and that of people aged 60 or over 23.3%. The figure that tempers this: the population is down 6.8% since 2016, or 3,327 fewer residents. According to its tags Belfort is a crossroads town, affordable and balanced enough to live in all year, but slowly emptying.",
@@ -52099,7 +50905,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Douai alone: culture 6.2/10, a UNESCO belfry, a university, a two-room flat at 500 €, high-speed and regional trains.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro: "Douai has 39,833 residents, a UNESCO-listed belfry (a civic bell tower, not a church one) and a reference two-room flat at 500 €. Its culture score is 6.2/10, its cost score 6.4/10 and its population stable, up 0.4% since 2016. The share of 15 to 29 year-olds is 24.1% and that of people aged 60 or over 23.8%. This is a northern mid-sized town carried by its university and its heritage, with no high season to avoid. Its safety score is 4.7/10 on our profile, best read alongside the district-level detail.",
@@ -52139,7 +50944,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Tarbes alone: cost 7.4/10, nature 6.4/10, 10.4% more residents since 2016, a two-room flat at 580 €.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro: "Tarbes has 44,529 residents and a cost score of 7.4/10, for a reference two-room flat at 580 €. It has gained 4,211 residents since 2016, or 10.4%, clear growth. Its nature score is 6.4/10 and its profile is that of a gateway town to the Pyrenees that lives all year. The figures that temper this: 28.7% aged 60 or over, a culture score of 4.8/10 and a transport score of 5.2/10. This is the nature-and-budget option, not the all-night option.",
@@ -52179,7 +50983,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Agen alone: cost 6.4/10, 2,100 hours of sunshine, a covered market, a TGV station, a two-room flat at 560 €.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro: "Agen has 32,193 residents, 2,100 hours of sunshine a year and a reference two-room flat at 560 €. Its cost score is 6.4/10, its culture score 5.5/10 and its transport score 4.6/10. The share of 15 to 29 year-olds is 24.3% and that of people aged 60 or over 25.5%. The population is down 4.1% since 2016. It is a mid-sized town in Lot-et-Garonne, between Bordeaux and Toulouse according to its tags, that lives all year without a dense scene.",
@@ -52219,7 +51022,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Le Havre alone: a rebuilt UNESCO centre, a tram, a two-room flat at 650 €, 1,590 hours of sun. What the town holds off-season.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro: "Le Havre has 166,462 residents (INSEE 2022), a reference two-room flat at 650 € and 1,590 hours of sunshine a year. Our profile gives 6.3/10 for cost, 6.2/10 for culture and 6.2/10 for transport. People aged 15 to 29 make up 20.0% of the population and those aged 60 or over 26.6%. It is a big port city that lives all year without the glow of a resort: it suits anyone after an affordable base and distinctive architecture, not anyone after guaranteed sun.",
@@ -52259,7 +51061,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Toulon alone: 2,750 hours of sun, the cours Lafayette market, Mourillon beaches, a TGV station, a two-room flat at 780 €.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro: "Toulon has 180,834 residents (INSEE 2022), 2,750 hours of sunshine a year and a reference two-room flat at 780 €. Our profile gives 7/10 for nature, 5.5/10 for cost, 6.2/10 for culture and 5.5/10 for transport. People aged 15 to 29 make up 17.4% of the population and those aged 60 or over 29.4%. The population is up 6.6% since 2016. It is a large naval port with urban beaches that lives all year: a stay here is less seasonal than in the neighbouring resorts.",
@@ -52299,7 +51100,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Perpignan alone: 2,750 hours of sun, a Catalan centre around the Castillet, a TGV station, a two-room flat at 650 €. The caveats.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro: "Perpignan has 120,996 residents (INSEE 2022), 2,750 hours of sunshine a year and a reference two-room flat at 650 €. Our profile gives 6.2/10 for cost and for culture, 5.5/10 for transport and 3.7/10 for safety. People aged 15 to 29 make up 19.5% of the population and those aged 60 or over 28.1%. The population is stable, down 0.7% since 2016. It is an affordable, sunny Catalan city that lives all year; its low safety score is the figure to look at before booking.",
@@ -52339,7 +51139,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Montélimar alone: 2,600 hours of sun, a historic centre, a two-room flat at 580 €, a smaller town that holds up off-season.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro: "Montélimar has 40,356 residents (INSEE 2022), 2,600 hours of sunshine a year and a reference two-room flat at 580 €. Our profile gives 6.7/10 for cost, 6.8/10 for daily life, 6.6/10 for culture and 6.2/10 for transport. People aged 15 to 29 make up 17.6% of the population and those aged 60 or over 28.1%. The population is up 4.3% since 2016. It is a mid-sized town, not a big city, and it scores well on daily life.",
@@ -52379,7 +51178,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Arles alone: culture 9/10, 2,700 hours of sun, a two-room flat at 700 €, but only 15.3% aged 15 to 29 off-season.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro: "Arles has 51,156 residents (INSEE 2022), 2,700 hours of sunshine a year and a reference two-room flat at 700 €. Its culture score is 9/10, and people aged 15 to 29 make up only 15.3% of the population, against 30.9% aged 60 or over. The population is down 3.2% since 2016. This is where the gap between what there is to see and who lives here in winter is widest: worth knowing before booking an autumn stay.",
@@ -52419,7 +51217,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Cergy alone: 26.3% aged 15 to 29, the RER A, a university, the Axe majeur, a two-room flat at 880 €. A base, not a resort.",
     category: "lifestyle",
     emoji: "🍸",
-    readMinutes: 5,
     publishedAt: "2026-10-28",
     updatedAt: "2026-10-28",
     intro: "Cergy has 69,578 residents (INSEE 2022). People aged 15 to 29 make up 26.3% of the population, against only 12.8% aged 60 or over. Our profile gives 8.4/10 for transport and 7.5/10 for remote work, but 4.9/10 for daily life and 1,650 hours of sunshine a year. The reference two-room flat is 880 €. The population is up 9% since 2016. It is a young new town with good connections, built as a base for reaching Paris, not as a holiday destination.",
@@ -52459,7 +51256,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Béziers alone: 17.7% aged 15 to 29, a direct TGV, the Allées Paul-Riquet, a two-room flat at 530 €, 2,850 hours of sun. How it holds up off-season.",
     category: "lifestyle",
     emoji: "🍷",
-    readMinutes: 4,
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     intro: "Béziers has 80,815 residents (INSEE 2022). People aged 15 to 29 make up 17.7% of them and people aged 60 or over 29.6%. Our profile gives 6.6/10 for culture, 6.4/10 for cost and 2,850 hours of sunshine a year, but only 3.5/10 for safety. The reference two-room flat is 530 € and the studio 380 €. Our transport survey lists a direct TGV (the high-speed train). It is a cheap base for a solo trip to the south, not a late-night city.",
@@ -52499,7 +51295,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Ajaccio alone: 2,890 hours of sun, 10.5 °C in January, 13.7% aged 15 to 29, an old centre, a two-room flat at 900 €. Honest about winter.",
     category: "lifestyle",
     emoji: "🏝️",
-    readMinutes: 4,
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     intro: "Ajaccio has 75,343 residents (INSEE 2022), with 28.8% aged 60 or over and only 13.7% aged 15 to 29. Our profile gives 2,890 hours of sunshine a year, an average of 10.5 °C in January and 7.5/10 for nature, but 4.0/10 for transport. The reference two-room flat is 900 €. Our survey lists no TGV, tram or metro: you come for the setting and get around on foot in the centre. Corsica is an island, so the journey in is by ferry or plane.",
@@ -52539,7 +51334,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Cayenne alone: 23.7% aged 15 to 29, 13.1% aged 60 or over, a centre, a market, a two-room flat at 800 €. No train, no seasons to quote.",
     category: "lifestyle",
     emoji: "🌴",
-    readMinutes: 4,
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     intro: "Cayenne has 63,956 residents (INSEE 2022). People aged 15 to 29 make up 23.7% of them and people aged 60 or over only 13.1%. Our profile gives 7.8/10 for nature, 3.3/10 for transport and 3.7/10 for safety. The reference two-room flat is 800 €. Our survey lists no train or tram. French Guiana is an overseas department in South America, so this is not a weekend trip from Paris. Weigh the lack of public transport before you book.",
@@ -52579,7 +51373,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Germain-en-Laye alone: the RER A, a château, a forest, 16.6% aged 15 to 29, a two-room flat at 1,150 €. A calm base, and a dear one.",
     category: "lifestyle",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     intro: "Saint-Germain-en-Laye has 45,286 residents (INSEE 2022), with 16.6% aged 15 to 29 and 23.6% aged 60 or over. Our profile gives 8.4/10 for transport, 7.6/10 for culture and 8.3/10 for remote work, but only 2.2/10 for cost. The reference two-room flat is 1,150 €. With the RER A (Paris's regional express line) it is a calm base for going out in Paris, much more than a town for nights out.",
@@ -52619,7 +51412,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Versailles alone: culture 9/10, RER and TGV, 20.8% aged 15 to 29, a two-room flat at 1,200 €. A high-budget town, calm at night.",
     category: "lifestyle",
     emoji: "👑",
-    readMinutes: 4,
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     intro: "Versailles has 83,918 residents (INSEE 2022), with 20.8% aged 15 to 29 and 23.1% aged 60 or over. Our profile gives 9/10 for culture and 8.4/10 for transport, but only 2.4/10 for cost. The reference two-room flat is 1,200 €. Our survey lists the RER (Paris's regional express) and the TGV. The town has lost 1.7% of its residents since 2016. It is a heritage destination, with an evening score of 7/10 at best.",
@@ -52659,7 +51451,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Cherbourg-en-Cotentin alone: 18.8% aged 15 to 29, a centre, the Cité de la Mer, a two-room flat at 620 €. No direct train in our data, a cool climate.",
     category: "lifestyle",
     emoji: "⚓",
-    readMinutes: 4,
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     intro: "Cherbourg-en-Cotentin has 78,028 residents (INSEE 2022), with 18.8% aged 15 to 29 and 28.3% aged 60 or over. Our profile gives 6.4/10 for cost, 5.9/10 for culture and 1,600 hours of sunshine a year. The reference two-room flat is 620 €. The town has lost 2.6% of its residents since 2016 and our survey lists no TGV or tram: a cheap port base, with no crowd effect.",
@@ -52699,7 +51490,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "La Roche-sur-Yon alone: 22.3% aged 15 to 29, direct TGV, a historic centre, a two-room flat at 600 €. A quiet evening scene, the coast within reach.",
     category: "lifestyle",
     emoji: "🐎",
-    readMinutes: 4,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro: "La Roche-sur-Yon has 54,699 residents (INSEE 2022), with 22.3% aged 15 to 29 and 28.6% aged 60 or over. Our profile gives 7.2/10 for cost, 8/10 for safety and 2,000 hours of sunshine a year, and our survey lists a direct TGV. The reference two-room flat is 600 €. It is a calm, well-connected and cheap base, not a town of big nights out.",
@@ -52739,7 +51529,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Cholet alone: 18.1% aged 15 to 29, a town centre, Lac de Ribou, Puy du Fou 30 km away, a two-room flat at 600 €. No TGV in our survey.",
     category: "lifestyle",
     emoji: "🧵",
-    readMinutes: 4,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro: "Cholet has 54,074 residents (INSEE 2022), with 18.1% aged 15 to 29 and 28.8% aged 60 or over. Our profile gives 6.7/10 for cost, 7.1/10 for safety and 1,900 hours of sunshine a year. The reference two-room flat is 600 €. Our survey lists no TGV or tram: it is a cheap base for reaching the Puy du Fou and the Mauges, with a single centre to go out in.",
@@ -52779,7 +51568,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Bourg-en-Bresse alone: 20.6% aged 15 to 29, direct TGV, the Brou monastery, a two-room flat at 630 €. Lyon is 70 km away for bigger nights.",
     category: "lifestyle",
     emoji: "🐓",
-    readMinutes: 4,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro: "Bourg-en-Bresse has 42,065 residents (INSEE 2022), with 20.6% aged 15 to 29 and 28.3% aged 60 or over. Our profile gives 6.6/10 for culture, 6.7/10 for transport and 1,850 hours of sunshine a year, and our survey lists a direct TGV. The reference two-room flat is 630 €. A well-connected mid-sized town, with Lyon 70 km away when you want a bigger scale.",
@@ -52819,7 +51607,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Blois alone: 21.1% aged 15 to 29, culture 7.3/10, a royal château, the Loire by bike, a two-room flat at 610 €. No TGV in our survey.",
     category: "lifestyle",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro: "Blois has 47,092 residents (INSEE 2022), with 21.1% aged 15 to 29 and 25.9% aged 60 or over. Our profile gives 7.3/10 for culture, 6.4/10 for cost and 1,850 hours of sunshine a year. The reference two-room flat is 610 €. Our survey lists no TGV or tram. It is a culture-led base, and its share of residents aged 60 or over is the lowest among the towns in this series' latest round.",
@@ -52859,7 +51646,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Chalon-sur-Saône alone: 19.9% aged 15 to 29, a town centre, the Niépce museum, the Saône quays, a two-room flat at 550 €. No TGV in our survey.",
     category: "lifestyle",
     emoji: "📷",
-    readMinutes: 4,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro: "Chalon-sur-Saône has 44,592 residents (INSEE 2022), with 19.9% aged 15 to 29 and 29.7% aged 60 or over. Our profile gives 7.2/10 for cost, 6.2/10 for culture and 1,900 hours of sunshine a year. The reference two-room flat is 550 €. The town has lost 854 residents since 2016 and our survey lists no TGV or tram: a low-budget base for the Côte Chalonnaise.",
@@ -52899,7 +51685,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Charleville-Mézières alone: 18.6% aged 15 to 29, Place Ducale, the Rimbaud museum, a two-room flat at 520 €. No TGV in our survey.",
     category: "lifestyle",
     emoji: "🎭",
-    readMinutes: 4,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro: "Charleville-Mézières has 45,634 residents (INSEE 2022), with 18.6% aged 15 to 29 and 29.5% aged 60 or over. Our profile gives 8.5/10 for cost, 7.1/10 for nature and 1,640 hours of sunshine a year. The reference two-room flat is 520 €. The town has lost 1,048 residents since 2016 and our survey lists no TGV or tram: a very cheap stay, at the price of a quiet winter.",
@@ -52939,7 +51724,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Pessac alone: 26.3% aged 15 to 29, the Frugès–Le Corbusier estate, tram B, a two-room flat at 800 €. Cost scores 4/10, stated plainly.",
     category: "lifestyle",
     emoji: "🏛️",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Pessac has 66,874 residents (INSEE 2022), with 26.3% aged 15 to 29 and only 22.4% aged 60 or over: by that measure it is a student town all year round, not a resort. Our profile gives 7.7/10 for transport, 5.7/10 for culture and 4/10 for cost. The reference two-room flat is 800 €, and the population has gained 5,015 residents since 2016. Treat Pessac as a base next to Bordeaux, not as an evening destination in its own right.",
@@ -52979,7 +51763,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Laval alone: 22.5% aged 15 to 29, a château, the Naïve Art museum, a lively old town, a two-room flat at 490 €. TGV in our survey.",
     category: "lifestyle",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Laval has 49,474 residents (INSEE 2022), with 22.5% aged 15 to 29 and 27.8% aged 60 or over; the population is stable since 2016 (−18 residents). Our profile gives 7.2/10 for cost, 6.8/10 for safety and 4.8/10 for culture. The two-room flat is 490 €. Our transport survey lists a direct TGV. The stay rests on price and a medieval centre that goes out in the evening, not on a broad cultural scene.",
@@ -53019,7 +51802,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Boulogne-sur-Mer alone: 22% aged 15 to 29, Nausicaá, ramparts, harbour, a two-room flat at 580 €. Safety scores 4.3/10, stated plainly.",
     category: "lifestyle",
     emoji: "🐟",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Boulogne-sur-Mer has 41,039 residents (INSEE 2022), with 22% aged 15 to 29 and 25.5% aged 60 or over; the town has lost 630 residents since 2016. Our profile gives 6.4/10 for cost, 5.9/10 for culture and 4.3/10 for safety. The two-room flat is 580 €. This is a North Sea stay with 1,620 hours of sunshine a year: you go for the harbour and Nausicaá, not for mild weather.",
@@ -53059,7 +51841,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Brieuc alone: 21% aged 15 to 29, a bay with big tides, a lively town centre, a two-room flat at 580 €. TGV in our survey.",
     category: "lifestyle",
     emoji: "🌊",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Saint-Brieuc has 44,607 residents (INSEE 2022), with 21% aged 15 to 29 and 28.8% aged 60 or over. Our profile gives 6.4/10 for nature, 6.4/10 for cost and 4.9/10 for transport. The two-room flat is 580 €. Our transport survey lists a direct TGV. It is a base for the Goëlo coast and the bay, with a centre that goes out a little in the evening.",
@@ -53099,7 +51880,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Quentin alone: 20.3% aged 15 to 29, an Art Deco trail, the Lécuyer museum, a two-room flat at 480 €, culture 7.5/10. Safety 4.7/10.",
     category: "lifestyle",
     emoji: "🏙️",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Saint-Quentin has 52,995 residents (INSEE 2022), with 20.3% aged 15 to 29 and 28.3% aged 60 or over; the town has lost 1,378 residents since 2016. Our profile gives 8.3/10 for cost, 4.7/10 for safety and 7.7/10 for transport. The two-room flat is 480 €. For a solo stay it is a town of architecture and museums at a very low price, not a town of long nights.",
@@ -53139,7 +51919,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Thionville alone: 18.7% aged 15 to 29, a lively centre on the Moselle, the Tour aux Puces, a two-room flat at 660 €. A growing town.",
     category: "lifestyle",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Thionville has 42,778 residents (INSEE 2022), with 18.7% aged 15 to 29 and 25.9% aged 60 or over; it has gained 2,192 residents since 2016. Our profile gives 6.2/10 for cost, 6.1/10 for transport, 5.9/10 for culture and 5.1/10 for safety. The two-room flat is 660 €. The stay rests on the centre by the Moselle, not on a student population.",
@@ -53181,7 +51960,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10. Transport 9.0, schools 7.7, safety 6.8, and one axis that blocks: cost at 3.4/10 for a T3 at €1,350. The reason is across the border.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-21",
     updatedAt: "2026-09-21",
     intro:
@@ -53236,7 +52014,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10. A T3 at €690 and €105 of rent per point of school provision, 12th of 416. Against that: 29 per cent poverty and 6.8 per cent fewer people.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-21",
     updatedAt: "2026-10-27",
     intro:
@@ -53291,7 +52068,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10. An entry floor of €1,950 net and €97 of rent per point of school provision, among the three lowest of 363. Safety 4.6/10 is the hollow.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-21",
     updatedAt: "2026-09-21",
     intro:
@@ -53346,7 +52122,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10. Four axes between 5.6 and 6.7, a spread of 1.1 points: the steadiest profile of the batch, and first of the three Marne communes.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-21",
     updatedAt: "2026-09-21",
     intro:
@@ -53402,7 +52177,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10. Transport and schools at 9.0/10, cost of living at 2.2: the widest spread in the corpus. The median household misses the floor by €1,949.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-21",
     updatedAt: "2026-09-21",
     intro:
@@ -53457,7 +52231,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10. Cost of living 8.2/10, the best of the band, against schools and transport both at 5.5. The median household clears the floor by €22.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-21",
     updatedAt: "2026-09-21",
     intro:
@@ -53512,7 +52285,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10. Cost 7.6/10 and safety 6.5/10 against transport at 4.2, the lowest of the batch. A valley town where a car is not optional.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-21",
     updatedAt: "2026-09-21",
     intro:
@@ -53567,7 +52339,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.4/10. A T3 at €860 and a population up 3.0 per cent in six years, against the highest poverty rate of the batch at 30 per cent.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-21",
     updatedAt: "2026-09-21",
     intro:
@@ -53623,7 +52394,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10, inside a sixteen-commune tie. The only one of the sixteen where a median single-parent household clears its own entry floor, by €204.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-10-27",
     intro:
@@ -53672,7 +52442,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. A median household falls €128 short of the entry floor, and safety at 5.2/10 is the weakest of the batch.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -53721,7 +52490,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. Transport 7.0/10 is the best of the nine provincial towns of the batch, on the lowest median income of the eleven.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -53770,7 +52538,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. Cost of living 7.2/10 carries the file, on a population up 10.5 per cent in eleven years.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -53819,7 +52586,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. A median household falls just €37 short of the entry floor, on a population up 14.1 per cent in eleven years.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -53868,7 +52634,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. The flattest profile of the batch, no axis below 6.0, in the youngest of the eleven communes covered.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -53917,7 +52682,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. Identical rent and entry floor to Toulouse, with safety at 6.1/10 against 4.3 and schools at 6.6 against 9.0.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -53966,7 +52730,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. The only commune of the 363 scoring 7.4 on cost of living, with transport and schools the weakest of the batch.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -54015,7 +52778,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie, fourth in Brittany. Schools 7.4/10 and safety 6.9/10, on a coastal market and 33.1 per cent aged 60 and over.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -54064,7 +52826,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. Transport 9.0/10 and schools 8.7/10, against a cost-of-living mark of 2.2 and the highest floor of the batch.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -54113,7 +52874,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.3/10 inside a sixteen-commune tie. Schools 9.0/10 and the best safety of the batch at 7.2, against a cost-of-living mark of 2.2 out of 10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-28",
     updatedAt: "2026-09-28",
     intro:
@@ -54162,7 +52922,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Floor €2,650 a month, T3 €870, poverty 25%. Transport 7.7/10 and cost of living 6.7/10 in a 13-commune tie. The median household is €535 short.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54211,7 +52970,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.2/10: transport 8.4, schools 6.6, but safety 4.4. Entry floor of €3,500 a month, median household at €2,196, population up 19.3% since 2011.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54260,7 +53018,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Entry floor €2,200 against €2,201 for the median local household: +€1. T3 at €720, a 1.0-point spread, but 3.9% fewer residents since 2016.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54309,7 +53066,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.2/10, floor €2,700 a month, T3 at €890, median household €233 short. Schools 6.6/10, safety 5.5/10, but 3.3% fewer residents since 2011.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54358,7 +53114,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Floor €2,850 against €2,504 for the median local household: €346 short. T3 at €940, a 0.9-point spread, 14% poverty and +4.7% residents since 2016.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54407,7 +53162,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.2/10, income floor €2,900 a month, T3 at €960. But 21% poverty, a median household at €2,260 (€640 short) and transport at 5.2/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54456,7 +53210,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.2/10, safety 7/10, schools 7.7/10. A floor of €4,050 a month, a €1,018 shortfall for the median local household, 27.6% aged 60 and over.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54505,7 +53258,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.2/10, schools 9/10, safety 6.5/10, but cost of living 2.2/10: a €4,550 monthly floor, with the local median household €948 short of it.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54554,7 +53306,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Floor €4,850 a month, T3 at €1,700, cost of living 2.4/10. Schools 9.0/10 and transport 8.4/10 give a 6.6-point spread. The median household is €1,190 short.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 9,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54603,7 +53354,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.2/10: transport 9.0, schools 8.7, safety 6.1, but cost of living 2.2. A €5,150 monthly floor for a €1,800 T3, against a median household at €3,779.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -54651,7 +53401,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, T3 at €720, a €2,200 monthly floor and €8 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro:
@@ -54703,7 +53452,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, T3 at €1,100, a €3,350 monthly floor and €907 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro:
@@ -54755,7 +53503,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, T3 at €2,000, a €5,700 monthly floor and €1,904 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro:
@@ -54807,7 +53554,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, T3 at €840, a €2,550 monthly floor and €361 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro:
@@ -54858,7 +53604,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Fit 6.1/10, T3 €900, €2,750 monthly floor, €490 short for the local median household: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro: "Lorient returns 6.1/10 on the single-parent composite, inside a tier of thirteen communes at 6.1/10 that nothing in our scale separates (Orléans and Chambéry already have a guide; the others are covered in the same batch). The detail: cost of living 6.2/10, transport 6.1/10, schools 6.6/10, safety 5.5/10 (source: our city profile). The average T3 is €900 and a square metre to buy €2,800 (source: our rent estimate), for an estimated minimum net income of €2,750 a month. A T3, in French listings, is a living room plus two bedrooms. The commune counted 58,202 inhabitants at the 2022 census against 57,274 in 2016 and 57,408 in 2011 (source: INSEE census). The Lorient file fits in one sentence: three axes out of four above the ranking medians, and transport below. Lorient shares its mark with communes whose T3 runs from €650 to €2,000: this guide says what that tie hides, and what it changes for a single parent.",
@@ -54914,7 +53659,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Fit 6.1/10, T3 €650, €1,950 monthly floor, €154 of margin for the local median household: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro: "Montluçon returns 6.1/10 on the single-parent composite, inside a tier of thirteen communes at 6.1/10 that nothing in our scale separates (Orléans and Chambéry already have a guide; the others are covered in the same batch). The detail: cost of living 8.5/10, transport 4.7/10, schools 4.9/10, safety 5.7/10 (source: our city profile). The average T3 is €650 and a square metre to buy €1,100 (source: our rent estimate), for an estimated minimum net income of €1,950 a month. A T3, in French listings, is a living room plus two bedrooms. The commune counted 33,317 inhabitants at the 2022 census against 36,147 in 2016 and 38,166 in 2011 (source: INSEE census). The Montluçon file fits in one sentence: cost of living as the strong point (8.5/10), transport as the weak one (4.7/10). Montluçon shares its mark with communes whose T3 runs from €650 to €2,000: this guide says what that tie hides, and what it changes for a single parent.",
@@ -54970,7 +53714,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Fit 6.1/10, T3 €860, €2,600 monthly floor, €95 short for the local median household: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro: "Niort returns 6.1/10 on the single-parent composite, inside a tier of thirteen communes at 6.1/10 that nothing in our scale separates (Orléans and Chambéry already have a guide; the others are covered in the same batch). The detail: cost of living 6.4/10, transport 5.5/10, schools 6.6/10, safety 5.9/10 (source: our city profile). The average T3 is €860 and a square metre to buy €2,100 (source: our rent estimate), for an estimated minimum net income of €2,600 a month. A T3, in French listings, is a living room plus two bedrooms. The commune counted 60,074 inhabitants at the 2022 census against 59,005 in 2016 and 57,813 in 2011 (source: INSEE census). The Niort file fits in one sentence: three axes out of four above the ranking medians, and transport below. Niort shares its mark with communes whose T3 runs from €650 to €2,000: this guide says what that tie hides, and what it changes for a single parent.",
@@ -55026,7 +53769,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Fit 6.1/10, T3 €920, €2,800 monthly floor, €594 short for the local median household: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro: "Orange returns 6.1/10 on the single-parent composite, inside a tier of thirteen communes at 6.1/10 that nothing in our scale separates (Orléans and Chambéry already have a guide; the others are covered in the same batch). The detail: cost of living 6.3/10, transport 6.2/10, schools 6.6/10, safety 5.1/10 (source: our city profile). The average T3 is €920 and a square metre to buy €2,400 (source: our rent estimate), for an estimated minimum net income of €2,800 a month. A T3, in French listings, is a living room plus two bedrooms. The commune counted 29,357 inhabitants at the 2022 census against 29,212 in 2016 and 29,302 in 2011 (source: INSEE census). The Orange file fits in one sentence: three axes out of four above the ranking medians, and transport below. Orange shares its mark with communes whose T3 runs from €650 to €2,000: this guide says what that tie hides, and what it changes for a single parent.",
@@ -55083,7 +53825,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, €940 T3, a €2,850 monthly floor, and the median local household is €391 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro:
@@ -55129,7 +53870,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, €1,000 T3, a €3,050 monthly floor, and the median local household is €596 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro:
@@ -55175,7 +53915,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.1/10, €1,410 T3, a €4,050 monthly floor, and the median local household is €907 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-16",
     updatedAt: "2026-10-16",
     intro:
@@ -55221,7 +53960,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.0/10, €590 T3, a €1,800 monthly floor, and the median local household covers it: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -55267,7 +54005,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.0/10, €1,250 T3, a €3,800 monthly floor, and the median local household is €1,255 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -55313,7 +54050,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.0/10, €1,240 T3, a €3,550 monthly floor, and the median local household is €956 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -55359,7 +54095,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, €920 T3, a €2,800 monthly floor, and the median local household is €765 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-22",
     updatedAt: "2026-12-29",
     intro:
@@ -55405,7 +54140,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.0/10, €1,650 T3, a €4,700 monthly floor, and the median local household is €2,039 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -55451,7 +54185,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.0/10, €1,010 T3, a €2,900 monthly floor, and the median local household covers it: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -55497,7 +54230,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.0/10, €1,500 T3, a €4,300 monthly floor, and the median local household is €399 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -55543,7 +54275,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 6.0/10, €1,500 T3, a €4,300 monthly floor, and the median local household is €649 short: the axis-by-axis detail.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-22",
     updatedAt: "2026-10-22",
     intro:
@@ -55589,7 +54320,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €820, floor €2,500 a month, €352 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -55635,7 +54365,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €820, floor €2,500 a month, €403 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -55681,7 +54410,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €880, floor €2,650 a month, the median local household clears the floor: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -55727,7 +54455,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €780, floor €2,350 a month, €85 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -55773,7 +54500,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €660, floor €2,000 a month, the median local household clears the floor: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -55819,7 +54545,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €700, floor €2,100 a month, the median local household clears the floor: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -55865,7 +54590,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,350, floor €3,850 a month, €1,718 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -55911,7 +54635,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,300, floor €3,950 a month, €1,839 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -55957,7 +54680,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,980, floor €5,650 a month, €1,343 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -56003,7 +54725,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,150, floor €3,300 a month, €672 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -56049,7 +54770,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €970, floor €2,950 a month, €329 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -56095,7 +54815,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,010, floor €3,050 a month, €51 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -56141,7 +54860,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,270, floor €3,850 a month, €1,277 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -56187,7 +54905,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,600, floor €4,550 a month, €631 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -56233,7 +54950,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,310, floor €3,750 a month, €632 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -56279,7 +54995,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.9/10, T3 €1,860, floor €5,300 a month, €1,976 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -56325,7 +55040,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €660, floor €2,000 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56371,7 +55085,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €720, floor €2,200 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56417,7 +55130,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €680, floor €2,050 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56463,7 +55175,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €740, floor €2,250 a month, €27 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56509,7 +55220,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €670, floor €2,050 a month, €52 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56555,7 +55265,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,300, floor €3,700 a month, €981 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56601,7 +55310,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,200, floor €3,650 a month, €1,554 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56647,7 +55355,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,450, floor €4,150 a month, €1,703 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56693,7 +55400,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,300, floor €3,700 a month, €991 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56739,7 +55445,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,450, floor €4,150 a month, €1,185 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56785,7 +55490,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,260, floor €3,600 a month, €613 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56831,7 +55535,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,120, floor €3,200 a month, €56 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56877,7 +55580,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €900, floor €2,550 a month, €258 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56923,7 +55625,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,410, floor €4,050 a month, €955 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -56969,7 +55670,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,500, floor €4,300 a month, €763 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -57015,7 +55715,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €850, floor €2,600 a month, €224 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -57061,7 +55760,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.8/10, T3 €1,200, floor €3,450 a month, €546 short for the median local household: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -57107,7 +55805,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €1,080, floor €3,250 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57153,7 +55850,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €820, floor €2,500 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57199,7 +55895,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €660, floor €2,000 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57245,7 +55940,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €560, floor €1,700 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57291,7 +55985,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €640, floor €1,950 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57337,7 +56030,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €740, floor €2,250 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57383,7 +56075,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €1,250, floor €3,800 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57429,7 +56120,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €840, floor €2,550 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57475,7 +56165,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €1,010, floor €3,050 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57521,7 +56210,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €1,550, floor €4,450 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57567,7 +56255,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €1,890, floor €5,400 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57613,7 +56300,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €1,080, floor €3,100 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57659,7 +56345,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €940, floor €2,700 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57705,7 +56390,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €940, floor €2,700 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57751,7 +56435,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.7/10, T3 €950, floor €2,700 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -57797,7 +56480,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €600, floor €1,800 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -57843,7 +56525,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €1,240, floor €3,750 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -57889,7 +56570,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €1,920, floor €5,500 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -57935,7 +56615,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €1,240, floor €3,750 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -57981,7 +56660,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €1,740, floor €4,950 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -58027,7 +56705,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €1,080, floor €3,100 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -58073,7 +56750,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €1,390, floor €4,200 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -58119,7 +56795,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €930, floor €2,650 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -58165,7 +56840,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €930, floor €2,650 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -58211,7 +56885,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Fit 5.6/10, T3 €1,250, floor €3,800 a month: the breakdown axis by axis.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     intro:
@@ -58257,7 +56930,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Anglet tops our single-parent composite at 7.3/10, with the best quality of life of the thirty-eight. No railway station, but the Biarritz airport is here.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-22",
     updatedAt: "2026-09-22",
     intro:
@@ -58304,7 +56976,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vendôme ties for the best single-parent composite at 7.3/10 and is the cheapest of the thirty-eight: 720 € for a three-room flat, 42 minutes from Paris by TGV.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-22",
     updatedAt: "2026-09-22",
     intro:
@@ -58351,7 +57022,6 @@ export const EN_GUIDES: EnGuide[] = [
       "La Roche-sur-Yon carries the best safety score of the thirty-eight at 8.0/10 and the lowest culture at 5.7/10. A Napoleonic grid town, 35 km from the coast.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-22",
     updatedAt: "2026-09-22",
     intro:
@@ -58398,7 +57068,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vienne carries 9.0/10 on culture, the series maximum, on 31,555 residents. Eighteen minutes by train from Lyon, no TGV, and eight parks with eight playgrounds.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-22",
     updatedAt: "2026-09-22",
     intro:
@@ -58445,7 +57114,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Villefranche scores 6.9/10 on our single-parent composite, 8.7/10 on schools. Twenty-one minutes by train from Lyon, and a heritage hidden from the street.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-22",
     updatedAt: "2026-09-22",
     intro:
@@ -58492,7 +57160,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Brive scores 6.8/10 on our single-parent composite, with 6.7/10 safety and a 780 € three-room flat. But the trip from Paris takes four and a half hours.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-22",
     updatedAt: "2026-09-22",
     intro:
@@ -58539,7 +57206,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Compiègne has the best arrival of the batch: a direct regional train from Paris Gare du Nord every half hour, no TGV. Transport 7.7/10, nature 7.1/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-22",
     updatedAt: "2026-09-22",
     intro:
@@ -58586,7 +57252,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dieppe is the only one of the eight with no direct weekday train from Paris, and the one where a car is least useful. Five green spaces, the series minimum.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-09-22",
     updatedAt: "2026-09-22",
     intro:
@@ -58633,7 +57298,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Châtellerault has the lowest reference rent of the forty-five destinations, 640 €, and a direct TGV from Paris-Montparnasse in about 1 h 36.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-10-10",
     updatedAt: "2026-10-10",
     intro:
@@ -58680,7 +57344,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Annemasse has the best transport score of the forty-five, 9.0/10, and the highest cost, 3.4/10. A tram line runs across the Swiss border.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-10-10",
     updatedAt: "2026-10-10",
     intro:
@@ -58727,7 +57390,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Caen is the most median destination of the series: rent 930 €, tram lines T1 to T3 from the station, at least 23 playgrounds. The beaches are 15 km north.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-10-10",
     updatedAt: "2026-10-10",
     intro:
@@ -58774,7 +57436,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Quentin has the best cost axis of the forty-five, 8.3/10, and a whole Art Deco centre free to walk. But safety is 4.7/10 and there are 2 playgrounds.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-10-10",
     updatedAt: "2026-10-10",
     intro:
@@ -58821,7 +57482,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dreux is under an hour from Paris-Montparnasse by direct regional train, with 12 playgrounds and the burial chapel of the House of Orléans. Fit 6.4/10.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-10",
     updatedAt: "2026-10-10",
     intro:
@@ -58868,7 +57528,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Beauvais is 1 h 10 from Paris-Nord by regional train, has a low-cost airport in town and the tallest Gothic vault in the world. Fit 6.2/10, 6 playgrounds.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-10-10",
     updatedAt: "2026-10-10",
     intro:
@@ -58915,7 +57574,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cambrai shares the lowest reference rent of the forty-five, 640 €, with 14 playgrounds. But safety is 4.6/10 and there is no direct train from Paris.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 8,
     publishedAt: "2026-10-10",
     updatedAt: "2026-10-10",
     intro:
@@ -58962,7 +57620,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Obernai has the best composite of the 53 destinations (8.0/10), the top safety score and a regional train to Strasbourg. Three-room flat 1,040 €.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-17",
     updatedAt: "2026-10-17",
     intro:
@@ -59009,7 +57666,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Laon shares the lowest price per square metre of the series (1,400 €) and has a direct train to Paris. But the funicular closed in 2016.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-17",
     updatedAt: "2026-10-17",
     intro:
@@ -59056,7 +57712,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Dole: three-room flat 780 €, safety 7.0/10, a town-centre station with a direct TGV to Paris. A canal, Pasteur's house and flat riverbanks.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-17",
     updatedAt: "2026-10-17",
     intro:
@@ -59103,7 +57758,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Hendaye: direct TGV from Paris, three kilometres of beach, safety 7.5/10 and Spain by train. But a three-room flat costs 1,130 €.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-17",
     updatedAt: "2026-10-17",
     intro:
@@ -59150,7 +57804,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Albertville: safety 8.0/10 (second of the series), direct TGV from Paris, a medieval quarter at Conflans. Weather station 90 km away, winter is 5 out of 5.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-17",
     updatedAt: "2026-10-17",
     intro:
@@ -59197,7 +57850,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Montargis: three-room flat 790 €, cost of living 8.0/10 (third of the series), a direct train to Paris-Bercy in about an hour. Canals and pralines.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-17",
     updatedAt: "2026-10-17",
     intro:
@@ -59244,7 +57896,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lourdes shares the lowest price per square metre of the series (1,400 €), safety 7.5/10 and a direct TGV from Paris. A stay set to the sanctuary calendar.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-17",
     updatedAt: "2026-10-17",
     intro:
@@ -59291,7 +57942,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Annecy is the dearest of the 53 destinations (flat 1,450 €, 5,500 €/m²) but first on quality of life (9.0/10), with 40 green spaces.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 7,
     publishedAt: "2026-10-17",
     updatedAt: "2026-10-17",
     intro:
@@ -59336,7 +57986,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Colmar scores 6.3/10 on our single-parent index: three-room flat 1,000 €, safety 6.1/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro: "Colmar comes out at 6.3/10 on our single-parent composite, joint thirty-fifth of the fifty-nine destinations, tied with five others (source: our trip-fit index). The detail: safety 6.1/10, transport 6.1/10, cost of living 6.2/10 and quality of life 6.8/10 (source: our city profile). The market: 1,000 € for the reference three-room flat and 3,000 € per square metre (source: our rent estimate), against series medians of 940 € and 2,500 €. The commune counts 67,360 inhabitants at the 2022 census against 67,409 in 2011, a fall of 0.1 % (source: INSEE census). Our engine rates it €€€. The practical question for a parent travelling alone is the change at Strasbourg, and the answer is in the first section.",
@@ -59390,7 +58039,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Chambéry scores 6.3/10 on our single-parent index: three-room flat 1,100 €, safety 6.3/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro: "Chambéry comes out at 6.3/10 on our single-parent composite, joint thirty-fifth of the fifty-nine destinations, tied with five others (source: our trip-fit index). The detail: safety 6.3/10, transport 6.1/10, cost of living 5.0/10 and quality of life 7.0/10 (source: our city profile). The market: 1,100 € for the reference three-room flat and 3,600 € per square metre (source: our rent estimate), against series medians of 940 € and 2,500 €. The commune counts 60,251 inhabitants at the 2022 census against 58,437 in 2011, a rise of 3.1 % (source: INSEE census). Our engine rates it €€€. The case for Chambéry is a direct train and a compact centre in front of the mountains; the price is that it is not cheap.",
@@ -59444,7 +58092,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Malo scores 6.2/10 on our single-parent index: three-room flat 1,080 €, safety 6.5/10. Train access, tides, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro: "Saint-Malo comes out at 6.2/10 on our single-parent composite, joint forty-first of the fifty-nine destinations, tied with four others (source: our trip-fit index). The detail: safety 6.5/10, transport 5.2/10, cost of living 5.0/10 and quality of life 7.4/10 (source: our city profile). The market: 1,080 € for the reference three-room flat and 4,000 € per square metre (source: our rent estimate), against series medians of 940 € and 2,500 €. The commune counts 47,255 inhabitants at the 2022 census against 45,201 in 2011, a rise of 4.5 % (source: INSEE census). Our engine rates it €€€. For a reader already in Britain or the Channel Islands the sea crossing is another way in, which this guide does not price: check operators and dates yourself.",
@@ -59498,7 +58145,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Beaune scores 7.2/10 on our single-parent index: three-room flat 1,080 €, safety 8.1/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro: "Beaune comes out at 7.2/10 on our single-parent composite, joint fourth of the fifty-nine destinations, tied with one other (source: our trip-fit index). The detail: safety 8.1/10, transport 5.6/10, cost of living 5.0/10 and quality of life 8.7/10 (source: our city profile). The market: 1,080 € for the reference three-room flat and 3,200 € per square metre (source: our rent estimate), against series medians of 940 € and 2,500 €. The commune counts 20,233 inhabitants at the 2022 census against 21,872 in 2011, a fall of 7.5 % (source: INSEE census). Our engine rates it €€€. The score is carried by safety and quality of life; the weak axis is transport, because the quickest train changes at Dijon.",
@@ -59552,7 +58198,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Albi scores 6.9/10 on our single-parent index: three-room flat 840 €, safety 6.7/10. Train access via Toulouse, costs, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro: "Albi comes out at 6.9/10 on our single-parent composite, joint tenth of the fifty-nine destinations, tied with five others (source: our trip-fit index). The detail: safety 6.7/10, transport 5.5/10, cost of living 7.6/10 and quality of life 7.4/10 (source: our city profile). The market: 840 € for the reference three-room flat and 2,200 € per square metre (source: our rent estimate), against series medians of 940 € and 2,500 €. The commune counts 50,605 inhabitants at the 2022 census against 49,179 in 2011, a rise of 2.9 % (source: INSEE census). Our engine rates it €€. This is one of the cheaper destinations of the series; the cost is the connection through Toulouse.",
@@ -59606,7 +58251,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saumur scores 6.9/10 on our single-parent index: three-room flat 800 €, safety 7.4/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-10-25",
     updatedAt: "2026-10-25",
     intro: "Saumur comes out at 6.9/10 on our single-parent composite, joint tenth of the fifty-nine destinations, tied with five others (source: our trip-fit index). The detail: safety 7.4/10, transport 4.9/10, cost of living 6.7/10 and quality of life 7.8/10 (source: our city profile). The market: 800 € for the reference three-room flat and 1,900 € per square metre (source: our rent estimate), against series medians of 940 € and 2,500 €. The commune counts 26,074 inhabitants at the 2022 census against 27,093 in 2011, a fall of 3.8 % (source: INSEE census). Our engine rates it €€. The weak axis is transport, and the Loire is a landscape, not a swimming place.",
@@ -59660,7 +58304,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Les Sables-d'Olonne scores 7.1/10 on our single-parent index: flat 1,050 €, safety 8.0/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Les Sables-d'Olonne comes out at 7.1/10 on our single-parent composite, joint sixth of the sixty-five destinations, tied with two others (source: our trip-fit index). The detail: safety 8.0/10, transport 6.2/10, cost of living 5.4/10 and quality of life 7.8/10 (source: our city profile). The market: 1,050 € for the reference three-room flat and 3,500 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 48,740 inhabitants at the 2022 census against 41,478 in 2011, a rise of 17.5 % (source: INSEE census). Our engine rates it €€€. It is the only town of this batch that reaches the top of the profile ranking, carried by safety and quality of life more than by transport.",
@@ -59713,7 +58356,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Troyes scores 6.3/10 on our single-parent index: flat 860 €, safety 5.4/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Troyes comes out at 6.3/10 on our single-parent composite, joint thirty-seventh of the sixty-five destinations, tied with six others (source: our trip-fit index). The detail: safety 5.4/10, transport 6.7/10, cost of living 7.1/10 and quality of life 5.9/10 (source: our city profile). The market: 860 € for the reference three-room flat and 2,000 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 62,443 inhabitants at the 2022 census against 60,013 in 2011, a rise of 4.0 % (source: INSEE census). Our engine rates it €€. Cost of living is the second best of the batch, behind Sens, and the reference flat is the second cheapest.",
@@ -59766,7 +58408,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Chartres scores 6.0/10 on our single-parent index: flat 890 €, safety 5.5/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Chartres comes out at 6.0/10 on our single-parent composite, joint fifty-fourth of the sixty-five destinations, tied with three others (source: our trip-fit index). The detail: safety 5.5/10, transport 6.4/10, cost of living 6.2/10 and quality of life 6.1/10 (source: our city profile). The market: 890 € for the reference three-room flat and 2,500 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 37,990 inhabitants at the 2022 census against 39,273 in 2011, a fall of 3.3 % (source: INSEE census). Our engine rates it €€€. It is the weekend destination of the batch: close to Paris in travel time, like Sens, and the one where the main visit fits in half a day.",
@@ -59819,7 +58460,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Nazaire scores 6.0/10 on our single-parent index: flat 850 €, safety 5.5/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Saint-Nazaire comes out at 6.0/10 on our single-parent composite, joint fifty-fourth of the sixty-five destinations, tied with three others (source: our trip-fit index). The detail: safety 5.5/10, transport 6.2/10, cost of living 6.3/10 and quality of life 5.9/10 (source: our city profile). The market: 850 € for the reference three-room flat and 2,200 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 73,111 inhabitants at the 2022 census against 67,097 in 2011, a rise of 9.0 % (source: INSEE census). Our engine rates it €€€. It is a port town before it is a resort: the interest is the maritime heritage, with the beach as a complement.",
@@ -59872,7 +58512,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Lorient scores 6.0/10 on our single-parent index: flat 900 €, safety 5.5/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Lorient comes out at 6.0/10 on our single-parent composite, joint fifty-fourth of the sixty-five destinations, tied with three others (source: our trip-fit index). The detail: safety 5.5/10, transport 6.1/10, cost of living 6.2/10 and quality of life 6.2/10 (source: our city profile). The market: 900 € for the reference three-room flat and 2,800 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 58,202 inhabitants at the 2022 census against 57,408 in 2011, a rise of 1.4 % (source: INSEE census). Our engine rates it €€€. It is the batch's gateway to sailing and the islands: the interest lies in the Cité de la Voile and the bay, more than in the rebuilt town centre.",
@@ -59925,7 +58564,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Sens scores 6.6/10 on our single-parent index: flat 920 €, safety 6.5/10. Train access, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro: "Sens comes out at 6.6/10 on our single-parent composite, joint twenty-third of the sixty-five destinations, tied with four others (source: our trip-fit index). The detail: safety 6.5/10, transport 6.4/10, cost of living 7.6/10 and quality of life 5.9/10 (source: our city profile). The market: 920 € for the reference three-room flat and 1,900 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 27,275 inhabitants at the 2022 census against 25,146 in 2011, a rise of 8.5 % (source: INSEE census). Our engine rates it €€. It is the cheapest option of the batch on cost of living and the closest to Paris by train, at the price of a single sight rather than a stay.",
@@ -59978,7 +58616,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Amboise scores 7.5/10 on our single-parent index: flat 880 €, safety 7.5/10. Train from Tours, costs, parks and funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-11-08",
     intro: "Amboise comes out at 7.5/10 on our single-parent composite, second of the seventy-one destinations (source: our trip-fit index). The detail: quality of life 8.7/10, safety 7.5/10, cost of living 6.7/10 and transport 5.6/10 (source: our city profile). The market: 880 € for the reference three-room flat and 2,600 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 13,132 inhabitants at the 2022 census against 13,005 in 2011, a rise of 1.0 % (source: INSEE census). Our engine rates it €€. Quality of life carries the score, with one assumed weak point: transport, where it ranks very low.",
@@ -60031,7 +58668,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Fontainebleau scores 7.4/10 on our single-parent index, but the flat is 1,200 €. Train 40 min from Paris, parks, costs, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-11-08",
     intro: "Fontainebleau comes out at 7.4/10 on our single-parent composite, third of the seventy-one destinations (source: our trip-fit index), even though its cost of living is 4.6/10, sixty-third. The detail: quality of life 8.7/10, safety 8.1/10, transport 6.4/10 (source: our city profile). The market: 1,200 € for the reference three-room flat and 3,800 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 15,787 inhabitants at the 2022 census against 14,708 in 2011, a rise of 7.3 % (source: INSEE census). Our engine rates it €€€€. The honest reading: it is one of the most expensive destinations of the batch, best justified as a day trip from the Paris region.",
@@ -60084,7 +58720,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Le Puy-en-Velay scores 7.3/10 on our single-parent index, flat 700 €, but last on transport. Train, costs, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-11-08",
     intro: "Le Puy-en-Velay comes out at 7.3/10 on our single-parent composite, joint fourth of the seventy-one destinations, tied with four others (source: our trip-fit index), while being last on the transport axis (4.2/10). The detail: safety 8.1/10, cost of living 7.6/10, quality of life 7.8/10 (source: our city profile). The market: 700 € for the reference three-room flat and 1,600 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 18,989 inhabitants at the 2022 census against 18,537 in 2011, a rise of 2.4 % (source: INSEE census). Our engine rates it €€. The contrast is the subject: a good overall score, but the town that is hardest to reach without a car in our sample.",
@@ -60137,7 +58772,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Vitré scores 7.3/10 on our single-parent index: flat 800 €, safety 8.5/10. Direct TGV from Paris, costs, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-11-08",
     intro: "Vitré comes out at 7.3/10 on our single-parent composite, joint fourth of the seventy-one destinations, tied with four others (source: our trip-fit index). The detail: safety 8.5/10, second of the series, cost of living 7.6/10, transport 5.6/10 and quality of life 6.8/10 (source: our city profile). The market: 800 € for the reference three-room flat and 2,200 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 18,892 inhabitants at the 2022 census against 17,106 in 2011, a rise of 10.4 % (source: INSEE census). Our engine rates it €€. Safety carries the score, with a direct TGV to Paris.",
@@ -60190,7 +58824,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saverne scores 7.3/10 on our single-parent index: flat 970 €, safety 8.1/10. Regional train from Strasbourg, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-11-08",
     intro: "Saverne comes out at 7.3/10 on our single-parent composite, joint fourth of the seventy-one destinations, tied with four others (source: our trip-fit index). The detail: safety 8.1/10, quality of life 7.8/10, cost of living 6.7/10 and transport 5.6/10 (source: our city profile). The market: 970 € for the reference three-room flat and 2,600 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 11,323 inhabitants at the 2022 census against 11,685 in 2011, a fall of 3.1 % (source: INSEE census). Our engine rates it €€. It is a gateway to Alsace by train, with Strasbourg half an hour away.",
@@ -60243,7 +58876,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Lannion scores 7.2/10 on our single-parent index: flat 800 €, 14 playgrounds mapped. Train via Plouaret, costs, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-11-08",
     intro: "Lannion comes out at 7.2/10 on our single-parent composite, joint ninth of the seventy-one destinations, tied with two others (source: our trip-fit index). The detail: safety 8.2/10, third of the series, cost of living 7.6/10, quality of life 7.4/10 and transport 4.9/10 (source: our city profile). The market: 800 € for the reference three-room flat and 2,100 € per square metre (source: our rent estimate), against series medians of 930 € and 2,500 €. The commune counts 20,525 inhabitants at the 2022 census against 19,920 in 2011, a rise of 3.0 % (source: INSEE census). Our engine rates it €€. The asset: a well-stocked set of playgrounds. The limit: train access that needs a change.",
@@ -60298,7 +58930,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Autun scores 7.4/10 on our single-parent index: flat 720 €, Roman remains, parks mapped. Train with a change, costs, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Autun comes out at 7.4/10 on our single-parent composite, joint third of the seventy-seven destinations, tied with one other (source: our trip-fit index). It is the cheapest town of the series on the cost axis, 8.5/10 jointly with Paray-le-Monial, and its reference three-room flat is 720 € against a series median of 910 € (source: our rent estimate). The downside is transport: 4.9/10, seventieth of the seventy-seven. Autun has 13,144 inhabitants at the 2022 census against 14,426 in 2011, a fall of 8.9 % (source: INSEE census). Our engine rates it €. The asset: a budget that holds on one income, and Roman remains within walking distance. The limit: you do not get there without a change.",
@@ -60342,7 +58973,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Pontarlier scores 7.3/10 on our single-parent index: flat 940 €, safety 8.1/10. Train via Frasne, winter crowds, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Pontarlier comes out at 7.3/10 on our single-parent composite, joint fifth of the seventy-seven destinations, tied with five others (source: our trip-fit index). The detail: safety 8.1/10, quality of life 7.8/10, cost of living 6.7/10 and transport 5.6/10 (source: our city profile). The market is tighter than you would expect in the countryside: 940 € for the reference three-room flat, above the series median of 910 €, and 2,400 € per square metre, right on the median (source: our rent estimate). The commune counts 17,928 inhabitants at the 2022 census against 17,998 in 2011 (source: INSEE census). Our engine rates it €€. The asset: a lively mountain town on the Swiss border. The limit: a very busy winter season.",
@@ -60386,7 +59016,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Chinon scores 7.2/10 on our single-parent index: flat 820 €, safety 8.1/10. Regional train via Tours, fortress, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Chinon comes out at 7.2/10 on our single-parent composite, joint eleventh of the seventy-seven destinations, tied with five others (source: our trip-fit index). The detail: safety 8.1/10, quality of life 7.8/10, cost of living 7.6/10, sixth of the series, and transport 4.2/10, seventy-fourth (source: our city profile). The market: 820 € for the reference three-room flat and 2,000 € per square metre (source: our rent estimate), against series medians of 910 € and 2,400 €. The commune counts 8,121 inhabitants at the 2022 census against 7,911 in 2011, a rise of 2.7 % (source: INSEE census). Our engine rates it €€. The asset: a royal fortress and an old town on a child's scale. The limit: everything goes through Tours.",
@@ -60430,7 +59059,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Dinan scores 7.2/10 on our single-parent index: safety 8.7/10, first of 77, flat 800 €. Train via Rennes, ramparts, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Dinan comes out at 7.2/10 on our single-parent composite, joint eleventh of the seventy-seven destinations, tied with five others (source: our trip-fit index). It takes first place of the series on safety, 8.7/10, alone at that level, ahead of the 8.6 of Paray-le-Monial (source: our city profile). The market: 800 € for the reference three-room flat and 2,300 € per square metre (source: our rent estimate), against series medians of 910 € and 2,400 €. The commune counts 14,966 inhabitants at the 2022 census against 13,935 in 2011, a rise of 7.4 % (source: INSEE census). Our engine rates it €€. The asset: a walled town above the Rance. The limit: transport at 4.2/10 and a steep slope between the upper town and the port.",
@@ -60474,7 +59102,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Paray-le-Monial scores 7.2/10 on our single-parent index: safety 8.6/10, flat 720 €, 1,300 €/m². Train via Montchanin, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Paray-le-Monial comes out at 7.2/10 on our single-parent composite, joint eleventh of the seventy-seven destinations, tied with five others (source: our trip-fit index). It holds two firsts of the series: the lowest price per square metre, 1,300 € against a series median of 2,400 €, and a cost of living at 8.5/10 jointly with Autun (source: our rent estimate, our city profile). The reference three-room flat is 720 €, safety is 8.6/10, second of the series. Quality of life, however, is 6.4/10, forty-eighth, and transport 4.2/10. The commune counts 9,256 inhabitants at the 2022 census against 9,094 in 2011, a rise of 1.8 % (source: INSEE census). Our engine rates it €. The asset: a very low budget and a large park. The limit: a pilgrimage town, quiet and thinly equipped.",
@@ -60518,7 +59145,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Challans scores 7.0/10 on our single-parent index: flat 860 €, safety 8.3/10. Direct regional train from Nantes, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Challans comes out at 7.0/10 on our single-parent composite, joint twentieth of the seventy-seven destinations, tied with two others (source: our trip-fit index). The detail: safety 8.3/10, fifth of the series and alone at that level, cost of living 7.2/10, quality of life 6.8/10 and transport 4.9/10 (source: our city profile). The market: 860 € for the reference three-room flat and 2,100 € per square metre (source: our rent estimate), against series medians of 910 € and 2,400 €. It is the fastest-growing commune of this batch: 22,890 inhabitants at the 2022 census against 18,930 in 2011, a rise of 20.9 % (source: INSEE census). Our engine rates it €€. The asset: a direct regional train from Nantes and a large leisure park. The limit: the sea is elsewhere.",
@@ -60562,7 +59188,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Dié-des-Vosges: 7.0/10 on our single-parent index, flat 670 €, cost 8.5/10, joint first. Direct regional train from Nancy, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Saint-Dié-des-Vosges comes out at 7.0/10 on our single-parent composite, joint twentieth of the eighty-three destinations, tied with four others (source: our trip-fit index). Its case rests on one number: cost of living is 8.5/10, joint first of the series with two others (source: our city profile), for a reference three-room flat at 670 €, one of the four lowest rents in the batch (source: our rent estimate). The rest of the profile: safety 7.5/10, quality of life 5.9/10 and transport 4.9/10. The town is shrinking: 19,324 inhabitants at the 2022 census against 21,361 in 2011, a fall of 9.5 % (source: INSEE census). Our engine rates it €. The asset: the budget, and a direct regional train from Nancy. The limit: little going on, and a thin local network.",
@@ -60606,7 +59231,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Gaillac scores 7.0/10 on our single-parent index: flat 800 €, safety 8.1/10, life 7.8/10. Direct regional train from Toulouse, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Gaillac comes out at 7.0/10 on our single-parent composite, joint twentieth of the eighty-three destinations, tied with four others (source: our trip-fit index). The detail: safety 8.1/10, joint eighth of the series with seven others, quality of life 7.8/10, joint eighth with eleven others, cost of living 7.6/10 and transport 4.2/10 (source: our city profile). The market: 800 € for the reference three-room flat and 1,800 € per square metre (source: our rent estimate), against series medians of 900 € and 2,300 €. The town is growing: 16,080 inhabitants at the 2022 census against 13,629 in 2011, a rise of 18.0 % (source: INSEE census). Our engine rates it €€. The asset: a direct regional train from Toulouse, and the vineyards. The limit: the transport axis, one of the six lowest in the series.",
@@ -60650,7 +59274,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Provins scores 6.9/10 on our single-parent index: flat 930 €, safety 7.5/10. Direct Transilien P from Paris-Est, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Provins comes out at 6.9/10 on our single-parent composite, joint twenty-fifth of the eighty-three destinations, tied with nine others (source: our trip-fit index). The detail: safety 7.5/10, cost of living 6.7/10, quality of life 6.8/10 and transport 5.6/10 (source: our city profile). The market: 930 € for the reference three-room flat and 2,300 € per square metre (source: our rent estimate), above the series median for rent (900 €) and level with it per square metre (2,300 €). It is the only town of this batch in the Paris region: 11,824 inhabitants at the 2022 census against 12,206 in 2011, a fall of 3.1 % (source: INSEE census). Our engine rates it €€. The asset: a medieval town on the UNESCO list, served direct from Paris-Est. The limit: a journey of about 1 h 25.",
@@ -60694,7 +59317,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Issoire scores 6.9/10 on our single-parent index: flat 720 €, cost 7.6/10, safety 7.5/10. Direct regional train from Clermont, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Issoire comes out at 6.9/10 on our single-parent composite, joint twenty-fifth of the eighty-three destinations, tied with nine others (source: our trip-fit index). The detail: safety 7.5/10, cost of living 7.6/10, joint eighth of the series with eleven others, quality of life 6.8/10 and transport 5.6/10 (source: our city profile). The market: 720 € for the reference three-room flat, one of the six lowest rents of the batch, and 1,600 € per square metre (source: our rent estimate), against series medians of 900 € and 2,300 €. The town is growing: 15,078 inhabitants at the 2022 census against 14,170 in 2011, a rise of 6.4 % (source: INSEE census). Our engine rates it €€. The asset: a direct regional train from Clermont-Ferrand in half an hour. The limit: the Auvergne volcanoes need a vehicle.",
@@ -60738,7 +59360,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Lô scores 6.9/10 on our single-parent index: flat 760 €, safety 8.2/10, sixth of 83. Direct regional train from Caen, parks, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Saint-Lô comes out at 6.9/10 on our single-parent composite, joint twenty-fifth of the eighty-three destinations, tied with nine others (source: our trip-fit index). Its strength is safety, 8.2/10, joint sixth of the series with one other, the best of the six towns in this batch (source: our city profile). The rest: cost of living 7.6/10, transport 5.6/10 and quality of life 5.9/10. The market: 760 € for the reference three-room flat and 1,600 € per square metre (source: our rent estimate), against series medians of 900 € and 2,300 €. The town is growing: 19,352 inhabitants at the 2022 census against 18,874 in 2011, a rise of 2.5 % (source: INSEE census). Our engine rates it €€. The asset: a direct regional train from Caen. The limit: quality of life below the median.",
@@ -60782,7 +59403,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Moissac scores 6.9/10 on our single-parent index: flat 790 €, cost 8.0/10. Direct regional train from Toulouse, Romanesque cloister, funding.",
     category: "family",
     emoji: "🧑‍🍼",
-    readMinutes: 6,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Moissac comes out at 6.9/10 on our single-parent composite, joint twenty-fifth of the eighty-three destinations, tied with nine others (source: our trip-fit index). The detail: cost of living 8.0/10, joint sixth of the series with one other, safety 7.5/10, quality of life 6.8/10 and transport 4.2/10 (source: our city profile). The market: 790 € for the reference three-room flat and 1,500 € per square metre (source: our rent estimate), against series medians of 900 € and 2,300 €. The commune gained 1,287 inhabitants in eleven years: 13,652 at the 2022 census against 12,365 in 2011, a rise of 10.4 % (source: INSEE census). Our engine rates it €. The asset: a Romanesque cloister and the canal. The limit: the parks are tiny and the local network thin.",
@@ -60827,7 +59447,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A library of 1452 on the UNESCO Memory of the World register, a 1521 entry about a fir tree, and 1,855 hectares of wetland forest.",
     category: "city-guide",
     emoji: "📚",
-    readMinutes: 8,
     publishedAt: "2026-09-23",
     updatedAt: "2026-09-23",
     intro:
@@ -60878,7 +59497,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A well of 1579, a 60 m civic tower, a market held on Thursdays since 1301, and the brewery where the beer called 1664 is actually made.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 7,
     publishedAt: "2026-09-23",
     updatedAt: "2026-09-23",
     intro:
@@ -60929,7 +59547,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A 140 m sandstone façade built by the cardinal of the diamond necklace affair, 8,500 rose bushes, and the eye of Alsace on the ridge above.",
     category: "city-guide",
     emoji: "🌹",
-    readMinutes: 8,
     publishedAt: "2026-09-23",
     updatedAt: "2026-09-23",
     intro:
@@ -60980,7 +59597,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A craft on the UNESCO intangible list since 2009, a tapestry centre opened in 2016, and Tolkien's own drawings woven over seven years.",
     category: "city-guide",
     emoji: "🧵",
-    readMinutes: 8,
     publishedAt: "2026-09-23",
     updatedAt: "2026-09-23",
     intro:
@@ -61031,7 +59647,6 @@ export const EN_GUIDES: EnGuide[] = [
       "First-century Roman salting tanks on a free coast path, a museum where the boats float, and the working port that invented the kouign-amann.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 8,
     publishedAt: "2026-09-23",
     updatedAt: "2026-09-23",
     intro:
@@ -61082,7 +59697,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Swimming is banned along the whole Côte Sauvage by municipal order, the fort is a working army base, and the bay is the one Hawke sailed into in 1759.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 8,
     publishedAt: "2026-09-23",
     updatedAt: "2026-09-23",
     intro:
@@ -61133,7 +59747,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Seventy-six capitals dated to 1100, an Apocalypse tympanum, and an Art deco quarter built after the flood of 1930. A stage on the GR 65.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 8,
     publishedAt: "2026-09-23",
     updatedAt: "2026-09-23",
     intro:
@@ -61183,7 +59796,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Leaving Reims as an expat: Châlons, Épernay, Troyes, Metz, Nancy, Paris. Real rents, real travel times, and what the cathedral city still gives you.",
     category: "lifestyle",
     emoji: "🍾",
-    readMinutes: 8,
     publishedAt: "2026-09-29",
     updatedAt: "2026-09-29",
     intro:
@@ -61233,7 +59845,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Leaving Toulon as an expat: Marseille, Aix, Hyères, Six-Fours, Nice. Real rents and square-metre prices, and why Toulon is cheaper than the rest of the coast.",
     category: "lifestyle",
     emoji: "⚓",
-    readMinutes: 8,
     publishedAt: "2026-09-29",
     updatedAt: "2026-09-29",
     intro:
@@ -61279,7 +59890,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Leaving Le Havre as an expat: Rouen, Caen, Paris, the Côte Fleurie. Real rents, the ferry that is closing, and why the concrete is UNESCO-listed.",
     category: "lifestyle",
     emoji: "🏗️",
-    readMinutes: 8,
     publishedAt: "2026-09-29",
     updatedAt: "2026-09-29",
     intro:
@@ -61325,7 +59935,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Leaving Saint-Étienne as an expat: Lyon, Grenoble, Chambéry, Annecy, Roanne, Firminy. Real rents, and why this is the cheapest big city in France.",
     category: "lifestyle",
     emoji: "⚒️",
-    readMinutes: 8,
     publishedAt: "2026-09-29",
     updatedAt: "2026-09-29",
     intro:
@@ -61371,7 +59980,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Leaving Dijon as an expat: Lyon, Besançon, Chalon, Mâcon, Beaune, Paris. Real rents and prices, and what a city with a ducal palace still gives you.",
     category: "lifestyle",
     emoji: "🍷",
-    readMinutes: 8,
     publishedAt: "2026-09-29",
     updatedAt: "2026-09-29",
     intro:
@@ -61417,7 +60025,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Leaving Angers as an expat: Nantes, Paris, Le Mans, Laval, Saumur, Cholet. Real rents and prices, and why the English crown is named after this place.",
     category: "lifestyle",
     emoji: "🌿",
-    readMinutes: 8,
     publishedAt: "2026-09-29",
     updatedAt: "2026-09-29",
     intro:
@@ -61463,7 +60070,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Leaving Nîmes as an expat: Montpellier, Avignon, Marseille, Alès. Real rents and prices, plus two things English speakers get wrong about the city.",
     category: "lifestyle",
     emoji: "🏛️",
-    readMinutes: 8,
     publishedAt: "2026-09-29",
     updatedAt: "2026-09-29",
     intro:
@@ -61509,7 +60115,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Leaving Le Mans as an expat: Paris, Nantes, Tours, Angers, Laval, rural Sarthe. Real rents, and why an English king was born inside the Roman walls.",
     category: "lifestyle",
     emoji: "🏎️",
-    readMinutes: 8,
     publishedAt: "2026-09-29",
     updatedAt: "2026-09-29",
     intro:
@@ -61555,7 +60160,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The fortress Richard I threw up in two years to block the Seine, the six-month siege that lost Normandy in 1204, and Poussin's birthplace.",
     category: "city-guide",
     emoji: "⚔️",
-    readMinutes: 8,
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     intro:
@@ -61605,7 +60209,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Corsica's mountain town: a citadel museum, the university Paoli founded in 1765, and two gorges you can walk into from the high street.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 8,
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     intro:
@@ -61655,7 +60258,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A fortress of 35,000 square metres, a sovereign Protestant principality until 1642, and the same stretch of the Meuse lost twice, in 1870 and 1940.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 8,
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     intro:
@@ -61709,7 +60311,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A glacial lake of about 115 hectares, a town rebuilt after 1944, waterfalls in the Vosges and a fantasy and horror film festival: what to do in Gérardmer.",
     category: "city-guide",
     emoji: "🏞️",
-    readMinutes: 7,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -61767,7 +60368,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Half-timbered houses, a church on its hill, the Léguer valley and the radome of the first live transatlantic television link: what to do in Lannion.",
     category: "city-guide",
     emoji: "🛰️",
-    readMinutes: 7,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -61825,7 +60425,6 @@ export const EN_GUIDES: EnGuide[] = [
       "An upper town on a volcanic spur, a dark cathedral, the Garabit viaduct and the Margeride plateau: what to do in Saint-Flour, in the Cantal.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 7,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -61883,7 +60482,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A medieval town in a bend of the Armançon, an eighteenth-century bridge, a Gothic collegiate church and Alésia close by: what to do in Semur-en-Auxois.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 7,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -61941,7 +60539,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vauban's fortifications, the siege of 1914, a well-known regional zoo and the river Sambre: what to do in Maubeuge, in northern France.",
     category: "city-guide",
     emoji: "🛡️",
-    readMinutes: 7,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -61999,7 +60596,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A granite old town, the Good Friday Catenacciu procession, the Corsican prehistory museum and the megaliths of Cauria: what to do in Sartène.",
     category: "city-guide",
     emoji: "🗿",
-    readMinutes: 7,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -62057,7 +60653,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A park laid out by Le Nôtre, Le Brun's Aurora pavilion, the Orangery and the Grand Canal: what to do in Sceaux, on the edge of Paris.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 7,
     publishedAt: "2026-10-09",
     updatedAt: "2026-10-09",
     intro:
@@ -62115,7 +60710,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Four Le Corbusier buildings in one district, a church finished forty years after he died, and only one of them on the UNESCO list. Here is which.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 8,
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     intro:
@@ -62169,7 +60763,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A basilica built alongside Cluny III and still standing when Cluny was not, the visions of 1673, and a national treasure part-stolen in 2024.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 8,
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     intro:
@@ -62223,7 +60816,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A castle of about 1050 on the Breton march, five hundred metres of surviving rampart, timber-framed streets, and Madame de Sévigné's manor.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 8,
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     intro:
@@ -62277,7 +60869,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A tidal causeway with nine rescue beacons, a Romanesque keep, salt marshes over a third of the island, and mimosa flowering in February.",
     category: "city-guide",
     emoji: "🧂",
-    readMinutes: 8,
     publishedAt: "2026-09-30",
     updatedAt: "2026-09-30",
     intro:
@@ -62331,7 +60922,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A twelfth-century keep on a spur above the Loir, a royal-style chapel, the wing of Joan of Arc's companion Dunois, and a small town with no theme-park polish.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 6,
     publishedAt: "2026-10-11",
     updatedAt: "2026-10-11",
     intro:
@@ -62381,7 +60971,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Historial of the Great War in a medieval castle, a peace garden in the moat, and the base for the Somme battlefields. What to see and what lies elsewhere.",
     category: "city-guide",
     emoji: "🕊️",
-    readMinutes: 7,
     publishedAt: "2026-10-11",
     updatedAt: "2026-10-11",
     intro:
@@ -62431,7 +61020,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A museum of faience, a winter garden tiled with ceramic, a Roman site split between two countries, and a frontier town where Saarland begins.",
     category: "city-guide",
     emoji: "🏺",
-    readMinutes: 6,
     publishedAt: "2026-10-11",
     updatedAt: "2026-10-11",
     intro:
@@ -62481,7 +61069,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bridges and canals in a small Loiret town, a museum for the painter Girodet, and the praline named after a duke. What the nickname promises and what it does not.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 6,
     publishedAt: "2026-10-11",
     updatedAt: "2026-10-11",
     intro:
@@ -62531,7 +61118,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Three very different churches, a ceramics museum, four grand cru vineyards and the Grand Ballon, the highest peak in the Vosges, on the Alsace wine route.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 6,
     publishedAt: "2026-10-11",
     updatedAt: "2026-10-11",
     intro:
@@ -62581,7 +61167,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A museum of the pipe and the diamond, a cathedral with fifteenth-century choir stalls, and a Haut-Jura town that has lost a fifth of its people in eleven years.",
     category: "city-guide",
     emoji: "🪈",
-    readMinutes: 6,
     publishedAt: "2026-10-11",
     updatedAt: "2026-10-11",
     intro:
@@ -62631,7 +61216,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Buffon's terraced park, his study in the Saint-Louis tower, the Burgundy canal towpath and Fontenay abbey a few kilometres away: what Montbard offers.",
     category: "city-guide",
     emoji: "🦉",
-    readMinutes: 5,
     publishedAt: "2026-10-14",
     updatedAt: "2026-10-14",
     intro:
@@ -62681,7 +61265,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A sand beach, the Square Tower museum and a seasonal boat across the gulf to Saint-Tropez, plus the fire-season rules for the Maures hills behind.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 5,
     publishedAt: "2026-10-14",
     updatedAt: "2026-10-14",
     intro:
@@ -62731,7 +61314,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Clews castle on the sea, the red Esterel hills, a mimosa festival and a cheaper base than Cannes: what Mandelieu-la-Napoule offers.",
     category: "city-guide",
     emoji: "🌼",
-    readMinutes: 5,
     publishedAt: "2026-10-14",
     updatedAt: "2026-10-14",
     intro:
@@ -62781,7 +61363,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A huge tidal beach, sand yachting, the Authie bay seals and the story of the hospital town that began in 1861, on the Opal Coast.",
     category: "city-guide",
     emoji: "🪁",
-    readMinutes: 5,
     publishedAt: "2026-10-14",
     updatedAt: "2026-10-14",
     intro:
@@ -62831,7 +61412,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Cévennes national park headquarters, the Pêcher spring, the Stevenson trail and the Tarn gorges nearby, with the flash-flood rules that matter.",
     category: "city-guide",
     emoji: "🏞️",
-    readMinutes: 5,
     publishedAt: "2026-10-14",
     updatedAt: "2026-10-14",
     intro:
@@ -62881,7 +61461,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A town rebuilt on a grid after an 1840 fire, a Mont Blanc view from the valley floor, and a cheaper base than Chamonix or Megève.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 5,
     publishedAt: "2026-10-14",
     updatedAt: "2026-10-14",
     intro:
@@ -62931,7 +61510,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A Vauban fortress town on the UNESCO list, enamel and faience, and a tri-border position next to Belgium and Luxembourg.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-10-18",
     updatedAt: "2026-10-18",
     intro:
@@ -62981,7 +61559,6 @@ export const EN_GUIDES: EnGuide[] = [
       "France's cutlery capital: the knife museum, the Vallée des Rouets, the Creux de l'Enfer art centre and a steep medieval old town.",
     category: "city-guide",
     emoji: "🔪",
-    readMinutes: 5,
     publishedAt: "2026-10-18",
     updatedAt: "2026-10-18",
     intro:
@@ -63027,7 +61604,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A château housing the International Hunting Museum, a faience works founded in 1821 by an Englishman, and the Loire from the bridge.",
     category: "city-guide",
     emoji: "🏺",
-    readMinutes: 5,
     publishedAt: "2026-10-18",
     updatedAt: "2026-10-18",
     intro:
@@ -63073,7 +61649,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Picasso's War and Peace panels, ceramics and Golfe-Juan: what to see in Vallauris, between Cannes and Antibes.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 5,
     publishedAt: "2026-10-18",
     updatedAt: "2026-10-18",
     intro:
@@ -63119,7 +61694,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A military school founded by Henri IV, the Carmes château, one of France's largest zoos and the banks of the Loir.",
     category: "city-guide",
     emoji: "🎖️",
-    readMinutes: 5,
     publishedAt: "2026-10-18",
     updatedAt: "2026-10-18",
     intro:
@@ -63165,7 +61739,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A bastide founded in 1252, the arcaded Place Notre-Dame, a collegiate church and the Saint-Sauveur charterhouse.",
     category: "city-guide",
     emoji: "🏘️",
-    readMinutes: 5,
     publishedAt: "2026-10-18",
     updatedAt: "2026-10-18",
     intro:
@@ -63211,7 +61784,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A national estate park designed by Le Nôtre, the Grande Cascade and the ruins of a château burnt in 1870, west of Paris.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro:
@@ -63257,7 +61829,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Cité de la céramique, a porcelain manufacture still at work and the Pavillon de Breteuil, just southwest of Paris.",
     category: "city-guide",
     emoji: "🏺",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro:
@@ -63303,7 +61874,6 @@ export const EN_GUIDES: EnGuide[] = [
       "A château attributed to Mansart, a racecourse and villas laid out by the banker Laffitte, a short RER ride from Paris.",
     category: "city-guide",
     emoji: "🏇",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro:
@@ -63349,7 +61919,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Saint-Vulfran collegiate church, a town rebuilt after 1940 and the Bay of Somme close by, in northern France.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro:
@@ -63395,7 +61964,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Saint-Julien basilica, contemporary stained glass, a Compostela stop and the Allier gorges, in Haute-Loire.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro:
@@ -63437,7 +62005,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Saint-Austremoine abbey church, the Clock Tower and the Allier valley, in the Puy-de-Dôme.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-10-21",
     updatedAt: "2026-10-21",
     intro:
@@ -63479,7 +62046,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rodin's villa and grave, the observatory, the local museum and the forest, in the Hauts-de-Seine.",
     category: "city-guide",
     emoji: "🔭",
-    readMinutes: 5,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -63537,7 +62103,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The international shoe museum, Saint-Barnard collegiate church and the old bridge, in the Drôme.",
     category: "city-guide",
     emoji: "👞",
-    readMinutes: 5,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -63595,7 +62160,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Guinette Tower, Notre-Dame-du-Fort, Renaissance mansions and Saint-Martin's leaning tower, in the Essonne.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -63653,7 +62217,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The royal chapel of Saint-Louis, the belfry, Saint-Pierre church and the museum, in Eure-et-Loir.",
     category: "city-guide",
     emoji: "👑",
-    readMinutes: 5,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -63711,7 +62274,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The comb and plastics museum, Plastics Vallée, the 1943 march and the lakes of Haut-Bugey, in the Ain.",
     category: "city-guide",
     emoji: "🪮",
-    readMinutes: 5,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -63769,7 +62331,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Baltard pavilion, the Marne banks, Île des Loups and Watteau park, in the Val-de-Marne.",
     category: "city-guide",
     emoji: "🎻",
-    readMinutes: 5,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro:
@@ -63827,7 +62388,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Saint-Jacques gate, the rue de la Vau-Saint-Jacques, the ramparts and the Férolle garden, in the Deux-Sèvres.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -63885,7 +62445,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Carnival, blanquette sparkling wine, the place de la République and the Pont-Neuf, in the Aude.",
     category: "city-guide",
     emoji: "🥂",
-    readMinutes: 5,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -63943,7 +62502,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Augustins museum, the giants of the North, the mid-Lent festival and Saint-Éloi church, in the Nord.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 5,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -64001,7 +62559,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Saint-Antonin cathedral, the Monnaie tower, the Carmel and the canals of the centre, in the Ariège.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -64059,7 +62616,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The seaplane museum, the lake, the beaches and the dune, in the Landes.",
     category: "city-guide",
     emoji: "✈️",
-    readMinutes: 5,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -64117,7 +62673,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Museum of Watchmaking and Screw-Cutting, the Arve river and the Arve valley, in Haute-Savoie.",
     category: "city-guide",
     emoji: "⌚",
-    readMinutes: 5,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -64174,7 +62729,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The saltwater lake, La Gravière beach, surf schools and the Côte Sauvage: what to do in Hossegor, in the Landes.",
     category: "city-guide",
     emoji: "🏄",
-    readMinutes: 4,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Hossegor sits between a saltwater lake of about 600 hectares and the Atlantic, and is one of Europe's surf capitals. Our profile gives it roughly 3,700 residents. This guide covers what to do, from the La Gravière break to walks around the lake.",
@@ -64200,7 +62754,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Terre-Neuve castle, the Quatre-Tias fountain and Notre-Dame church: what to do in Fontenay-le-Comte, in the Vendée.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Fontenay-le-Comte has about 14,000 residents in our profile. It holds the Ville d'art et d'histoire label and keeps a Renaissance centre. This guide covers what to see in half a day, from Terre-Neuve castle to the place Belliard.",
@@ -64226,7 +62779,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Martin-de-Ré, the Baleines lighthouse, salt marshes and Ars: what to do on the Île de Ré.",
     category: "city-guide",
     emoji: "🏝️",
-    readMinutes: 4,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "The Île de Ré has about 18,000 residents in our profile, spread across around ten communes, and is best explored by bike. This guide covers what to see in a day or two, from Vauban's ramparts to the Baleines lighthouse.",
@@ -64252,7 +62804,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Abbadia castle, the corniche, the Deux Jumeaux rocks and the Bidassoa: what to do in Hendaye, in the Basque Country.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 4,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Hendaye has about 18,000 residents in our profile and sits on the Spanish border, on the Bidassoa. This guide covers what to see in a day or two: Abbadia castle, the corniche, the beach and the bay of Txingudi.",
@@ -64278,7 +62829,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The harbour, the pointus, the Roman tower, Notre-Dame-de-Pitié and the German exiles: what to do in Sanary-sur-Mer, in the Var.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 4,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Sanary-sur-Mer has about 18,000 residents in our profile, between Bandol and Toulon. Its harbour, with around a hundred pointus, is ranked among the prettiest in France. This guide covers a day, from the Wednesday market to the chapel on the hill.",
@@ -64304,7 +62854,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Conflans, the Maison Rouge, the 1992 Olympic legacy and the Olympic Hall: what to do in Albertville, in Savoie.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 4,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Albertville has about 19,000 residents in our profile. It was formed by merging four towns and is best known for the 1992 Winter Olympics. This guide covers what to see in a day, from the medieval town of Conflans to the Olympic venues.",
@@ -64330,7 +62879,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Pierre cathedral, Armagnac tasting, the Baïse riverbanks and the Compostela route: what to do in Condom, in the Gers.",
     category: "city-guide",
     emoji: "🥃",
-    readMinutes: 4,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro: "Condom has about 6,450 residents in our profile. It is the historic capital of Armagnac in the Ténarèze, on the Baïse in the heart of the Gers. This guide covers what to see in a day, from the cathedral to the distilleries.",
@@ -64356,7 +62904,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Notre-Dame du Réal cathedral, Serre-Ponçon lake, the Embrunman triathlon and the Écrins: what to do in Embrun, in the Hautes-Alpes.",
     category: "city-guide",
     emoji: "⛰️",
-    readMinutes: 4,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro: "Embrun has about 6,400 residents in our profile. It overlooks the Durance above Lake Serre-Ponçon, at the gates of the Écrins national park. This guide covers what to see in a day, from the cathedral to the lake.",
@@ -64382,7 +62929,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Michel abbey, Gaillac wines, Foucaud park and the Tarn riverbanks: what to do in Gaillac, in the Tarn.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 4,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro: "Gaillac has about 16,100 residents in our profile. It is a wine town on the Tarn, between Albi and Toulouse. This guide covers what to see in a day, from Saint-Michel abbey to the cellars.",
@@ -64408,7 +62954,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Notre-Dame basilica, the Plomée fountain, Roudourou stadium and the pardon: what to do in Guingamp, in the Côtes-d'Armor.",
     category: "city-guide",
     emoji: "⚽",
-    readMinutes: 4,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro: "Guingamp has about 7,100 residents in our profile. This small Breton town is known for its football club and its old centre. This guide covers what to see in a day, from the basilica to the Place du Centre.",
@@ -64434,7 +62979,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Medieval bastide, Pont-des-Cieutat, Sainte-Catherine church and Pujols: what to do in Villeneuve-sur-Lot, in Lot-et-Garonne.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 4,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro: "Villeneuve-sur-Lot has about 22,000 residents in our profile. It is a medieval bastide, a planned town of the Middle Ages, crossed by the Lot in the Lot-et-Garonne. This guide covers what to see in a day, from the gates of the old wall to the bridge.",
@@ -64460,7 +63004,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Castle, old town, Vals-les-Bains and the Ardèche: what to do in Aubenas, in southern Ardèche.",
     category: "city-guide",
     emoji: "🏞️",
-    readMinutes: 4,
     publishedAt: "2026-11-09",
     updatedAt: "2026-11-09",
     intro: "Aubenas has about 12,000 residents in our profile. It is the gateway to southern Ardèche: a hilltop old town, a castle and, all around, characterful villages and swimmable rivers. This guide covers what to see in a day.",
@@ -64486,7 +63029,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Albert-André museum, Place Mallet, the Cèze and the Valbonne charterhouse: what to do in Bagnols-sur-Cèze, in the Gard.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-11-09",
     updatedAt: "2026-11-09",
     intro: "Bagnols-sur-Cèze has about 18,500 residents in our profile. This Gard town on the banks of the Cèze holds an unexpected painting museum and works as a base for the Rhône valley and nearby vineyards. This guide covers what to see in a day.",
@@ -64512,7 +63054,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Prémontrés abbey, House of the Seven Deadly Sins and Mousson hill: what to do in Pont-à-Mousson, in Meurthe-et-Moselle.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-11-09",
     updatedAt: "2026-11-09",
     intro: "Pont-à-Mousson has about 14,000 residents in our profile. This Lorraine town on the Moselle has a rich religious and civic heritage, between Nancy and Metz. This guide covers what to see in a day.",
@@ -64538,7 +63079,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Castle, Sarthe riverbanks, Solesmes abbey and the sablé biscuit: what to do in Sablé-sur-Sarthe, in the Sarthe.",
     category: "city-guide",
     emoji: "🍪",
-    readMinutes: 4,
     publishedAt: "2026-11-09",
     updatedAt: "2026-11-09",
     intro: "Sablé-sur-Sarthe has about 12,400 residents in our profile. This small town on the Sarthe is known for its biscuit, its castle and its closeness to Solesmes abbey. This guide covers what to see in a day.",
@@ -64564,7 +63104,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Valbonne village, Place des Arcades, Sophia Antipolis and the Valmasque park: what to do in Valbonne, in the Alpes-Maritimes.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 4,
     publishedAt: "2026-11-09",
     updatedAt: "2026-11-09",
     intro: "Valbonne has about 13,000 residents in our profile. The Provençal village is charming, but the commune is best known for the Sophia Antipolis tech park and sits halfway between Grasse, Cannes and Antibes. This guide covers what to see in a day.",
@@ -64590,7 +63129,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Villa du Parc, Château Rouge, the Léman Express and the Salève: what to do in Annemasse, on the French edge of Geneva.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 4,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Annemasse has about 37,000 residents in our profile. It is a Haute-Savoie town right on the Swiss border, a few minutes from Geneva. It is more functional than picturesque, but it is a handy base for the Salève and Lake Geneva. This guide covers what to do there.",
@@ -64616,7 +63154,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Fondation Fernet-Branca, the tram to Basel and the three-country border: what to do in Saint-Louis, in the Haut-Rhin.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 4,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Saint-Louis has about 22,000 residents in our profile. It is the French commune pressed against Basel, in the Haut-Rhin, at the border with Switzerland and Germany. It is worth visiting for its position and a contemporary art museum more than for its centre. This guide covers what to do there.",
@@ -64642,7 +63179,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "La Défense, Bécon park, the Roybet Fould museum and the Seine banks: what to do in Courbevoie, just west of Paris.",
     category: "city-guide",
     emoji: "🏙️",
-    readMinutes: 4,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Courbevoie has about 81,000 residents in our profile. Part of the La Défense business district stands on its territory, but the town also has residential streets, a park and a small museum. This guide covers what to do there, separating what belongs to La Défense from what belongs to the town.",
@@ -64668,7 +63204,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Yves-du-Manoir stadium, Île Marante and Pierre-Lagravère park: what to do in Colombes, in the Hauts-de-Seine.",
     category: "city-guide",
     emoji: "⚽",
-    readMinutes: 4,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Colombes has about 90,000 residents in our profile. It is a large residential commune in the Hauts-de-Seine, known for its historic Olympic stadium and its Seine banks. It is cheaper than its neighbours. This guide covers what to do there.",
@@ -64694,7 +63229,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The Cimetière des Chiens, the Château d'Asnières and the Seine banks: what to do in Asnières-sur-Seine, north-west of Paris.",
     category: "city-guide",
     emoji: "🐕",
-    readMinutes: 4,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Asnières-sur-Seine has about 87,000 residents in our profile. It is a large Hauts-de-Seine commune on the Seine, north-west of Paris. It has one genuinely unusual sight, an animal cemetery, and pleasant waterside paths. This guide covers what to do there.",
@@ -64720,7 +63254,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Résurrection Cathedral, Khánh-Anh pagoda and the Agora: what to do in Évry-Courcouronnes, the new town in Essonne.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Évry-Courcouronnes has about 70,000 residents in our profile. It is the prefecture of Essonne and a new town of the 1960s and 1970s, so it has no old centre but a rather singular modern architecture. This guide covers what to do there.",
@@ -64746,7 +63279,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Créteil lake, Maison des Arts, the Marne banks and metro line 8: what to do in Créteil, in the Val-de-Marne.",
     category: "city-guide",
     emoji: "🛶",
-    readMinutes: 4,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Créteil has about 91,000 residents in our profile. It is the prefecture of the Val-de-Marne, south-east of Paris, served by the metro. It is not a classic tourist destination; it offers a lake, an arts centre and the Marne banks. This guide covers what to do there.",
@@ -64772,7 +63304,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Île de la Jatte, the Seine banks and metro line 3: what to do in Levallois-Perret, on the north-west edge of Paris.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 4,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "Levallois-Perret has about 66,000 residents in our profile. It is a dense Hauts-de-Seine commune pressed against north-west Paris, better known for its offices and rents than for monuments. It still has enough to fill a day, especially by the water. This guide covers what to do there.",
@@ -64798,7 +63329,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Trentemoult, Le Corbusier's Maison Radieuse, the Loire banks and the Navibus: what to do in Rezé, next to Nantes.",
     category: "city-guide",
     emoji: "⛴️",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Rezé has about 42,000 residents in our profile. It sits directly across the Loire from Nantes and is best known for the old sailors' village of Trentemoult and a Le Corbusier housing block. Half a day is enough, ideally arriving by boat from Nantes. This guide covers what to do there.",
@@ -64824,7 +63354,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Mont-Valérien, urban vineyard, American cemetery and the Seine banks: what to do in Suresnes, just west of Paris.",
     category: "city-guide",
     emoji: "🍇",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Suresnes has about 49,000 residents in our profile. It is a Hauts-de-Seine commune between the Seine and the hill of Mont-Valérien, facing the Bois de Boulogne. It has more history than its reputation suggests: a Resistance memorial, an urban vineyard and garden-city housing. This guide covers what to do there, in the order you would pass through.",
@@ -64850,7 +63379,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Marne banks, the peninsula, parks and RER A: what to do in Saint-Maur-des-Fossés, in the Val-de-Marne.",
     category: "city-guide",
     emoji: "🚣",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Saint-Maur-des-Fossés has about 76,000 residents in our profile. It is a large residential commune in the Val-de-Marne, wrapped inside a loop of the Marne. There is no headline monument, but there is water, parks and a riverside feel that differs from the usual inner suburbs. This guide covers what to do there.",
@@ -64876,7 +63404,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Royal abbey remains, Alfred Bonno museum, the Marne banks and the Vaires rowing venue: what to do in Chelles, in Seine-et-Marne.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Chelles has about 54,000 residents in our profile. It is a Seine-et-Marne town east of Paris, on the Marne. Its history is older than its look suggests: a royal abbey stood here for centuries. This guide covers what to see, without pretending Chelles is a destination in its own right.",
@@ -64902,7 +63429,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Old Cuire, the Rhône banks and the Jean Moulin story: what to do in Caluire-et-Cuire, on the northern edge of Lyon.",
     category: "city-guide",
     emoji: "🌉",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Caluire-et-Cuire has about 43,000 residents in our profile. It extends Lyon northwards, on the Croix-Rousse plateau and along the Rhône. It is mostly known to Lyonnais, but the history of the Resistance left a precise mark here. This guide covers what to do there.",
@@ -64928,7 +63454,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Zénith, Onyx theatre, Bégraisière park and the Loire: what to do in Saint-Herblain, on the western edge of Nantes.",
     category: "city-guide",
     emoji: "🎤",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Saint-Herblain has about 51,000 residents in our profile. It is the large commune on the west side of Nantes Métropole, between the Loire and the retail zones. It has no historic centre, but it hosts concert venues and good green spaces. This guide covers what to do there.",
@@ -64954,7 +63479,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Campus, Thouars château and park, tram B and Pessac-Léognan wines: what to do in Talence, south of Bordeaux.",
     category: "city-guide",
     emoji: "🎓",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Talence has about 46,000 residents in our profile. It is the commune south of Bordeaux that holds much of the university campus, and it lives to the rhythm of its students, with parks and traces of châteaux. This guide covers what to do there.",
@@ -64980,7 +63504,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Grande Arche, Agam Fountain, Puteaux island and Les 4 Temps: what to do in Puteaux, at the heart of La Défense.",
     category: "city-guide",
     emoji: "🏢",
-    readMinutes: 4,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Puteaux has about 45,000 residents in our profile. The commune carries a large part of La Défense, including the Grande Arche, but it also has an island on the Seine and a calmer centre. This guide covers what to do there, starting from the La Défense esplanade.",
@@ -65006,7 +63529,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Plenitude Arena (formerly Paris La Défense Arena), Parc André-Malraux and the Nanterre-Amandiers theatre: what to do in Nanterre, west of La Défense.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 4,
     publishedAt: "2026-11-22",
     updatedAt: "2026-12-23",
     intro: "Nanterre has about 96,000 residents in our profile. It is the prefecture (administrative seat) of the Hauts-de-Seine département, a university, cultural and industrial city just west of La Défense, and it is better in its parks and theatres than its reputation suggests. This guide covers what to do there.",
@@ -65032,7 +63554,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Manufacture des Œillets, Crédac and Parc des Cormailles: what to do in Ivry-sur-Seine, on the edge of Paris.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Ivry-sur-Seine has about 62,000 residents in our profile. It is a Val-de-Marne commune on the south-eastern edge of Paris, a former industrial town that has become a hub for culture and theatre. This guide covers what to do there.",
@@ -65058,7 +63579,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Parc de Sceaux next door, Bois de Verrières, local parks and RER B: what to do in Antony, south of Paris.",
     category: "city-guide",
     emoji: "🌳",
-    readMinutes: 4,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Antony has about 63,000 residents in our profile. It is a large residential commune of the Hauts-de-Seine, south of Paris, sitting next to two big green spaces. It has no headline monument: people come to walk, for the parks and for the RER B line. This guide covers what to do there, in the order you would pass things.",
@@ -65084,7 +63604,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Fragonard museum, Marne banks and metro line 8: what to do in Maisons-Alfort, in the Val-de-Marne.",
     category: "city-guide",
     emoji: "🦴",
-    readMinutes: 4,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Maisons-Alfort has about 55,000 residents in our profile. It is a Val-de-Marne commune at the meeting point of the Seine and the Marne, with one rare curiosity: the anatomy museum of the national veterinary school. The rest is a residential town, well served by the metro. This guide covers what to do there.",
@@ -65110,7 +63629,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Bois de Vincennes next door, Vincennes château and RER A: what to do in Fontenay-sous-Bois, east of Paris.",
     category: "city-guide",
     emoji: "🌲",
-    readMinutes: 4,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Fontenay-sous-Bois has about 53,000 residents in our profile. It is a Val-de-Marne commune east of Paris, bordering the Bois de Vincennes. It has no major site of its own: its appeal as a place to visit comes from its neighbours. This guide covers what to do there, and what to visit nearby.",
@@ -65136,7 +63654,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Belfry, Salon de Montrouge, theatre and metro line 4: what to do in Montrouge, at the Porte d'Orléans.",
     category: "city-guide",
     emoji: "🎨",
-    readMinutes: 4,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Montrouge has about 46,000 residents in our profile. It is a dense Hauts-de-Seine commune right against the Porte d'Orléans, with one cultural asset that counts in the art world: a contemporary art salon. This guide covers what to do there.",
@@ -65162,7 +63679,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Meudon forest, Parc de la Maison Blanche and tram T6: what to do in Clamart, on the hills above Paris.",
     category: "city-guide",
     emoji: "🌿",
-    readMinutes: 4,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Clamart has about 59,000 residents in our profile. It is a Hauts-de-Seine commune backed onto the Meudon forest, on slopes that overlook Paris. There are few monuments but plenty of greenery and good tram service. This guide covers what to do there.",
@@ -65188,7 +63704,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Hautes-Bruyères park, the nearby rose garden, metro lines 7 and 14: what to do in Villejuif, south of Paris.",
     category: "city-guide",
     emoji: "🌹",
-    readMinutes: 4,
     publishedAt: "2026-11-22",
     updatedAt: "2026-11-22",
     intro: "Villejuif has about 60,000 residents in our profile. It is a Val-de-Marne commune south of Paris, in the middle of a transformation as new metro lines arrive. It is not a classic tourist destination: people come for the parks and the rose garden next door. This guide covers what to do there.",
@@ -65214,7 +63729,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Massy Opera, Vilgénis park, the TGV and RER station: what to do in Massy, a town in the Essonne south of Paris.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 4,
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     intro: "Massy has 50,597 residents (INSEE 2022) and a three-room flat (T3) rents at €1,650 a month in our estimate, against €1,410 in Palaiseau, its neighbour on the Saclay plateau. It is not a weekend destination. It is a well-connected Essonne town with an opera house, a large park and a station where RER and TGV lines meet. This guide says what is worth the trip and what is really a day out by RER.",
@@ -65240,7 +63754,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Bergeonnerie lake, Vallée Violette park, the tram to Tours: what to do in Joué-lès-Tours, next to the Loire châteaux.",
     category: "city-guide",
     emoji: "🏞️",
-    readMinutes: 4,
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     intro: "Joué-lès-Tours has 38,432 residents (INSEE 2022) and a three-room flat (T3) rents at €860 a month in our estimate, against €940 in Tours, on the same tram line. It is the second town of Indre-et-Loire and fairly green, and it works as a base for Tours and the Loire châteaux without paying city-centre prices. This guide covers what to do on the spot and what is easy to reach.",
@@ -65266,7 +63779,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Gallé-Juillet museum, the banks of the Oise, Chantilly and Senlis close by: what to do in Creil, north of Paris.",
     category: "city-guide",
     emoji: "🚉",
-    readMinutes: 4,
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     intro: "Creil has 36,494 residents (INSEE 2022) and a three-room flat (T3) rents at €800 a month in our estimate, against €980 in Compiègne and €870 in Beauvais. An Oise town best known for its railway station, it also has a museum and riverbanks, and sits next to Chantilly. This guide says what Creil is worth by itself and what you can reach quickly.",
@@ -65292,7 +63804,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Vitrolles rock, the Étang de Berre, Arbois plateau trails, Marseille and Aix close by: what to do in Vitrolles.",
     category: "city-guide",
     emoji: "🪨",
-    readMinutes: 4,
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     intro: "Vitrolles has 36,612 residents (INSEE 2022) and a three-room flat (T3) rents at €970 a month in our estimate, against €1,100 in Marseille and €1,400 in Aix-en-Provence. Between the Étang de Berre lagoon and the Arbois plateau, it serves mostly as a base for reaching the two big neighbouring cities. This guide says what you do there and what you can reach.",
@@ -65318,7 +63829,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Spire church, the Grands Moulins mills, the Seine banks and Sénart forest: what to do in Corbeil-Essonnes.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     intro: "Corbeil-Essonnes has 53,712 residents (INSEE 2022) and a three-room flat (T3) rents at €1,160 a month in our estimate, against €1,150 in Évry-Courcouronnes, its neighbour in the Essonne. A Seine town, it keeps a medieval and industrial heritage: Saint-Spire church, the Grands Moulins, Saint-Étienne island. This guide says what is worth a visit.",
@@ -65344,7 +63854,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Pilat regional park, the Gier valley, Saint-Étienne and Lyon in reach: what to do in Saint-Chamond.",
     category: "city-guide",
     emoji: "⛰️",
-    readMinutes: 4,
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     intro: "Saint-Chamond has 35,586 residents (INSEE 2022) and a three-room flat (T3) rents at €710 a month in our estimate, against €770 in Saint-Étienne. A town of the Gier valley, it is the northern gate of the Pilat regional nature park. This guide says what you do there and what you can reach from town.",
@@ -65370,7 +63879,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Hilltop old town, Cougnac caves, the Quercy and Sarlat nearby: what to do in Gourdon.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-11-29",
     updatedAt: "2026-11-29",
     intro: "Gourdon has about 4,100 residents in our city profile and a three-room flat (T3) rents at €680 a month in our estimate, against €1,000 in Sarlat-la-Canéda, a short drive away. This small town in the north of the Lot département keeps a medieval old town on its hill and works as a quiet base for the Quercy and the Périgord. This guide says what to do there.",
@@ -65396,7 +63904,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Yonne quays, half-timbered houses, the Gondi château and vineyards: what to do in Joigny.",
     category: "city-guide",
     emoji: "🍇",
-    readMinutes: 4,
     publishedAt: "2026-11-29",
     updatedAt: "2026-11-29",
     intro: "Joigny has about 9,100 residents in our city profile and a three-room flat (T3) rents at €680 a month in our estimate, almost the same as Auxerre (€660) and against €920 in Sens. This town in the Yonne département steps down in terraces to the river and keeps an old centre of half-timbered houses. This guide says what to do there.",
@@ -65422,7 +63929,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Lizier, the Étang de Lers, the Ariège Pyrenees park: what to do in Saint-Girons.",
     category: "city-guide",
     emoji: "⛰️",
-    readMinutes: 4,
     publishedAt: "2026-11-29",
     updatedAt: "2026-11-29",
     intro: "Saint-Girons has about 6,100 residents in our city profile and a three-room flat (T3) rents at €680 a month in our estimate, against €710 in Foix and €760 in Pamiers. It is the gateway to the Couserans in the Ariège, at the foot of the Pyrenees: people come mostly for the mountains and the nearby villages. This guide says what to do there.",
@@ -65448,7 +63954,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "The Sauldre, the Sologne museum, Chambord and Cheverny close by: what to do in Romorantin-Lanthenay.",
     category: "city-guide",
     emoji: "🌲",
-    readMinutes: 4,
     publishedAt: "2026-11-29",
     updatedAt: "2026-11-29",
     intro: "Romorantin-Lanthenay has about 17,600 residents in our city profile and a three-room flat (T3) rents at €710 a month in our estimate, against €820 in Blois and €650 in Vierzon. It is the capital of the Sologne, in the Loir-et-Cher, crossed by the Sauldre: people come for the nearby Loire châteaux and the forests. This guide says what to do there.",
@@ -65474,7 +63979,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Mayenne château, basilica, riverside greenway and the Roman site of Jublains: what to do in Mayenne.",
     category: "city-guide",
     emoji: "🏯",
-    readMinutes: 4,
     publishedAt: "2026-11-29",
     updatedAt: "2026-11-29",
     intro: "Mayenne has about 12,500 residents in our city profile and a three-room flat (T3) rents at €760 a month in our estimate, against €660 in Laval, the neighbouring prefecture. This town in the north of the département raises its château above the Mayenne river and serves as a base for the Gallo-Roman site of Jublains and the greenways. This guide says what to do there.",
@@ -65500,7 +64004,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Bridge, Vauban ramparts, Baleines lighthouse, salt marshes: what to do on the Île de Ré.",
     category: "city-guide",
     emoji: "🏝️",
-    readMinutes: 4,
     publishedAt: "2026-11-29",
     updatedAt: "2026-11-29",
     intro: "The Île de Ré has about 18,000 residents in our city profile and a three-room flat (T3) rents at €1,650 a month in our estimate, 50% more than in La Rochelle (€1,100). It is the island off the Charente coast, linked to the mainland by a bridge: people come for cycling, salt and white villages, more than for a list of monuments. This guide says what to do there.",
@@ -65526,7 +64029,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Belfry, Notre-Dame abbey church, the canal de Berry by bike: what to do in Vierzon, in the Cher.",
     category: "city-guide",
     emoji: "🚲",
-    readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
     intro: "Vierzon has about 26,000 residents in our city profile and a three-room flat (T3) rents at €650 a month in our estimate, against €760 in Bourges and €640 in Châteauroux. It sits in the Cher, where the Berry meets the Sologne, and most visitors know it as a railway junction. It earns half a day more than a train change. This guide says what to see without overdoing it.",
@@ -65552,7 +64054,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Martin collegiate church, the Romain Rolland museum, the Nivernais canal: what to do in Clamecy, in the Nièvre.",
     category: "city-guide",
     emoji: "🪵",
-    readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
     intro: "Clamecy has about 3,600 residents in our city profile and a three-room flat (T3) rents at €600 a month in our estimate, against €710 in Nevers and €660 in Auxerre. It is a small town in the Nièvre on the Yonne and the Nivernais canal, and it once lived off floating timber down to Paris. This guide says what to see in half a day, collegiate church and museum included.",
@@ -65578,7 +64079,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Cité de l'écrit, the Octagon, Saint-Laurent crypt, macarons: what to do in Montmorillon, in the Vienne.",
     category: "city-guide",
     emoji: "📚",
-    readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
     intro: "Montmorillon has about 5,900 residents in our city profile and a three-room flat (T3) rents at €580 a month in our estimate, against €880 in Poitiers. It is a small town in the Vienne on the Gartempe that has given itself an identity: books, with its booksellers and book-trade craftspeople. This guide says what to see in a day.",
@@ -65604,7 +64104,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Notre-Dame-des-Miracles basilica, old town, Salers, Dordogne gorges: what to do in Mauriac, in the Cantal.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
     intro: "Mauriac has about 3,500 residents in our city profile and a three-room flat (T3) rents at €520 a month in our estimate, against €560 in Aurillac. It is a small town in the north of the Cantal, known for its Romanesque basilica and within reach of Salers and the Dordogne. This guide says what to do there and when you need a car.",
@@ -65630,7 +64129,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Noirlac abbey, Montrond tower, canal de Berry, Culan and Meillant: what to do in Saint-Amand-Montrond, in the Cher.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
     intro: "Saint-Amand-Montrond has about 9,700 residents in our city profile and a three-room flat (T3) rents at €720 a month in our estimate, against €760 in Bourges and €650 in Montluçon. A sub-prefecture of the Cher, close to the point claimed as the geographic centre of France, it serves as a base for Noirlac abbey and the châteaux of southern Berry. This guide says what to see in a day.",
@@ -65656,7 +64154,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Notre-Dame-d'Espérance church, the Diana hall, fourme cheese, the Forez mountains: what to do in Montbrison, in the Loire.",
     category: "city-guide",
     emoji: "🧀",
-    readMinutes: 4,
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
     intro: "Montbrison has about 15,400 residents in our city profile and a three-room flat (T3) rents at €790 a month in our estimate, against €770 in Saint-Étienne and €700 in Roanne. The former capital of the Forez, in the Loire département, faces the plain and the Forez mountains and lies within reach of Saint-Étienne. This guide says what to see in a day.",
@@ -65682,7 +64179,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "108 French cities of 20,000+ people where 45 m² at the median sale price costs under €100,000: which ones, where, and what the low price hides.",
     category: "budget",
     emoji: "🔑",
-    readMinutes: 7,
     publishedAt: "2026-10-26",
     updatedAt: "2026-10-26",
     intro: "In 108 of the 383 French cities of 20,000 people or more that we compare, a 45 m² apartment at the median price of 2024 and 2025 sales costs less than €100,000. In 20 of them it costs less than €60,000, and Montluçon sits at the bottom at €30,600. Together these cities hold about 5 million people, so cheap housing is not a small-village curiosity: it covers Saint-Étienne, Limoges, Perpignan and Brest. This guide is written for someone buying a home to live in, not an investor. It shows where these cities are, which ones are losing residents, which ones are growing, and which checks the median price does not spare you.",
@@ -65730,7 +64226,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "How the prêt à taux zéro works in 2027: who qualifies, how zones and income caps apply, new build vs older homes with works, and how to get your bank to include it.",
     "category": "budget",
     "emoji": "🏦",
-    "readMinutes": 6,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "The PTZ (prêt à taux zéro) is a state-backed loan with no interest that first-time buyers can add to a normal mortgage in France. It is not a grant: you repay it, but you pay nothing on top, and for lower and middle incomes you usually do not start repaying it for years. It only applies if you buy a home you will live in as your main residence, and it only works if you ask for it, because banks do not always raise it unprompted.",
@@ -65783,7 +64278,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "How much discount is realistic in France, which arguments work (energy rating, works, time on market) and how to write an offer that holds up legally.",
     "category": "budget",
     "emoji": "🤝",
-    "readMinutes": 6,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "French sellers do negotiate, but less theatrically than in the US or UK, and how much room you have depends on the local market. In the FR guide we draw on, the realistic range runs from 1 to 3 percent in the tightest markets to 8 to 15 percent on properties that have sat unsold for months. A written offer that is accepted binds you, so do not make one you would not honour.",
@@ -65836,7 +64330,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "What the DPE energy rating means for buyers in France in 2027: rental bans, typical discounts, renovation costs, MaPrimeRénov' aid and when it pays.",
     "category": "budget",
     "emoji": "🌡️",
-    "readMinutes": 7,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "A home rated F or G on the French energy performance diagnostic (DPE) usually sells at a discount, and for a buyer who plans to live there and renovate within two years the discount can cover the works. For an investor who wants to rent it, the calendar is tighter: G-rated homes can no longer be let, and F-rated ones follow in 2028. The only way to know whether a given home is worth it is to price the works, subtract the aid, and compare with the discount.",
@@ -65889,7 +64382,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "How VEFA works: lower notary fees, energy rating and builder guarantees, the real risks of delays and defects, and which cities still make sense.",
     "category": "budget",
     "emoji": "🏗️",
-    "readMinutes": 7,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "VEFA (vente en l'état futur d'achèvement) is the French name for buying a new-build home before it is finished. You pay in stages as the building rises. It comes with lower notary fees (2 to 3 percent instead of 7 to 8 percent on older property) and a stack of legal guarantees. It is also the part of the market that suffered most after 2022, with developers in trouble and delivery delays. It still suits some buyers, but it asks for more care than before.",
@@ -65941,7 +64433,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Visale is a free state guarantee for some tenants; GLI is paid landlord insurance. Who qualifies, what each covers, rent caps, and why not both.",
     "category": "moving",
     "emoji": "🔑",
-    "readMinutes": 6,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "Most French landlords want a guarantor, and a newcomer without a French family usually cannot provide one. There are two ways around it. Visale is a free guarantee run by Action Logement for tenants who fit its profiles, mainly people up to age 30 and employees moving for work. GLI (garantie loyers impayés) is an insurance a landlord pays for and which accepts a wider range of tenants. If you qualify for Visale, ask for it first.",
@@ -65997,7 +64488,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Finding a GP is a real problem in much of rural France. How the official access indicator works, which areas are hit, and three checks to run before you sign.",
     "category": "lifestyle",
     "emoji": "🩺",
-    "readMinutes": 6,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "In France you need a registered family doctor (médecin traitant) to be reimbursed at the full rate, and in a growing share of the country finding one is hard. The FR source we draw on says about six million people have no médecin traitant. If you have a chronic condition, check access before you sign a lease or a purchase agreement. The checks take an hour and are listed below.",
@@ -66049,7 +64539,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Most French cities have fibre in 2027, but rural valleys and old buildings can be weak. How to check an address, real speeds and the 4G fallback.",
     "category": "remote-work",
     "emoji": "📶",
-    "readMinutes": 5,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "If your income depends on a video call, check the connection at the exact address, not the town. France's regulator ARCEP says about 89 percent of homes are eligible for fibre, but eligible is not connected, and the gap between a new city flat and an old farmhouse in a mountain valley is large. Test before you sign.",
@@ -66101,7 +64590,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "A viager lets you buy a home at a discount in exchange for a lump sum and monthly payments for life. How the sums work, who it suits and the risks to price in.",
     "category": "budget",
     "emoji": "⏳",
-    "readMinutes": 7,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "A viager is a French way of buying property in which the seller, usually elderly, gets a lump sum (the bouquet) and a monthly payment for life (the rente). The buyer gets the home at a discount, but only receives the keys when the seller dies, in the commonest form. The FR source counts around 12,000 deals a year. The central risk is simple: nobody knows how long the seller will live, and the sums are a bet on it.",
@@ -66160,7 +64648,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Which French cities have a low-emission zone, how Crit'Air stickers work, why the exact perimeter matters and what to check before buying a used car.",
     "category": "lifestyle",
     "emoji": "🚗",
-    "readMinutes": 6,
     "publishedAt": "2026-10-27",
     "updatedAt": "2026-10-27",
     "intro": "A ZFE (zone à faibles émissions) is a defined urban area where older, more polluting vehicles are barred or restricted, with the rule keyed to the Crit'Air sticker on the windscreen. If you drive a recent petrol car, an electric car or a recent hybrid, it will rarely affect you. If you are about to buy an older used diesel, it can decide whether you can drive into the city at all. The rules are changing, so check the metropolitan authority's own map and calendar before you commit.",
@@ -66219,7 +64706,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Foreigners can buy freely in France. What non-resident mortgages, notary fees, property tax, capital gains and the classic traps look like in 2027.",
     category: "budget",
     emoji: "🌐",
-    readMinutes: 9,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "Nothing stops a foreigner buying property in France, whatever the passport. What trips people up is everything around the purchase: a mortgage priced for non-residents, a notary process that runs on its own clock, and a tax position that depends on where you live, not where the house is. Owning a house also gives you no right to live in it for more than the usual visitor stay. This guide walks through the sequence, the costs, and the mistakes that cost foreign buyers the most.",
@@ -66263,7 +64749,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "LMNP is France's favoured tax regime for furnished lets. Micro-BIC versus real regime, student, professional and tourist rentals, and the traps in 2027.",
     category: "budget",
     emoji: "📊",
-    readMinutes: 9,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "LMNP (loueur en meublé non professionnel) is the tax status most small landlords in France use for furnished rentals. Done well it can keep taxable rental profit close to zero for years. Done badly, or sold on a promotional brochure, it produces yields on paper that never reach your bank account. This guide explains the two tax regimes, which kind of tenant suits which type of city, and the points that changed recently.",
@@ -66307,7 +64792,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Second-home tax in France: the resident surcharge, wealth tax on property, capital gains, short-let limits, and where buying a holiday home is sensible.",
     category: "budget",
     emoji: "🏖️",
-    readMinutes: 9,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "A holiday home in France is a long-held dream for many foreigners. In 2026 it also comes with a tax and regulation environment that has tightened: a surcharge on second-home occupancy tax in many towns, the property wealth tax still in place, tougher rules on short lets, and capital gains that are taxed on resale. This guide sets out what you pay, what you cannot do, and where a second home still makes sense.",
@@ -66347,7 +64831,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to work out whether rooftop solar pays in France: sunshine by region, cost, self-consumption, feed-in tariff and the door-to-door sales traps.",
     category: "budget",
     emoji: "☀️",
-    readMinutes: 8,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "Rooftop solar is sold hard in France, often by door-to-door sellers promising near-guaranteed returns. The truth is more mixed. How well a system pays depends on three things: how much sun your roof gets, how much of the power you use at home as it is produced, and the price per installed watt you negotiate. This guide shows how to do the sum yourself, with the typical ranges that matter.",
@@ -66391,7 +64874,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Where raising bilingual children in France is realistic: international sections, bilingual schools, English-speaking communities and what they cost.",
     category: "family",
     emoji: "🌐",
-    readMinutes: 8,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "Children do not become bilingual in France through a weekly English class. They need a setting where English is heard, spoken and read as a matter of course. This guide looks at the French cities where that is realistic, using three tests: the schools, the English-speaking community, and the cultural infrastructure around it. One or two out of three is not enough.",
@@ -66431,7 +64913,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "As a micro-entrepreneur in France your rent is the cost you control. Business-rates, coworking, freelance networks and cities compared for 2027.",
     category: "remote-work",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "As a French micro-entrepreneur (auto-entrepreneur) your turnover is gross: what you keep depends on your fixed costs, and the biggest one you control is rent. A freelancer who moves from Paris to Nantes, Rennes or Mulhouse can often cut housing costs by several hundred euros a month without changing clients. This guide covers what is the same everywhere, what varies by town, and which cities offer a good mix of cost, network and quality of life. If you are a foreigner, first check that your residence permit lets you work for yourself.",
@@ -66467,7 +64948,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "A sunny Saturday tells you nothing. How to plan a recce weekend in a French city that checks commute, noise, services and the Sunday-evening test.",
     category: "lifestyle",
     emoji: "🧭",
-    readMinutes: 7,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "People pick a city the way they fall in love: on an impression, a sunny Saturday, a good terrace. Six months later they discover the ring road noise, the dead Sunday evening and the school run that takes forty minutes. A recce weekend is meant to turn that impression into a decision, provided you run it properly. Here is how.",
@@ -66507,7 +64987,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Pretty countryside is not the same as liveable countryside. Five tests (fibre, doctor, school, shop, market town) and the traps of rural buying in France.",
     category: "lifestyle",
     emoji: "🏡",
-    readMinutes: 8,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "A house in the country, with a garden and quiet, is a recurring French dream. In 2027 the countryside splits in two: areas with fibre broadband, doctors and schools, and areas where services keep shrinking. This guide gives five tests to tell liveable countryside from picturesque countryside, the regions that usually pass or fail them, and the traps in buying an old rural house.",
@@ -66551,7 +65030,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Landlords ask for three times the rent: €1,740 a month for a studio in the median French city, €3,600 in Paris, €930 in Aurillac. 409 cities ranked.",
     category: "budget",
     emoji: "🧾",
-    readMinutes: 7,
     publishedAt: "2026-10-29",
     updatedAt: "2026-10-29",
     intro: "In the median French city, a landlord who asks for three times the rent wants €1,740 a month for a studio, which is about what the local median resident lives on (€1,804 a month). The gap between cities is wide: €930 a month in Aurillac, €3,600 in Paris. This guide applies the three-times-rent rule to the benchmark studio rent of 409 cities of 20,000 people or more and sets it against the median standard of living (INSEE, Filosofi 2021) of each. In 132 of them the studio test sits above what the median resident lives on; in 277 it does not. Where you land decides whether you can pass a rental file alone, with a guarantor, or only with a flatmate.",
@@ -66600,7 +65078,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lille scores 5.7/10 and a three-room flat rents around €1,080. Where people go instead (Arras, Amiens, Reims, the Belgian border) and what each costs.",
     category: "city-guide",
     emoji: "🌧️",
-    readMinutes: 6,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -66642,7 +65119,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Rouen scores 5.8/10 and rents a T3 near €950. Where people go: Caen (6.4/10), Le Havre, Évreux, or Paris, with the real price differences.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 6,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -66684,7 +65160,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Annecy scores 7.3/10, rents a T3 near €1,450 and buys at about €5,500/m². Cheaper alpine options: Chambéry, Aix-les-Bains, Thonon, Grenoble.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 6,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -66726,7 +65201,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Clermont-Ferrand scores 6.3/10 and rents a T3 near €900. Alternatives inside Auvergne (Vichy, Riom, Issoire) and the Lyon option, with real price gaps.",
     category: "city-guide",
     emoji: "🌋",
-    readMinutes: 5,
     publishedAt: "2026-10-30",
     updatedAt: "2026-10-30",
     intro:
@@ -66764,7 +65238,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Mulhouse scores 5.8/10 and rents a T3 near €780. Staying and commuting to Basel, or moving to Strasbourg (7.5/10), Colmar or Freiburg: real price gaps.",
     category: "city-guide",
     emoji: "🇨🇭",
-    readMinutes: 6,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -66806,7 +65279,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Tours scores 6.4/10 and rents a T3 near €940. Where people go: Paris by TGV, Nantes (6.9/10), Orléans or Amboise, with the real price differences.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 6,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -66848,7 +65320,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Brest scores 6.4/10 and rents a T3 near €850. Where people go: Rennes (7.4/10), Nantes, Quimper, Vannes, with the real price differences.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 6,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -66890,7 +65361,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Limoges scores 6.1/10 and buys at about €1,600/m², among the cheapest large cities. Where people go: Bordeaux, Poitiers, Clermont-Ferrand, Brive.",
     category: "city-guide",
     emoji: "🏺",
-    readMinutes: 5,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro:
@@ -66932,7 +65402,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Bayonne scores 5.9/10 with a T3 near €1,200 and about €4,500/m² to buy, as dear as Bordeaux. Where locals priced out go: Pau, the Landes, Irun.",
     category: "city-guide",
     emoji: "🌊",
-    readMinutes: 5,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -66974,7 +65443,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Perpignan scores 4.7/10 with a T3 near €870 and about €2,300/m² to buy. Jobs and safety push people out. Where they go: Montpellier, Toulouse, Barcelona.",
     category: "city-guide",
     emoji: "🌞",
-    readMinutes: 5,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67016,7 +65484,6 @@ export const EN_GUIDES: EnGuide[] = [
       "La Rochelle scores 7.2/10 with a T3 near €1,100 and about €4,200/m² to buy. Prices and summer crowds push locals out. Where they go: Niort, Nantes.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 5,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67058,7 +65525,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Metz scores 6.0/10 with a T3 near €910 and about €2,300/m² to buy. The pull is Luxembourg pay. Where people go: cross-border, Nancy, Strasbourg, Thionville.",
     category: "city-guide",
     emoji: "🟡",
-    readMinutes: 5,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67100,7 +65566,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Nancy scores 6.2/10 with a T3 near €950 and about €2,400/m² to buy. The limit is the private-sector job market. Where people go: Metz, Strasbourg, Paris.",
     category: "city-guide",
     emoji: "🦄",
-    readMinutes: 5,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67142,7 +65607,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Amiens scores 5.3/10 with a T3 near €900 and about €2,200/m² to buy. A narrow job market pushes people out. Where they go: Lille, Paris, Compiègne.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67184,7 +65648,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Caen scores 6.4/10 with a T3 near €930 and about €2,500/m² to buy. The limit is the private-sector job market. Where people go: Rouen, Paris, Cherbourg, Bayeux.",
     category: "city-guide",
     emoji: "🐎",
-    readMinutes: 5,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro:
@@ -67226,7 +65689,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Avignon scores 5.6/10 with a T3 near €1,000 and about €3,000/m² to buy. Festival crowds and a narrow job market push people out. Where they go.",
     category: "city-guide",
     emoji: "🎭",
-    readMinutes: 5,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro:
@@ -67268,7 +65730,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Besançon scores 6.5/10 with a T3 near €900 and about €2,300/m² to buy. Where people go: Dijon, Lyon, Strasbourg, Swiss border jobs, the Jura.",
     category: "city-guide",
     emoji: "⌚",
-    readMinutes: 5,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro:
@@ -67310,7 +65771,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Pau scores 6.4/10 with a T3 near €900 and about €2,400/m² to buy. A job market built around one employer pushes people out. Where they go.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 5,
     publishedAt: "2026-11-01",
     updatedAt: "2026-11-01",
     intro:
@@ -67351,7 +65811,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Romainville +33.2%, Villenave-d'Ornon +28.8%, Bezons +18.4%: 413 French cities of 20,000+ ranked by population change 2016-2022 (INSEE).",
     category: "lifestyle",
     emoji: "📈",
-    readMinutes: 7,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro: "Romainville grew by 33.2% between 2016 and 2022, Villenave-d'Ornon by 28.8% and Bezons by 18.4%: the three biggest jumps among the 413 French cities of 20,000 people or more that we have both censuses for. Overall 293 cities gained residents and 118 lost them; the median city grew 2.4% in six years, about 0.4% a year. This guide ranks them on a published measure, INSEE's municipal populations for the 2016 and 2022 censuses on the same municipal boundaries, and looks at what growth does to rents and prices.",
@@ -67395,7 +65854,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Raphaël 22.6%, Biarritz 21.2%, Les Sables-d'Olonne 20.2%: 413 French cities of 20,000+ ranked by share of residents aged 75 and over (INSEE 2022).",
     category: "lifestyle",
     emoji: "🧓",
-    readMinutes: 7,
     publishedAt: "2026-10-31",
     updatedAt: "2026-10-31",
     intro: "Saint-Raphaël is the oldest city in France among the 413 municipalities of 20,000 people or more: 22.6% of residents are 75 or over, against 8.8% in the median city. Biarritz (21.2%), Les Sables-d'Olonne (20.2%), Vichy (20.0%) and Mandelieu-la-Napoule (18.1%) follow; Saint-Laurent-du-Maroni closes the table at 1.0%. This guide measures a city's age with one precise figure, the share of residents aged 75 and over in INSEE's 2022 census, and shows where you would live among retirees, where you would barely meet any, and what that does to housing costs.",
@@ -67443,7 +65901,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Hedges at 2 m or 50 cm, windows at 1.90 m, who owns the shared wall: the Civil Code rules to check before you buy a house in France.",
     category: "moving",
     emoji: "🏡",
-    readMinutes: 8,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro: "Before you buy a house in France, check four things about the neighbours: where the boundary really runs, who owns the shared wall or fence, how far the hedges and trees sit from it, and whether any window or right of way already crosses it. The Civil Code answers each of these with fixed distances, 2 metres and 50 centimetres for plantings and 1.90 metres for a direct window view, but local rules and old habits can override them. A dispute costs far more than a surveyor's visit, and most of the checks below can be done before the compromis is signed.",
@@ -67492,7 +65949,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Metz: a two-room flat at €680, Luxembourg 45 minutes by train, a medieval centre that needs a permit on moving day, and what landing costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67542,7 +65998,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Nancy: a two-room flat at €710, TGV to Paris in 1 h 30, an Art Nouveau centre with moving-day permits, and a realistic landing budget.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67592,7 +66047,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Saint-Étienne: a two-room flat at €580, three tram lines, a valley city with steep streets, and the cost of landing in France's cheapest big city.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67642,7 +66096,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Brest: a two-room flat at €650, a city split by the Penfeld, wind that can stop a removal, and a realistic landing budget in Brittany.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67692,7 +66145,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Amiens: a two-room flat at €680, Paris in 1 h 05 by TER, the canal district Saint-Leu on moving day, and what landing really costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67742,7 +66194,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Orléans: a two-room flat at €700, Paris in about an hour by TER, two tram lines, flood-zone and heritage traps, and what landing costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
     intro:
@@ -67792,7 +66243,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Le Mans: a two-room flat at €650, Paris in about 55 minutes by TGV, a walled old town, a June race week to avoid, and what landing costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -67842,7 +66292,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Perpignan: a two-room flat at €650, buying near €2,300/m², Catalan old town, wind and sun, and what landing costs. A practical guide.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -67892,7 +66341,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Villeurbanne: a two-room flat at €870, rent control since 2021, metro line A, the 1930s Gratte-Ciel district, and what landing costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -67942,7 +66390,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Argenteuil: a two-room flat at €900, buying near €3,600/m², a direct train to Saint-Lazare, the Seine's impressionist bank, and landing costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -67992,7 +66439,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Nanterre: a two-room flat at €1,050, buying near €5,000/m², RER A to La Défense, a big university, a stadium next door, and landing costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68042,7 +66488,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Moving to Boulogne-Billancourt: a two-room flat at €1,400, buying near €7,200/m², metro lines 9 and 10, the Renault island, and what landing costs.",
     category: "moving",
     emoji: "📦",
-    readMinutes: 8,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68092,7 +66537,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Arles scores 5.2/10 with a T3 near €930 and about €3,200/m² to buy. Seasonal jobs and summer heat push people out. Where they go: Avignon, Nîmes, Montpellier.",
     category: "city-guide",
     emoji: "🏛️",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68134,7 +66578,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chambéry scores 6.5/10 with a T3 near €1,100 and about €3,600/m² to buy. A provincial job market is the main limit. Where people go: Grenoble, Lyon, Annecy.",
     category: "city-guide",
     emoji: "🏔️",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68176,7 +66619,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Chartres scores 6.0/10 with a T3 near €890 and about €2,500/m² to buy. Commuters to Paris are the main leavers. Where they go: Orléans, Tours, Rambouillet.",
     category: "city-guide",
     emoji: "⛪",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68218,7 +66660,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Colmar scores 6.4/10 with a T3 near €1,000 and about €3,000/m² to buy. Tourist saturation and a narrow job market push people out. Where they go.",
     category: "city-guide",
     emoji: "🏘️",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68260,7 +66701,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Lorient scores 6.1/10 with a T3 near €900 and about €2,800/m² to buy. A narrow job market is the main limit. Where people go: Vannes, Rennes, Quimper, Brest.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68302,7 +66742,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Orléans scores 5.8/10 with a T3 near €930 and about €2,400/m² to buy. Too close to Paris to stand alone. Where people go: Tours, Paris, Blois, Nantes.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68344,7 +66783,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Poitiers scores 6.1/10 with a T3 near €880 and about €2,100/m² to buy. A narrow job market pushes graduates out. Where they go: La Rochelle, Tours, Bordeaux.",
     category: "city-guide",
     emoji: "🎓",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68386,7 +66824,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Troyes scores 6.2/10 with a T3 near €860 and about €2,000/m² to buy. Graduates leave for lack of senior jobs. Where they go: Reims, Dijon, Sens, Paris.",
     category: "city-guide",
     emoji: "🧵",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68428,7 +66865,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Valence scores 6.3/10 with a T3 near €900 and about €2,400/m² to buy. A narrow job market and transit-town feel push people out. Where they go.",
     category: "city-guide",
     emoji: "☀️",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68470,7 +66906,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Vannes scores 6.9/10 with a T3 near €1,150 and about €3,900/m² to buy. Prices outpace local wages. Where people go: Lorient, Brest, Saint-Brieuc, Rennes.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 5,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro:
@@ -68511,7 +66946,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Creil 26.8%, Clichy-sous-Bois 26.6%, Stains 26.0%: 413 French cities of 20,000+ ranked by share of residents aged 0-14 (INSEE 2022).",
     category: "family",
     emoji: "🧒",
-    readMinutes: 7,
     publishedAt: "2026-11-03",
     updatedAt: "2026-11-03",
     intro: "Among the 413 municipalities of 20,000 people or more, the median city has 17.8% of residents aged 0 to 14. Saint-Laurent-du-Maroni is far ahead (41.7%), followed by Creil (26.8%), Cayenne (26.7%), Clichy-sous-Bois (26.6%), Villiers-le-Bel (26.2%) and Stains (26.0%). Biarritz closes the table at 9.4%. This guide measures how child-heavy a city is with one simple figure, the share aged 0-14 in INSEE's 2022 census, and explains what it does and does not tell a family choosing where to live.",
@@ -68559,7 +66993,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "What a French SCI is, income-tax vs corporate-tax option, gifting shares to children, the real costs and the cases where a SCI is the wrong tool.",
     "category": "budget",
     "emoji": "🏛️",
-    "readMinutes": 9,
     "intro": "A SCI (société civile immobilière) is a private company that owns property on behalf of several people, usually a family. French notaries and wealth advisers suggest it almost by reflex. For a foreign buyer it can be useful, but it is oversold: it adds paperwork and annual costs, and it does not solve every inheritance problem. This guide covers what it does, what it costs and when to skip it. It is general information, not tax advice; get a French notary to check your case.",
     "sections": [
       {
@@ -68617,7 +67050,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "How French property can be split into usufruct and bare ownership, the age-based tax scale, who pays what, and the risks of cross-dismemberment.",
     "category": "budget",
     "emoji": "🔑",
-    "readMinutes": 8,
     "intro": "French law lets one property have two owners at once: one who can live in it or rent it out (the usufructuary) and one who owns the walls but has to wait (the bare owner). This split, called démembrement, is common in French family wealth planning and in some new-build investment schemes. If you are buying in France, you will likely meet it in a notary's office or in a sales brochure. Here is how it works, what each side pays and where the traps are.",
     "sections": [
       {
@@ -68671,7 +67103,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "How the PEL and CEL home savings plans and the PER retirement plan can help fund a French home purchase, what they cost and who can really use them.",
     "category": "budget",
     "emoji": "🐷",
-    "readMinutes": 8,
     "intro": "Three acronyms appear whenever a French bank adviser talks about funding a home: PEL, CEL and PER. Two are old-style home savings plans, the third is a retirement product that can, in one case, be unlocked to buy your main home. For someone arriving from abroad they are mostly relevant if you will have French bank accounts and French tax residence for several years. Here is what each does, in plain terms.",
     "sections": [
       {
@@ -68725,7 +67156,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "What French habitat participatif is, the legal structures, timelines and risks, and how an incomer can find or join a group project.",
     "category": "lifestyle",
     "emoji": "🏘️",
-    "readMinutes": 8,
     "intro": "Habitat participatif is the French name for a group of households that design, finance and often build a building together, instead of buying from a developer. Projects range from a handful of flats with a shared garden to an eco-district block. It is a real option in France, with its own legal framework, but it is slow and demands commitment. This guide explains what you would sign up for.",
     "sections": [
       {
@@ -68779,7 +67209,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Aurillac 5.4 µg/m³ of PM2.5, Cayenne 3.1 of NO2, Aubervilliers 23.4: 2025 background-station means, city by city, against the WHO and EU limits.",
     category: "lifestyle",
     emoji: "🌬️",
-    readMinutes: 8,
     publishedAt: "2026-11-04",
     updatedAt: "2026-11-04",
     intro: "Across the 308 French cities with a background monitoring station within 10 km, the median 2025 annual mean for fine particles (PM2.5) is 10.0 µg/m³: twice the WHO guideline (5), exactly the EU limit that applies from 2030 (10), and well under today's legal limit (25), which no city exceeds. Nitrogen dioxide (NO2) sits at a median 14.2. The cleanest air is in Saint-Denis on La Réunion (4.0 of PM2.5), Aurillac (5.4) and Biarritz (6.3); the heaviest in Sallanches (13.1) and, for NO2, in Aubervilliers and Pantin (23.4). This guide ranks cities on measurements, not estimates, and says what those numbers can and cannot tell you before you move.",
@@ -68828,7 +67257,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Unmarried and buying together in France? How indivision, PACS, SCI and marriage compare on death, break-up and tax, and what to sort out before the compromis.",
     category: "moving",
     emoji: "💍",
-    readMinutes: 8,
     publishedAt: "2026-11-05",
     updatedAt: "2026-11-05",
     intro:
@@ -68883,7 +67311,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Holding SCPI property funds inside a French assurance-vie: how the wrapper works, the tax and inheritance edge over holding directly, and the costs to weigh.",
     category: "budget",
     emoji: "📈",
-    readMinutes: 7,
     publishedAt: "2026-11-05",
     updatedAt: "2026-11-05",
     intro:
@@ -68933,7 +67360,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Habitat participatif and coliving in France: how the legal models work, which cities have the strongest scene, who each suits, and the catches to check first.",
     category: "lifestyle",
     emoji: "🏡",
-    readMinutes: 7,
     publishedAt: "2026-11-05",
     updatedAt: "2026-11-05",
     intro:
@@ -68983,7 +67409,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Villenave-d'Ornon 8.67, Bayonne 6.66, Houilles 1.15: access to general practitioners (DREES APL 2024) in 413 French cities, with ERs and pharmacies.",
     category: "lifestyle",
     emoji: "🩺",
-    readMinutes: 9,
     publishedAt: "2026-11-05",
     updatedAt: "2026-11-05",
     intro: "Across the 413 French cities of 20,000 residents or more that the health ministry's statistics office (DREES) covers in its 2024 accessibility indicator (APL), access to general practitioners is 3.67 consultations per resident per year at the median, against 3.72 for France as a whole. It runs from 8.67 in Villenave-d'Ornon, 6.89 in Hérouville-Saint-Clair and 6.66 in Bayonne down to 1.15 in Houilles, 1.47 in Brétigny-sur-Orge and 1.54 in Vélizy-Villacoublay. 65 cities fall below the 2.5 line that defines an under-served zone, and 60 of them are in the Paris region. This guide ranks cities on that measure, sets it against GP counts, pharmacies and emergency departments, and explains why a surgery around the corner says little about access to care.",
@@ -69035,7 +67460,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Le Plessis-Robinson 6.8%, Vertou 6.9%, Maubeuge 26.7%: census-based unemployment in 414 French cities of 20,000+ residents, with local salaries.",
     category: "budget",
     emoji: "💼",
-    readMinutes: 8,
     publishedAt: "2026-11-05",
     updatedAt: "2026-11-05",
     intro: "Across the 414 French communes of 20,000 residents or more, the census-based unemployment rate for 2023 (ages 15-64) is 13.1% at the median, against 11.4% for France as a whole. It runs from 6.8% in Le Plessis-Robinson, 6.9% in Vertou and 7.0% in Ajaccio and Vélizy-Villacoublay up to 26.7% in Maubeuge, 25.2% in Roubaix and 23.5% in Creil among the mainland cities ranked here, and above 30% in several cities on Réunion and in French Guiana. This guide ranks cities on that INSEE figure, sets it against local salaries and job growth, and explains why it can never be compared with the quarterly ILO rate.",
@@ -69088,7 +67512,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Landlords in France: GLI private unpaid-rent insurance vs the free Visale state guarantee. Who is eligible, what each covers, cost, and how to choose.",
     category: "budget",
     emoji: "🔐",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -69134,7 +67557,6 @@ export const EN_GUIDES: EnGuide[] = [
       "SCPI property funds vs buying a flat to rent in France: entry cost, fees, tax, liquidity and time spent. A plain comparison by investor profile.",
     category: "budget",
     emoji: "📈",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -69176,7 +67598,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Viager explained for foreign buyers: occupied vs free, bouquet and annuity, how the price is set, the longevity risk, and the legal and ethical pitfalls.",
     category: "budget",
     emoji: "⏳",
-    readMinutes: 7,
     publishedAt: "2026-11-06",
     updatedAt: "2026-11-06",
     intro:
@@ -69218,7 +67639,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The prêt à taux zéro (PTZ) for foreign and French first-time buyers: who qualifies, what it funds, how it sits beside your main mortgage, and the traps.",
     category: "budget",
     emoji: "🏷️",
-    readMinutes: 6,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro:
@@ -69256,7 +67676,6 @@ export const EN_GUIDES: EnGuide[] = [
       "How a loan from parents or relatives can top up your deposit in France: written agreement, tax declaration, interest, and when it is requalified as a gift.",
     category: "budget",
     emoji: "👨‍👩‍👧",
-    readMinutes: 6,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro:
@@ -69298,7 +67717,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Since the Lemoine law you can swap mortgage insurance at any time, free of charge. How to compare offers, what the bank can refuse, and how to switch.",
     category: "budget",
     emoji: "🛡️",
-    readMinutes: 6,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro:
@@ -69339,7 +67757,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Maisons-Laffitte 6%, Roubaix 46%: poverty rate and median living standard (INSEE, Filosofi 2021) in 409 French cities, by region and size.",
     category: "lifestyle",
     emoji: "💶",
-    readMinutes: 9,
     publishedAt: "2026-11-07",
     updatedAt: "2026-11-07",
     intro: "Across the 409 French cities of 20,000 residents or more for which INSEE publishes a poverty rate (Filosofi 2021), the median city has 19% of households below 60% of the national median living standard, with a median living standard of €21,650 a year per consumption unit. The rate runs from 6% in Maisons-Laffitte, Le Chesnay-Rocquencourt, Le Plessis-Robinson, Carquefou and Vertou up to 46% in Roubaix and Saint-Benoît (Réunion). 56 cities are at 10% or below, 201 at 20% or above and 47 at 30% or above. This guide ranks cities on both measures, compares regions and city sizes, and sets them against apartment prices to show where a modest local income does not mean cheaper housing.",
@@ -69388,7 +67805,6 @@ export const EN_GUIDES: EnGuide[] = [
       "How rent control (encadrement des loyers) works in France: reference rents, the 20% ceiling, which cities apply it, what tenants can do and what it means for investors.",
     category: "budget",
     emoji: "📋",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-12-23",
     intro:
@@ -69430,7 +67846,6 @@ export const EN_GUIDES: EnGuide[] = [
       "France Ruralités Revitalisation (FRR) replaced the ZRR in 2024. What the tax breaks cover, who can use them, and how to check whether a commune is in the zone.",
     category: "budget",
     emoji: "🌾",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-12-23",
     intro:
@@ -69472,7 +67887,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The Pinel tax break stopped for new purchases at the end of 2024. What happens to existing Pinel deals, what Denormandie covers, and the alternatives for a landlord.",
     category: "budget",
     emoji: "📊",
-    readMinutes: 6,
     publishedAt: "2026-11-08",
     updatedAt: "2026-11-08",
     intro:
@@ -69514,7 +67928,6 @@ export const EN_GUIDES: EnGuide[] = [
       "LMP (loueur en meublé professionnel) explained for foreign landlords: the two tests, tax and social-charge effects, capital gains, wealth tax and traps.",
     category: "budget",
     emoji: "🏨",
-    readMinutes: 8,
     publishedAt: "2026-11-09",
     updatedAt: "2026-11-09",
     intro:
@@ -69560,7 +67973,6 @@ export const EN_GUIDES: EnGuide[] = [
       "House or apartment in France: running costs, car dependence and the choice by life stage and town size, including the in-between options.",
     category: "lifestyle",
     emoji: "🏘️",
-    readMinutes: 7,
     publishedAt: "2026-11-09",
     updatedAt: "2026-11-09",
     intro:
@@ -69605,7 +68017,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Germain-en-Laye €5,422, Le Tampon €1,931: average net salary by city of work (INSEE, 2024), by region and size, set against a 3-room rent.",
     category: "budget",
     emoji: "💼",
-    readMinutes: 9,
     publishedAt: "2026-11-09",
     updatedAt: "2026-11-09",
     intro: "Across the 358 cities in our database that offer at least 10,000 local jobs, the average monthly net salary for a full-time equivalent (INSEE, all-employees base, 2024) has a median of about €2,480, against €2,733 for France as a whole. It runs from €5,422 in Saint-Germain-en-Laye to €1,931 in Le Tampon, a ratio of 1 to 2.8. Only 89 cities reach the national average, 56 pass €3,000 and 96 stay under €2,300. Mind what the figure measures: pay for jobs located in the city, not what its residents earn. This guide ranks the cities, compares them by region and size, then sets salary against the rent of a three-room flat to show where the most margin is left.",
@@ -69658,7 +68069,6 @@ export const EN_GUIDES: EnGuide[] = [
       "The DPE energy label explained: letting bans for F and G homes, the energy audit, price discounts, renovation aid and when a poorly rated home makes sense.",
     category: "budget",
     emoji: "🏚️",
-    readMinutes: 8,
     publishedAt: "2026-11-10",
     updatedAt: "2026-11-10",
     intro:
@@ -69696,7 +68106,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Short-term letting in France explained: main vs second home rules, the 120-night cap, registration numbers, change of use, micro-BIC and platform reporting.",
     category: "budget",
     emoji: "🔑",
-    readMinutes: 8,
     publishedAt: "2026-11-10",
     updatedAt: "2026-11-10",
     intro:
@@ -69734,7 +68143,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Self-build in France explained: permit and architect thresholds, soil study, thermal regulation, the mandatory damage insurance and a realistic view of the effort.",
     category: "budget",
     emoji: "🔨",
-    readMinutes: 8,
     publishedAt: "2026-11-10",
     updatedAt: "2026-11-10",
     intro:
@@ -69771,7 +68179,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Tropez €11,173/m², Montluçon €680/m²: median price of apartments sold in 2024-2025 across 552 French cities, by region and size (DVF).",
     category: "budget",
     emoji: "🏢",
-    readMinutes: 9,
     publishedAt: "2026-11-10",
     updatedAt: "2026-11-10",
     intro: "Across the 552 cities in our database where enough apartments sold in 2024 and 2025, the median price per m² tops €5,000 in 68 cities and stays under €2,000 in 180. It runs from €11,173 in Saint-Tropez to €680 in Montluçon (setting aside La Souterraine, €514 on only 24 sales), a ratio of 1 to 16. These are not asking prices: they are medians of sales actually recorded by notaries and published by the tax administration (the DVF file). This guide ranks the cities, separates Paris, the provinces, the resorts and the mid-sized towns, and shows what 50 m² really costs in each. Alsace and Moselle, which run on a separate land register, are not in the data.",
@@ -69824,7 +68231,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Cheap housing for students and young workers in France: how living with a senior works, the two formulas, who arranges it, risks and how to apply.",
     category: "budget",
     emoji: "🏠",
-    readMinutes: 7,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro:
@@ -69866,7 +68272,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Taking over a French bakery, café, village shop or guesthouse with living space: costs to expect, financing, licence and training rules, and the traps.",
     category: "budget",
     emoji: "🥖",
-    readMinutes: 9,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro:
@@ -69907,7 +68312,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Puteaux 361 jobs per 100 working residents, Aurillac 194, Gagny 27: 413 French cities of 20,000+ ranked by local jobs vs resident workers (INSEE 2023).",
     category: "lifestyle",
     emoji: "🏢",
-    readMinutes: 8,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro: "In the median city among the 413 French municipalities of 20,000 people or more, there are 104 local jobs for every 100 working-age residents (15 to 64) in the labour force. Puteaux tops the list at 361, ahead of Vélizy-Villacoublay (320), Blagnac (267) and Courbevoie (247); Gagny is at the bottom with 27, next to Morsang-sur-Orge and Vigneux-sur-Seine (29). Eighty-six cities sit below 60 jobs per 100 workers, and 67 of them are in the Paris region: those are the commuter towns. This guide ranks cities on that ratio, from INSEE's 2023 census, and says what it tells a job-seeker or a home-hunter.",
@@ -69960,7 +68364,6 @@ export const EN_GUIDES: EnGuide[] = [
       "593 French cities scored for 2027: Obernai leads on 8.4/10, Strasbourg tops the big cities on 7.5. Scores, rents and what the ranking leaves out.",
     category: "moving",
     emoji: "🏆",
-    readMinutes: 4,
     publishedAt: "2026-11-11",
     updatedAt: "2026-11-11",
     intro:
@@ -70006,7 +68409,6 @@ export const EN_GUIDES: EnGuide[] = [
       "2027 retirement score across 530 French towns: Fontenay-le-Comte leads on 8.6, then Lannion, Dinan and Mende. Rents, safety, and why Nice scores 5.0.",
     category: "lifestyle",
     emoji: "🌅",
-    readMinutes: 3,
     publishedAt: "2026-11-11",
     updatedAt: "2026-12-29",
     intro:
@@ -70047,7 +68449,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "What the 20 km emergency zone means, how real the risk is, why nearby towns are well funded and what it does to house prices. A sober guide for buyers.",
     "category": "lifestyle",
     "emoji": "⚛️",
-    "readMinutes": 9,
     "intro": "Living near a French nuclear plant is a trade-off, not a verdict: measured radiation exposure for residents is a small fraction of natural background, local services are usually better funded than in comparable rural towns, and the cost is a modest price discount close to the site plus the sirens, iodine tablets and drills that come with the 20 km emergency zone. France runs 56 reactors on 18 sites, operated by EDF, and a new-build programme (the EPR2 reactors) means the question will be around for decades. This guide is written for someone who has found a decent house at a surprising price and wants to know what they would actually be signing up to.",
     "sections": [
       {
@@ -70118,7 +68519,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Can a French thermal town work as a main home? What Vichy, Aix-les-Bains, Dax, Évian, Lourdes and Bagnères-de-Bigorre offer, who thrives there and who gets bored.",
     "category": "lifestyle",
     "emoji": "♨️",
-    "readMinutes": 8,
     "intro": "A French spa town (ville thermale) can work as a main home if you want a walkable, well-kept historic centre, decent healthcare, cheaper property than the nearest big city and a calendar that revolves around visitors rather than students. It is a poor choice if you need a varied job market, or if you cannot stand a town that goes quiet outside the cure season. Roughly a hundred French towns have a thermal establishment, and for decades the guidebooks have treated them as places for a three-week cure, not as places to live. This guide looks at six of them that are also real towns with year-round life: Vichy, Aix-les-Bains, Dax, Évian-les-Bains, Lourdes and Bagnères-de-Bigorre.",
     "sections": [
       {
@@ -70184,7 +68584,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "How French airport noise zones (PEB) work, why flight paths matter more than distance, what it does to prices and how to check a property before you buy.",
     "category": "lifestyle",
     "emoji": "✈️",
-    "readMinutes": 8,
     "intro": "What you hear near a French airport depends on the flight paths, the prevailing wind and whether flights run at night, much more than on the distance to the runway. A flat 2 km from a runway but off the take-off axis can be quieter than a house 15 km away directly under it. French law gives you a map, the PEB (plan d'exposition au bruit), which defines the zones where building is restricted and where you must be informed. That map is a legal tool; it does not tell you how a Tuesday at 6 a.m. actually sounds. This guide explains what the PEB does and does not say, what to check yourself, and when living near an airport is a smart choice.",
     "sections": [
       {
@@ -70250,7 +68649,6 @@ export const EN_GUIDES: EnGuide[] = [
       "374 French towns of 20,000 to 100,000 residents scored: Fontainebleau 7.9, Beaune 7.7, Anglet 7.6. Plus those above 7 with a one-bedroom at €620 or less.",
     category: "moving",
     emoji: "🏘️",
-    readMinutes: 3,
     publishedAt: "2026-11-12",
     updatedAt: "2026-11-12",
     intro:
@@ -70296,7 +68694,6 @@ export const EN_GUIDES: EnGuide[] = [
       "88 French towns above 20,000 residents are still at €2,000 per m² or less. Best rated: Saint-Dié-des-Vosges, Laon, Saumur. What 70 m² costs, and the catches.",
     category: "budget",
     emoji: "🔑",
-    readMinutes: 3,
     publishedAt: "2026-11-12",
     updatedAt: "2026-11-12",
     intro:
@@ -70338,7 +68735,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Family score 2027 across 593 towns: Obernai 7.9, Gex and Fontainebleau 7.7. Annecy leads the big cities. Plus where a two-bedroom rents for €800 or less.",
     category: "family",
     emoji: "👨‍👩‍👧",
-    readMinutes: 3,
     publishedAt: "2026-11-12",
     updatedAt: "2026-11-12",
     intro:
@@ -70380,7 +68776,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Remote-work score 2027: Vendôme, Rennes and Vaison-la-Romaine lead at 7.8. And towns on 7 or more with a 1-bed at €650 or less: Laon, Lannion, Albi.",
     category: "remote-work",
     emoji: "💻",
-    readMinutes: 3,
     publishedAt: "2026-11-12",
     updatedAt: "2026-11-12",
     intro:
@@ -70426,7 +68821,6 @@ export const EN_GUIDES: EnGuide[] = [
       "32 towns above 30,000 residents have a 1-bed at €550 or less. Cheapest: Lens, €440. Best rated: Castres, Roanne, Châtellerault. Plus the catches.",
     category: "budget",
     emoji: "🏷️",
-    readMinutes: 3,
     publishedAt: "2026-11-12",
     updatedAt: "2026-11-12",
     intro:
@@ -70472,7 +68866,6 @@ export const EN_GUIDES: EnGuide[] = [
       "One income, a flat to find fast, maybe shared custody. What to weigh when choosing a French city after a split, which mistakes to avoid, and which aid to claim.",
     category: "budget",
     emoji: "🌱",
-    readMinutes: 6,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -70514,7 +68907,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Millions of people in France have no registered GP. How doctor access is measured (APL), how to check a town before signing, and what to do if you land in one.",
     category: "lifestyle",
     emoji: "🏥",
-    readMinutes: 6,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -70556,7 +68948,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Crit'Air stickers, ZFE perimeters and the car you bring or buy. How French low-emission zones work, why the exact perimeter matters, and what to check first.",
     category: "lifestyle",
     emoji: "🚦",
-    readMinutes: 6,
     publishedAt: "2026-11-13",
     updatedAt: "2026-11-13",
     intro:
@@ -70599,7 +68990,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Buying in France after 50: loan terms and borrower insurance by age, downsizing, usufruct, gifts, life-insurance allowance and viager, by profile.",
     category: "budget",
     emoji: "🎯",
-    readMinutes: 8,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro:
@@ -70644,7 +69034,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Ouen 26.2%, Pantin 26.1%, Annemasse 25.9%: 413 French cities of 20,000+ ranked by share of residents aged 30 to 44 (INSEE 2022).",
     category: "family",
     emoji: "👨‍👩‍👧",
-    readMinutes: 7,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro: "Among the 413 French municipalities of 20,000 people or more, the median city has 19.1% of residents aged 30 to 44, the age when people settle, buy and have children. Saint-Ouen-sur-Seine tops the table (26.2%), ahead of Pantin (26.1%), Annemasse (25.9%), and Puteaux and Clichy (25.7%). Les Sables-d'Olonne closes it at 11.9%. This guide ranks cities on that one figure, the share of 30-44 year olds in INSEE's 2022 census, and shows where young working families concentrate and what housing costs there.",
@@ -70696,7 +69085,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "In 69 of 545 French cities a house costs less per m² than an apartment: Lille −24%, Roubaix −29%. Elsewhere +18% in the median (DVF 2024-2025).",
     category: "budget",
     emoji: "🏡",
-    readMinutes: 8,
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
     intro: "In France a house usually costs more per m² than an apartment: +18% in the median across the 545 cities in our database where both prices are published (2024-2025 sales, DVF). But in 69 of those cities it is the other way round: the house is cheaper per m². That is the case in Lille (−24%), Roubaix (−29%), Calais (−23%), Arras (−20%), Albi (−16%) and La Baule-Escoublac (−13%). At the other extreme the house costs over 50% more in Saint-Étienne (+81%), Toulon (+69%) and Chenôve (+107%). This guide ranks those gaps, explains what they measure and what they do not say, and names the region where you are most likely to pay less for a house than for the flat next door.",
@@ -70744,7 +69132,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Saint-Tropez €18,649/m², Vierzon €1,024/m²: median price of houses sold in 2024-2025 in 560 French cities, by region and size (DVF).",
     category: "budget",
     emoji: "🏡",
-    readMinutes: 9,
     publishedAt: "2026-11-18",
     updatedAt: "2026-11-18",
     intro: "Across the 560 cities in our database where enough houses sold in 2024 and 2025, the median price is €3,090 per m². It tops €5,000 in 99 cities and stays under €2,000 in 150, from €18,649 in Saint-Tropez to €741 in Clamecy: a 25-to-1 spread. These are not asking prices. They are medians of actual sales recorded by notaries and published by the tax administration (the DVF file). This guide ranks the cities, separates Paris, the provinces and the resorts, and shows what 100 m² really costs. Alsace and Moselle, which run on a separate land register, are not in the file, nor is Mayotte.",
@@ -70796,7 +69183,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Converting a French barn into a home: change-of-use rules, the CUb check, a realistic budget and the pitfalls that sink projects. 2027 guide.",
     category: "lifestyle",
     emoji: "🏚️",
-    readMinutes: 8,
     publishedAt: "2026-11-15",
     updatedAt: "2026-11-15",
     intro: "A barn conversion in France is feasible, but only where the local plan allows it, and it is a long, expensive project rather than a bargain. The deciding question is not the price of the barn but whether the building may legally change from agricultural use to housing. Get that answer in writing before you sign anything. After that, plan on a total budget well above the purchase price, 18 to 30 months from offer to moving in, and a cost overrun you should assume rather than hope to avoid.",
@@ -70848,7 +69234,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "A family SCI holds property through a company. How it works, income tax vs corporate tax, gifting shares, costs, and who should skip it.",
     category: "budget",
     emoji: "👨‍👩‍👧",
-    readMinutes: 9,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro: "A société civile immobilière (SCI) is a private company that owns property on behalf of its members, usually relatives. It is useful for passing property down gradually and for avoiding the deadlock of joint ownership, but it adds paperwork, accounting and borrowing friction. For a single home and one or two heirs it is often more machinery than the situation needs. This guide covers what it does, the two tax options, the costs, and who should look at something simpler.",
@@ -70896,7 +69281,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How cross-dismemberment of ownership lets a surviving partner keep the home in France, who it suits, its limits and the tax-challenge risk.",
     category: "budget",
     emoji: "♻️",
-    readMinutes: 8,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro: "Cross-dismemberment (démembrement croisé) is a French estate-planning technique for couples who buy a home together. Each partner holds the usufruct of one half of the property and the bare ownership of the other half, so when one dies the survivor keeps the right to live in the whole home for life. It matters most for couples whose law gives the survivor little automatic protection: unmarried partners, civil partners (PACS) and separated-property couples with children from earlier relationships. It is also one of the more technical, and more legally scrutinised, structures in French property law, so treat this as a map for the conversation with a notary, not a do-it-yourself plan.",
@@ -70944,7 +69328,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Les Sables-d'Olonne 28.5%, Agde 27.3%, Saint-Raphaël 25.9%: 413 French cities of 20,000+ ranked by share of residents aged 60 to 74 (INSEE 2022).",
     category: "lifestyle",
     emoji: "🌴",
-    readMinutes: 7,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro: "Among the 413 French municipalities of 20,000 people or more, the median city has 14.5% of residents aged 60 to 74, the age of young retirees. Les Sables-d'Olonne tops the table (28.5%), ahead of Agde (27.3%), Saint-Raphaël (25.9%), Concarneau (24.9%) and Sète (24.4%). Saint-Laurent-du-Maroni closes it at 4.3%, ahead of Melun (9.3%), Cayenne (9.5%) and Lille (9.6%). This guide ranks cities on that one figure, the share of 60-74 year olds in INSEE's 2022 census, and shows where you live among young retirees, where you hardly meet any, and what it costs.",
@@ -70996,7 +69379,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Issy-les-Moulineaux +36%, Villeurbanne +21%, Bordeaux +15%: change in jobs located in 414 French cities of 20,000+ between 2017 and 2023 (INSEE).",
     category: "lifestyle",
     emoji: "📈",
-    readMinutes: 8,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro: "Between 2017 and 2023, the number of jobs located in the municipality grew by 6.85% in the median across the 414 French cities of 20,000 people or more, slightly above the national figure (+6.6%). Saint-Laurent-du-Maroni (+59.6%) and Tremblay-en-France (+52.2%) lead the table; among the big job hubs, Issy-les-Moulineaux grew by 36.4% (70,719 jobs), ahead of Montrouge (+23.0%) and Villeurbanne (+21.0%). Forty-four cities lost jobs, from Chilly-Mazarin (−13.1%) to Suresnes (−6.5%). This guide ranks cities on that single figure, from INSEE's 2017 and 2023 censuses, and shows what it tells a job seeker, and what it does not prove.",
@@ -71049,7 +69431,6 @@ export const EN_GUIDES: EnGuide[] = [
       "2027 seaside score across 55 French coastal towns: Quiberon 8.8, Hossegor 8.7, Saint-Tropez 8.6. Plus those with a one-bedroom at €700 or less.",
     category: "lifestyle",
     emoji: "🌊",
-    readMinutes: 3,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -71095,7 +69476,6 @@ export const EN_GUIDES: EnGuide[] = [
       "2027 safety score across 593 French cities: 13 towns on 8.8/10, Annecy the only big city above 7. Ranking by size, rents and what the score leaves out.",
     category: "lifestyle",
     emoji: "🛡️",
-    readMinutes: 3,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -71141,7 +69521,6 @@ export const EN_GUIDES: EnGuide[] = [
       "2027 student score for the 42 French cities above 100,000 residents: Strasbourg 7.7, Villeurbanne 7.4, Lyon 7.3. Studios from €420 in Saint-Étienne.",
     category: "budget",
     emoji: "🎓",
-    readMinutes: 3,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -71183,7 +69562,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Average city score per French region: Brittany 6.6, Burgundy-Franche-Comté and Pays de la Loire 6.3, Paris region 4.4. Rents and what an average hides.",
     category: "moving",
     emoji: "🗺️",
-    readMinutes: 4,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -71233,7 +69611,6 @@ export const EN_GUIDES: EnGuide[] = [
       "Under 2 hours from Paris by direct train: Rennes 7.8/10, Lyon 7.6, Strasbourg 7.5. Around one hour: Lille and Tours, with a one-bedroom at €800 and €700.",
     category: "remote-work",
     emoji: "🚄",
-    readMinutes: 3,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -71279,7 +69656,6 @@ export const EN_GUIDES: EnGuide[] = [
       "42 French mountain towns average 6.3/10, 55 coastal towns 6.0. The mountains win on safety and price: median one-bedroom €580 against €800.",
     category: "lifestyle",
     emoji: "🏔️",
-    readMinutes: 3,
     publishedAt: "2026-11-16",
     updatedAt: "2026-11-16",
     intro:
@@ -71324,7 +69700,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "What a motorway or high-speed rail line does to a home in France: noise zones, air quality, resale value, and how to check before you buy.",
     category: "lifestyle",
     emoji: "🚄",
-    readMinutes: 7,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "Living near a motorway or a TGV line trades fast access for noise and, for motorways, worse air. Distance decides most of it: a flat 250 m from a motorway is a different home from one at 30 m. This guide covers how France classifies noise, what to check before buying, and who this trade-off suits.",
@@ -71339,7 +69714,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How to check real crime levels in a French city: the official SSMSI statistics, why reputation misleads, and how to judge a single neighbourhood.",
     category: "lifestyle",
     emoji: "🛡️",
-    readMinutes: 7,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "A city's reputation for safety and its crime statistics often disagree, and the gap is usually larger between neighbourhoods than between cities. If you are choosing where to live in France, the city average is a first filter at best. This guide explains the official source, its limits, and a practical way to check a specific street.",
@@ -71354,7 +69728,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Rouen or Le Havre? One-bed rent €720 vs €650, buying €2,600 vs €2,000 per m², scores out of 10: a data-led comparison of Normandy's two big cities.",
     category: "city-guide",
     emoji: "⚓",
-    readMinutes: 6,
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     intro: "Rouen or Le Havre: Le Havre is cheaper (a two-room flat at €650 against €720 a month, buying at €2,000 per m² against €2,600), but Rouen scores higher overall (5.8 out of 10 against 5.5), mainly on culture (7.3 against 6.2), remote work (6.3 against 5.3) and schools (the ratings are 6.6 and 5.8). Le Havre wins on nature and the sea.\n\nLe Havre is actually the bigger city, with 166,462 residents against 116,331 in Rouen (INSEE 2022 census), but it is shrinking while Rouen grows. Scores are from our city profiles (out of 10, 10 = best); rents are our own estimates.",
@@ -71398,7 +69771,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Île de Ré or La Rochelle? Two-room rent €1,200 vs €820, buying €7,500 vs €4,200 per m², scores out of 10: a data-led comparison of the two Atlantic addresses.",
     category: "city-guide",
     emoji: "⛵",
-    readMinutes: 6,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
     intro: "Île de Ré or La Rochelle: the island scores higher overall (7.6 out of 10 against 7.2), with better marks for quality of life, safety and schools, but it is far more expensive: a two-room flat (T2) at €1,200 a month against €820, and €7,500 per m² to buy against €4,200. La Rochelle wins on transport (7.0 against 4.2) and, narrowly, on cost of living (4.6 against 3.7), both low scores.\n\nLa Rochelle has 79,961 residents; our Île de Ré profile covers a commune of 2,309 (INSEE 2022 census), so this compares a real coastal city with the part of the island we score, not all ten villages. Scores are from our city profiles (out of 10, 10 = best); rents are our own estimates.",
@@ -71438,7 +69810,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Metz or Nancy? T2 rent €680 vs €710, scores out of 10, students vs Luxembourg commuters: a data-led comparison of the two Lorraine rivals.",
     category: "city-guide",
     emoji: "🥨",
-    readMinutes: 6,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
     intro: "Metz or Nancy: they are 55 km apart, cost almost the same, and differ mainly in who they suit. Metz is slightly cheaper (a two-room flat, T2, at €680 a month against €710; €2,300 per m² to buy against €2,400) and sits closer to Luxembourg. Nancy scores higher overall (6.2 out of 10 against 6.0), with better marks for culture (7.6 against 7.3), schools (7.4 against 6.6) and quality of life (6.2 against 5.9), and it is much more of a student city. Scores are those shown on each city profile.",
@@ -71453,7 +69824,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Angers or Tours? T2 rent €750 vs €700, buying €3,000 vs €2,700 per m², scores out of 10 and Paris travel time: a data-led Loire Valley comparison.",
     category: "city-guide",
     emoji: "🏰",
-    readMinutes: 6,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
     intro: "Angers or Tours: Angers scores higher overall (6.7 out of 10 against 6.4), with better marks for quality of life (7.2 against 6.6), nature (5.6 against 5.0) and remote work (7.8 against 7.3), but it costs a little more: a two-room flat (T2) at €750 a month against €700, and €3,000 per m² to buy against €2,700. Tours wins on speed to Paris, around an hour by TGV (high-speed train) against about an hour and a half from Angers. Scores are those shown on each city profile.",
@@ -71468,7 +69838,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Dijon or Besançon? T2 rent €720 vs €680, scores out of 10, vineyards vs the Jura: a data-led comparison of the two Burgundy-Franche-Comté capitals.",
     category: "city-guide",
     emoji: "🍷",
-    readMinutes: 6,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
     intro: "Dijon or Besançon: Besançon is a little cheaper (a two-room flat, T2, at €680 a month against €720; €2,300 per m² to buy against €2,600) and wins on nature (6.4 out of 10 against 5.0), while Dijon is the more affluent city with a stronger culture score (7.3 against 6.9) with remote work level at 6.8. Overall Besançon edges it, 6.5 against 6.4. Scores are those shown on each city profile.",
@@ -71483,7 +69852,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Le Mans or Tours? T2 rent €650 vs €700, buying €1,900 vs €2,700 per m², scores out of 10: a data-led comparison of two cities an hour from Paris.",
     category: "city-guide",
     emoji: "⚙️",
-    readMinutes: 6,
     publishedAt: "2026-11-30",
     updatedAt: "2026-11-30",
     intro: "Le Mans or Tours: Le Mans is much cheaper to buy in (€1,900 per m² against €2,700) and cheaper to rent (a two-room flat, T2, at €650 a month against €700), but Tours scores higher overall (6.4 out of 10 against 5.7) and on almost every axis, notably culture (7.3 against 6.2), schools (7.9 against 6.2) and remote work (7.3 against 5.3). Both are about an hour from Paris by TGV (high-speed train). Scores are those shown on each city profile.",
@@ -71498,7 +69866,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Annecy or Chambéry? T2 rent €1,100 vs €820, buying €5,500 vs €3,600 per m², scores out of 10: a data-led comparison of the two Savoy cities.",
     "category": "city-guide",
     "emoji": "🏔️",
-    "readMinutes": 6,
     "publishedAt": "2026-12-01",
     "updatedAt": "2026-12-01",
     "intro": "Annecy or Chambéry: Chambéry is much cheaper (a two-room flat, T2, at €820 a month against €1,100, buying at €3,600 per m² against €5,500) and it is the only city where the cost-of-living score is higher (5.0 out of 10 against 3.1). Annecy scores higher on everything else: overall (7.3 against 6.5), quality of life (9.0 against 7.0), safety (7.3 against 6.3), nature (8.9 against 8.1), remote work (8.8 against 6.3) and schools (8.7 against 7.4). The two sit about 50 km apart on the A41. Scores are those shown on each city profile.",
@@ -71513,7 +69880,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Dinard or Saint-Malo? T2 rent €790 vs €800, buying €3,500 vs €4,000 per m², scores out of 10: a data-led comparison.",
     "category": "city-guide",
     "emoji": "⛵",
-    "readMinutes": 6,
     "publishedAt": "2026-12-02",
     "updatedAt": "2026-12-02",
     "intro": "Dinard or Saint-Malo: the two face each other across the Rance estuary, a short ferry crossing apart, and rents are almost identical (a two-room flat, T2, at €790 a month in Dinard against €800). The difference is in buying (€3,500 per m² against €4,000, 13 percent less) and in the scores: Dinard leads on overall (7.4 out of 10 against 6.5), quality of life (8.7 against 7.4), safety (8.0 against 6.5) and cost of living (5.9 against 5.0). Saint-Malo leads on culture (7.3 against 6.9) and transport (5.2 against 4.9). Scores are those shown on each city profile.",
@@ -71528,7 +69894,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "How the PEL, CEL and PER savings plans work when buying a home in France, which still make sense, and what to check before you rely on one.",
     category: "budget",
     emoji: "💳",
-    readMinutes: 7,
     publishedAt: "2026-11-17",
     updatedAt: "2026-11-17",
     intro: "France has three savings products that can feed a property purchase: the PEL and CEL (housing savings plans) and the PER (a retirement plan that can be unlocked for a main home). Only some are worth opening today. This guide explains each in plain terms. Rates and tax rules change, so confirm the current figures with your bank or the tax authority before you act.",
@@ -71543,7 +69908,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Montbéliard ×2.21, Marseille ×1.83, Paris ×1.41, La Chapelle-sur-Erdre ×1.15: the gap between the cheapest and dearest quarters of flat sales.",
     "category": "budget",
     "emoji": "📏",
-    "readMinutes": 8,
     "publishedAt": "2026-11-17",
     "updatedAt": "2026-11-17",
     "intro": "Across the 383 French cities of 20,000 residents or more with at least 100 apartment sales in 2024 and 2025, the priciest quarter of sales fetches a median 1.47 times the price per m² of the cheapest quarter. The spread runs from ×2.21 in Montbéliard (€624 per m² against €1,382) and ×2.13 in Les Abymes down to ×1.15 in La Chapelle-sur-Erdre (€3,170 against €3,661). Marseille sits at ×1.83, Cannes at ×1.79, Nice at ×1.61, Paris at ×1.41. In some cities the median price tells you what to expect; in others it hides a factor of two. This guide measures that spread and says what it changes when you set a budget.",
@@ -71606,7 +69970,6 @@ export const EN_GUIDES: EnGuide[] = [
       "metaDesc": "Building a new house in France: land checks, the CCMI fixed-price contract, RE2020 energy rules, timeline and the costs buyers forget. Plain-English guide.",
       "category": "budget",
       "emoji": "🏗️",
-      "readMinutes": 9,
       "publishedAt": "2026-11-18",
       "updatedAt": "2026-11-18",
       "intro": "Building in France usually costs more than buying an old house and renovating it, and it takes 18 to 30 months from land purchase to move-in. What you get for the extra money is a new home built to the RE2020 energy standard (the current French building regulation) and a ten-year builder's warranty. As a planning benchmark, a 100 m² house with a garage lands around €280,000 to €450,000 all-in, land included, depending on the region. This guide covers where the money goes, the contract that protects you, and the checks to make before you sign anything for the plot.",
@@ -71672,7 +70035,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "242 of 591 French cities have no emergency department; 42 sit 10 km or more from the nearest one, from La Souterraine (31.5 km) to Hendaye (10.9 km).",
     category: "lifestyle",
     emoji: "🚑",
-    readMinutes: 8,
     publishedAt: "2026-11-19",
     updatedAt: "2026-11-19",
     intro: "242 of the 591 cities in our database, 41%, have no emergency department within their limits. For half of them the nearest one is under 4.2 km away as the crow flies, and 137 are within 5 km. But 42 cities are 10 km or more from one, up to 31.5 km for La Souterraine in the Creuse, and that is where the question matters before you move. This guide measures, city by city, the distance to the nearest emergency department (INSEE, permanent facilities database 2025), lists the 42 cities beyond 10 km, and shows why no city of 100,000 people or more is affected while 108 of the 162 Paris-region cities have no unit of their own.",
@@ -71724,7 +70086,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "VEFA explained for foreign buyers: reduced notary fees, the completion guarantee, staged payments, delivery delays and the pre-delivery inspection.",
     "category": "budget",
     "emoji": "🏗️",
-    "readMinutes": 8,
     "publishedAt": "2026-11-20",
     "updatedAt": "2026-11-20",
     "intro": "VEFA (vente en l'état futur d'achèvement) is France's off-plan purchase: you buy a flat or house that is not built yet, from a developer, and pay in stages as it goes up. The pitch is lower notary fees and a brand-new, energy-efficient home. The catch is that you carry delivery risk for 18 to 30 months. The law protects buyers better than in most countries, but only if you use the protections.",
@@ -71783,7 +70144,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Should you buy now or wait? How French mortgage rates, the loan rules, seasonality and the buying calendar affect timing, and what to do instead of guessing.",
     "category": "budget",
     "emoji": "🗓️",
-    "readMinutes": 7,
     "publishedAt": "2026-11-20",
     "updatedAt": "2026-11-20",
     "intro": "Nobody reliably calls the bottom of a property market, and the French one is slow to move. What you can control is your own timeline: your deposit, your loan capacity and the paperwork calendar. This guide covers what drives timing in France and the decision rules that hold up whatever prices do. It gives no market forecast and quotes no price statistic, because those date within weeks.",
@@ -71838,7 +70198,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "A high gross yield in a cheap French town can hide vacancy, charges, repairs and a hard resale. How to turn gross yield into net, with a checklist.",
     "category": "budget",
     "emoji": "📊",
-    "readMinutes": 7,
     "publishedAt": "2026-11-20",
     "updatedAt": "2026-11-20",
     "intro": "Rental-yield rankings put small, cheap French towns on top, and the numbers are real: rent is a high percentage of a low price. But gross yield is the number before everything that eats it. For a foreign buyer who will not be on the ground, the gap between gross and net is where the investment is won or lost. This guide explains how to close that gap. It deliberately quotes no per-city yields, so check current figures on our city pages.",
@@ -71892,7 +70251,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Halles and daily covered markets in Bordeaux, Lyon, Toulouse, Dijon and Narbonne: what daily fresh shopping changes, and how to check a town's market.",
     "category": "lifestyle",
     "emoji": "🥖",
-    "readMinutes": 6,
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
     "intro": "A covered market (marché couvert, or halles) is a permanent building where food traders sell fresh produce most days of the week, unlike an open-air market that sets up two or three mornings. A handful of French cities still run one in the centre that people actually use for weekday shopping: Bordeaux, Lyon, Toulouse, Dijon and Narbonne are the clearest cases. If you can reach one on foot before lunchtime, you can drop most of your supermarket trips for fresh food. Opening days change, so check the town's own listing before you plan around one.",
@@ -71959,7 +70317,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Eight French cities that suit a long recovery: mild climate, walkable nature, manageable size. And the honest limits on doctors, cost and summer crowds.",
     "category": "lifestyle",
     "emoji": "🌿",
-    "readMinutes": 8,
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
     "intro": "There is no single best French city for recovering from burnout, and this guide is not medical advice. What a city can do is make the long months afterwards easier or harder: a mild climate, nature you can reach without a car, a size where you see familiar faces, and a way into the healthcare system. Pau, La Rochelle, Annecy, Aix-les-Bains, Vannes, Biarritz, Sarlat and Saint-Malo are the eight we would look at first, each with a real drawback named below. Whatever you choose, line up a doctor and any mental-health follow-up before you move.",
@@ -72034,7 +70391,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "What a TGV station changes: real door-to-door times, central versus out-of-town stations, frequency and season tickets, and who actually benefits.",
     "category": "moving",
     "emoji": "🚄",
-    "readMinutes": 8,
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
     "intro": "The TGV is France's high-speed rail network. A TGV station in the middle of town lets you keep a Paris job while living hundreds of kilometres away, visit family without a long drive, and reach specialists or interviews on short notice. The headline journey time overstates the benefit, though: what matters is whether the station is central, how often trains run, and what the season ticket costs. This guide gives a four-step check to run before you let a station decide where you live.",
@@ -72096,7 +70452,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "202 of 582 French cities have a mapped climbing gym, 105 a CrossFit box, 409 street workout spots. Paris, Toulouse and Grenoble lead (OpenStreetMap data).",
     "category": "lifestyle",
     "emoji": "🧗",
-    "readMinutes": 8,
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
     "intro": "Of the 582 cities where we pulled the sports venues mapped in OpenStreetMap, 202 have at least one climbing gym or wall, 105 at least one CrossFit or cross-training venue, 409 at least one street workout spot and 492 at least one gym. Paris tops every count (30 climbing venues, 11 CrossFit, 147 street workout spots, 327 gyms), ahead of Toulouse, Lyon and Marseille. Per resident, though, Issy-les-Moulineaux, Massy and Cergy beat the capital, and 35 towns under 20,000 people have a climbing gym. This guide shows where each activity is easiest to find, what a venue count cannot see, and how to use it when choosing where to live.",
@@ -72166,7 +70521,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Agde 124.5 sales per 1,000 residents, Cannes 63.2, Nice 40.4, Paris 25.8, Gennevilliers 5.6: how active the property market is in 400 French cities (DVF 2024-2025).",
     "category": "lifestyle",
     "emoji": "🔑",
-    "readMinutes": 8,
     "publishedAt": "2026-11-21",
     "updatedAt": "2026-11-21",
     "intro": "Across 2024 and 2025, the 400 cities of 20,000 residents or more for which we have both DVF sales and 2022 population recorded 24.5 house and apartment sales per 1,000 residents over the two years combined, with a median of 22.3. Agde (124.5) leads Mandelieu-la-Napoule (71.2), Saint-Raphaël (66.9), Cannes (63.2) and Menton (60.8); Nice is at 40.4, Paris at 25.8, Lyon at 24.8. At the other end, Gennevilliers (5.6) and La Courneuve (5.5) saw about one sale for every 180 residents. This guide ranks cities on that single number and explains what it tells a buyer: the range of choice, how easily you can resell, and what it says nothing about, which is price.",
@@ -72231,7 +70585,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Single salary, single buyer: the 35% debt ceiling, down payment, interest-free PTZ loan, family gifts and the traps that sink one-income purchases in France.",
     "category": "budget",
     "emoji": "👤",
-    "readMinutes": 7,
     "publishedAt": "2026-11-22",
     "updatedAt": "2026-11-22",
     "intro": "Buying alone, or as a couple where only one person earns, is harder in France than the two-income default the banks assume. It is still doable, but the margin for error is thin: one job loss, one broken boiler, and the budget stops working. This guide covers the rules that set how much you can borrow, the levers that raise it, and the mistakes that turn a one-income purchase into a long-running problem. It deliberately quotes no city prices: they move fast, and our city pages carry the current figures.",
@@ -72292,7 +70645,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "Réunion, Martinique, Guadeloupe, French Guiana and Mayotte: what changes when you buy overseas: cyclones, quakes, family land titles, insurance and tax schemes.",
     "category": "budget",
     "emoji": "🌴",
-    "readMinutes": 7,
     "publishedAt": "2026-11-22",
     "updatedAt": "2026-11-22",
     "intro": "Réunion, Martinique, Guadeloupe, French Guiana and Mayotte are full parts of France: same law, same currency, same notaries. Buying there is also a different project from buying in mainland France, with its own hazards, its own paperwork problems and a very narrow rental market. This guide covers what changes, territory by territory, and what to verify before you sign. We quote no prices: the markets are small and local, and a number from last year can be wrong by a wide margin.",
@@ -72356,7 +70708,6 @@ export const EN_GUIDES: EnGuide[] = [
     "metaDesc": "The French seaside in winter: closed shops, scarce doctors, salt damage and seasonal rentals. How to pick a coastal town you can actually live in all year.",
     "category": "lifestyle",
     "emoji": "🌊",
-    "readMinutes": 7,
     "publishedAt": "2026-11-22",
     "updatedAt": "2026-11-22",
     "intro": "Living by the sea is the most common French property dream, and most of it is formed in July. From November to March a resort town can look very different: shuttered shops, a fraction of the summer population, wind and rain. None of that rules out living on the coast. It does mean the choice is between towns, not between 'sea' and 'no sea'. This guide gives you a way to tell a coastal town you can live in from a seasonal resort, with no prices quoted, since coastal markets move quickly.",
@@ -72424,7 +70775,6 @@ export const EN_GUIDES: EnGuide[] = [
     metaDesc: "Montbéliard ×2.21, Guingamp ×2.18, Marseille ×1.83: in 483 cities the priciest quarter of apartments costs up to 2.2 times the cheapest quarter (DVF).",
     category: "budget",
     emoji: "📏",
-    readMinutes: 8,
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-23",
     intro: "Across the 483 cities where at least 100 apartments sold in 2024 and 2025, the priciest quarter costs a median 48% more per m² than the cheapest quarter, a gap of €1,064 per m². Four cities more than double it: Montbéliard (×2.21), Guingamp (×2.18), Les Abymes (×2.13) and Chenôve (×2.03). At the other end, La Chapelle-sur-Erdre (×1.15) and Eysines (×1.19) sell almost everything at one price. The practical upshot: in a wide-spread city the median price quoted everywhere is not what you will pay, and if your budget is tight the lower quarter is the number that matters. Figures come from the 2024-2025 DVF sales in our database; Alsace-Moselle (land-register regime) is not covered.",
@@ -72470,6 +70820,8 @@ export const EN_GUIDES: EnGuide[] = [
     tags: ["apartment price spread","price per m²","DVF 2024-2025","price quartiles","median price","property market by city"],
   },
 ];
+
+export const EN_GUIDES: EnGuide[] = withReadMinutes(EN_GUIDE_SOURCES);
 
 // Build-time guard: a duplicate slug makes the later guide dead/shadowed
 // (getEnGuide's .find() returns the first) + a duplicate sitemap URL.

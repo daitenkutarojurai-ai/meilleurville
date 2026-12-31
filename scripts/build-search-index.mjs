@@ -88,6 +88,12 @@ function loadModule(relPath, resolve) {
 
 const NOOP = () => {};
 
+// Les deux corpus calculent `readMinutes` avec ce module (HQ-149). Il n'importe
+// rien : on charge le vrai, pas un bouchon, pour que les guides évalués ici
+// soient ceux que le site rend.
+const READ_TIME_ID = "@/lib/guide-read-time";
+const loadReadTime = () => loadModule("lib/guide-read-time.ts", () => null);
+
 function loadGuides() {
   const mod = loadModule("data/guides.ts", (id) => {
     // `data/guides.ts` importe CITIES_SEED et les asserts uniquement pour ses
@@ -98,6 +104,7 @@ function loadGuides() {
       return { assertKnownSlugs: NOOP, assertUniqueSlugs: NOOP };
     }
     if (id === "@/lib/guide-categories") return { GUIDE_CATEGORIES: [] };
+    if (id === READ_TIME_ID) return loadReadTime();
     return null;
   });
   if (!Array.isArray(mod.GUIDES) || mod.GUIDES.length === 0) {
@@ -124,6 +131,7 @@ function loadEnGuides() {
     if (id === "@/lib/data-integrity") {
       return { assertKnownSlugs: NOOP, assertUniqueSlugs: NOOP };
     }
+    if (id === READ_TIME_ID) return loadReadTime();
     return null;
   });
   if (!Array.isArray(mod.EN_GUIDES) || mod.EN_GUIDES.length === 0) {
