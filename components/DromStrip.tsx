@@ -1,5 +1,6 @@
 import Link from "@/components/AppLink";
 import { scoreHex } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 // Minimal city shape — the parent (FranceHeatmap / CarteClient) passes its
 // CityLight rows; importing the seed here would ship it in the client bundle
@@ -80,7 +81,7 @@ export function DromStrip({ locale = "fr", cities }: { locale?: "fr" | "en"; cit
                   <Link
                     href={cityHref(c.slug)}
                     className="flex items-center gap-1.5 rounded-lg px-1.5 py-0.5 text-[11.5px] text-[var(--text-primary)] hover:bg-[#EEF2FF] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
-                    title={`${c.name} — ${c.scores.global.toFixed(1)}/10`}
+                    title={`${c.name} — ${num1(c.scores.global, locale)}/10`}
                   >
                     <span className="min-w-0 flex-1 truncate">{c.name.replace(/\s*\(.*\)\s*$/, "")}</span>
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EEF2FF] px-1.5 py-0.5 text-[10.5px] font-bold tabular-nums text-[var(--text-primary)]">

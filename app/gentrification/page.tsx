@@ -10,6 +10,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: "Index de gentrification 2027 · Villes qui montent en France",
@@ -130,7 +131,7 @@ export default function GentrificationIndex() {
                               <div key={s.key} className="text-[11px]">
                                 <p className="text-[var(--text-tertiary)] truncate">{s.label}</p>
                                 <p className="font-mono-data font-bold text-[var(--text-primary)]">
-                                  {s.value.toFixed(1)}/10
+                                  {fr1(s.value)}/10
                                 </p>
                               </div>
                             ))}
@@ -138,7 +139,7 @@ export default function GentrificationIndex() {
                         </div>
                         <div className="flex-shrink-0 text-right">
                           <p className="font-mono-data text-2xl font-bold text-[var(--accent)]">
-                            {row.score.toFixed(1)}
+                            {fr1(row.score)}
                           </p>
                           <p className="text-[10px] uppercase tracking-wider text-[var(--text-tertiary)]">
                             / 100

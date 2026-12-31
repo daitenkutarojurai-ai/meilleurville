@@ -10,6 +10,7 @@ import { MACRO_REGIONS } from "@/lib/macro-regions";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -44,14 +45,14 @@ export default function RentalTensionHubPage() {
       q: "Dans quelles villes est-il le plus difficile de se loger en France ?",
       a: `Les villes ≥ 15 000 hab. au marché locatif le plus tendu sont : ${tense
         .slice(0, 5)
-        .map((e) => `${e.city.name} (${e.tension.toFixed(1)}/10)`)
+        .map((e) => `${e.city.name} (${fr1(e.tension)}/10)`)
         .join(", ")}. Un score élevé signale peu de biens, des candidatures nombreuses et des délais longs.`,
     },
     {
       q: "Où le marché locatif est-il le plus détendu ?",
       a: `Les villes ≥ 15 000 hab. au marché le plus accessible sont : ${relaxed
         .slice(0, 5)
-        .map((e) => `${e.city.name} (${e.tension.toFixed(1)}/10)`)
+        .map((e) => `${e.city.name} (${fr1(e.tension)}/10)`)
         .join(", ")}. Offre suffisante, négociation possible, délais courts.`,
     },
     {
@@ -129,7 +130,7 @@ export default function RentalTensionHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{e.city.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {e.tension.toFixed(1)}
+                        {fr1(e.tension)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
@@ -183,7 +184,7 @@ export default function RentalTensionHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{e.city.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-emerald-600">
-                        {e.tension.toFixed(1)}
+                        {fr1(e.tension)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>

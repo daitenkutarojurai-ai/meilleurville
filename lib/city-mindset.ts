@@ -4,6 +4,7 @@
 // archetype. No fabricated editorial — every dimension has an explicit derivation.
 
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 export type Tempo = "intense" | "soutenu" | "modéré" | "calme" | "très calme";
 export type Openness = "très ouverte" | "ouverte" | "neutre" | "réservée";
@@ -33,7 +34,7 @@ function tempoOf(city: CitySeed): { level: Tempo; rationaleFr: string; rationale
   else level = "très calme";
   return {
     level,
-    rationaleFr: `Population ${pop.toLocaleString("fr-FR")}, score transport ${city.scores.transport.toFixed(1)}/10 — tempo quotidien ${level}.`,
+    rationaleFr: `Population ${pop.toLocaleString("fr-FR")}, score transport ${num1(city.scores.transport)}/10 — tempo quotidien ${level}.`,
     rationaleEn: `Population ${pop.toLocaleString("en-US")}, transport score ${city.scores.transport.toFixed(1)}/10 — daily tempo ${level}.`,
   };
 }
@@ -50,7 +51,7 @@ function opennessOf(city: CitySeed): { level: Openness; rationaleFr: string; rat
   else level = "réservée";
   return {
     level,
-    rationaleFr: `Score culture ${culture.toFixed(1)}/10 + population ${pop.toLocaleString("fr-FR")} + tags (${expatFlag ? "campus/cosmopolite présent" : "ancrage local fort"}).`,
+    rationaleFr: `Score culture ${num1(culture)}/10 + population ${pop.toLocaleString("fr-FR")} + tags (${expatFlag ? "campus/cosmopolite présent" : "ancrage local fort"}).`,
     rationaleEn: `Culture score ${culture.toFixed(1)}/10 + population ${pop.toLocaleString("en-US")} + tags (${expatFlag ? "campus/cosmopolitan present" : "strong local roots"}).`,
   };
 }
@@ -68,7 +69,7 @@ function cafeCultureOf(city: CitySeed): { level: CafeCulture; rationaleFr: strin
   const bistro = /paris|bistro|brasserie|paisible/.test(tags) ? " Réseau bistro classique." : "";
   return {
     level,
-    rationaleFr: `Culture ${culture.toFixed(1)} + télétravail ${remote.toFixed(1)} → niveau ${level}.${provence}${bistro}`,
+    rationaleFr: `Culture ${num1(culture)} + télétravail ${num1(remote)} → niveau ${level}.${provence}${bistro}`,
     rationaleEn: `Culture ${culture.toFixed(1)} + remote work ${remote.toFixed(1)} → ${level}.${provence}${bistro}`,
   };
 }

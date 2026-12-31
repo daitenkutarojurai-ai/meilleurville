@@ -3,6 +3,7 @@ import { ThumbsUp, ThumbsDown, CheckCircle2, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import type { HonestReviewLite } from "@/lib/city-profile-data";
 import { PROFILE_LABEL_EN, bulletTextEn, oneLineEn } from "@/lib/honest-reviews-en";
+import { num1 } from "@/lib/serp-lead";
 
 // review/citiesCount come from the server caller — buildHonestReview and
 // site-stats both drag the full seed (and guides) into the client bundle.
@@ -39,10 +40,10 @@ const PROFILE_EN_SLUG: Record<string, string> = {
 };
 
 function ratingBadge(score: number): { label: string; tone: string } {
-  if (score >= 7.5) return { label: score.toFixed(1), tone: "bg-purple-500/15 text-purple-700 border-purple-400/30" };
-  if (score >= 6.0) return { label: score.toFixed(1), tone: "bg-lime-500/15 text-lime-700 border-lime-400/30" };
-  if (score >= 4.5) return { label: score.toFixed(1), tone: "bg-amber-500/15 text-amber-700 border-amber-400/30" };
-  return { label: score.toFixed(1), tone: "bg-red-500/15 text-red-700 border-red-400/30" };
+  if (score >= 7.5) return { label: num1(score), tone: "bg-purple-500/15 text-purple-700 border-purple-400/30" };
+  if (score >= 6.0) return { label: num1(score), tone: "bg-lime-500/15 text-lime-700 border-lime-400/30" };
+  if (score >= 4.5) return { label: num1(score), tone: "bg-amber-500/15 text-amber-700 border-amber-400/30" };
+  return { label: num1(score), tone: "bg-red-500/15 text-red-700 border-red-400/30" };
 }
 
 export function HonestReviewCard({ cityName, citySlug, review, citiesCount, compact = false, locale = "fr", globalScore = 0 }: Props) {

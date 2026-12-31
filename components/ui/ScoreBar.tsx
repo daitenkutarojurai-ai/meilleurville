@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { cn, scoreBarColor } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 interface ScoreBarProps {
   label: string;
@@ -35,7 +36,7 @@ export function ScoreBar({ label, score, max = 10, className }: ScoreBarProps) {
       <div className="flex items-center justify-between text-sm">
         <span className="text-[var(--text-secondary)]">{label}</span>
         <span className="font-mono-data font-semibold text-[var(--text-primary)]">
-          {score.toFixed(1)}
+          {num1(score)}
         </span>
       </div>
       <div className="h-1.5 w-full rounded-full bg-[var(--bg-elevated)] overflow-hidden">

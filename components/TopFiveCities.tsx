@@ -5,6 +5,7 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { scoreColor, scoreHex } from "@/lib/utils";
 import { cardPhoto } from "@/lib/city-cards";
 import { tagLabelEn } from "@/lib/tag-labels-en";
+import { num1 } from "@/lib/serp-lead";
 
 function tagline(city: (typeof CITIES_SEED)[number], locale: "fr" | "en"): string {
   const s = city.scores;
@@ -129,7 +130,7 @@ export function TopFiveCities({ locale = "fr" }: { locale?: "fr" | "en" } = {}) 
                         {L("Score global", "Overall score")}
                       </div>
                       <div className={`text-2xl font-bold font-mono-data ${scoreColor(city.scores.global)}`}>
-                        {city.scores.global.toFixed(1)}
+                        {num1(city.scores.global, locale)}
                         <span className="sr-only"> {L("sur", "out of")} 10</span>
                       </div>
                     </div>

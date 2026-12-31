@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { scoreColor } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 export type RankingTailRow = {
   rank: number;
@@ -41,12 +42,12 @@ export function RankingTableTail({ rows }: { rows: RankingTailRow[] }) {
             </td>
             <td className="px-4 py-3 text-right">
               <span className={`font-bold font-mono-data ${scoreColor(r.score)}`}>
-                {r.score.toFixed(1)}
+                {num1(r.score)}
               </span>
             </td>
             <td className="hidden sm:table-cell px-4 py-3 text-right">
               <span className={`text-xs font-mono-data ${scoreColor(r.global)}`}>
-                {r.global.toFixed(1)}
+                {num1(r.global)}
               </span>
             </td>
             <td className="hidden lg:table-cell px-4 py-3 text-right">

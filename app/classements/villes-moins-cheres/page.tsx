@@ -12,6 +12,7 @@ import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: "Villes les moins chères de France 2027 · Loyer T2",
@@ -117,7 +118,7 @@ export default function VillesMoinsCheresPage() {
                 </span>
                 <span className="text-right flex-shrink-0 w-12">
                   <span className={`font-mono-data font-bold ${scoreColor(row.city.scores.global)} block`}>
-                    {row.city.scores.global.toFixed(1)}
+                    {fr1(row.city.scores.global)}
                   </span>
                   <span className="text-[10px] text-[var(--text-tertiary)]">qualité</span>
                 </span>

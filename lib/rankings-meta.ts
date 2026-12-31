@@ -21,7 +21,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises pour le travail à distance : fibre optique, espaces de coworking, cafés adaptés, coût de la vie, qualité de vie et communauté digitale nomade.",
     methodology:
-      "Score composite pondéré : Remote Work (×3), Qualité de vie (×2), Coût (×1.5), Transport (×1), Culture (×0.5).",
+      "Score composite pondéré : Remote Work (×3), Qualité de vie (×2), Coût (×1,5), Transport (×1), Culture (×0,5).",
     weights: { remoteWork: 3, life: 2, cost: 1.5, transport: 1, culture: 0.5 },
     color: "text-blue-400",
     borderColor: "border-blue-400/20",
@@ -43,7 +43,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises pour élever des enfants : qualité des écoles, sécurité, espaces verts, prix de l'immobilier et services de santé.",
     methodology:
-      "Score composite pondéré : Écoles (×3), Sécurité (×2.5), Nature (×2), Coût (×1.5), Transport (×1).",
+      "Score composite pondéré : Écoles (×3), Sécurité (×2,5), Nature (×2), Coût (×1,5), Transport (×1).",
     weights: { schools: 3, safety: 2.5, nature: 2, cost: 1.5, transport: 1 },
     color: "text-emerald-400",
     borderColor: "border-emerald-400/20",
@@ -65,7 +65,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises pour la nature, le sport et le plein air : randonnée, vélo, montagne, mer, qualité de l'air.",
     methodology:
-      "Score composite pondéré : Nature (×4), Vie (×2), Sécurité (×1), Transport (×0.5).",
+      "Score composite pondéré : Nature (×4), Vie (×2), Sécurité (×1), Transport (×0,5).",
     weights: { nature: 4, life: 2, safety: 1, transport: 0.5 },
     color: "text-green-400",
     borderColor: "border-green-400/20",
@@ -87,7 +87,7 @@ export const RANKING_META = {
     description:
       "Classement des meilleures villes étudiantes françaises : offre universitaire, coût du logement, vie nocturne, mobilité et dynamisme culturel.",
     methodology:
-      "Score composite pondéré : Culture (×3), Transport (×2), Coût (×2.5), Nature (×0.5).",
+      "Score composite pondéré : Culture (×3), Transport (×2), Coût (×2,5), Nature (×0,5).",
     weights: { culture: 3, transport: 2, cost: 2.5, nature: 0.5 },
     color: "text-violet-400",
     borderColor: "border-violet-400/20",
@@ -109,7 +109,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises pour prendre sa retraite : douceur de vie, santé, calme, soleil et budget.",
     methodology:
-      "Score composite pondéré : Vie (×3), Sécurité (×2.5), Nature (×2), Coût (×2), Transport (×0.5).",
+      "Score composite pondéré : Vie (×3), Sécurité (×2,5), Nature (×2), Coût (×2), Transport (×0,5).",
     weights: { life: 3, safety: 2.5, nature: 2, cost: 2, transport: 0.5 },
     color: "text-amber-400",
     borderColor: "border-amber-400/20",
@@ -131,7 +131,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises où votre argent va le plus loin : loyer, course, sorties. Qualité de vie maximale pour budget maîtrisé.",
     methodology:
-      "Score composite pondéré : Coût (×4), Qualité de vie (×2), Sécurité (×1.5), Transport (×1).",
+      "Score composite pondéré : Coût (×4), Qualité de vie (×2), Sécurité (×1,5), Transport (×1).",
     weights: { cost: 4, life: 2, safety: 1.5, transport: 1 },
     color: "text-yellow-400",
     borderColor: "border-yellow-400/20",
@@ -153,7 +153,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises par ensoleillement, douceur climatique et qualité de vie en extérieur. Pour ceux qui fuient la grisaille.",
     methodology:
-      "Score composite pondéré : Nature (×3), Qualité de vie (×2), Coût (×1.5), Sécurité (×1).",
+      "Score composite pondéré : Nature (×3), Qualité de vie (×2), Coût (×1,5), Sécurité (×1).",
     weights: { nature: 3, life: 2, cost: 1.5, safety: 1 },
     color: "text-orange-400",
     borderColor: "border-orange-400/20",
@@ -197,7 +197,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises par richesse culturelle : musées, théâtres, concerts, festivals, patrimoine, scène artistique et offre de loisirs.",
     methodology:
-      "Score composite pondéré : Culture (×4), Transport (×2), Qualité de vie (×1.5), Écoles (×1).",
+      "Score composite pondéré : Culture (×4), Transport (×2), Qualité de vie (×1,5), Écoles (×1).",
     weights: { culture: 4, transport: 2, life: 1.5, schools: 1 },
     color: "text-purple-400",
     borderColor: "border-purple-400/20",
@@ -219,7 +219,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises où vous pouvez vous passer de voiture : transports en commun, pistes cyclables, commerces de proximité et services accessibles à pied.",
     methodology:
-      "Score composite pondéré : Transport (×4), Qualité de vie (×2), Culture (×1.5), Coût (×1).",
+      "Score composite pondéré : Transport (×4), Qualité de vie (×2), Culture (×1,5), Coût (×1).",
     weights: { transport: 4, life: 2, culture: 1.5, cost: 1 },
     color: "text-teal-400",
     borderColor: "border-teal-400/20",
@@ -241,7 +241,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises pour l'investissement immobilier : rendement locatif, tension locative, dynamisme économique et qualité de vie pour attirer des locataires.",
     methodology:
-      "Score composite pondéré : Coût (×3 — pour le prix d'achat accessible), Qualité de vie (×2.5), Transport (×2), Culture (×1), Écoles (×1).",
+      "Score composite pondéré : Coût (×3 — pour le prix d'achat accessible), Qualité de vie (×2,5), Transport (×2), Culture (×1), Écoles (×1).",
     weights: { cost: 3, life: 2.5, transport: 2, culture: 1, schools: 1 },
     color: "text-rose-400",
     borderColor: "border-rose-400/20",
@@ -263,7 +263,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises par cadre de vie propice à la santé : qualité de vie, sécurité, nature et air, accessibilité, coût. Score estimé depuis nos axes éditoriaux, calé sur les cadres de référence publics (DREES, Assurance Maladie, ATMO France, Insee) sans reprendre leurs relevés.",
     methodology:
-      "Score composite pondéré : Qualité de vie (×3), Sécurité (×2.5), Nature/air (×2), Transport (×1), Coût (×1). Ce n'est pas un relevé de densité médicale, de délais d'attente ni de PM2.5 : aucune de ces mesures n'entre dans le calcul, qui repose sur les cinq axes ci-dessus. Pour une estimation d'accès aux soins ville par ville, voir la sous-page « Santé » de chaque fiche.",
+      "Score composite pondéré : Qualité de vie (×3), Sécurité (×2,5), Nature/air (×2), Transport (×1), Coût (×1). Ce n'est pas un relevé de densité médicale, de délais d'attente ni de PM2.5 : aucune de ces mesures n'entre dans le calcul, qui repose sur les cinq axes ci-dessus. Pour une estimation d'accès aux soins ville par ville, voir la sous-page « Santé » de chaque fiche.",
     weights: { life: 3, safety: 2.5, nature: 2, transport: 1, cost: 1 },
     color: "text-pink-400",
     borderColor: "border-pink-400/20",
@@ -329,7 +329,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises où démarrer ou relancer une carrière en 2027 : scène culturelle, mobilité, aptitude au télétravail et coût de la vie compatible avec un premier salaire. Score estimé depuis nos axes éditoriaux, calé sur les cadres de référence publics (Insee, Dares, Arcep, Observatoires Locaux des Loyers) sans reprendre leurs relevés.",
     methodology:
-      "Score composite pondéré : Culture (×2.5 — réseau, rencontres, sortir), Transport (×2 — TGV, mobilité), Télétravail (×1.5 — fibre et coworkings), Qualité de vie (×1.5 — équilibre pro/perso), Coût (×1.5 — premier salaire). Ni le taux de cadres, ni la démographie des 25-39 ans, ni les créations d'entreprises, ni la couverture fibre ne sont ingérés commune par commune : ce sont les cinq axes ci-dessus qui trient. Les très petites villes sont défavorisées indirectement via la faible note culture/transport.",
+      "Score composite pondéré : Culture (×2,5 — réseau, rencontres, sortir), Transport (×2 — TGV, mobilité), Télétravail (×1,5 — fibre et coworkings), Qualité de vie (×1,5 — équilibre pro/perso), Coût (×1,5 — premier salaire). Ni le taux de cadres, ni la démographie des 25-39 ans, ni les créations d'entreprises, ni la couverture fibre ne sont ingérés commune par commune : ce sont les cinq axes ci-dessus qui trient. Les très petites villes sont défavorisées indirectement via la faible note culture/transport.",
     weights: { culture: 2.5, transport: 2, remoteWork: 1.5, life: 1.5, cost: 1.5 },
     color: "text-fuchsia-400",
     borderColor: "border-fuchsia-400/20",
@@ -352,7 +352,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises pour bien manger : scène culturelle et culinaire, ambiance, terroir, accessibilité d'un repas honnête. Score estimé depuis nos axes éditoriaux : ni les étoiles Michelin, ni les Bib Gourmand, ni les appellations INAO ne sont comptés ville par ville.",
     methodology:
-      "Score composite pondéré (proxy) : Culture (×2.5 — scène culinaire, densité de restaurants, marchés), Qualité de vie (×2 — terrasses, ambiance, marchés couverts), Nature (×1.5 — terroir local, produits frais, jardins potagers), Coût (×1 — accessibilité d'un repas honnête), Sécurité (×0.5). Approche transparente : le nombre d'étoilés Michelin par ville n'est pas injecté en dur — il est fortement corrélé à la note culture/qualité de vie d'une ville et reste consultable directement sur guide.michelin.com.",
+      "Score composite pondéré (proxy) : Culture (×2,5 — scène culinaire, densité de restaurants, marchés), Qualité de vie (×2 — terrasses, ambiance, marchés couverts), Nature (×1,5 — terroir local, produits frais, jardins potagers), Coût (×1 — accessibilité d'un repas honnête), Sécurité (×0,5). Approche transparente : le nombre d'étoilés Michelin par ville n'est pas injecté en dur — il est fortement corrélé à la note culture/qualité de vie d'une ville et reste consultable directement sur guide.michelin.com.",
     weights: { culture: 2.5, life: 2, nature: 1.5, cost: 1, safety: 0.5 },
     color: "text-red-500",
     borderColor: "border-red-500/20",
@@ -375,7 +375,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises par cadre environnemental : nature et air, mobilité douce, qualité de vie. Score estimé depuis nos axes éditoriaux, calé sur les cadres de référence publics (ATMO France, Ademe, Cerema) sans reprendre leurs relevés.",
     methodology:
-      "Score composite pondéré : Nature/air (×4), Transport doux (×2.5), Qualité de vie (×2), Coût (×0.5). Ce n'est pas une mesure de PM2.5 ni de NO₂ : aucun indice ATMO, aucune densité d'espaces verts et aucune politique bas-carbone n'est ingéré commune par commune.",
+      "Score composite pondéré : Nature/air (×4), Transport doux (×2,5), Qualité de vie (×2), Coût (×0,5). Ce n'est pas une mesure de PM2.5 ni de NO₂ : aucun indice ATMO, aucune densité d'espaces verts et aucune politique bas-carbone n'est ingéré commune par commune.",
     weights: { nature: 4, transport: 2.5, life: 2, cost: 0.5 },
     color: "text-lime-500",
     borderColor: "border-lime-500/20",
@@ -397,7 +397,7 @@ export const RANKING_META = {
     description:
       "Classement des villes françaises les plus cyclables : mobilité, cadre roulant, sécurité de la cohabitation, topographie et climat. Score estimé depuis nos axes éditoriaux : ni les kilomètres d'aménagements, ni la note FUB, ni le stationnement sécurisé ne sont comptés ville par ville.",
     methodology:
-      "Score composite pondéré (proxy) : Transport (×3 — réseau cyclable, continuité, intermodalité train+vélo), Nature (×1.5 — voies vertes EuroVelo, ViaRhôna, Loire à vélo, cadre roulant), Sécurité (×1.5 — cohabitation vélo/voiture, accidentologie cyclistes), Qualité de vie (×1 — topographie, climat compatible à l'année). Approche transparente : la note FUB (climat ressenti A+ à G) n'est pas injectée individuellement — elle est très corrélée à la note transport + nature + sécurité d'une ville, et reste consultable sur barometre.parlons-velo.fr.",
+      "Score composite pondéré (proxy) : Transport (×3 — réseau cyclable, continuité, intermodalité train+vélo), Nature (×1,5 — voies vertes EuroVelo, ViaRhôna, Loire à vélo, cadre roulant), Sécurité (×1,5 — cohabitation vélo/voiture, accidentologie cyclistes), Qualité de vie (×1 — topographie, climat compatible à l'année). Approche transparente : la note FUB (climat ressenti A+ à G) n'est pas injectée individuellement — elle est très corrélée à la note transport + nature + sécurité d'une ville, et reste consultable sur barometre.parlons-velo.fr.",
     weights: { transport: 3, nature: 1.5, safety: 1.5, life: 1 },
     color: "text-indigo-500",
     borderColor: "border-indigo-500/20",

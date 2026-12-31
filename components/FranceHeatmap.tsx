@@ -16,6 +16,7 @@ import {
   BORDER_PATH,
   CORSICA_PATH,
 } from "@/lib/france-map-geo";
+import { num1 } from "@/lib/serp-lead";
 
 // Metropolitan map fits in y[0, MAP_H]; the extra strip below (DROM_*) hosts
 // the overseas cartouches so they no longer overlap the Provence / Corsica
@@ -144,8 +145,8 @@ const CityDotLayer = memo(function CityDotLayer({
             href={cityHref(d.slug)}
             aria-label={
               locale === "en"
-                ? `${d.name} (${d.region}) — score ${d.score.toFixed(1)} out of 10`
-                : `${d.name} (${d.region}) — score ${d.score.toFixed(1)} sur 10`
+                ? `${d.name} (${d.region}) — score ${num1(d.score, locale)} out of 10`
+                : `${d.name} (${d.region}) — score ${num1(d.score, locale)} sur 10`
             }
             // Cursor + focus ring moved into .fh-dot (globals.css): as utility
             // classes they were ~100 chars of identical markup on each of the
@@ -684,7 +685,7 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                             fill={color}
                             fontFamily="JetBrains Mono, monospace"
                           >
-                            {top.scores[scoreKey].toFixed(1)}
+                            {num1(top.scores[scoreKey], locale)}
                           </text>
                         )}
                       </g>
@@ -744,8 +745,8 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                   href={`/regions/${rg.slug}`}
                   aria-label={
                     locale === "en"
-                      ? `${rg.region} — average score ${rg.avg.toFixed(1)} out of 10 (${rg.n} cities)`
-                      : `${rg.region} — score moyen ${rg.avg.toFixed(1)} sur 10 (${rg.n} villes)`
+                      ? `${rg.region} — average score ${num1(rg.avg, locale)} out of 10 (${rg.n} cities)`
+                      : `${rg.region} — score moyen ${num1(rg.avg, locale)} sur 10 (${rg.n} villes)`
                   }
                   className="cursor-pointer fh-dot outline-none focus-visible:[outline:2px_solid_white] focus-visible:[outline-offset:2px]"
                   style={{ opacity: mounted ? 1 : 0, transition: "opacity 0.5s ease" }}
@@ -753,7 +754,7 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                   <circle cx={rg.x} cy={rg.y} r={rg.r * 1.7} fill={rg.color} opacity="0.18" filter="url(#dotGlow)" />
                   <circle cx={rg.x} cy={rg.y} r={rg.r} fill={rg.color} opacity="0.85" stroke="white" strokeWidth="1.5" />
                   <text x={rg.x} y={rg.y + 4} textAnchor="middle" fontSize="13" fontWeight="800" fill="white" style={{ paintOrder: "stroke", stroke: "#170F3D", strokeWidth: 3, strokeLinejoin: "round" }}>
-                    {rg.avg.toFixed(1)}
+                    {num1(rg.avg, locale)}
                   </text>
                   <text x={rg.x} y={rg.y + rg.r + 13} textAnchor="middle" fontSize="10" fontWeight="700" fill="#E5E7EB" style={{ paintOrder: "stroke", stroke: "#170F3D", strokeWidth: 3.5, strokeLinejoin: "round" }}>
                     {rg.region}
@@ -768,17 +769,17 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                   href={`${locale === "en" ? "/departments" : "/departements"}/${dg.slug}`}
                   aria-label={
                     locale === "en"
-                      ? `${dg.dept} — average score ${dg.avg.toFixed(1)} out of 10 (${dg.n} ${dg.n > 1 ? "cities" : "city"})`
-                      : `${dg.dept} — score moyen ${dg.avg.toFixed(1)} sur 10 (${dg.n} ville${dg.n > 1 ? "s" : ""})`
+                      ? `${dg.dept} — average score ${num1(dg.avg, locale)} out of 10 (${dg.n} ${dg.n > 1 ? "cities" : "city"})`
+                      : `${dg.dept} — score moyen ${num1(dg.avg, locale)} sur 10 (${dg.n} ville${dg.n > 1 ? "s" : ""})`
                   }
                   className="cursor-pointer fh-dot outline-none focus-visible:[outline:2px_solid_white] focus-visible:[outline-offset:2px]"
                   style={{ opacity: mounted ? 1 : 0, transition: "opacity 0.5s ease" }}
                 >
-                  <title>{`${dg.dept} · ${dg.avg.toFixed(1)}/10`}</title>
+                  <title>{`${dg.dept} · ${num1(dg.avg, locale)}/10`}</title>
                   <circle cx={dg.x} cy={dg.y} r={dg.r * 1.5} fill={dg.color} opacity="0.15" filter="url(#dotGlow)" />
                   <circle cx={dg.x} cy={dg.y} r={dg.r} fill={dg.color} opacity="0.85" stroke="white" strokeWidth="1.2" />
                   <text x={dg.x} y={dg.y + 3} textAnchor="middle" fontSize="9" fontWeight="800" fill="white" style={{ paintOrder: "stroke", stroke: "#170F3D", strokeWidth: 2.5, strokeLinejoin: "round" }}>
-                    {dg.avg.toFixed(1)}
+                    {num1(dg.avg, locale)}
                   </text>
                 </a>
               ))}
@@ -831,7 +832,7 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                       <span className="min-w-0 flex-1 text-lg font-bold leading-tight text-white truncate">{hover.name}</span>
                       <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 shadow-sm">
                         <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: hover.color }} aria-hidden="true" />
-                        <span className="text-base font-bold font-mono-data text-[#141B2D]">{hover.scores.global.toFixed(1)}</span>
+                        <span className="text-base font-bold font-mono-data text-[#141B2D]">{num1(hover.scores.global, locale)}</span>
                       </span>
                     </div>
                     <div className="mt-0.5 truncate text-xs text-white">
@@ -861,7 +862,7 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                             }}
                           />
                         </div>
-                        <span className="font-mono-data font-bold text-[var(--text-primary)] w-8 text-right">{s.val.toFixed(1)}</span>
+                        <span className="font-mono-data font-bold text-[var(--text-primary)] w-8 text-right">{num1(s.val, locale)}</span>
                       </div>
                     ))}
                   </div>
@@ -891,7 +892,7 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                   .map((d) => (
                     <li key={`sr-${d.slug}`}>
                       <a href={cityHref(d.slug)}>
-                        {d.name} ({d.region}) — {d.score.toFixed(1)}/10
+                        {d.name} ({d.region}) — {num1(d.score, locale)}/10
                       </a>
                     </li>
                   ))}
@@ -921,16 +922,16 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                   <div className="text-[11px] text-[var(--text-secondary)]">{L("villes notées", "rated cities")}</div>
                 </div>
                 <div className="rounded-xl bg-[#FDF2F8] px-3 py-2.5">
-                  <div className="text-2xl font-bold font-mono-data text-[#BE185D]">{stats.avg.toFixed(1)}</div>
+                  <div className="text-2xl font-bold font-mono-data text-[#BE185D]">{num1(stats.avg, locale)}</div>
                   <div className="text-[11px] text-[var(--text-secondary)]">{L("score moyen", "average score")}</div>
                 </div>
                 <div className="rounded-xl bg-[#F5F3FF] px-3 py-2.5">
-                  <div className="text-2xl font-bold font-mono-data" style={{ color: scoreColor(stats.best) }}>{stats.best.toFixed(1)}</div>
+                  <div className="text-2xl font-bold font-mono-data" style={{ color: scoreColor(stats.best) }}>{num1(stats.best, locale)}</div>
                   <div className="text-[11px] text-[var(--text-secondary)]">{L("meilleure ville", "top city")}</div>
                 </div>
                 <div className="rounded-xl bg-[#ECFEFF] px-3 py-2.5">
                   <div className="text-2xl font-bold font-mono-data text-[#0E7490]">{stats.top}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">{L("villes ≥ 7.0", "cities ≥ 7.0")}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">{L("villes ≥ 7,0", "cities ≥ 7.0")}</div>
                 </div>
               </div>
             </div>
@@ -967,7 +968,7 @@ export function FranceHeatmap({ locale = "fr", showRegionToggle = false, cities:
                       </div>
                       <span className="flex items-center gap-1.5 rounded-full bg-white px-2 py-0.5 ring-1 ring-[#E0E7FF] text-sm font-bold font-mono-data text-[var(--text-primary)]">
                         <span className="h-2 w-2 rounded-full" style={{ background: scoreColor(c.scores.global) }} aria-hidden />
-                        {c.scores.global.toFixed(1)}
+                        {num1(c.scores.global, locale)}
                       </span>
                     </Link>
                   );

@@ -31,6 +31,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { cityAlternates } from "@/lib/i18n";
 import { CITIES_COUNT, POPULATION_MEASURED_COUNT } from "@/lib/site-stats";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = computeDemography(city);
   return {
     title: fitTitle(`Démographie de ${city.name} · vieillissement, jeunes actifs, trajectoire`),
-    description: clampMeta(`Profil démographique de ${city.name} (${city.department}) : vieillissement ${DEMO_LEVEL_LABEL[d.ageing.level].toLowerCase()}, jeunes actifs ${DEMO_LEVEL_LABEL[d.youngActives.level].toLowerCase()}, trajectoire ${DEMO_LEVEL_LABEL[d.trajectory.level].toLowerCase()}. Score ${(10 - d.composite).toFixed(1)}/10 (10 = démographie dynamique).`),
+    description: clampMeta(`Profil démographique de ${city.name} (${city.department}) : vieillissement ${DEMO_LEVEL_LABEL[d.ageing.level].toLowerCase()}, jeunes actifs ${DEMO_LEVEL_LABEL[d.youngActives.level].toLowerCase()}, trajectoire ${DEMO_LEVEL_LABEL[d.trajectory.level].toLowerCase()}. Score ${fr1(10 - d.composite)}/10 (10 = démographie dynamique).`),
     alternates: cityAlternates("demographie", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -71,7 +72,7 @@ function DemoBlock({ dim, label }: { dim: DemoDimension; label: string }) {
       </div>
       <div className="flex items-baseline gap-2 mb-2">
         <div className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-          {(10 - dim.score).toFixed(1)}
+          {fr1(10 - dim.score)}
           <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
         </div>
       </div>
@@ -106,7 +107,7 @@ export default async function DemographiePage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `Quel est le profil démographique de ${city.name} ?`,
-      a: `${city.name} (${city.department}) affiche un composite démographique ${(10 - d.composite).toFixed(1)}/10 (10 = démographie dynamique). Détail : vieillissement ${(10 - d.ageing.score).toFixed(1)}/10, jeunes actifs ${(10 - d.youngActives.score).toFixed(1)}/10, trajectoire ${(10 - d.trajectory.score).toFixed(1)}/10, renouvellement ${(10 - d.renewal.score).toFixed(1)}/10. ${d.signature}`,
+      a: `${city.name} (${city.department}) affiche un composite démographique ${fr1(10 - d.composite)}/10 (10 = démographie dynamique). Détail : vieillissement ${fr1(10 - d.ageing.score)}/10, jeunes actifs ${fr1(10 - d.youngActives.score)}/10, trajectoire ${fr1(10 - d.trajectory.score)}/10, renouvellement ${fr1(10 - d.renewal.score)}/10. ${d.signature}`,
     },
     {
       q: `Quels chiffres viennent vraiment de l'INSEE pour ${city.name} ?`,
@@ -183,7 +184,7 @@ export default async function DemographiePage({ params }: Props) {
             </span>
           </div>
           <div className="text-4xl font-bold tabular-nums text-[var(--text-primary)] mb-3">
-            {(10 - d.composite).toFixed(1)}
+            {fr1(10 - d.composite)}
             <span className="text-lg font-normal text-[var(--text-tertiary)] ml-1">/10</span>
           </div>
           <p className="text-xs text-[var(--text-tertiary)] mb-2">10 = démographie dynamique · 0 = décroissance critique.</p>

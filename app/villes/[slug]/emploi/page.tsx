@@ -29,6 +29,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { cityAlternates } from "@/lib/i18n";
 import { luxSisterUrl } from "@/lib/lux-sister-site";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = computeEmploymentMarket(city);
   return {
     title: fitTitle(`Emploi & chômage à ${city.name} · marché du travail 2027`),
-    description: clampMeta(`Synthèse du marché du travail à ${city.name} (${city.department}) : chômage ${JOB_LEVEL_LABEL[e.unemployment.level].toLowerCase()}, dynamisme ${JOB_LEVEL_LABEL[e.dynamism.level].toLowerCase()}, mix sectoriel ${JOB_LEVEL_LABEL[e.sectorMix.level].toLowerCase()}, salaires ${JOB_LEVEL_LABEL[e.salary.level].toLowerCase()}. Score ${(10 - e.composite).toFixed(1)}/10 (10 = marché dynamique).`),
+    description: clampMeta(`Synthèse du marché du travail à ${city.name} (${city.department}) : chômage ${JOB_LEVEL_LABEL[e.unemployment.level].toLowerCase()}, dynamisme ${JOB_LEVEL_LABEL[e.dynamism.level].toLowerCase()}, mix sectoriel ${JOB_LEVEL_LABEL[e.sectorMix.level].toLowerCase()}, salaires ${JOB_LEVEL_LABEL[e.salary.level].toLowerCase()}. Score ${fr1(10 - e.composite)}/10 (10 = marché dynamique).`),
     alternates: cityAlternates("emploi", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -71,7 +72,7 @@ function JobBlock({ dim, label }: { dim: JobDimension; label: string }) {
       </div>
       <div className="flex items-baseline gap-2 mb-2">
         <div className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-          {(10 - dim.score).toFixed(1)}
+          {fr1(10 - dim.score)}
           <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
         </div>
       </div>
@@ -110,7 +111,7 @@ export default async function EmploiPage({ params }: Props) {
     },
     {
       q: `Est-il facile de trouver un emploi à ${city.name} ?`,
-      a: `${city.name} (${city.department}) présente un composite marché du travail ${JOB_LEVEL_LABEL[e.level].toLowerCase()} (${(10 - e.composite).toFixed(1)}/10, 10 = dynamique). Détail : chômage ${(10 - e.unemployment.score).toFixed(1)}/10, dynamisme ${(10 - e.dynamism.score).toFixed(1)}/10, mix sectoriel ${(10 - e.sectorMix.score).toFixed(1)}/10, salaires ${(10 - e.salary.score).toFixed(1)}/10.`,
+      a: `${city.name} (${city.department}) présente un composite marché du travail ${JOB_LEVEL_LABEL[e.level].toLowerCase()} (${fr1(10 - e.composite)}/10, 10 = dynamique). Détail : chômage ${fr1(10 - e.unemployment.score)}/10, dynamisme ${fr1(10 - e.dynamism.score)}/10, mix sectoriel ${fr1(10 - e.sectorMix.score)}/10, salaires ${fr1(10 - e.salary.score)}/10.`,
     },
     {
       q: `Quels secteurs recrutent à ${city.name} ?`,
@@ -192,7 +193,7 @@ export default async function EmploiPage({ params }: Props) {
             </span>
           </div>
           <div className="text-4xl font-bold tabular-nums text-[var(--text-primary)] mb-3">
-            {(10 - e.composite).toFixed(1)}
+            {fr1(10 - e.composite)}
             <span className="text-lg font-normal text-[var(--text-tertiary)] ml-1">/10</span>
           </div>
           <p className="text-xs text-[var(--text-tertiary)] mb-2">10 = marché du travail dynamique · 0 = marché très tendu.</p>

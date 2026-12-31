@@ -11,6 +11,7 @@
 import type { CityLight } from "@/lib/cities-light";
 import { HOUSING } from "@/data/housing";
 import { projectClimate2040 } from "@/lib/climate-2040";
+import { num1 } from "@/lib/serp-lead";
 
 export type LifeStageIn5Years =
   | "same"
@@ -222,31 +223,31 @@ function trajectoryFitText(
 
   const stageTexts: Partial<Record<LifeStageIn5Years, string>> = {
     with_kids: s.schools >= 7 && s.safety >= 7
-      ? `${name} combine sécurité (${s.safety.toFixed(1)}/10) et un bon réseau scolaire (${s.schools.toFixed(1)}/10) — un socle solide pour élever des enfants.`
+      ? `${name} combine sécurité (${num1(s.safety)}/10) et un bon réseau scolaire (${num1(s.schools)}/10) — un socle solide pour élever des enfants.`
       : s.schools >= 7
-      ? `Côté écoles, ${name} marque ${s.schools.toFixed(1)}/10 — bon point pour l'avenir proche.`
+      ? `Côté écoles, ${name} marque ${num1(s.schools)}/10 — bon point pour l'avenir proche.`
       : `${name} offre un cadre de vie équilibré qui peut convenir à une famille.`,
     kids_growing:
       s.culture >= 7
-        ? `Pour des ados, ${name} a de quoi faire (culture ${s.culture.toFixed(1)}/10) sans sacrifier le calme.`
+        ? `Pour des ados, ${name} a de quoi faire (culture ${num1(s.culture)}/10) sans sacrifier le calme.`
         : `${name} est un cadre stable où des enfants grandissant ont de l'espace.`,
     retiring:
       s.cost >= 7 && s.safety >= 7
-        ? `${name} est difficile à battre pour la retraite : coût maîtrisé (${s.cost.toFixed(1)}/10) et sécurité (${s.safety.toFixed(1)}/10).`
+        ? `${name} est difficile à battre pour la retraite : coût maîtrisé (${num1(s.cost)}/10) et sécurité (${num1(s.safety)}/10).`
         : s.nature >= 7.5
-        ? `La nature autour de ${name} (${s.nature.toFixed(1)}/10) est un vrai atout pour vivre à un rythme plus doux.`
+        ? `La nature autour de ${name} (${num1(s.nature)}/10) est un vrai atout pour vivre à un rythme plus doux.`
         : `${name} offre un bon équilibre pour une retraite tranquille.`,
     remote_full:
       s.remoteWork >= 7
-        ? `${name} est calibrée pour le télétravail (${s.remoteWork.toFixed(1)}/10) : bonne fibre et coûts de vie raisonnables.`
+        ? `${name} est calibrée pour le télétravail (${num1(s.remoteWork)}/10) : bonne fibre et coûts de vie raisonnables.`
         : `Le cadre de ${name} convient bien au télétravail — moins de frictions qu'en grande métropole.`,
     freelance:
       s.remoteWork >= 7 && s.cost >= 6.5
-        ? `Freelance à ${name} : infrastructure correcte (${s.remoteWork.toFixed(1)}/10) et coûts qui laissent de la marge.`
+        ? `Freelance à ${name} : infrastructure correcte (${num1(s.remoteWork)}/10) et coûts qui laissent de la marge.`
         : `${name} offre un environnement propice au travail indépendant.`,
     with_partner:
       s.culture >= 7 && s.life >= 7
-        ? `À deux à ${name} : qualité de vie (${s.life.toFixed(1)}/10) et vie culturelle (${s.culture.toFixed(1)}/10) au rendez-vous.`
+        ? `À deux à ${name} : qualité de vie (${num1(s.life)}/10) et vie culturelle (${num1(s.culture)}/10) au rendez-vous.`
         : `${name} est un bon choix pour un projet à deux.`,
     same: `${name} correspond bien à vos priorités sur l'horizon 5 ans.`,
   };
@@ -258,7 +259,7 @@ function trajectoryFitText(
         ? ` Marché accessible (≈ ${h.avgBuyPriceM2.toLocaleString("fr-FR")} €/m²) — une fenêtre d'achat à saisir.`
         : "";
     })(),
-    downsizing: s.cost >= 7 ? ` Coût de la vie bien maîtrisé (${s.cost.toFixed(1)}/10).` : "",
+    downsizing: s.cost >= 7 ? ` Coût de la vie bien maîtrisé (${num1(s.cost)}/10).` : "",
   };
 
   const base = stageTexts[stage] ?? `${name} marque ${score}/100 sur votre trajectoire.`;

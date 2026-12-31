@@ -11,6 +11,7 @@ import {
   QOL_LEVEL_COLOR,
 } from "@/lib/quality-of-life-index";
 import { findMacroRegionForCity } from "@/lib/macro-regions";
+import { num1 } from "@/lib/serp-lead";
 
 // The libs carry French labels; EN maps live at the display site (CLAUDE.md,
 // « Reused FR client components leak French »). Same macro names as the EN
@@ -76,7 +77,7 @@ export function QolHeroBadge({
           </div>
           <div className="mt-1 flex items-baseline gap-2">
             <span className={`text-4xl font-bold font-mono-data ${QOL_LEVEL_COLOR[qol.level]}`}>
-              {qol.score.toFixed(1)}
+              {num1(qol.score, locale)}
             </span>
             <span className="text-sm text-[var(--text-tertiary)]">/10</span>
             <span className={`text-xs uppercase tracking-wide font-semibold ${QOL_LEVEL_COLOR[qol.level]}`}>
@@ -166,7 +167,7 @@ function PillarTile({
       <div className="flex items-center justify-between">
         <span className="text-lg">{icon}</span>
         <span className="font-bold font-mono-data text-base tabular-nums text-[var(--text-primary)]">
-          {value.toFixed(1)}
+          {num1(value)}
           <span className="text-[10px] font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
         </span>
       </div>

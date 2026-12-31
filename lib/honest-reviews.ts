@@ -15,6 +15,7 @@
 import { CITIES_SEED, type CitySeed } from "@/data/cities-seed";
 import { computeOwnerScores, type OwnerScore } from "@/lib/owner-scores";
 import { PROFILE_PAGES, rankByProfile, type ProfileDef } from "@/lib/profile-pages";
+import { num1 } from "@/lib/serp-lead";
 
 export interface HonestReviewBullet {
   label: string;
@@ -130,7 +131,7 @@ function getProfileRanks(): Map<string, Map<string, { rank: number; score: numbe
 function buildOneLine(city: CitySeed, strengths: HonestReviewBullet[], weaknesses: HonestReviewBullet[]): string {
   const top = strengths[0];
   const worst = weaknesses[0];
-  const namedStrength = top ? top.detail.toLowerCase() : `score global ${city.scores.global.toFixed(1)}/10`;
+  const namedStrength = top ? top.detail.toLowerCase() : `score global ${num1(city.scores.global)}/10`;
   if (worst && worst.score < 4.0) {
     return `${city.name} brille par ${namedStrength}, mais ${worst.detail.toLowerCase()}.`;
   }

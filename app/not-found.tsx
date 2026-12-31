@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -12,6 +13,12 @@ import { MapPin, Search } from "lucide-react";
 // most likely 404 on that domain. `DEFAULT_LOCALE` is inlined at build time and
 // each domain gets its own export, so the FR output is unchanged.
 const IS_EN = DEFAULT_LOCALE === "en";
+
+// Sans ceci la page 404 portait deux balises robots contraires : « noindex », que Next pose
+// de lui-même, et « index, follow » héritée du layout racine (HQ-153).
+export const metadata: Metadata = {
+  robots: { index: false, follow: true },
+};
 
 const COPY = IS_EN
   ? {

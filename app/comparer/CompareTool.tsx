@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/Badge";
 import { EmojiBadge } from "@/components/EmojiBadge";
 import { cn, scoreColor } from "@/lib/utils";
 import Link from "@/components/AppLink";
+import { num1 } from "@/lib/serp-lead";
 
 type CitySeed = CityCore;
 type Locale = "fr" | "en";
@@ -86,7 +87,7 @@ function CityPicker({
           <div className="text-xs text-[var(--text-secondary)]">{selected.region}</div>
         </div>
         <div className={cn("text-2xl font-bold font-mono-data", colorClass)}>
-          {selected.scores.global.toFixed(1)}
+          {num1(selected.scores.global, locale)}
         </div>
         <button
           onClick={() => onSelect(null)}
@@ -129,7 +130,7 @@ function CityPicker({
                 <span className="ml-2 text-xs text-[var(--text-secondary)]">{c.region}</span>
               </div>
               <span className={cn("text-sm font-bold font-mono-data", scoreColor(c.scores.global))}>
-                {c.scores.global.toFixed(1)}
+                {num1(c.scores.global, locale)}
               </span>
             </button>
           ))}
@@ -289,7 +290,7 @@ export function CompareTool({
                                     : scoreColor(city.scores[key])
                                 )}
                               >
-                                {city.scores[key].toFixed(1)}
+                                {num1(city.scores[key], locale)}
                               </span>
                             </div>
                           </td>

@@ -8,6 +8,7 @@ import {
   aggregateCategoryRatings,
   type ReviewCategoryId,
 } from "@/lib/review-categories";
+import { num1 } from "@/lib/serp-lead";
 
 interface UserScoresCardProps {
   citySlug: string;
@@ -66,7 +67,7 @@ export function UserScoresCard({ citySlug, cityName, onOpenReview, locale = "fr"
         {agg.overallMean != null && (
           <span className="inline-flex items-center gap-1 text-sm font-bold tabular-nums">
             <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-            {agg.overallMean.toFixed(1)}
+            {num1(agg.overallMean, locale)}
             <span className="text-xs text-[var(--text-tertiary)] font-normal">/5</span>
           </span>
         )}
@@ -109,7 +110,7 @@ export function UserScoresCard({ citySlug, cityName, onOpenReview, locale = "fr"
                   </span>
                   {v ? (
                     <span className="inline-flex items-center gap-1 font-mono-data">
-                      <span className="font-bold text-[var(--text-primary)]">{v.mean.toFixed(1)}</span>
+                      <span className="font-bold text-[var(--text-primary)]">{num1(v.mean, locale)}</span>
                       <span className="text-[var(--text-tertiary)]">/5</span>
                       <span className="text-[var(--text-tertiary)] tabular-nums">({v.count})</span>
                     </span>

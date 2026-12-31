@@ -29,6 +29,7 @@ import type { ExpatCountry, ExpatCountryOption } from "@/lib/expat-return";
 // en **valeur**, donc le second tirerait les 248 Ko du corpus pays dans le
 // bundle du quiz — exactement ce que la projection ci-dessus évite.
 import { countryWithArticle, countryFrom } from "@/lib/country-article";
+import { num1 } from "@/lib/serp-lead";
 
 type Step =
   | { id: "originCountry"; type: "country"; question: string }
@@ -212,7 +213,7 @@ export function ExpatQuiz({
                             className="text-xs text-[var(--text-secondary)] flex items-baseline gap-2"
                           >
                             <span className="font-mono-data text-emerald-600 font-bold w-12 shrink-0">
-                              +{r.contribution.toFixed(1)}
+                              +{num1(r.contribution)}
                             </span>
                             <span>
                               <strong className="text-[var(--text-primary)]">{r.label} :</strong> {r.reason}

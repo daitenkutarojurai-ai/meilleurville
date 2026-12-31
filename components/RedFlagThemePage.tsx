@@ -8,6 +8,7 @@ import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import type { RedFlagTheme } from "@/lib/red-flag-themes";
 import { RED_FLAG_THEMES } from "@/lib/red-flag-themes";
+import { num1 } from "@/lib/serp-lead";
 
 function severityColor(severity: number): string {
   if (severity >= 8) return "text-red-700 bg-red-100 border-red-300";
@@ -149,7 +150,7 @@ export function RedFlagThemePage({ theme }: { theme: RedFlagTheme }) {
                           className={`ml-auto inline-flex items-center rounded-full border px-2 py-0.5 font-mono-data text-[11px] font-bold ${severityColor(row.severity)}`}
                           aria-label={`Gravité ${row.severity} sur 10, 10 étant le plus grave`}
                         >
-                          {row.severity.toFixed(1)}/10
+                          {num1(row.severity)}/10
                         </span>
                       </div>
                       <p className="text-sm text-[var(--text-secondary)]">{row.reason}</p>
@@ -161,7 +162,7 @@ export function RedFlagThemePage({ theme }: { theme: RedFlagTheme }) {
                           Fiche {row.city.name} <ArrowRight className="h-3 w-3" aria-hidden="true" />
                         </Link>
                         <span className="text-xs text-[var(--text-tertiary)]">
-                          Score global : <span className={scoreColor(row.city.scores.global)}>{row.city.scores.global.toFixed(1)}/10</span>
+                          Score global : <span className={scoreColor(row.city.scores.global)}>{num1(row.city.scores.global)}/10</span>
                         </span>
                       </div>
                     </div>

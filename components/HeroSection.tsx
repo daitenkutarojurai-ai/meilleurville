@@ -8,6 +8,7 @@ import { unpackCities, type PackedCities } from "@/lib/home-cities-codec";
 import { WordsReveal, FadeBlurIn } from "@/components/effects/WordsReveal";
 import { MagneticButton } from "@/components/effects/MagneticButton";
 import { GrainOverlay } from "@/components/effects/GrainOverlay";
+import { num1 } from "@/lib/serp-lead";
 
 const TRENDING = ["Annecy", "Nantes", "Rennes", "Bordeaux", "Montpellier", "Lyon"];
 
@@ -161,7 +162,7 @@ export function HeroSection({
                   arrondissement number on a Paris plaque. */}
               <div className="plaque flex-col !gap-0 px-3.5 py-1.5 leading-tight" style={{ transform: `rotate(${i % 2 ? 1.5 : -1.5}deg)` }}>
                 <span className="font-mono-data text-[9px] uppercase tracking-[0.18em] text-white/75">
-                  {L("note", "score")} {score.toFixed(1)}
+                  {L("note", "score")} {num1(score, locale)}
                 </span>
                 <span className="text-sm">{d.name}</span>
               </div>
@@ -265,7 +266,7 @@ export function HeroSection({
                       </span>
                       <span className="text-xs text-[var(--text-tertiary)]">{r.region}</span>
                     </div>
-                    <span className="text-xs font-bold font-mono-data text-[var(--accent)]">{r.score.toFixed(1)}</span>
+                    <span className="text-xs font-bold font-mono-data text-[var(--accent)]">{num1(r.score, locale)}</span>
                   </button>
                 ))}
                 <Link

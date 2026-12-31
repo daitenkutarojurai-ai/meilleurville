@@ -26,6 +26,7 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { CITIES_COUNT, RANKINGS_COUNT } from "@/lib/site-stats";
 import { HOMEPAGE_CITIES } from "@/lib/home-data";
 import { scoreColor } from "@/lib/utils";
+import { fr1 } from "@/lib/serp-lead";
 
 // Vidéos passées au client : les 4 dernières en ligne au build + celles des 14 jours suivants, pour que
 // l'étagère suive les mises en ligne entre deux déploiements.
@@ -117,10 +118,10 @@ export default function HomePage() {
                     </div>
                     <div className="text-right flex-shrink-0">
                       <div className={`text-sm font-bold font-mono-data ${scoreColor(city.scores.global)}`}>
-                        {city.scores.global.toFixed(1)}
+                        {fr1(city.scores.global)}
                       </div>
                       <div className="text-xs font-medium mt-0.5 text-[var(--text-tertiary)]">
-                        coût <span className={scoreColor(city.scores.cost)}>{city.scores.cost.toFixed(1)}</span>
+                        coût <span className={scoreColor(city.scores.cost)}>{fr1(city.scores.cost)}</span>
                       </div>
                     </div>
                   </Link>
@@ -197,12 +198,12 @@ export default function HomePage() {
                     <span className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
                       {a.name}
                     </span>
-                    <span className={`text-xs font-mono font-bold shrink-0 ${scoreColor(a.scores.global)}`}>{a.scores.global.toFixed(1)}</span>
+                    <span className={`text-xs font-mono font-bold shrink-0 ${scoreColor(a.scores.global)}`}>{fr1(a.scores.global)}</span>
                     <span className="text-xs font-bold text-[var(--text-tertiary)] shrink-0">VS</span>
                     <span className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
                       {b.name}
                     </span>
-                    <span className={`text-xs font-mono font-bold shrink-0 ${scoreColor(b.scores.global)}`}>{b.scores.global.toFixed(1)}</span>
+                    <span className={`text-xs font-mono font-bold shrink-0 ${scoreColor(b.scores.global)}`}>{fr1(b.scores.global)}</span>
                   </div>
                   <span className="text-xs text-[var(--accent)] font-medium">
                     {winner.name} gagne →

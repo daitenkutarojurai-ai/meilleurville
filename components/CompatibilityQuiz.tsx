@@ -17,6 +17,7 @@ import {
   type CompatibilityMatch,
 } from "@/lib/compatibility";
 import type { CityLight } from "@/lib/cities-light";
+import { num1 } from "@/lib/serp-lead";
 
 type Step =
   | { id: keyof CompatibilityAnswers; type: "single"; question: string; options: Array<{ value: string; label: string; desc?: string }> }
@@ -206,7 +207,7 @@ export function CompatibilityQuiz({ cities }: { cities: CityLight[] }) {
                             className="text-xs text-[var(--text-secondary)] flex items-baseline gap-2"
                           >
                             <span className="font-mono-data text-emerald-600 font-bold w-12 shrink-0">
-                              +{r.contribution.toFixed(1)}
+                              +{num1(r.contribution)}
                             </span>
                             <span>
                               <strong className="text-[var(--text-primary)]">{r.label} :</strong> {r.reason}
@@ -227,7 +228,7 @@ export function CompatibilityQuiz({ cities }: { cities: CityLight[] }) {
                                 }`}
                               >
                                 {c.contribution >= 0 ? "+" : ""}
-                                {c.contribution.toFixed(1)}
+                                {num1(c.contribution)}
                               </span>
                               <span>
                                 <strong>{c.label} :</strong> {c.reason}

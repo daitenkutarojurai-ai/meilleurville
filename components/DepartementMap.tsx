@@ -23,6 +23,7 @@ import {
   CORSICA_PATH,
   inMetropolitanBox,
 } from "@/lib/france-map-geo";
+import { num1 } from "@/lib/serp-lead";
 
 // The legend lives in HTML under the SVG (identité « Couleurs », 2026-11-15):
 // drawn inside the viewBox it scaled down to ~3 px text on a 390 px phone.
@@ -191,8 +192,8 @@ export function DepartementMap({
             {placed.map((p) => {
               const fill = scoreHex(p.avg);
               const label = L(
-                `${p.dept} (${p.num}) — score moyen ${p.avg.toFixed(1)} sur 10, ${p.cities} ville${p.cities > 1 ? "s" : ""}`,
-                `${p.dept} (${p.num}) — average score ${p.avg.toFixed(1)} out of 10, ${p.cities} cit${p.cities > 1 ? "ies" : "y"}`,
+                `${p.dept} (${p.num}) — score moyen ${num1(p.avg, locale)} sur 10, ${p.cities} ville${p.cities > 1 ? "s" : ""}`,
+                `${p.dept} (${p.num}) — average score ${num1(p.avg, locale)} out of 10, ${p.cities} cit${p.cities > 1 ? "ies" : "y"}`,
               );
               return (
                 <a
@@ -276,7 +277,7 @@ export function DepartementMap({
           {placed.map((p) => (
             <li key={`sr-${p.slug}`}>
               <Link href={hrefFor(p.slug, locale)}>
-                {p.num} {p.dept} — {p.avg.toFixed(1)}/10
+                {p.num} {p.dept} — {num1(p.avg, locale)}/10
               </Link>
             </li>
           ))}

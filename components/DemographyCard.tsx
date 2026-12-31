@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { DEMO_LEVEL_LABEL, DEMO_LEVEL_COLOR } from "@/lib/demography-labels";
 import type { Demography } from "@/lib/demography";
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 interface Props {
   city: Pick<CitySeed, "slug" | "name">;
@@ -50,7 +51,7 @@ export function DemographyCard({ city, demography, locale = "fr" }: Props) {
             inverse l'affichage pour rester cohérent avec le reste du site). */}
         <div className="flex items-baseline gap-2 mb-3">
           <span className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-            {(10 - d.composite).toFixed(1)}
+            {num1(10 - d.composite, locale)}
             <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
           </span>
           <span className={`text-xs font-bold uppercase ${DEMO_LEVEL_COLOR[d.level]}`}>
@@ -63,7 +64,7 @@ export function DemographyCard({ city, demography, locale = "fr" }: Props) {
             <div key={label} className="flex items-center justify-between rounded-lg bg-[var(--bg-surface)] px-2 py-1">
               <span className="text-[var(--text-secondary)]">{label}</span>
               <span className={`font-bold tabular-nums ${DEMO_LEVEL_COLOR[dim.level]}`}>
-                {(10 - dim.score).toFixed(1)}
+                {num1(10 - dim.score, locale)}
               </span>
             </div>
           ))}

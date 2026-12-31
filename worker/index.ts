@@ -1087,6 +1087,20 @@ export default {
       }
     }
 
+    // Barre oblique finale. Le Worker ne redirigeait pas `/villes/lyon/` : c'est le service
+    // d'assets de Cloudflare qui répondait 307 (temporaire) vers `/villes/lyon`, donc sans
+    // transmettre le signal d'une redirection permanente (audit du 2026-12-31, HQ-153). Les
+    // pages s'exportent en `<route>.html`, jamais en dossier : aucune URL de page ne finit par
+    // une barre. Lecture seule (GET/HEAD) et hors `/api/`, où un POST ne doit pas être rejoué.
+    if (
+      (request.method === "GET" || request.method === "HEAD") &&
+      url.pathname.length > 1 &&
+      url.pathname.endsWith("/") &&
+      !url.pathname.startsWith("/api/")
+    ) {
+      return Response.redirect(`${url.origin}${url.pathname.replace(/\/+$/, "")}${url.search}`, 301);
+    }
+
     exposeEnv(env);
     setDB(env.DB);
 

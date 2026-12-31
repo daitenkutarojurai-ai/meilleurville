@@ -19,6 +19,7 @@ import {
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -40,8 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getTransit(slug);
   const tags = transitTags(t);
   const summary = tags.length
-    ? `${tags.join(" · ")} — score transports ${city.scores.transport.toFixed(1)}/10.`
-    : `Score transports ${city.scores.transport.toFixed(1)}/10. Réseau urbain limité, mobilité majoritairement voiture/bus.`;
+    ? `${tags.join(" · ")} — score transports ${fr1(city.scores.transport)}/10.`
+    : `Score transports ${fr1(city.scores.transport)}/10. Réseau urbain limité, mobilité majoritairement voiture/bus.`;
   return {
     title: fitTitle(`Transports à ${city.name} · Métro, tram, TGV, vélo`),
     description: `Réseau de transports à ${city.name} : ${summary} Sans-voiture, accessibilité.`,
@@ -187,7 +188,7 @@ export default async function TransportsPage({ params }: Props) {
             <div className="rounded-2xl bg-white p-4 shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
               <div className="text-xs text-[var(--text-tertiary)] mb-1">Score transports</div>
               <div className="text-3xl font-black font-mono-data text-[var(--text-primary)]">
-                {score.toFixed(1)}<span className="text-base font-normal text-[var(--text-tertiary)]"> / 10</span>
+                {fr1(score)}<span className="text-base font-normal text-[var(--text-tertiary)]"> / 10</span>
               </div>
               <div className="text-[11px] mt-1">
                 {Math.abs(vsAvg) < 0.3 ? (
@@ -319,7 +320,7 @@ export default async function TransportsPage({ params }: Props) {
                   {c.name}
                 </div>
                 <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5">
-                  Score {c.scores.transport.toFixed(1)} · {transitTags(getTransit(c.slug)).slice(0, 3).join(" · ") || "Bus"}
+                  Score {fr1(c.scores.transport)} · {transitTags(getTransit(c.slug)).slice(0, 3).join(" · ") || "Bus"}
                 </div>
               </Link>
             ))}

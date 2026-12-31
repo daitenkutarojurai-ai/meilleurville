@@ -11,6 +11,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { Wifi, MapPin, CheckCircle, ExternalLink, ChevronRight } from "lucide-react";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { label } = internetLabel(score);
   return {
     title: fitTitle(`Connexion internet à ${city.name} — fibre, débit, couverture 2027`),
-    description: `Qualité de la connexion internet à ${city.name} : couverture fibre, débit estimé, couverture mobile. Score ${score.toFixed(1)}/10 — ${label}. Source : ARCEP 2024.`,
+    description: `Qualité de la connexion internet à ${city.name} : couverture fibre, débit estimé, couverture mobile. Score ${fr1(score)}/10 — ${label}. Source : ARCEP 2024.`,
     alternates: cityAlternates("connexion-internet", slug),
   };
 }
@@ -82,7 +83,7 @@ export default async function ConnexionInternetPage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `La fibre est-elle disponible à ${city.name} ?`,
-      a: `Le score de connexion internet estimé pour ${city.name} est de ${score.toFixed(1)}/10 — niveau "${label}". Ce score reflète la couverture fibre FTTH de la région ${city.region} (données ARCEP T4 2024), un bonus de densité urbaine et la performance télétravail de la ville. Pour confirmer la disponibilité à votre adresse exacte, utilisez le test ARCEP sur telecom.gouv.fr.`,
+      a: `Le score de connexion internet estimé pour ${city.name} est de ${fr1(score)}/10 — niveau "${label}". Ce score reflète la couverture fibre FTTH de la région ${city.region} (données ARCEP T4 2024), un bonus de densité urbaine et la performance télétravail de la ville. Pour confirmer la disponibilité à votre adresse exacte, utilisez le test ARCEP sur telecom.gouv.fr.`,
     },
     {
       q: `Quels débits peut-on espérer à ${city.name} ?`,
@@ -141,7 +142,7 @@ export default async function ConnexionInternetPage({ params }: Props) {
             <div className="px-5 py-4 border-b border-[var(--border)]">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-semibold text-[var(--text-primary)]">Score connexion internet</span>
-                <span className={`text-sm font-bold ${color}`}>{score.toFixed(1)}/10</span>
+                <span className={`text-sm font-bold ${color}`}>{fr1(score)}/10</span>
               </div>
               <div className="h-2 rounded-full bg-[var(--border)]">
                 <div

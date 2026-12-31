@@ -6,6 +6,7 @@ import type { CityLight, LeanMeta } from "@/lib/cities-light";
 import { DromStrip } from "@/components/DromStrip";
 import { scoreHex as scoreColor } from "@/lib/utils";
 import { regionToSlug } from "@/lib/regions";
+import { num1 } from "@/lib/serp-lead";
 
 type ScoreKey = "global" | "nature" | "cost" | "safety" | "transport" | "culture" | "remoteWork" | "schools";
 
@@ -644,7 +645,7 @@ export function CarteClient({
                     <a
                       key={rg.region}
                       href={`/regions/${rg.slug}`}
-                      aria-label={`Région ${rg.region} — score moyen ${rg.avg.toFixed(1)} sur 10 (${rg.n} villes)`}
+                      aria-label={`Région ${rg.region} — score moyen ${num1(rg.avg)} sur 10 (${rg.n} villes)`}
                       className="cursor-pointer carte-dot"
                       style={{ opacity: mounted ? 1 : 0, transition: "opacity 0.5s ease" }}
                     >
@@ -659,7 +660,7 @@ export function CarteClient({
                         fill="white"
                         style={{ paintOrder: "stroke", stroke: "#170F3D", strokeWidth: 3, strokeLinejoin: "round" }}
                       >
-                        {rg.avg.toFixed(1)}
+                        {num1(rg.avg)}
                       </text>
                       <text
                         x={rg.x}
@@ -680,11 +681,11 @@ export function CarteClient({
                     <a
                       key={dg.dept}
                       href={`/departements/${dg.slug}`}
-                      aria-label={`Département ${dg.dept} — score moyen ${dg.avg.toFixed(1)} sur 10 (${dg.n} ville${dg.n > 1 ? "s" : ""})`}
+                      aria-label={`Département ${dg.dept} — score moyen ${num1(dg.avg)} sur 10 (${dg.n} ville${dg.n > 1 ? "s" : ""})`}
                       className="cursor-pointer carte-dot"
                       style={{ opacity: mounted ? 1 : 0, transition: "opacity 0.5s ease" }}
                     >
-                      <title>{`${dg.dept} · ${dg.avg.toFixed(1)}/10 · ${dg.n} ville${dg.n > 1 ? "s" : ""}`}</title>
+                      <title>{`${dg.dept} · ${num1(dg.avg)}/10 · ${dg.n} ville${dg.n > 1 ? "s" : ""}`}</title>
                       <circle cx={dg.x} cy={dg.y} r={dg.r * 1.5} fill={dg.color} opacity="0.15" filter="url(#cDotGlow)" />
                       <circle cx={dg.x} cy={dg.y} r={dg.r} fill={dg.color} opacity="0.85" stroke="white" strokeWidth="1.2" />
                       <text
@@ -696,7 +697,7 @@ export function CarteClient({
                         fill="white"
                         style={{ paintOrder: "stroke", stroke: "#170F3D", strokeWidth: 2.5, strokeLinejoin: "round" }}
                       >
-                        {dg.avg.toFixed(1)}
+                        {num1(dg.avg)}
                       </text>
                     </a>
                   ))
@@ -733,12 +734,12 @@ export function CarteClient({
           <div className="relative mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
             <span className="text-[#C7D2FE]">Score :</span>
             {[
-              { c: "#EF4444", l: "< 4.0" },
-              { c: "#F97316", l: "4.0–5.0" },
-              { c: "#F59E0B", l: "5.0–6.0" },
-              { c: "#84CC16", l: "6.0–7.0" },
-              { c: "#16A34A", l: "7.0–7.5" },
-              { c: "#A855F7", l: "≥ 7.5 ✦" },
+              { c: "#EF4444", l: "< 4,0" },
+              { c: "#F97316", l: "4,0–5,0" },
+              { c: "#F59E0B", l: "5,0–6,0" },
+              { c: "#84CC16", l: "6,0–7,0" },
+              { c: "#16A34A", l: "7,0–7,5" },
+              { c: "#A855F7", l: "≥ 7,5 ✦" },
             ].map((s) => (
               <span key={s.l} className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: s.c, boxShadow: `0 0 10px ${s.c}` }} />
@@ -774,7 +775,7 @@ export function CarteClient({
               </div>
               <div className="p-5 pt-4">
               <div className="inline-flex items-baseline gap-1 rounded-2xl bg-[#EEF2FF] px-3 py-1.5 text-3xl font-black font-mono-data mb-3" style={{ color: scoreColor(hovered.scores[scoreKey]) }}>
-                {hovered.scores[scoreKey].toFixed(1)}
+                {num1(hovered.scores[scoreKey])}
                 <span className="text-sm font-normal text-[var(--text-tertiary)]">/10</span>
               </div>
               <div className="space-y-1.5 text-xs">
@@ -791,7 +792,7 @@ export function CarteClient({
                       />
                     </div>
                     <span className="font-mono-data font-semibold w-8 text-right" style={{ color: scoreColor(hovered.scores[k]) }}>
-                      {hovered.scores[k].toFixed(1)}
+                      {num1(hovered.scores[k])}
                     </span>
                   </div>
                 ))}
@@ -839,7 +840,7 @@ export function CarteClient({
                     </span>
                     <span className="flex items-center gap-1.5 rounded-full bg-white px-2 py-0.5 ring-1 ring-[#E0E7FF] text-sm font-bold font-mono-data text-[var(--text-primary)]">
                       <span className="h-2 w-2 rounded-full" style={{ background: scoreColor(city.scores[scoreKey]) }} aria-hidden />
-                      {city.scores[scoreKey].toFixed(1)}
+                      {num1(city.scores[scoreKey])}
                     </span>
                   </Link>
                 ))}

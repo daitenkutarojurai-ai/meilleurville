@@ -61,6 +61,8 @@ export const dynamic = "force-static";
 // du bloc « En bref » sur les 593 fiches.
 const CITY_DATA_UPDATED = new Date("2026-11-24"); // seed, scores ou gabarit des pages ville/paire
 const RANKING_UPDATED = new Date("2026-11-24");
+// Pages sans module de données daté (outils, pages éditoriales) : date posée à la main.
+// Une page qui classe les villes du seed prend CITY_DATA_UPDATED, pas celle-ci (HQ-153).
 const STATIC_UPDATED = new Date("2026-05-24");
 // F71 : les agendas ouverts à l'index et /actualites changent à chaque relevé OpenAgenda.
 const AGENDA_UPDATED = new Date(AGENDA_REFRESHED_AT);
@@ -146,7 +148,9 @@ function slugify(s: string): string {
 
 function staticSection(): MetadataRoute.Sitemap {
   return [
-    { url: BASE_URL, lastModified: STATIC_UPDATED, changeFrequency: "daily", priority: 1.0 },
+    // L'accueil montre le dernier guide, le dernier article, la dernière vidéo et les notes du
+    // seed : sa date est la plus récente des quatre (HQ-153 ; elle restait au 2026-05-24).
+    { url: BASE_URL, lastModified: homeUpdated(), changeFrequency: "daily", priority: 1.0 },
     { url: `${BASE_URL}/quiz-compatibilite`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE_URL}/expat-retour`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/expat-retour/quiz`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
@@ -160,12 +164,12 @@ function staticSection(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     { url: `${BASE_URL}/vivre-avec`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE_URL}/vivre-avec/1500-euros`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/vivre-avec/2000-euros`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/vivre-avec/2500-euros`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/vivre-avec/3000-euros`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/vivre-avec/4000-euros`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/vivre-avec/5000-euros`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/vivre-avec/1500-euros`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/vivre-avec/2000-euros`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/vivre-avec/2500-euros`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/vivre-avec/3000-euros`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/vivre-avec/4000-euros`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/vivre-avec/5000-euros`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
     { url: `${BASE_URL}/pour-qui`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
     // Derived from PROFILE_PAGES — the same list /pour-qui/[profil] builds its
     // static params from. Kept hardcoded, a new profile shipped a route with no
@@ -173,20 +177,20 @@ function staticSection(): MetadataRoute.Sitemap {
     // guarantee.
     ...PROFILE_PAGES.map((p) => ({
       url: `${BASE_URL}/pour-qui/${p.slug}`,
-      lastModified: STATIC_UPDATED,
+      lastModified: CITY_DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     { url: `${BASE_URL}/salaire-equivalent`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${BASE_URL}/macro-region`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE_URL}/macro-region/cote-atlantique`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/macro-region/arc-mediterraneen`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/macro-region/arc-alpin`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/macro-region/sud-ouest-gascon`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/macro-region/vallee-du-rhone`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
-    { url: `${BASE_URL}/macro-region/ile-de-france-elargie`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/macro-region`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE_URL}/macro-region/cote-atlantique`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/macro-region/arc-mediterraneen`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/macro-region/arc-alpin`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/macro-region/sud-ouest-gascon`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/macro-region/vallee-du-rhone`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE_URL}/macro-region/ile-de-france-elargie`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.65 },
     { url: `${BASE_URL}/simulateur-achat`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${BASE_URL}/portraits-types`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE_URL}/portraits-types`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE_URL}/future-you`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/people-like-you`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE_URL}/climat-2040-timelapse`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
@@ -226,18 +230,18 @@ function staticSection(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/copilot`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/quitter`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE_URL}/cout-menage`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${BASE_URL}/louer-ou-acheter`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${BASE_URL}/depuis-paris`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
-    { url: `${BASE_URL}/depuis`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/louer-ou-acheter`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE_URL}/depuis-paris`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE_URL}/depuis`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     ...["lyon","marseille","bordeaux","toulouse","nice","nantes","strasbourg","montpellier","lille","grenoble","rennes","reims","dijon","metz","nancy","rouen","caen","angers","tours","le-havre","brest","annecy","pau","bayonne","clermont-ferrand","besancon"].map((slug) => ({
       url: `${BASE_URL}/depuis/${slug}`,
-      lastModified: STATIC_UPDATED,
+      lastModified: CITY_DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.72,
     })),
     ...commonOriginSlugs(CITIES_LIGHT, 24).map((slug) => ({
       url: `${BASE_URL}/ou-vont-les-gens/${slug}`,
-      lastModified: STATIC_UPDATED,
+      lastModified: CITY_DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.72,
     })),
@@ -350,9 +354,9 @@ function staticSection(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/villes`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/avis`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/classements`, lastModified: RANKING_UPDATED, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE_URL}/comparer`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE_URL}/comparer`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/methode`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE_URL}/red-flags`, lastModified: STATIC_UPDATED, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${BASE_URL}/red-flags`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/guides`, lastModified: latestGuideUpdate(), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/leaderboard`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/parcs`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.7 },
@@ -375,6 +379,20 @@ function staticSection(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/confidentialite`, lastModified: LEGAL_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/cgu`, lastModified: LEGAL_UPDATED, changeFrequency: "yearly", priority: 0.3 },
   ];
+}
+
+/** La plus récente de plusieurs dates déjà connues : aucune n'est inventée ici. */
+function latestOf(...dates: Date[]): Date {
+  return new Date(Math.max(...dates.map((d) => d.getTime())));
+}
+
+function homeUpdated(): Date {
+  return latestOf(
+    CITY_DATA_UPDATED,
+    latestGuideUpdate(),
+    VIDEOS_UPDATED,
+    ...publishedArticles().map((a) => new Date(articleModified(a))),
+  );
 }
 
 function latestGuideUpdate(): Date {
@@ -933,7 +951,7 @@ function departementsSection(): MetadataRoute.Sitemap {
 
 function enStaticSection(): MetadataRoute.Sitemap {
   return [
-    { url: `${BASE_URL}/`, lastModified: STATIC_UPDATED, changeFrequency: "daily", priority: 1.0 },
+    { url: `${BASE_URL}/`, lastModified: latestOf(CITY_DATA_UPDATED, latestEnGuideUpdate()), changeFrequency: "daily", priority: 1.0 },
     { url: `${BASE_URL}/cities`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/rankings`, lastModified: RANKING_UPDATED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/leaderboard`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.7 },
@@ -941,7 +959,7 @@ function enStaticSection(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/departments`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.65 },
     { url: `${BASE_URL}/parks`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/compare`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.75 },
-    { url: `${BASE_URL}/guides`, lastModified: STATIC_UPDATED, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE_URL}/guides`, lastModified: latestEnGuideUpdate(), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/map`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/about`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/contact`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.4 },

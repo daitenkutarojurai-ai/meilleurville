@@ -260,7 +260,7 @@ export default async function DeptPage({ params }: Props) {
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">{cities.length} ville{cities.length > 1 ? "s" : ""} analysée{cities.length > 1 ? "s" : ""}</span>
-            <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Score moyen {avgScore.toFixed(1)}/10</span>
+            <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Score moyen {fr1(avgScore)}/10</span>
             <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Édition 2027</span>
           </div>
           <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
@@ -285,7 +285,7 @@ export default async function DeptPage({ params }: Props) {
             <div className="mt-4 grid grid-cols-3 sm:grid-cols-5 gap-3">
               {Object.entries(avgCriteria).map(([key, val]) => (
                 <div key={key} className="rounded-2xl bg-white px-2 py-3 text-center sm:px-4 shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
-                  <div className="text-xl font-bold font-mono-data text-[#4338CA]">{val.toFixed(1)}</div>
+                  <div className="text-xl font-bold font-mono-data text-[#4338CA]">{fr1(val)}</div>
                   <div className="text-xs text-[var(--text-secondary)]">{AXIS_CHIP_LABEL[key]}</div>
                 </div>
               ))}

@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { computeHealthcareAccess, HEALTH_LEVEL_LABEL, HEALTH_LEVEL_COLOR } from "@/lib/healthcare-access";
 import type { HealthLevel } from "@/lib/healthcare-access";
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 const HEALTH_LEVEL_LABEL_EN: Record<HealthLevel, string> = {
   facile: "Easy",
@@ -45,7 +46,7 @@ export function HealthcareCard({ city, locale = "fr" }: Props) {
             (le moteur interne note 10 = désert ; on inverse pour l'affichage). */}
         <div className="flex items-baseline gap-2 mb-3">
           <span className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-            {(10 - h.composite).toFixed(1)}
+            {num1(10 - h.composite, locale)}
             <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
           </span>
           <span className={`text-xs font-bold uppercase ${HEALTH_LEVEL_COLOR[h.level]}`}>
@@ -58,7 +59,7 @@ export function HealthcareCard({ city, locale = "fr" }: Props) {
             <div key={label} className="flex items-center justify-between rounded-lg bg-[var(--bg-surface)] px-2 py-1">
               <span className="text-[var(--text-secondary)]">{label}</span>
               <span className={`font-bold tabular-nums ${HEALTH_LEVEL_COLOR[dim.level]}`}>
-                {(10 - dim.score).toFixed(1)}
+                {num1(10 - dim.score, locale)}
               </span>
             </div>
           ))}

@@ -32,6 +32,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { MapPin, ChevronRight, Thermometer, CloudRain, Sun, Users, Calendar } from "lucide-react";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -108,7 +109,7 @@ export default async function VilleVacancesPage({ params }: Props) {
     },
     {
       q: `Quel budget prévoir pour ${city.name} ?`,
-      a: `${city.name} se situe dans la tranche ${BUDGET_TIER_LABEL[fit.budgetTier]} (${BUDGET_TIER_DESC[fit.budgetTier]}). Score coût de la vie : ${city.scores.cost.toFixed(1)}/10 — voir la fiche complète pour le détail loyers/restos.`,
+      a: `${city.name} se situe dans la tranche ${BUDGET_TIER_LABEL[fit.budgetTier]} (${BUDGET_TIER_DESC[fit.budgetTier]}). Score coût de la vie : ${fr1(city.scores.cost)}/10 — voir la fiche complète pour le détail loyers/restos.`,
     },
   ]);
 
@@ -144,7 +145,7 @@ export default async function VilleVacancesPage({ params }: Props) {
               Meilleurs mois : {bestMonths.map((m) => formatMonthLabel(m).slice(0, 3)).join(" · ")}
             </Badge>
             <Badge>Budget {BUDGET_TIER_LABEL[fit.budgetTier]}</Badge>
-            <Badge>Score général {city.scores.global.toFixed(1)}/10</Badge>
+            <Badge>Score général {fr1(city.scores.global)}/10</Badge>
           </div>
         </div>
       </section>
@@ -241,7 +242,7 @@ export default async function VilleVacancesPage({ params }: Props) {
                         {def.label}
                       </div>
                       <div className="text-xs text-[var(--text-tertiary)]">
-                        Note adéquation : {a.fitness.toFixed(1)}/10
+                        Note adéquation : {fr1(a.fitness)}/10
                       </div>
                     </div>
                   </div>

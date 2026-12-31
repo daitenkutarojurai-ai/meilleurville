@@ -12,6 +12,7 @@ import { PROFILE_PAGES } from "@/lib/profile-pages";
 import { enProfileLabel, enMigrationReason } from "@/lib/people-like-you-en";
 import type { CityLight } from "@/lib/cities-light";
 import { formatNumber, scoreColor, scoreHex } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 function originOptions(cities: CityLight[]) {
   return commonOriginSlugs(cities, 50)
@@ -99,7 +100,7 @@ export function PeopleLikeYouClient({ cities, locale = "fr" }: { cities: CityLig
                 <span className="font-bold text-[var(--text-primary)]">{result.origin.city.name}</span>
                 <span className="text-[var(--text-secondary)]">{t(" — score profil ", " — profile score ")}</span>
                 <span className={`font-mono-data font-bold ${scoreColor(result.origin.score / 10)}`}>
-                  {result.origin.score.toFixed(1)}/100
+                  {num1(result.origin.score, locale)}/100
                 </span>
               </div>
             </div>
@@ -151,7 +152,7 @@ export function PeopleLikeYouClient({ cities, locale = "fr" }: { cities: CityLig
                         color: scoreHex(m.city.scores.global),
                       }}
                     >
-                      +{m.delta.toFixed(1)}
+                      +{num1(m.delta, locale)}
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors leading-tight">
@@ -164,7 +165,7 @@ export function PeopleLikeYouClient({ cities, locale = "fr" }: { cities: CityLig
                   <div className="mt-3 flex items-baseline justify-between text-[11px]">
                     <span className="text-[var(--text-tertiary)]">{t("Score profil", "Profile score")}</span>
                     <span className={`font-mono-data font-bold ${scoreColor(m.score / 10)}`}>
-                      {m.score.toFixed(1)}
+                      {num1(m.score, locale)}
                     </span>
                   </div>
                 </Link>
@@ -196,10 +197,10 @@ export function PeopleLikeYouClient({ cities, locale = "fr" }: { cities: CityLig
                 <div className="text-[10px] text-[var(--text-tertiary)] truncate">{m.city.region}</div>
                 <div className="mt-2 flex items-baseline justify-between">
                   <span className="text-[var(--text-tertiary)]">
-                    {m.delta >= 0 ? `+${m.delta.toFixed(1)}` : m.delta.toFixed(1)} {t("pt", "pt")}
+                    {m.delta >= 0 ? `+${num1(m.delta, locale)}` : num1(m.delta, locale)} {t("pt", "pt")}
                   </span>
                   <span className={`font-mono-data font-bold ${scoreColor(m.score / 10)}`}>
-                    {m.score.toFixed(1)}
+                    {num1(m.score, locale)}
                   </span>
                 </div>
               </Link>

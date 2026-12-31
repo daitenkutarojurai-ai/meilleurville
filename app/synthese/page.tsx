@@ -25,6 +25,7 @@ import { CITIES_COUNT, DEPARTMENTS_COUNT, REGIONS_COUNT } from "@/lib/site-stats
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -279,7 +280,7 @@ export default function SyntheseHubPage() {
                       <span
                         className={`font-bold tabular-nums ${SYNTHESIS_LEVEL_COLOR[c.synthesis.level]}`}
                       >
-                        {c.synthesis.global.toFixed(1)}
+                        {fr1(c.synthesis.global)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {SYNTHESIS_LEVEL_LABEL[c.synthesis.level]}
@@ -321,10 +322,10 @@ export default function SyntheseHubPage() {
                       <span
                         className={`font-bold tabular-nums ${SYNTHESIS_LEVEL_COLOR[r.level]}`}
                       >
-                        {r.global.toFixed(1)}
+                        {fr1(r.global)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
-                        ±{r.spread.toFixed(1)}
+                        ±{fr1(r.spread)}
                       </span>
                     </td>
                   </tr>

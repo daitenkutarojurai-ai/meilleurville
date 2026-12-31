@@ -12,6 +12,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/AppLink";
 import { EmojiBadge } from "@/components/EmojiBadge";
 import { scoreBg, scoreColor } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 export type DuelRow = { key: string; label: string; va: number; vb: number };
 export type DuelSide = {
@@ -29,7 +30,7 @@ function ScoreChip({ value, win, big = false }: { value: number; win?: boolean; 
         big ? "px-4 py-1.5 text-2xl" : "px-2.5 py-0.5 text-sm"
       }`}
     >
-      {value.toFixed(1)}
+      {num1(value)}
       {win ? <span aria-hidden="true">✓</span> : null}
     </span>
   );

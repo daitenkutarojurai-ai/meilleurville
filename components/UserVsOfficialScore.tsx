@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Users, Star, BarChart3 } from "lucide-react";
 import { scoreHex } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 interface Comment {
   id: string;
@@ -70,7 +71,7 @@ export function UserVsOfficialScore({ topic, officialGlobal, cityName, locale = 
                   {t("Score MaVilleIdéale", "BestCitiesInFrance score")}
                 </span>
                 <span className="text-sm font-bold font-mono-data text-[var(--accent)]">
-                  {officialGlobal.toFixed(1)} / 10
+                  {num1(officialGlobal, locale)} / 10
                 </span>
               </div>
               <div className="h-2 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
@@ -93,7 +94,7 @@ export function UserVsOfficialScore({ topic, officialGlobal, cityName, locale = 
                   )}
                 </span>
                 <span className="text-sm font-bold font-mono-data text-[var(--text-primary)]">
-                  {enough ? `${userOnTen.toFixed(1)} / 10` : t("Pas assez de votes", "Not enough votes")}
+                  {enough ? `${num1(userOnTen, locale)} / 10` : t("Pas assez de votes", "Not enough votes")}
                 </span>
               </div>
               <div className="h-2 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
@@ -113,17 +114,17 @@ export function UserVsOfficialScore({ topic, officialGlobal, cityName, locale = 
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
               {Math.abs(delta) < 0.4
                 ? t(
-                    `Les habitants confirment le score officiel : convergence à ${Math.abs(delta).toFixed(1)} pt près.`,
-                    `Residents back up the official score, agreeing to within ${Math.abs(delta).toFixed(1)} pt.`
+                    `Les habitants confirment le score officiel : convergence à ${num1(Math.abs(delta), locale)} pt près.`,
+                    `Residents back up the official score, agreeing to within ${num1(Math.abs(delta), locale)} pt.`
                   )
                 : delta > 0
                 ? t(
-                    `Les habitants notent ${cityName} ${delta.toFixed(1)} pt au-dessus du score officiel — la ville est sous-cotée selon eux.`,
-                    `Residents rate ${cityName} ${delta.toFixed(1)} pt above the official score — they think the city is underrated.`
+                    `Les habitants notent ${cityName} ${num1(delta, locale)} pt au-dessus du score officiel — la ville est sous-cotée selon eux.`,
+                    `Residents rate ${cityName} ${num1(delta, locale)} pt above the official score — they think the city is underrated.`
                   )
                 : t(
-                    `Les habitants notent ${cityName} ${Math.abs(delta).toFixed(1)} pt sous le score officiel — perception plus sévère.`,
-                    `Residents rate ${cityName} ${Math.abs(delta).toFixed(1)} pt below the official score — a harsher take.`
+                    `Les habitants notent ${cityName} ${num1(Math.abs(delta), locale)} pt sous le score officiel — perception plus sévère.`,
+                    `Residents rate ${cityName} ${num1(Math.abs(delta), locale)} pt below the official score — a harsher take.`
                   )}
             </p>
           ) : (

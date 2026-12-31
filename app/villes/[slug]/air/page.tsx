@@ -20,6 +20,7 @@ import {
 } from "@/lib/air-quality";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { cityAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 // Les libellés de la lib sont au masculin (« Modéré ») ; ici ils qualifient
 // « exposition », qui est féminin. Map locale plutôt que modification de la lib,
@@ -104,7 +105,7 @@ function AirBlock({ dim, label }: { dim: AirDimension; label: string }) {
       </div>
       <div className="flex items-baseline gap-2 mb-2">
         <div className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-          {(10 - dim.score).toFixed(1)}
+          {fr1(10 - dim.score)}
           <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
         </div>
       </div>
@@ -130,7 +131,7 @@ export default async function AirPage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `Quelle est la qualité de l'air à ${city.name} ?`,
-      a: `${city.name} (${city.department}) obtient ${(10 - a.composite).toFixed(1)}/10 en qualité de l'air (10 = air le plus pur), soit une exposition ${AIR_LEVEL_LABEL_F[a.level]}. Détail : NO2 ${(10 - a.no2.score).toFixed(1)}/10, PM2.5 ${(10 - a.pm25.score).toFixed(1)}/10, ozone ${(10 - a.ozone.score).toFixed(1)}/10, pollens ${(10 - a.pollen.score).toFixed(1)}/10.`,
+      a: `${city.name} (${city.department}) obtient ${fr1(10 - a.composite)}/10 en qualité de l'air (10 = air le plus pur), soit une exposition ${AIR_LEVEL_LABEL_F[a.level]}. Détail : NO2 ${fr1(10 - a.no2.score)}/10, PM2.5 ${fr1(10 - a.pm25.score)}/10, ozone ${fr1(10 - a.ozone.score)}/10, pollens ${fr1(10 - a.pollen.score)}/10.`,
     },
     {
       q: `Où voir l'indice ATMO en temps réel à ${city.name} ?`,
@@ -228,7 +229,7 @@ export default async function AirPage({ params }: Props) {
               ce nom (10 = air le plus pur). Le moteur mesure l'exposition
               (10 = pire), on l'inverse à l'affichage — comme la version EN. */}
           <div className="text-4xl font-bold tabular-nums text-[var(--text-primary)] mb-3">
-            {(10 - a.composite).toFixed(1)}
+            {fr1(10 - a.composite)}
             <span className="text-lg font-normal text-[var(--text-tertiary)] ml-1">/10</span>
           </div>
           {/* La légende disait « · ATMO · CITEPA · RNSA », ce qui se lit comme

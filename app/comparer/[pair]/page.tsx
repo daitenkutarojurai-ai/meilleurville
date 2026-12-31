@@ -28,6 +28,7 @@ type Props = { params: Promise<{ pair: string }> };
 // SEO_PAIRS is shared with app/sitemap.ts to avoid drift
 import { SEO_PAIRS } from "@/lib/comparer-pairs";
 import { SEO_TRIPLETS } from "@/lib/comparer-triplets";
+import { fr1, numRaw } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -203,7 +204,7 @@ export default async function PairPage({ params }: Props) {
                     acceptedAnswer: {
                       "@type": "Answer",
                       text: winner
-                        ? `${winner.name} l'emporte globalement avec un score de ${winner.scores.global.toFixed(1)}/10 contre ${(winner.slug === seedA.slug ? seedB : seedA).scores.global.toFixed(1)}/10. ${winner.characterTags.slice(0, 3).join(", ")}.`
+                        ? `${winner.name} l'emporte globalement avec un score de ${fr1(winner.scores.global)}/10 contre ${fr1((winner.slug === seedA.slug ? seedB : seedA).scores.global)}/10. ${winner.characterTags.slice(0, 3).join(", ")}.`
                         : `${seedA.name} (${seedA.scores.global}/10) et ${seedB.name} (${seedB.scores.global}/10) sont très proches. Le choix dépend de vos priorités personnelles.`,
                     },
                   },
@@ -327,8 +328,8 @@ export default async function PairPage({ params }: Props) {
                 <div className="font-semibold text-[#BE185D]">{seedB.name}</div>
                 {[
                   { label: "Soleil / an", a: seedA.sunshinedays ? `${Math.round(seedA.sunshinedays / 9.5)} j` : "—", b: seedB.sunshinedays ? `${Math.round(seedB.sunshinedays / 9.5)} j` : "—" },
-                  { label: "Juillet", a: seedA.avgTempJuly ? `${seedA.avgTempJuly}°C` : "—", b: seedB.avgTempJuly ? `${seedB.avgTempJuly}°C` : "—" },
-                  { label: "Janvier", a: seedA.avgTempJanuary ? `${seedA.avgTempJanuary}°C` : "—", b: seedB.avgTempJanuary ? `${seedB.avgTempJanuary}°C` : "—" },
+                  { label: "Juillet", a: seedA.avgTempJuly ? `${numRaw(seedA.avgTempJuly)}°C` : "—", b: seedB.avgTempJuly ? `${numRaw(seedB.avgTempJuly)}°C` : "—" },
+                  { label: "Janvier", a: seedA.avgTempJanuary ? `${numRaw(seedA.avgTempJanuary)}°C` : "—", b: seedB.avgTempJanuary ? `${numRaw(seedB.avgTempJanuary)}°C` : "—" },
                 ].map(({ label, a, b }) => (
                   <React.Fragment key={label}>
                     <div className="text-xs text-[var(--text-secondary)] text-left">{label}</div>
@@ -401,7 +402,7 @@ export default async function PairPage({ params }: Props) {
                   {profileWinner ? (
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className={`rounded-full px-2.5 py-0.5 text-sm font-bold ${profileWinner === seedA ? "bg-[#E0E7FF] text-[#4338CA]" : "bg-[#FCE7F3] text-[#BE185D]"}`}>{profileWinner.name}</span>
-                      <span className="text-xs text-[var(--text-tertiary)]">+{diff.toFixed(1)} pts</span>
+                      <span className="text-xs text-[var(--text-tertiary)]">+{fr1(diff)} pts</span>
                     </div>
                   ) : (
                     <span className="rounded-full bg-[#F1F0FF] px-2.5 py-0.5 text-sm text-[#4338CA]">Égalité</span>

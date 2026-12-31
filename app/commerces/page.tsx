@@ -16,6 +16,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -50,7 +51,7 @@ export default function CommercesHubPage() {
       q: "Quelles sont les villes les mieux couvertes en commerces en France ?",
       a: `Les villes ≥ 15 000 hab. au score de couverture commerciale le plus élevé sont : ${best
         .slice(0, 5)
-        .map((e) => `${e.city.name} (${e.commerce.composite.toFixed(1)}/10)`)
+        .map((e) => `${e.city.name} (${fr1(e.commerce.composite)}/10)`)
         .join(
           ", ",
         )}. Score 0-10 dérivé de quatre dimensions (densité/diversité, marchés & proximité, grandes surfaces, vitalité du centre-ville). 10 = couverture excellente.`,
@@ -59,7 +60,7 @@ export default function CommercesHubPage() {
       q: "Où l'offre commerciale est-elle la plus limitée en France ?",
       a: `Les villes ≥ 15 000 hab. les plus fragiles côté commerces sont : ${worst
         .slice(0, 5)
-        .map((e) => `${e.city.name} (${e.commerce.composite.toFixed(1)}/10)`)
+        .map((e) => `${e.city.name} (${fr1(e.commerce.composite)}/10)`)
         .join(
           ", ",
         )}. Souvent des villes moyennes (20-60 k hab.) sans atout patrimonial ou touristique — profil cible du programme Action Cœur de Ville (ANCT) pour lutter contre la vacance commerciale.`,
@@ -156,7 +157,7 @@ export default function CommercesHubPage() {
                     </td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-emerald-600">
-                        {e.commerce.composite.toFixed(1)}
+                        {fr1(e.commerce.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         /10
@@ -223,7 +224,7 @@ export default function CommercesHubPage() {
                     </td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-orange-600">
-                        {e.commerce.composite.toFixed(1)}
+                        {fr1(e.commerce.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         /10

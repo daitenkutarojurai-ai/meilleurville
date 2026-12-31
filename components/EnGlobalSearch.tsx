@@ -13,7 +13,8 @@ type Hit = {
 
 interface Props {
   cities: { slug: string; name: string; region: string; score: number }[];
-  guides: { slug: string; title: string; intro: string; category: string }[];
+  /** `excerpt`: start of the intro, already cut by the server page (110 characters). */
+  guides: { slug: string; title: string; excerpt: string }[];
   glossary: { term: string; def: string; href: string }[];
 }
 
@@ -44,7 +45,7 @@ export function EnGlobalSearch({ cities, guides, glossary }: Props) {
       type: "guide",
       label: g.title,
       href: `/guides/${g.slug}`,
-      detail: g.intro.slice(0, 110) + (g.intro.length > 110 ? "…" : ""),
+      detail: g.excerpt,
     })),
     ...glossary.map<Hit>((g) => ({
       type: "glossary",

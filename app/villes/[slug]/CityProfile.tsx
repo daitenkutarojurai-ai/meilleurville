@@ -45,6 +45,7 @@ import type { CityPhoto } from "@/lib/city-images";
 import type { FaqItem } from "@/lib/city-faq";
 import { cityLocalFacts } from "@/lib/city-local-facts";
 import { luxSisterUrl } from "@/lib/lux-sister-site";
+import { num1, numRaw } from "@/lib/serp-lead";
 
 const SCORE_LABELS: Array<{ key: keyof CitySeed["scores"]; label: string; icon: React.ElementType }> = [
   { key: "life", label: "Qualité de vie", icon: Star },
@@ -176,7 +177,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                 {city.department} · {city.region}
                 {city.population && ` · ${formatNumber(city.population)}${L(" hab.", " inhabitants")}`}
               </p>
-              <CityInBrief city={city} rentT2={housing?.avgRentT2} labels={SCORE_AXIS_LABELS} L={L} sub={sub} installGuideHref={installGuideHref} />
+              <CityInBrief city={city} rentT2={housing?.avgRentT2} labels={SCORE_AXIS_LABELS} L={L} sub={sub} installGuideHref={installGuideHref} locale={locale} />
               <LiveQuickRating citySlug={city.slug} cityName={city.name} locale={locale} />
             </div>
 
@@ -184,7 +185,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
             <div className="relative rounded-3xl border border-white/60 glass-strong p-6 text-center min-w-[180px] shadow-2xl shadow-[var(--accent)]/10">
               <div className="absolute -top-1 left-4 right-4 h-2 rounded-b-full bg-gradient-to-r from-[var(--accent)] via-emerald-400 to-lime-400 opacity-80" aria-hidden />
               <div className={`text-6xl font-bold font-mono-data mb-1 ${scoreColor(city.scores.global)}`}>
-                {formatScore(city.scores.global)}
+                {formatScore(city.scores.global, locale)}
               </div>
               <div className="text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mb-2 font-semibold">{L("Score global / 10", "Overall score / 10")}</div>
               {/* No review count here — the old "{n} avis" was synthesized
@@ -221,7 +222,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                   <Thermometer className="h-4 w-4 text-white" />
                 </div>
                 <div className="text-2xl font-bold font-mono-data text-[var(--text-primary)]">
-                  {city.avgTempJuly}<span className="text-base text-[var(--text-tertiary)]">°C</span>
+                  {numRaw(city.avgTempJuly, locale)}<span className="text-base text-[var(--text-tertiary)]">°C</span>
                 </div>
                 <div className="text-xs text-[var(--text-secondary)]">{L("temp. juillet", "July temp.")}</div>
               </div>
@@ -232,7 +233,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                   <Thermometer className="h-4 w-4 text-white" />
                 </div>
                 <div className="text-2xl font-bold font-mono-data text-[var(--text-primary)]">
-                  {city.avgTempJanuary}<span className="text-base text-[var(--text-tertiary)]">°C</span>
+                  {numRaw(city.avgTempJanuary, locale)}<span className="text-base text-[var(--text-tertiary)]">°C</span>
                 </div>
                 <div className="text-xs text-[var(--text-secondary)]">{L("temp. janvier", "January temp.")}</div>
               </div>
@@ -371,7 +372,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                       >
                         <div className="flex items-baseline justify-between mb-1.5">
                           <span className="text-xs font-semibold text-[var(--text-secondary)]">{n.label}</span>
-                          <span className={`text-base font-bold font-mono-data ${txt}`}>{n.val.toFixed(1)}</span>
+                          <span className={`text-base font-bold font-mono-data ${txt}`}>{num1(n.val, locale)}</span>
                         </div>
                         <div className="h-1.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
                           <div
@@ -462,7 +463,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                       <div key={key} className="flex items-center justify-between">
                         <span className="text-xs text-[var(--text-secondary)]">{SCORE_AXIS_LABELS[key]}</span>
                         <span className={`text-sm font-bold font-mono-data ${scoreColor(score)}`}>
-                          {formatScore(score)}
+                          {formatScore(score, locale)}
                         </span>
                       </div>
                     );
@@ -479,7 +480,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                               {L("Qualité internet", "Internet quality")}
                             </span>
                             <span className={`text-sm font-bold font-mono-data ${iLabel.color}`} title={iLabel.label}>
-                              {inet.toFixed(1)}
+                              {num1(inet, locale)}
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
@@ -755,7 +756,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                             bio.score != null
                               ? L(
                                   `${sp} espèces · ${bio.score.toFixed(1).replace(".", ",")}/10 à effort égal`,
-                                  `${sp} species · ${bio.score.toFixed(1)}/10 at equal effort`,
+                                  `${sp} species · ${num1(bio.score, locale)}/10 at equal effort`,
                                 )
                               : bio.pending === "incomparable"
                                 ? L(`${sp} espèces recensées`, `${sp} species recorded`)
@@ -773,7 +774,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                             bio.protection != null
                               ? L(
                                   `zones protégées ${bio.protection.toFixed(1).replace(".", ",")}/10`,
-                                  `protected areas ${bio.protection.toFixed(1)}/10`,
+                                  `protected areas ${num1(bio.protection, locale)}/10`,
                                 )
                               : null,
                           ]
@@ -794,7 +795,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                       {L("☀️ Climat", "☀️ Climate")}
                     </div>
                     <div className="text-xs text-[var(--text-tertiary)] mt-0.5 truncate">
-                      {city.sunshinedays ? L(`${sunshineDays(city.sunshinedays)} j soleil · ${city.avgTempJuly ?? "—"}/${city.avgTempJanuary ?? "—"} °C`, `${sunshineDays(city.sunshinedays)} sunny days · ${city.avgTempJuly ?? "—"}/${city.avgTempJanuary ?? "—"} °C`) : L("Températures, ensoleillement", "Temperatures, sunshine")}
+                      {city.sunshinedays ? L(`${sunshineDays(city.sunshinedays)} j soleil · ${city.avgTempJuly != null ? numRaw(city.avgTempJuly, locale) : "—"}/${city.avgTempJanuary != null ? numRaw(city.avgTempJanuary, locale) : "—"} °C`, `${sunshineDays(city.sunshinedays)} sunny days · ${city.avgTempJuly ?? "—"}/${city.avgTempJanuary ?? "—"} °C`) : L("Températures, ensoleillement", "Temperatures, sunshine")}
                     </div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
@@ -808,7 +809,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                       {L("🚊 Transports", "🚊 Transport")}
                     </div>
                     <div className="text-xs text-[var(--text-tertiary)] mt-0.5 truncate">
-                      {L("Métro, tram, TGV, vélo", "Metro, tram, high-speed rail, bike")} · {city.scores.transport.toFixed(1)}/10
+                      {L("Métro, tram, TGV, vélo", "Metro, tram, high-speed rail, bike")} · {num1(city.scores.transport, locale)}/10
                     </div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
@@ -822,7 +823,7 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                       {L("🎓 Écoles", "🎓 Schools")}
                     </div>
                     <div className="text-xs text-[var(--text-tertiary)] mt-0.5 truncate">
-                      {L("Université, CPGE", "Universities, prep schools")} · {city.scores.schools.toFixed(1)}/10
+                      {L("Université, CPGE", "Universities, prep schools")} · {num1(city.scores.schools, locale)}/10
                     </div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
@@ -1413,8 +1414,8 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
                   { label: L("Région", "Region"), value: city.region ?? "—" },
                   { label: L("Altitude", "Elevation"), value: city.elevation ? `${city.elevation} m` : "—" },
                   { label: L("Ensoleillement / an", "Sunshine / year"), value: city.sunshinedays ? L(`${sunshineDays(city.sunshinedays)} j (${sunshineHours(city.sunshinedays)})`, `${sunshineDays(city.sunshinedays)} days (${sunshineHours(city.sunshinedays)})`) : "—" },
-                  { label: L("Temp. moyenne juillet", "Avg. July temp."), value: city.avgTempJuly ? `${city.avgTempJuly}°C` : "—" },
-                  { label: L("Temp. moyenne janvier", "Avg. January temp."), value: city.avgTempJanuary ? `${city.avgTempJanuary}°C` : "—" },
+                  { label: L("Temp. moyenne juillet", "Avg. July temp."), value: city.avgTempJuly ? `${numRaw(city.avgTempJuly, locale)}°C` : "—" },
+                  { label: L("Temp. moyenne janvier", "Avg. January temp."), value: city.avgTempJanuary ? `${numRaw(city.avgTempJanuary, locale)}°C` : "—" },
                   ...(housing ? [
                     { label: L("Loyer moyen T1", "Avg. studio rent"), value: `${housing.avgRentT1} ${L("€/mois", "€/mo")}` },
                     { label: L("Loyer moyen T2", "Avg. 1-bed rent"), value: `${housing.avgRentT2} ${L("€/mois", "€/mo")}` },
@@ -1500,8 +1501,9 @@ export function CityProfile({ city, data, faq, photo, locale = "fr", installGuid
  * puis l'appel à l'avis — celui que cherchent les visiteurs venus de
  * « ville idéale ». Composant serveur ; seul le bouton d'avis est une île.
  */
-function CityInBrief({ city, rentT2, labels, L, sub, installGuideHref }: {
+function CityInBrief({ city, rentT2, labels, L, sub, installGuideHref, locale }: {
   city: CitySeed;
+  locale: "fr" | "en";
   installGuideHref?: string;
   rentT2?: number;
   labels: Record<keyof CitySeed["scores"], string>;
@@ -1524,7 +1526,7 @@ function CityInBrief({ city, rentT2, labels, L, sub, installGuideHref }: {
       </p>
       <div className="flex flex-wrap gap-2 mb-3">
         <span className={`${chip} bg-[var(--accent)]/10 text-[var(--text-primary)]`}>
-          {L("Note", "Score")} <strong className={`font-mono-data ${scoreColor(city.scores.global)}`}>{formatScore(city.scores.global)}/10</strong>
+          {L("Note", "Score")} <strong className={`font-mono-data ${scoreColor(city.scores.global)}`}>{formatScore(city.scores.global, locale)}/10</strong>
         </span>
         {rentT2 ? (
           <span className={`${chip} bg-[var(--accent)]/10 text-[var(--text-primary)]`}>
@@ -1533,12 +1535,12 @@ function CityInBrief({ city, rentT2, labels, L, sub, installGuideHref }: {
         ) : null}
         {best.map(({ k, v }) => (
           <span key={k} className={`${chip} border border-emerald-200/80 bg-emerald-50/70 text-emerald-800`}>
-            <Check className="h-3.5 w-3.5 self-center" aria-hidden /> {labels[k]} <strong className="font-mono-data">{formatScore(v)}</strong>
+            <Check className="h-3.5 w-3.5 self-center" aria-hidden /> {labels[k]} <strong className="font-mono-data">{formatScore(v, locale)}</strong>
           </span>
         ))}
         {worst.map(({ k, v }) => (
           <span key={k} className={`${chip} border border-rose-200/80 bg-rose-50/70 text-rose-800`}>
-            <X className="h-3.5 w-3.5 self-center" aria-hidden /> {labels[k]} <strong className="font-mono-data">{formatScore(v)}</strong>
+            <X className="h-3.5 w-3.5 self-center" aria-hidden /> {labels[k]} <strong className="font-mono-data">{formatScore(v, locale)}</strong>
           </span>
         ))}
       </div>

@@ -10,6 +10,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { ReportCTA } from "@/components/ReportCTA";
 import { ExternalAnchor } from "@/components/ExternalAnchor";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -49,11 +50,11 @@ interface Flag {
 function safetyFlag(c: City): Flag {
   const s = c.scores.safety;
   let level: Level = "faible";
-  let summary = `Indicateurs SSMSI dans la norme nationale (note ${s.toFixed(1)}/10).`;
-  if (s < 4.0) { level = "critique";  summary = `Atteintes aux personnes et aux biens nettement au-dessus de la moyenne nationale — note sécurité ${s.toFixed(1)}/10.`; }
-  else if (s < 5.0) { level = "eleve";  summary = `Niveau d'atteintes aux biens et de cambriolages au-dessus de la moyenne urbaine — note ${s.toFixed(1)}/10.`; }
-  else if (s < 6.0) { level = "modere"; summary = `Tensions urbaines localisées sur quelques quartiers, reste du territoire dans la norme — note ${s.toFixed(1)}/10.`; }
-  else if (s < 7.0) { level = "mesure"; summary = `Cambriolages et incivilités proches de la moyenne, sentiment de sécurité globalement correct — note ${s.toFixed(1)}/10.`; }
+  let summary = `Indicateurs SSMSI dans la norme nationale (note ${fr1(s)}/10).`;
+  if (s < 4.0) { level = "critique";  summary = `Atteintes aux personnes et aux biens nettement au-dessus de la moyenne nationale — note sécurité ${fr1(s)}/10.`; }
+  else if (s < 5.0) { level = "eleve";  summary = `Niveau d'atteintes aux biens et de cambriolages au-dessus de la moyenne urbaine — note ${fr1(s)}/10.`; }
+  else if (s < 6.0) { level = "modere"; summary = `Tensions urbaines localisées sur quelques quartiers, reste du territoire dans la norme — note ${fr1(s)}/10.`; }
+  else if (s < 7.0) { level = "mesure"; summary = `Cambriolages et incivilités proches de la moyenne, sentiment de sécurité globalement correct — note ${fr1(s)}/10.`; }
   return {
     id: "securite",
     label: "Sécurité",
@@ -69,10 +70,10 @@ function caniculeFlag(c: City): Flag {
   let level: Level = "faible";
   let summary = "Étés tempérés, pas d'épisode caniculaire structurel observé sur la période 1991–2020.";
   if (t == null) summary = "Données estivales non disponibles pour cette commune.";
-  else if (t >= 28) { level = "critique"; summary = `Été chaud (${t.toFixed(1)} °C de moyenne juillet) — épisodes caniculaires longs documentés par Météo-France et impacts sanitaires suivis par Santé publique France.`; }
-  else if (t >= 26) { level = "eleve";    summary = `Été chaud (${t.toFixed(1)} °C de moyenne juillet) — vigilance canicule régulière en juillet–août, ICU urbain marqué.`; }
-  else if (t >= 24) { level = "modere";   summary = `Été tempéré-chaud (${t.toFixed(1)} °C de moyenne juillet) — pics caniculaires occasionnels, fréquence en hausse selon les chroniques Météo-France.`; }
-  else if (t >= 22) { level = "mesure";   summary = `Été doux (${t.toFixed(1)} °C de moyenne juillet) — quelques épisodes ponctuels possibles, rien de structurel.`; }
+  else if (t >= 28) { level = "critique"; summary = `Été chaud (${fr1(t)} °C de moyenne juillet) — épisodes caniculaires longs documentés par Météo-France et impacts sanitaires suivis par Santé publique France.`; }
+  else if (t >= 26) { level = "eleve";    summary = `Été chaud (${fr1(t)} °C de moyenne juillet) — vigilance canicule régulière en juillet–août, ICU urbain marqué.`; }
+  else if (t >= 24) { level = "modere";   summary = `Été tempéré-chaud (${fr1(t)} °C de moyenne juillet) — pics caniculaires occasionnels, fréquence en hausse selon les chroniques Météo-France.`; }
+  else if (t >= 22) { level = "mesure";   summary = `Été doux (${fr1(t)} °C de moyenne juillet) — quelques épisodes ponctuels possibles, rien de structurel.`; }
   return {
     id: "canicule",
     label: "Canicule & chaleur",
@@ -189,10 +190,10 @@ function sismiqueFlag(c: City): Flag {
 function coutFlag(c: City): Flag {
   const cost = c.scores.cost;
   let level: Level = "faible";
-  let summary = `Marché locatif et acquisition dans une fourchette accessible (note coût ${cost.toFixed(1)}/10).`;
-  if (cost < 4.0) { level = "critique"; summary = `Loyers et prix m² parmi les plus élevés du pays — note coût ${cost.toFixed(1)}/10. Tensions documentées par l'observatoire Anil et Clameur.`; }
-  else if (cost < 5.0) { level = "eleve";  summary = `Marché immobilier tendu (note ${cost.toFixed(1)}/10) — taux d'effort logement souvent au-dessus de 30 % du revenu médian.`; }
-  else if (cost < 6.0) { level = "modere"; summary = `Marché en zone tendue (note ${cost.toFixed(1)}/10) : décret encadrement des loyers applicable selon le zonage Pinel/Robien.`; }
+  let summary = `Marché locatif et acquisition dans une fourchette accessible (note coût ${fr1(cost)}/10).`;
+  if (cost < 4.0) { level = "critique"; summary = `Loyers et prix m² parmi les plus élevés du pays — note coût ${fr1(cost)}/10. Tensions documentées par l'observatoire Anil et Clameur.`; }
+  else if (cost < 5.0) { level = "eleve";  summary = `Marché immobilier tendu (note ${fr1(cost)}/10) — taux d'effort logement souvent au-dessus de 30 % du revenu médian.`; }
+  else if (cost < 6.0) { level = "modere"; summary = `Marché en zone tendue (note ${fr1(cost)}/10) : décret encadrement des loyers applicable selon le zonage Pinel/Robien.`; }
   else if (cost < 7.0) { level = "mesure"; summary = `Coût de la vie globalement dans la moyenne nationale, hausse récente du m² à surveiller.`; }
   return {
     id: "cout",
@@ -207,9 +208,9 @@ function coutFlag(c: City): Flag {
 function transportFlag(c: City): Flag {
   const tr = c.scores.transport;
   let level: Level = "faible";
-  let summary = `Réseau dense et alternatives à la voiture identifiées (note ${tr.toFixed(1)}/10).`;
-  if (tr < 4.0) { level = "eleve";   summary = `Dépendance forte à la voiture individuelle (note ${tr.toFixed(1)}/10) — pas de tramway, réseau bus limité hors centre.`; }
-  else if (tr < 5.0) { level = "modere"; summary = `Réseau structurant limité (note ${tr.toFixed(1)}/10) : la voiture reste l'option pratique pour la périphérie.`; }
+  let summary = `Réseau dense et alternatives à la voiture identifiées (note ${fr1(tr)}/10).`;
+  if (tr < 4.0) { level = "eleve";   summary = `Dépendance forte à la voiture individuelle (note ${fr1(tr)}/10) — pas de tramway, réseau bus limité hors centre.`; }
+  else if (tr < 5.0) { level = "modere"; summary = `Réseau structurant limité (note ${fr1(tr)}/10) : la voiture reste l'option pratique pour la périphérie.`; }
   else if (tr < 6.0) { level = "mesure"; summary = `Réseau correct sur le centre, périphéries moins desservies — vivre sans voiture demande de bien choisir son quartier.`; }
   return {
     id: "transport",
@@ -224,9 +225,9 @@ function transportFlag(c: City): Flag {
 function ecolesFlag(c: City): Flag {
   const sc = c.scores.schools;
   let level: Level = "faible";
-  let summary = `Offre scolaire publique/privée correctement dimensionnée (note ${sc.toFixed(1)}/10).`;
-  if (sc < 4.0) { level = "eleve";   summary = `Indicateurs DEPP (taux de réussite, décrochage) en retrait — note ${sc.toFixed(1)}/10. À creuser secteur par secteur si famille.`; }
-  else if (sc < 5.0) { level = "modere"; summary = `Mosaïque scolaire contrastée (note ${sc.toFixed(1)}/10) : choix du secteur primordial pour le collège public.`; }
+  let summary = `Offre scolaire publique/privée correctement dimensionnée (note ${fr1(sc)}/10).`;
+  if (sc < 4.0) { level = "eleve";   summary = `Indicateurs DEPP (taux de réussite, décrochage) en retrait — note ${fr1(sc)}/10. À creuser secteur par secteur si famille.`; }
+  else if (sc < 5.0) { level = "modere"; summary = `Mosaïque scolaire contrastée (note ${fr1(sc)}/10) : choix du secteur primordial pour le collège public.`; }
   else if (sc < 6.0) { level = "mesure"; summary = `Offre scolaire dans la moyenne, qualité variable selon les établissements.`; }
   return {
     id: "ecoles",

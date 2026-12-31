@@ -9,6 +9,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { hubTitle } from "@/lib/brand";
 import { RegionFinder, type RegionEntry } from "@/components/RegionFinder";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: hubTitle("Villes par région · Régions françaises"),
@@ -131,7 +132,7 @@ export default function RegionsPage() {
                       {cities.length} ville{cities.length > 1 ? "s" : ""} ·
                       <span className="ml-1 inline-flex items-center gap-1">
                         score moyen{" "}
-                        <span className="font-mono-data font-bold text-[#4338CA]">{avgScore.toFixed(1)}</span>
+                        <span className="font-mono-data font-bold text-[#4338CA]">{fr1(avgScore)}</span>
                         / 10
                       </span>
                     </div>
@@ -160,7 +161,7 @@ export default function RegionsPage() {
                       <div className="text-xs text-[var(--text-secondary)] truncate">{city.characterTags.slice(0, 2).join(", ")}</div>
                     </div>
                     <div className="text-sm font-bold font-mono-data text-[#4338CA] flex-shrink-0">
-                      {city.scores.global.toFixed(1)}
+                      {fr1(city.scores.global)}
                     </div>
                   </Link>
                 ))}

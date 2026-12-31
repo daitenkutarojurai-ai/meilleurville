@@ -9,6 +9,7 @@ import { EmojiBadge } from "@/components/EmojiBadge";
 import { cn } from "@/lib/utils";
 import { computeNicheScores, TERRAIN_LABELS, type NicheCityInput, type Terrain } from "@/lib/niche-scores";
 import POSTAL_BY_SLUG from "@/data/city-postal-codes.json";
+import { num1 } from "@/lib/serp-lead";
 
 const SORT_OPTIONS = [
   { id: "global", label: "Score global", labelEn: "Overall score", emoji: "⭐" },
@@ -345,7 +346,7 @@ export function VillesSearch({ cities, leanMeta, locale = "fr" }: { cities: Sear
               <span className={`flex h-6 w-6 items-center justify-center rounded-lg ${GROUP_ICON[2]}`} aria-hidden><Users className="h-3.5 w-3.5" /></span> {L("Profils de vie · niche", "Lifestyle profiles · niche")}
               {niches.size > 0 && (
                 <span className="ml-2 text-[10px] text-[var(--text-tertiary)]">
-                  {L("Score mini :", "Min score:")} <span className="font-mono-data font-bold">{nicheMin.toFixed(1)}</span>/10
+                  {L("Score mini :", "Min score:")} <span className="font-mono-data font-bold">{num1(nicheMin, locale)}</span>/10
                 </span>
               )}
             </label>

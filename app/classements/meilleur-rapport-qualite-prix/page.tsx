@@ -10,6 +10,7 @@ import { HOUSING } from "@/data/housing";
 import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: "Meilleur rapport qualité/prix 2027 · Villes sous-cotées",
@@ -125,10 +126,10 @@ export default function MeilleurRapportPage() {
                 </span>
                 <span className="text-right flex-shrink-0">
                   <span className={`font-mono-data font-bold ${scoreColor(row.city.scores.global)} block`}>
-                    {row.city.scores.global.toFixed(1)}
+                    {fr1(row.city.scores.global)}
                   </span>
                   <span className="text-[10px] text-[var(--text-tertiary)]">
-                    {row.value.toFixed(1)} pts/€
+                    {fr1(row.value)} pts/€
                   </span>
                 </span>
               </Link>

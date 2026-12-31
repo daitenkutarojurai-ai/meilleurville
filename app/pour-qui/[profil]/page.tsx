@@ -17,6 +17,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { profilePageAlternates } from "@/lib/profile-page-twins";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -125,7 +126,7 @@ export default async function ProfilePage({ params }: Props) {
                   </span>
                   <span className="flex-shrink-0">
                     <span className={`font-mono-data font-bold ${scoreColor(row.score)}`}>
-                      {row.score.toFixed(1)}
+                      {fr1(row.score)}
                     </span>
                     <span className="text-[10px] text-[var(--text-tertiary)]"> /10</span>
                   </span>

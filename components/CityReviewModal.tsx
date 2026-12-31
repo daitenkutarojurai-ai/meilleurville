@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Star, X, Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { REVIEW_CATEGORIES, type ReviewCategoryId } from "@/lib/review-categories";
 import { Button } from "@/components/ui/Button";
+import { num1 } from "@/lib/serp-lead";
 
 interface CityReviewModalProps {
   citySlug: string;
@@ -221,7 +222,7 @@ export function CityReviewModal({ citySlug, cityName, open, onClose, onPosted, l
               ))}
               {overall != null && (
                 <div className="text-xs text-[var(--text-tertiary)] text-right pt-1">
-                  {t("Moyenne actuelle :", "Current average:")} <strong className="text-[var(--text-primary)]">{overall.toFixed(1)}/5</strong>
+                  {t("Moyenne actuelle :", "Current average:")} <strong className="text-[var(--text-primary)]">{num1(overall, locale)}/5</strong>
                 </div>
               )}
             </fieldset>

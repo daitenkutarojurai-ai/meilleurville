@@ -4,6 +4,7 @@ import Link from "@/components/AppLink";
 import type { CityCore } from "@/lib/cities-light";
 import { cn, scoreColor as scoreClass } from "@/lib/utils";
 import { competitionRanks } from "@/lib/tie-rank";
+import { num1 } from "@/lib/serp-lead";
 
 const MEDAL = ["🥇", "🥈", "🥉"];
 
@@ -174,11 +175,11 @@ export function LeaderboardTable({
                     <div className="text-xs text-[var(--text-tertiary)]">{city.region}</div>
                   </td>
                   <td className={`px-3 py-3 text-right font-bold font-mono-data ${scoreClass(city.scores.global)}`}>
-                    {city.scores.global.toFixed(1)}
+                    {num1(city.scores.global)}
                   </td>
                   {CRITERIA.map(({ key }) => (
                     <td key={key} className={`px-2 py-3 text-right font-mono-data text-xs hidden md:table-cell ${sortKey === key ? "font-bold " + scoreClass(city.scores[key]) : scoreClass(city.scores[key])}`}>
-                      {city.scores[key].toFixed(1)}
+                      {num1(city.scores[key])}
                     </td>
                   ))}
                   <td className="px-3 py-3 text-right text-xs font-mono-data text-[var(--text-secondary)] hidden lg:table-cell">

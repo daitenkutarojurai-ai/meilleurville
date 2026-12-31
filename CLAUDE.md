@@ -292,6 +292,15 @@ Distribution mean ≈ 5.35. Penalties:
   is the reference shape: it exposes both `healthScore` (10 = sain) and
   `stressComposite` (10 = pire) so each surface picks the one matching its name.
 
+- **Virgule décimale sur le site français (HQ-153, 2026-12-31)** : un chiffre affiché ne s'écrit jamais
+  `x.toFixed(1)` tel quel. `fr1(x)` (toujours la virgule) dans une page française, `num1(x, locale)` dans un
+  composant partagé, `num1(x)` quand la locale n'est pas à portée (langue du site construit ; le site anglais
+  garde toujours le point). `numRaw(x, locale)` fait de même pour un nombre affiché avec ses décimales
+  d'origine (température du seed, part de voix). Tout est dans `lib/serp-lead.ts` ; `formatScore(x, locale)`
+  passe par là.
+  `toFixed(1)` reste pour ce qui n'est pas lu par un humain : calcul, tri, attribut SVG, largeur CSS,
+  `ratingValue` de JSON-LD, export CSV.
+
 - **Un classement ne publie un rang que là où le score départage** (convention
   posée 2026-08-19, `lib/owner-rankings.ts`). Un `sort` suivi d'un `slice(0, N)`
   sur un score à une décimale **fabrique** la fin de sa liste : `/classements/qualite-air`

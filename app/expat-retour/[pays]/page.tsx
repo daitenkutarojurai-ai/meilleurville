@@ -18,6 +18,7 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { ExternalAnchor } from "@/components/ExternalAnchor";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -182,7 +183,7 @@ export default async function ExpatRetourCountryPage({ params }: Props) {
                 <div className="flex items-baseline justify-between mb-1">
                   <p className="font-semibold text-[var(--text-primary)]">{city.name}</p>
                   <span className={`font-mono-data font-bold ${scoreColor(city.scores.global)}`}>
-                    {city.scores.global.toFixed(1)}
+                    {fr1(city.scores.global)}
                   </span>
                 </div>
                 <p className="text-xs text-[var(--text-tertiary)]">{city.region}</p>

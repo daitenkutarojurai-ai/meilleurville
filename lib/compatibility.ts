@@ -21,6 +21,7 @@
 import type { CityLight } from "@/lib/cities-light";
 import { HOUSING } from "@/data/housing";
 import { computeOwnerScores } from "@/lib/owner-scores";
+import { num1 } from "@/lib/serp-lead";
 
 export type CompatibilityAnswers = {
   budget: number; // monthly housing budget €
@@ -108,20 +109,20 @@ function evalAge(answer: CompatibilityAnswers, city: CityLight): CompatibilityCr
   switch (answer.age) {
     case "18-30":
       target = jeuneActif;
-      label = `Jeune actif ${jeuneActif.toFixed(1)}/10`;
+      label = `Jeune actif ${num1(jeuneActif)}/10`;
       break;
     case "30-45":
       target = (jeuneActif + famille) / 2;
-      label = `Jeune actif + famille moyenne ${target.toFixed(1)}/10`;
+      label = `Jeune actif + famille moyenne ${num1(target)}/10`;
       break;
     case "45-60":
       target = (famille + city.scores.life) / 2;
-      label = `Famille + qualité de vie ${target.toFixed(1)}/10`;
+      label = `Famille + qualité de vie ${num1(target)}/10`;
       break;
     case "60+":
     default:
       target = (city.scores.life + city.scores.safety) / 2;
-      label = `Cadre de vie + sécurité ${target.toFixed(1)}/10`;
+      label = `Cadre de vie + sécurité ${num1(target)}/10`;
       break;
   }
   const contrib = (target / 10) * WEIGHTS.age;
@@ -174,11 +175,11 @@ function evalCar(answer: CompatibilityAnswers, city: CityLight): CompatibilityCr
       break;
     case "preferable":
       match = clamp(0.6 + sansVoiture * 0.04);
-      reason = `Score sans-voiture ${sansVoiture.toFixed(1)}/10.`;
+      reason = `Score sans-voiture ${num1(sansVoiture)}/10.`;
       break;
     case "non-merci":
       match = clamp(sansVoiture / 10);
-      reason = `Score sans-voiture ${sansVoiture.toFixed(1)}/10 — ${sansVoiture >= 7 ? "réseau dense" : "voiture quasi-obligatoire"}.`;
+      reason = `Score sans-voiture ${num1(sansVoiture)}/10 — ${sansVoiture >= 7 ? "réseau dense" : "voiture quasi-obligatoire"}.`;
       break;
   }
   return {
@@ -198,7 +199,7 @@ function evalFamily(answer: CompatibilityAnswers, city: CityLight): Compatibilit
   switch (answer.family) {
     case "famille":
       match = famille / 10;
-      reason = `Score famille ${famille.toFixed(1)}/10 (écoles + sécurité + nature).`;
+      reason = `Score famille ${num1(famille)}/10 (écoles + sécurité + nature).`;
       break;
     case "couple":
       match = ((famille + city.scores.life) / 2) / 10;
@@ -206,7 +207,7 @@ function evalFamily(answer: CompatibilityAnswers, city: CityLight): Compatibilit
       break;
     case "seul":
       match = jeuneActif / 10;
-      reason = `Score jeune actif ${jeuneActif.toFixed(1)}/10.`;
+      reason = `Score jeune actif ${num1(jeuneActif)}/10.`;
       break;
     case "retraite":
       match = ((city.scores.safety + city.scores.life + city.scores.nature) / 3) / 10;
@@ -266,15 +267,15 @@ function evalWorkMode(answer: CompatibilityAnswers, city: CityLight): Compatibil
       break;
     case "hybride":
       match = (remote + city.scores.transport) / 20;
-      reason = `Score télétravail ${remote.toFixed(1)}/10 + transports.`;
+      reason = `Score télétravail ${num1(remote)}/10 + transports.`;
       break;
     case "remote":
       match = remote / 10;
-      reason = `Score télétravail ${remote.toFixed(1)}/10 (fibre + cadre).`;
+      reason = `Score télétravail ${num1(remote)}/10 (fibre + cadre).`;
       break;
     case "retraite":
       match = city.scores.life / 10;
-      reason = `Score qualité de vie ${city.scores.life.toFixed(1)}/10.`;
+      reason = `Score qualité de vie ${num1(city.scores.life)}/10.`;
       break;
   }
   return {
@@ -318,7 +319,7 @@ function evalPriority(answer: CompatibilityAnswers, city: CityLight): Compatibil
     key: "priority",
     label: "Priorité principale",
     contribution: Math.round((value / 10) * WEIGHTS.priority * 10) / 10,
-    reason: `${labelHint} : ${value.toFixed(1)}/10`,
+    reason: `${labelHint} : ${num1(value)}/10`,
   };
 }
 
@@ -330,7 +331,7 @@ function evalNoise(answer: CompatibilityAnswers, city: CityLight): Compatibility
     key: "noise",
     label: "Bruit",
     contribution: Math.round(match * WEIGHTS.noise * 10) / 10,
-    reason: `Calme sonore ${bruit.toFixed(1)}/10.`,
+    reason: `Calme sonore ${num1(bruit)}/10.`,
   };
 }
 
@@ -342,7 +343,7 @@ function evalHeat(answer: CompatibilityAnswers, city: CityLight): CompatibilityC
     key: "heat",
     label: "Canicule",
     contribution: Math.round(match * WEIGHTS.heat * 10) / 10,
-    reason: `Résistance canicule ${canicule.toFixed(1)}/10.`,
+    reason: `Résistance canicule ${num1(canicule)}/10.`,
   };
 }
 

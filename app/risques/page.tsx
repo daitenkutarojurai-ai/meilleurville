@@ -15,6 +15,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -49,7 +50,7 @@ export default function RisquesHubPage() {
       q: "Quelles sont les villes françaises les plus exposées aux risques naturels ?",
       a: `Les villes ≥ 15 000 hab. au score composite de risque le plus élevé sont : ${most
         .slice(0, 5)
-        .map((e) => `${e.city.name} (${e.composite.toFixed(1)}/10)`)
+        .map((e) => `${e.city.name} (${fr1(e.composite)}/10)`)
         .join(
           ", ",
         )}. Score 0-10 dérivé des 4 grands aléas (inondation 35 %, argile 25 %, feu de forêt 20 %, sismicité 20 %). 10 = exposition maximale.`,
@@ -58,7 +59,7 @@ export default function RisquesHubPage() {
       q: "Quelles villes cumulent le moins de risques naturels ?",
       a: `Les villes ≥ 15 000 hab. au profil le plus tranquille sont : ${least
         .slice(0, 5)
-        .map((e) => `${e.city.name} (${e.composite.toFixed(1)}/10)`)
+        .map((e) => `${e.city.name} (${fr1(e.composite)}/10)`)
         .join(
           ", ",
         )}. Ces communes n'ont ni grand fleuve, ni façade littorale basse, ni massif forestier inflammable proche, et se situent en zone sismique 1.`,
@@ -185,7 +186,7 @@ export default function RisquesHubPage() {
                       </td>
                       <td className="px-3 py-2 text-right">
                         <span className="font-bold tabular-nums text-red-600">
-                          {e.composite.toFixed(1)}
+                          {fr1(e.composite)}
                         </span>
                         <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                           /10
@@ -261,7 +262,7 @@ export default function RisquesHubPage() {
                     </td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-emerald-600">
-                        {e.composite.toFixed(1)}
+                        {fr1(e.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         /10

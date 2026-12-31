@@ -11,6 +11,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -45,14 +46,14 @@ export default function HealthcareHubPage() {
       q: "Quelles sont les villes françaises avec le meilleur accès aux soins ?",
       a: `Selon notre composite F47 (médecins généralistes, spécialistes, urgences, pharmacies), les villes ≥ 10 000 hab. au meilleur accès sont : ${best
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.access.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.access.composite)}/10)`)
         .join(", ")}. Score élevé = bon accès.`,
     },
     {
       q: "Quelles sont les villes en désert médical avéré ?",
       a: `Les villes ≥ 10 000 hab. au composite accès soins le plus bas (donc le plus difficile) sont : ${deserts
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.access.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.access.composite)}/10)`)
         .join(", ")}. Elles cumulent un accès aux généralistes sous le seuil de zone sous-dense ou proche, pas de service d'urgences dans la commune et des spécialistes éloignés. Le classement des villes sous le seuil de zone sous-dense est sur /red-flags/villes-desert-medical.`,
     },
     {
@@ -132,16 +133,16 @@ export default function HealthcareHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${HEALTH_LEVEL_COLOR[c.access.level]}`}>
-                        {(10 - c.access.composite).toFixed(1)}
+                        {fr1(10 - c.access.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {HEALTH_LEVEL_LABEL[c.access.level]}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.access.generalistes.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.access.specialistes.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.access.urgences.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.access.pharmacies.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.access.generalistes.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.access.specialistes.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.access.urgences.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.access.pharmacies.score)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -199,13 +200,13 @@ export default function HealthcareHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {(10 - c.access.composite).toFixed(1)}
+                        {fr1(10 - c.access.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.access.generalistes.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.access.specialistes.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.access.urgences.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.access.generalistes.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.access.specialistes.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.access.urgences.score)}</td>
                   </tr>
                 ))}
               </tbody>

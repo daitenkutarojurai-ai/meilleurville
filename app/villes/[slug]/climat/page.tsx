@@ -14,6 +14,7 @@ import { nearestStation, distanceToNearestKm, CLIMATE_SOURCE } from "@/lib/clima
 import { ClimateChart, type MonthNormal } from "@/components/ClimateChart";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { numRaw } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -144,7 +145,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const climate = classifyClimate(city);
   return {
     title: fitTitle(`Climat de ${city.name} · ${climate.label}, températures, ensoleillement`),
-    description: `Climat ${climate.label.toLowerCase()} à ${city.name} : ${city.avgTempJuly ?? "–"} °C en juillet, ${city.avgTempJanuary ?? "–"} °C en janvier, ${sunshineDays(city.sunshinedays) ?? "–"} jours de soleil par an. Quand y aller, à quoi s'attendre.`,
+    description: `Climat ${climate.label.toLowerCase()} à ${city.name} : ${city.avgTempJuly != null ? numRaw(city.avgTempJuly) : "–"} °C en juillet, ${city.avgTempJanuary != null ? numRaw(city.avgTempJanuary) : "–"} °C en janvier, ${sunshineDays(city.sunshinedays) ?? "–"} jours de soleil par an. Quand y aller, à quoi s'attendre.`,
     alternates: cityAlternates("climat", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -163,7 +164,7 @@ function Diff({ value, baseline, suffix }: { value: number | null; baseline: num
   const positive = d > 0;
   return (
     <span className={positive ? "font-semibold text-[#4338CA]" : "font-semibold text-[#BE185D]"}>
-      {positive ? "+" : ""}{d}{suffix} vs moyenne FR
+      {positive ? "+" : ""}{numRaw(d)}{suffix} vs moyenne FR
     </span>
   );
 }
@@ -264,7 +265,7 @@ export default async function ClimatPage({ params }: Props) {
             <div className="rounded-2xl bg-white shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)] p-4">
               <div className="text-xs text-[var(--text-tertiary)] mb-1">🌡️ Été (juillet)</div>
               <div className="text-2xl font-black font-mono-data text-[var(--text-primary)]">
-                {city.avgTempJuly ?? "—"}
+                {city.avgTempJuly != null ? numRaw(city.avgTempJuly) : "—"}
                 <span className="text-sm font-normal text-[var(--text-tertiary)] ml-1">°C</span>
               </div>
               <div className="text-[11px] mt-1"><Diff value={city.avgTempJuly} baseline={NATIONAL_AVG.tj} suffix=" °C" /></div>
@@ -272,7 +273,7 @@ export default async function ClimatPage({ params }: Props) {
             <div className="rounded-2xl bg-white shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)] p-4">
               <div className="text-xs text-[var(--text-tertiary)] mb-1">❄️ Hiver (janvier)</div>
               <div className="text-2xl font-black font-mono-data text-[var(--text-primary)]">
-                {city.avgTempJanuary ?? "—"}
+                {city.avgTempJanuary != null ? numRaw(city.avgTempJanuary) : "—"}
                 <span className="text-sm font-normal text-[var(--text-tertiary)] ml-1">°C</span>
               </div>
               <div className="text-[11px] mt-1"><Diff value={city.avgTempJanuary} baseline={NATIONAL_AVG.ta} suffix=" °C" /></div>
@@ -428,7 +429,7 @@ export default async function ClimatPage({ params }: Props) {
                   {c.name}
                 </div>
                 <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">
-                  {sunshineDays(c.sunshinedays) ?? "—"} j · {c.avgTempJuly ?? "—"}/{c.avgTempJanuary ?? "—"} °C
+                  {sunshineDays(c.sunshinedays) ?? "—"} j · {c.avgTempJuly != null ? numRaw(c.avgTempJuly) : "—"}/{c.avgTempJanuary != null ? numRaw(c.avgTempJanuary) : "—"} °C
                 </div>
               </Link>
             ))}

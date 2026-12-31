@@ -24,6 +24,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // Même repli que la jumelle EN `/compare-regions/[pair]/synthesis` : au-delà de
 // 60 caractères, on bascule sur un gabarit court. Les deux noms de région d'une
@@ -108,8 +109,8 @@ const AXIS_META: Array<{ key: "cadre-de-vie" | "environnement" | "sante" | "empl
 
 function deltaLabel(d: number): string {
   if (Math.abs(d) < 0.3) return "≈ équivalent";
-  if (d > 0) return `+${d.toFixed(1)} pt`;
-  return `${d.toFixed(1)} pt`;
+  if (d > 0) return `+${fr1(d)} pt`;
+  return `${fr1(d)} pt`;
 }
 
 export default async function PairRegionSynthesePage({ params }: Props) {
@@ -162,7 +163,7 @@ export default async function PairRegionSynthesePage({ params }: Props) {
           ? `${a} ne dépasse ${b} sur aucun axe avec un écart significatif (≥ 0,3 pt).`
           : `Axes favorables à ${a} : ${rows
               .filter((r) => r.delta >= 0.3)
-              .map((r) => `${r.label} (+${r.delta.toFixed(1)})`)
+              .map((r) => `${r.label} (+${fr1(r.delta)})`)
               .join(", ")}.`,
     },
     {
@@ -172,7 +173,7 @@ export default async function PairRegionSynthesePage({ params }: Props) {
           ? `${b} ne dépasse ${a} sur aucun axe avec un écart significatif (≥ 0,3 pt).`
           : `Axes favorables à ${b} : ${rows
               .filter((r) => r.delta <= -0.3)
-              .map((r) => `${r.label} (${Math.abs(r.delta).toFixed(1)})`)
+              .map((r) => `${r.label} (${fr1(Math.abs(r.delta))})`)
               .join(", ")}.`,
     },
     {
@@ -223,11 +224,11 @@ export default async function PairRegionSynthesePage({ params }: Props) {
                 <span>{emojiA}</span> {a}
               </div>
               <div className="text-3xl font-bold tabular-nums text-[var(--text-primary)]">
-                {synA.global.toFixed(1)}
+                {fr1(synA.global)}
                 <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
               </div>
               <div className={`text-xs font-bold uppercase mt-1 ${SYNTHESIS_LEVEL_COLOR[synA.level]}`}>
-                {SYNTHESIS_LEVEL_LABEL[synA.level]} · cohérence ±{synA.spread.toFixed(1)}
+                {SYNTHESIS_LEVEL_LABEL[synA.level]} · cohérence ±{fr1(synA.spread)}
               </div>
               <div className="text-[11px] text-[var(--text-tertiary)] mt-1">
                 Profil moyen sur {synA.cityCount} ville{synA.cityCount > 1 ? "s" : ""}
@@ -238,11 +239,11 @@ export default async function PairRegionSynthesePage({ params }: Props) {
                 <span>{emojiB}</span> {b}
               </div>
               <div className="text-3xl font-bold tabular-nums text-[var(--text-primary)]">
-                {synB.global.toFixed(1)}
+                {fr1(synB.global)}
                 <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
               </div>
               <div className={`text-xs font-bold uppercase mt-1 ${SYNTHESIS_LEVEL_COLOR[synB.level]}`}>
-                {SYNTHESIS_LEVEL_LABEL[synB.level]} · cohérence ±{synB.spread.toFixed(1)}
+                {SYNTHESIS_LEVEL_LABEL[synB.level]} · cohérence ±{fr1(synB.spread)}
               </div>
               <div className="text-[11px] text-[var(--text-tertiary)] mt-1">
                 Profil moyen sur {synB.cityCount} ville{synB.cityCount > 1 ? "s" : ""}
@@ -297,12 +298,12 @@ export default async function PairRegionSynthesePage({ params }: Props) {
                       </td>
                       <td className="px-3 py-2 text-right">
                         <span className="font-bold tabular-nums text-[var(--text-primary)]">
-                          {r.a.toFixed(1)}
+                          {fr1(r.a)}
                         </span>
                       </td>
                       <td className="px-3 py-2 text-right">
                         <span className="font-bold tabular-nums text-[var(--text-primary)]">
-                          {r.b.toFixed(1)}
+                          {fr1(r.b)}
                         </span>
                       </td>
                       <td className="px-3 py-2 text-right tabular-nums text-xs text-[var(--text-secondary)]">

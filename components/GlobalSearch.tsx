@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "@/components/AppLink";
 import { Search, X } from "lucide-react";
+import { num1 } from "@/lib/serp-lead";
 
 type Hit = {
   type: "ville" | "guide" | "tag" | "glossaire";
@@ -13,7 +14,8 @@ type Hit = {
 
 interface Props {
   cities: { slug: string; name: string; region: string; score: number }[];
-  guides: { slug: string; title: string; intro: string; category: string; tags: string[] }[];
+  /** `excerpt` : début de l'intro, déjà coupé par la page serveur (110 caractères). */
+  guides: { slug: string; title: string; excerpt: string }[];
   tags: { slug: string; label: string; count: number }[];
   glossary: { term: string; def: string; href: string }[];
 }
@@ -44,13 +46,13 @@ export function GlobalSearch({ cities, guides, tags, glossary }: Props) {
         type: "ville",
         label: c.name,
         href: `/villes/${c.slug}`,
-        detail: `${c.region} · ${c.score.toFixed(1)}/10`,
+        detail: `${c.region} · ${num1(c.score)}/10`,
       })),
       ...guides.map<Hit>((g) => ({
         type: "guide",
         label: g.title,
         href: `/guides/${g.slug}`,
-        detail: g.intro.slice(0, 110) + (g.intro.length > 110 ? "…" : ""),
+        detail: g.excerpt,
       })),
       ...tags.map<Hit>((t) => ({
         type: "tag",

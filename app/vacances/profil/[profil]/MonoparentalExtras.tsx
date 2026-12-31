@@ -15,6 +15,7 @@ import {
   monthSignal,
   type MonthIndex,
 } from "@/lib/vacation-seasons";
+import { num1 } from "@/lib/serp-lead";
 
 // Sections propres à la monoparentalité que le classement générique ne
 // capture pas. Aucun chiffre inventé : chaque cellule trace vers un axe seed
@@ -337,7 +338,7 @@ function tierNote(
   const base = `${eligible} villes satisfont ce filtre sur les ${CITIES_LIGHT.length} du corpus ; les ${shown} affichées ici sont les mieux placées, paliers d'ex æquo pris entiers.`;
   if (!next) return base;
   const plural = next.count > 1 ? "villes suivaient" : "ville suivait";
-  return `${base} ${next.count} ${plural} à ${next.value.toFixed(1)}${unit}, et la liste s'arrête avant ce palier plutôt que de le couper en son milieu.`;
+  return `${base} ${next.count} ${plural} à ${num1(next.value)}${unit}, et la liste s'arrête avant ce palier plutôt que de le couper en son milieu.`;
 }
 
 export function MonoparentalExtras() {
@@ -390,7 +391,7 @@ export function MonoparentalExtras() {
                   </div>
                 </div>
                 <span className="font-mono-data font-bold text-[var(--accent)] text-lg shrink-0">
-                  {score.toFixed(1)}
+                  {num1(score)}
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -433,11 +434,11 @@ export function MonoparentalExtras() {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="text-[11px] text-[var(--text-tertiary)] font-mono-data">
-                  coût {cost.toFixed(1)}
+                  coût {num1(cost)}
                 </span>
                 <Badge>{BUDGET_TIER_LABEL[budgetTier]}</Badge>
                 <span className="font-mono-data font-bold text-[var(--accent)] text-sm">
-                  {score.toFixed(1)}
+                  {num1(score)}
                 </span>
               </div>
             </div>
@@ -463,7 +464,7 @@ export function MonoparentalExtras() {
                     {city.name}
                   </Link>
                   <div className="text-xs text-[var(--text-tertiary)] mt-0.5 font-mono-data">
-                    sécurité {safety.toFixed(1)} · fit {score.toFixed(1)}
+                    sécurité {num1(safety)} · fit {num1(score)}
                   </div>
                 </div>
               </div>
@@ -523,7 +524,7 @@ export function MonoparentalExtras() {
                     {crowded}/5
                   </td>
                   <td className="py-2 text-right font-mono-data font-bold text-[var(--accent)]">
-                    {score.toFixed(1)}
+                    {num1(score)}
                   </td>
                 </tr>
               ))}

@@ -15,6 +15,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { ChevronRight, MapPin, TreePine, Utensils, Music, Bike, Camera, Coffee, Sunset } from "lucide-react";
 import { cityAlternates } from "@/lib/i18n";
 import { clampMeta, fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -43,10 +44,10 @@ function buildActivityCategories(city: CityRecord): ActivityCategory[] {
       icon: <TreePine className="h-5 w-5" />,
       label: "Nature & plein air",
       description: scores.nature >= 7
-        ? `Score nature exceptionnel (${scores.nature.toFixed(1)}/10). Randonnée, parcs, espaces verts à portée immédiate.`
+        ? `Score nature exceptionnel (${fr1(scores.nature)}/10). Randonnée, parcs, espaces verts à portée immédiate.`
         : scores.nature >= 5.5
-        ? `Accès correct aux espaces naturels (${scores.nature.toFixed(1)}/10). Parcs urbains et sorties de week-end possibles.`
-        : `Nature limitée en proximité (${scores.nature.toFixed(1)}/10). Escapades à prévoir hors de la ville.`,
+        ? `Accès correct aux espaces naturels (${fr1(scores.nature)}/10). Parcs urbains et sorties de week-end possibles.`
+        : `Nature limitée en proximité (${fr1(scores.nature)}/10). Escapades à prévoir hors de la ville.`,
       enabled: scores.nature >= 5.0,
     },
     {
@@ -61,10 +62,10 @@ function buildActivityCategories(city: CityRecord): ActivityCategory[] {
       icon: <Music className="h-5 w-5" />,
       label: "Culture & spectacles",
       description: scores.culture >= 7
-        ? `Score culture élevé (${scores.culture.toFixed(1)}/10). Musées, théâtres, concerts, festivals — programme dense.`
+        ? `Score culture élevé (${fr1(scores.culture)}/10). Musées, théâtres, concerts, festivals — programme dense.`
         : scores.culture >= 5.5
-        ? `Vie culturelle active (${scores.culture.toFixed(1)}/10). Quelques lieux emblématiques et événements réguliers.`
-        : `Culture concentrée sur quelques équipements clés (${scores.culture.toFixed(1)}/10).`,
+        ? `Vie culturelle active (${fr1(scores.culture)}/10). Quelques lieux emblématiques et événements réguliers.`
+        : `Culture concentrée sur quelques équipements clés (${fr1(scores.culture)}/10).`,
       enabled: scores.culture >= 5.0,
     },
     {
@@ -97,8 +98,8 @@ function buildActivityCategories(city: CityRecord): ActivityCategory[] {
       icon: <Sunset className="h-5 w-5" />,
       label: "Détente & bien-être",
       description: scores.life >= 7
-        ? `Cadre de vie exceptionnel (${scores.life.toFixed(1)}/10). Rythme posé, offre bien-être développée.`
-        : `Qualité de vie correcte pour les activités de détente (${scores.life.toFixed(1)}/10).`,
+        ? `Cadre de vie exceptionnel (${fr1(scores.life)}/10). Rythme posé, offre bien-être développée.`
+        : `Qualité de vie correcte pour les activités de détente (${fr1(scores.life)}/10).`,
       enabled: scores.life >= 5.5,
     },
   ];
@@ -294,7 +295,7 @@ export default async function AFairePage({ params }: Props) {
               { label: "Transport", value: city.scores.transport },
             ].map(({ label, value }) => (
               <div key={label} className="text-center">
-                <div className="text-2xl font-bold text-[var(--accent)]">{value.toFixed(1)}</div>
+                <div className="text-2xl font-bold text-[var(--accent)]">{fr1(value)}</div>
                 <div className="text-xs text-[var(--text-secondary)] mt-0.5">{label}</div>
               </div>
             ))}

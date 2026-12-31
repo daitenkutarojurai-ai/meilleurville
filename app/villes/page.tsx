@@ -14,6 +14,7 @@ import { CITIES_LIGHT, LEAN_META } from "@/lib/cities-light";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: "Explorer toutes les villes françaises · Avis & Classements",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function VillesPage() {
   const count = CITIES_SEED.length;
-  const avg = (CITIES_SEED.reduce((s, c) => s + c.scores.global, 0) / count).toFixed(1);
+  const avg = fr1(CITIES_SEED.reduce((s, c) => s + c.scores.global, 0) / count);
   const topPct = Math.round((CITIES_SEED.filter((c) => c.scores.global >= 7.5).length / count) * 100);
   const breadcrumb = breadcrumbJsonLd([
     { name: "Accueil", path: "/" },
@@ -76,7 +77,7 @@ export default function VillesPage() {
                 <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: scoreHex(7.5) }} aria-hidden />
                 {topPct}%
               </dd>
-              <dd className="text-xs text-[var(--text-secondary)]">avec score ≥ 7.5</dd>
+              <dd className="text-xs text-[var(--text-secondary)]">avec score ≥ 7,5</dd>
             </div>
           </dl>
         </div>

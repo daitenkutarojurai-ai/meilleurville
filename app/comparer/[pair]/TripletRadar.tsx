@@ -1,3 +1,4 @@
+import { num1 } from "@/lib/serp-lead";
 // Radar à 3 polygones de la vue triplet — SVG rendu côté serveur.
 //
 // Jusqu'au 2026-11-11 ce graphique passait par recharts dans un composant
@@ -34,7 +35,7 @@ export function TripletRadar({ cities }: { cities: CityRadarInput[] }) {
   const criteria = cities[0].scores.map((s) => s.criterion);
   const count = criteria.length;
   const summary = cities
-    .map((c) => `${c.name} : ${c.scores.map((s) => `${s.criterion} ${s.value.toFixed(1)}`).join(", ")}`)
+    .map((c) => `${c.name} : ${c.scores.map((s) => `${s.criterion} ${num1(s.value)}`).join(", ")}`)
     .join(" · ");
 
   return (
@@ -107,7 +108,7 @@ export function TripletRadar({ cities }: { cities: CityRadarInput[] }) {
             const [x, y] = point(i, count, s.value);
             return (
               <circle key={`${city.slug}-${i}`} cx={fmt(x)} cy={fmt(y)} r={3.5} fill={city.color}>
-                <title>{`${city.name} · ${s.criterion} : ${s.value.toFixed(1)}/10`}</title>
+                <title>{`${city.name} · ${s.criterion} : ${num1(s.value)}/10`}</title>
               </circle>
             );
           })

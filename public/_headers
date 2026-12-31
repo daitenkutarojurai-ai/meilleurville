@@ -38,8 +38,12 @@
 #
 # /widget/embed is served by the Worker (sends its own frame-ancestors *) and is
 # unaffected by asset-level headers.
+#
+# Strict-Transport-Security : six mois, sans includeSubDomains ni preload (HQ-153).
+# Les deux domaines sont déjà en https seul (le Worker renvoie http vers https en 301).
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), camera=(), microphone=()
   X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=15552000

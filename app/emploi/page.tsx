@@ -10,6 +10,7 @@ import { MACRO_REGIONS } from "@/lib/macro-regions";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -44,14 +45,14 @@ export default function EmploymentHubPage() {
       q: "Quelles villes françaises ont le marché du travail le plus favorable ?",
       a: `Selon notre composite F50 (chômage, dynamisme, mix sectoriel, salaire), les villes ≥ 15 000 hab. au marché le plus favorable sont : ${best
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.market.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.market.composite)}/10)`)
         .join(", ")}. Score élevé = marché favorable.`,
     },
     {
       q: "Quelles villes ont le marché de l'emploi le plus difficile ?",
       a: `Les villes ≥ 15 000 hab. au composite le plus bas (donc le marché le plus difficile) sont : ${worst
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.market.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.market.composite)}/10)`)
         .join(", ")}. Ces villes cumulent généralement chômage élevé, salaires bas et faible dynamisme entrepreneurial.`,
     },
     {
@@ -131,16 +132,16 @@ export default function EmploymentHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${JOB_LEVEL_COLOR[c.market.level]}`}>
-                        {(10 - c.market.composite).toFixed(1)}
+                        {fr1(10 - c.market.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {JOB_LEVEL_LABEL[c.market.level]}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.market.unemployment.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.market.salary.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.market.dynamism.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.market.sectorMix.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.market.unemployment.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.market.salary.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.market.dynamism.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.market.sectorMix.score)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -189,13 +190,13 @@ export default function EmploymentHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {(10 - c.market.composite).toFixed(1)}
+                        {fr1(10 - c.market.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.market.unemployment.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.market.salary.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.market.dynamism.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.market.unemployment.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.market.salary.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.market.dynamism.score)}</td>
                   </tr>
                 ))}
               </tbody>

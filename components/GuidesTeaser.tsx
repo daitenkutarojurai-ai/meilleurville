@@ -14,15 +14,30 @@ export function GuidesTeaser({ locale = "fr" }: { locale?: "fr" | "en" } = {}) {
   // et URLs qui n'existent pas sur bestcitiesinfrance.com.
   const corpus: ReadonlyArray<{
     slug: string; title: string; intro: string; emoji: string;
-    readMinutes: number; category: string; updatedAt: string;
+    readMinutes: number; category: string; publishedAt: string; updatedAt: string;
   }> = locale === "en" ? EN_GUIDES : GUIDES;
   const categoryLabel = (id: string) =>
     locale === "en"
       ? EN_GUIDE_CATEGORIES[id as keyof typeof EN_GUIDE_CATEGORIES] ?? id
       : GUIDE_CATEGORIES.find((c) => c.id === id)?.label ?? id;
+  // Le dernier guide paru de trois catégories différentes (HQ-153). Le tri sur `updatedAt`
+  // seul rendait toujours les trois mêmes : des centaines de guides partagent cette date, et
+  // l'ordre du fichier les départageait. Ici : date de parution, puis de mise à jour, puis slug,
+  // pour un ordre stable d'un build à l'autre.
+  const time = (d: string) => new Date(d).getTime();
+  const seenCategories = new Set<string>();
   const featured = [...corpus]
-    .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-    .slice(0, 3);
+    .sort(
+      (a, b) =>
+        time(b.publishedAt) - time(a.publishedAt) ||
+        time(b.updatedAt) - time(a.updatedAt) ||
+        a.slug.localeCompare(b.slug),
+    )
+    .filter((g) => {
+      if (seenCategories.size >= 3 || seenCategories.has(g.category)) return false;
+      seenCategories.add(g.category);
+      return true;
+    });
 
   if (featured.length === 0) return null;
   const [hero, ...rest] = featured;

@@ -1,6 +1,7 @@
 import type { CitySeed } from "@/data/cities-seed";
 import type { HousingData } from "@/data/housing";
 import { tagLabelEn } from "@/lib/tag-labels-en";
+import { num1 } from "@/lib/serp-lead";
 
 export interface CityNarrative {
   intro: string;
@@ -309,7 +310,7 @@ function buildIntro(city: CitySeed, locale: Locale): string {
   // Pas de compte de villes en dur ici : ce module est atteint par le composant
   // client `CityProfile`, donc importer `@/lib/site-stats` (qui lit `GUIDES`)
   // expédierait le corpus dans le bundle. Une formule sans nombre ne périme pas.
-  return `${city.name} (${city.department}, ${city.region}) ${tier}. Avec ses ${popPart}, on la décrit souvent comme ${tagsPart}. Score global ${g.toFixed(1)}/10, calibré sur l'ensemble des villes du site.`;
+  return `${city.name} (${city.department}, ${city.region}) ${tier}. Avec ses ${popPart}, on la décrit souvent comme ${tagsPart}. Score global ${num1(g)}/10, calibré sur l'ensemble des villes du site.`;
 }
 
 const NARRATIVE_CACHE = new Map<string, CityNarrative>();

@@ -1,3 +1,5 @@
+import { num1 } from "@/lib/serp-lead";
+
 export interface MonthNormal {
   tempAvg: number | null;
   tempMin: number | null;
@@ -151,19 +153,19 @@ export function ClimateChart({ months, source, stationDist, locale = "fr" }: Pro
             {months.some((n) => n.tempMax != null) && (
               <tr>
                 <td className="pr-2 py-0.5 text-right whitespace-nowrap">{locale === "en" ? "Max °C" : "Max °C"}</td>
-                {months.map((n, i) => <td key={i} className="text-center py-0.5 font-mono-data">{n.tempMax?.toFixed(1) ?? "—"}</td>)}
+                {months.map((n, i) => <td key={i} className="text-center py-0.5 font-mono-data">{n.tempMax != null ? num1(n.tempMax, locale) : "—"}</td>)}
               </tr>
             )}
             {months.some((n) => n.tempAvg != null) && (
               <tr>
                 <td className="pr-2 py-0.5 text-right whitespace-nowrap text-orange-500">{locale === "en" ? "Avg °C" : "Moy °C"}</td>
-                {months.map((n, i) => <td key={i} className="text-center py-0.5 font-mono-data text-orange-500">{n.tempAvg?.toFixed(1) ?? "—"}</td>)}
+                {months.map((n, i) => <td key={i} className="text-center py-0.5 font-mono-data text-orange-500">{n.tempAvg != null ? num1(n.tempAvg, locale) : "—"}</td>)}
               </tr>
             )}
             {months.some((n) => n.tempMin != null) && (
               <tr>
                 <td className="pr-2 py-0.5 text-right whitespace-nowrap">{locale === "en" ? "Min °C" : "Min °C"}</td>
-                {months.map((n, i) => <td key={i} className="text-center py-0.5 font-mono-data">{n.tempMin?.toFixed(1) ?? "—"}</td>)}
+                {months.map((n, i) => <td key={i} className="text-center py-0.5 font-mono-data">{n.tempMin != null ? num1(n.tempMin, locale) : "—"}</td>)}
               </tr>
             )}
             {hasPrec && (

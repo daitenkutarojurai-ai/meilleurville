@@ -11,6 +11,7 @@ import { computeGentrification, rankGentrification, TRAJECTORY_META } from "@/li
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const traj = TRAJECTORY_META[row.trajectory];
   return {
     title: fitTitle(`Gentrification ${city.name} 2027 · ${traj.label} · Score ${row.score.toFixed(0)}/100`),
-    description: `${city.name} : trajectoire ${traj.label.toLowerCase()} (score ${row.score.toFixed(1)}/100). Évolution prix immobilier, démographie 25-35 ans, ouvertures et télétravailleurs. Analyse complète.`,
+    description: `${city.name} : trajectoire ${traj.label.toLowerCase()} (score ${fr1(row.score)}/100). Évolution prix immobilier, démographie 25-35 ans, ouvertures et télétravailleurs. Analyse complète.`,
     alternates: pathAlternates(`/gentrification/${slug}`, `/gentrification/${slug}`),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -85,7 +86,7 @@ export default async function GentrificationCityPage({ params }: Props) {
               {city.region} · {city.population?.toLocaleString("fr-FR") ?? "—"} hab.
             </span>
             <span className="ml-auto text-[var(--text-secondary)] text-sm">
-              <strong className="font-mono-data text-xl text-[var(--accent)]">{row.score.toFixed(1)}</strong>
+              <strong className="font-mono-data text-xl text-[var(--accent)]">{fr1(row.score)}</strong>
               <span className="text-xs">/100</span> · rang national #{rank}
             </span>
           </div>
@@ -112,7 +113,7 @@ export default async function GentrificationCityPage({ params }: Props) {
                 <div className="flex items-baseline justify-between mb-2">
                   <p className="text-sm font-semibold text-[var(--text-primary)]">{s.label}</p>
                   <p className="font-mono-data font-bold text-lg text-[var(--text-primary)]">
-                    {s.value.toFixed(1)}<span className="text-xs text-[var(--text-tertiary)]">/10</span>
+                    {fr1(s.value)}<span className="text-xs text-[var(--text-tertiary)]">/10</span>
                   </p>
                 </div>
                 <div className="h-1.5 bg-[var(--border)] rounded-full overflow-hidden mb-3">
@@ -155,7 +156,7 @@ export default async function GentrificationCityPage({ params }: Props) {
               <div>
                 <p className="text-xs text-[var(--text-tertiary)]">Score qualité vie</p>
                 <p className="font-mono-data font-bold text-[var(--text-primary)]">
-                  {city.scores.global.toFixed(1)}/10
+                  {fr1(city.scores.global)}/10
                 </p>
               </div>
             </div>

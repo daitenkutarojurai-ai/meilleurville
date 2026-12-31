@@ -10,6 +10,7 @@ import { MACRO_REGIONS } from "@/lib/macro-regions";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT, POPULATION_MEASURED_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -44,14 +45,14 @@ export default function DemographyHubPage() {
       q: "Quelles villes françaises ont le profil démographique le plus dynamique ?",
       a: `Selon notre composite F59 (vieillissement 30 % + trajectoire 30 % + jeunes actifs 25 % + renouvellement 15 %), les villes ≥ 15 000 hab. au profil le plus dynamique sont : ${dynamic
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.demo.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.demo.composite)}/10)`)
         .join(", ")}. Score élevé = équilibre démographique.`,
     },
     {
       q: "Quelles villes sont en tension démographique critique ?",
       a: `Les villes ≥ 15 000 hab. au composite le plus bas sont : ${ageing
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.demo.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.demo.composite)}/10)`)
         .join(", ")}. Elles cumulent généralement vieillissement marqué, départ des jeunes actifs et solde démographique négatif depuis plusieurs décennies.`,
     },
     {
@@ -131,16 +132,16 @@ export default function DemographyHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${DEMO_LEVEL_COLOR[c.demo.level]}`}>
-                        {(10 - c.demo.composite).toFixed(1)}
+                        {fr1(10 - c.demo.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {DEMO_LEVEL_LABEL[c.demo.level]}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.demo.ageing.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.demo.youngActives.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.demo.trajectory.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.demo.renewal.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.demo.ageing.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.demo.youngActives.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.demo.trajectory.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.demo.renewal.score)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -189,13 +190,13 @@ export default function DemographyHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {(10 - c.demo.composite).toFixed(1)}
+                        {fr1(10 - c.demo.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.demo.ageing.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.demo.youngActives.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.demo.trajectory.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.demo.ageing.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.demo.youngActives.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.demo.trajectory.score)}</td>
                   </tr>
                 ))}
               </tbody>

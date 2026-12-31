@@ -14,6 +14,7 @@ import { Coins, ChevronRight, Home, TrendingUp, Calculator, Users2 } from "lucid
 import { cityAlternates } from "@/lib/i18n";
 import { comparePairSlug } from "@/lib/comparer-pairs";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const score = city.scores.cost;
   return {
     title: fitTitle(`Coût de la vie à ${city.name} en 2027 — loyers, achat, budget`),
-    description: `Ce que coûte vraiment vivre à ${city.name} en 2027 : loyer T2, prix au m², et budget mensuel réaliste. Score coût ${score.toFixed(1)}/10.`,
+    description: `Ce que coûte vraiment vivre à ${city.name} en 2027 : loyer T2, prix au m², et budget mensuel réaliste. Score coût ${fr1(score)}/10.`,
     alternates: cityAlternates("cout-de-la-vie", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -83,7 +84,7 @@ export default async function CoutDeLaViePage({ params }: Props) {
       q: `Quel budget mensuel prévoir pour vivre à ${city.name} en 2027 ?`,
       a: housing
         ? `Pour un actif célibataire en T2 à ${city.name}, comptez environ ${housing.avgRentT2} €/mois de loyer, 120-180 € de charges (électricité, eau, internet, mobile), 280-420 € d'alimentation, 50-80 € de transports en commun (ou 150-250 € avec une voiture), et 150-400 € pour les loisirs. Soit un budget total réaliste entre ${housing.avgRentT2 + 600} et ${housing.avgRentT2 + 1230} €/mois selon le mode de vie.`
-        : `Le budget mensuel à ${city.name} dépend essentiellement du loyer. Le score coût de la vie est ${score.toFixed(1)}/10 (${label}). Pour un actif célibataire en T2, comptez 120-180 € de charges, 280-420 € d'alimentation, 50-150 € de transports et 150-400 € de loisirs en plus du loyer médian local.`,
+        : `Le budget mensuel à ${city.name} dépend essentiellement du loyer. Le score coût de la vie est ${fr1(score)}/10 (${label}). Pour un actif célibataire en T2, comptez 120-180 € de charges, 280-420 € d'alimentation, 50-150 € de transports et 150-400 € de loisirs en plus du loyer médian local.`,
     },
     {
       q: `Combien coûte un loyer T2 à ${city.name} en 2027 ?`,
@@ -93,7 +94,7 @@ export default async function CoutDeLaViePage({ params }: Props) {
     },
     {
       q: `Le coût de la vie à ${city.name} est-il élevé ?`,
-      a: `Le score coût de la vie de ${city.name} est de ${score.toFixed(1)}/10 (10 = très abordable). ${verdict} ${parisRatio !== null && parisRatio < 100 ? `Le loyer T2 y est environ ${100 - parisRatio} % moins cher qu'à Paris.` : parisRatio !== null && parisRatio >= 100 ? `Le loyer T2 y est aligné voire au-dessus de Paris (${parisRatio} % du loyer parisien).` : ""}`,
+      a: `Le score coût de la vie de ${city.name} est de ${fr1(score)}/10 (10 = très abordable). ${verdict} ${parisRatio !== null && parisRatio < 100 ? `Le loyer T2 y est environ ${100 - parisRatio} % moins cher qu'à Paris.` : parisRatio !== null && parisRatio >= 100 ? `Le loyer T2 y est aligné voire au-dessus de Paris (${parisRatio} % du loyer parisien).` : ""}`,
     },
     {
       q: `Quels coûts cachés prévoir en s'installant à ${city.name} ?`,
@@ -128,7 +129,7 @@ export default async function CoutDeLaViePage({ params }: Props) {
             <p className="text-[var(--text-secondary)] leading-relaxed max-w-2xl">
               Score coût de la vie :{" "}
               <span className={`font-semibold ${color}`}>
-                {score.toFixed(1)}/10 — {label}
+                {fr1(score)}/10 — {label}
               </span>
               . {verdict}
             </p>

@@ -2,6 +2,7 @@ import Link from "@/components/AppLink";
 import { Home, ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { VERDICT_META, type RentVsBuyVerdict, type RentVsBuyData } from "@/lib/rent-vs-buy";
+import { numRaw } from "@/lib/serp-lead";
 
 // data precomputed server-side (lib/city-profile-data) — buildRentVsBuy reads
 // HOUSING + the full seed.
@@ -73,7 +74,7 @@ export function RentVsBuyCard({ citySlug, data, locale = "fr" }: Props) {
 
         {/* The ratio, now explained instead of bare. */}
         <p className="mt-3 text-[11px] leading-snug text-[var(--text-secondary)]">
-          {L("Acheter revient à ", "Buying costs ")}<strong className="text-[var(--text-primary)] tabular-nums">{data.rentToPriceRatio} {L("ans", "yrs")}</strong>{L(" de loyer.", " of rent.")}
+          {L("Acheter revient à ", "Buying costs ")}<strong className="text-[var(--text-primary)] tabular-nums">{numRaw(data.rentToPriceRatio, locale)} {L("ans", "yrs")}</strong>{L(" de loyer.", " of rent.")}
           {" "}{data.rentToPriceRatio < 20
             ? L("En dessous de ~20 ans, l'achat s'amortit vite.", "Under ~20 yrs, buying pays off fast.")
             : L("Au-delà de ~20 ans, louer garde l'avantage pour un séjour court.", "Over ~20 yrs, renting wins for a short stay.")}

@@ -3,6 +3,7 @@ import { Briefcase, ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { computeEmploymentMarket, JOB_LEVEL_LABEL, JOB_LEVEL_COLOR, type JobLevel } from "@/lib/employment-market";
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 const JOB_LEVEL_LABEL_EN: Record<JobLevel, string> = {
   facile: "Easy",
@@ -45,7 +46,7 @@ export function EmploymentCard({ city, locale = "fr" }: Props) {
             on inverse pour l'affichage, cohérent avec le reste du site). */}
         <div className="flex items-baseline gap-2 mb-3">
           <span className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-            {(10 - e.composite).toFixed(1)}
+            {num1(10 - e.composite, locale)}
             <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
           </span>
           <span className={`text-xs font-bold uppercase ${JOB_LEVEL_COLOR[e.level]}`}>
@@ -58,7 +59,7 @@ export function EmploymentCard({ city, locale = "fr" }: Props) {
             <div key={label} className="flex items-center justify-between rounded-lg bg-[var(--bg-surface)] px-2 py-1">
               <span className="text-[var(--text-secondary)]">{label}</span>
               <span className={`font-bold tabular-nums ${JOB_LEVEL_COLOR[dim.level]}`}>
-                {(10 - dim.score).toFixed(1)}
+                {num1(10 - dim.score, locale)}
               </span>
             </div>
           ))}

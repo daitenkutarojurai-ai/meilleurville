@@ -28,6 +28,7 @@ import {
 import { MACRO_REGIONS } from "@/lib/macro-regions";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -209,7 +210,7 @@ export default async function RegionSynthesePage({ params }: Props) {
               >
                 <div className="text-xs text-[var(--text-tertiary)]">{axisLabels[k].label}</div>
                 <div className="text-xl font-bold tabular-nums text-[var(--text-primary)] mt-1">
-                  {avgByAxis[k].toFixed(1)}
+                  {fr1(avgByAxis[k])}
                   <span className="text-xs font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
                 </div>
                 <div className="text-[11px] text-[var(--text-tertiary)] mt-1 leading-tight">
@@ -262,20 +263,20 @@ export default async function RegionSynthesePage({ params }: Props) {
                       <span
                         className={`font-bold tabular-nums ${SYNTHESIS_LEVEL_COLOR[c.synthesis.level]}`}
                       >
-                        {c.synthesis.global.toFixed(1)}
+                        {fr1(c.synthesis.global)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {SYNTHESIS_LEVEL_LABEL[c.synthesis.level]}
                       </span>
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">
-                      ±{c.synthesis.spread.toFixed(1)}
+                      ±{fr1(c.synthesis.spread)}
                     </td>
                     <td className="px-3 py-2 text-[var(--text-secondary)] hidden md:table-cell text-xs">
-                      {c.synthesis.strengths[0]?.label} {c.synthesis.strengths[0]?.score.toFixed(1)}
+                      {c.synthesis.strengths[0]?.label} {fr1(c.synthesis.strengths[0]?.score)}
                     </td>
                     <td className="px-3 py-2 text-[var(--text-secondary)] hidden md:table-cell text-xs">
-                      {c.synthesis.tensions[0]?.label} {c.synthesis.tensions[0]?.score.toFixed(1)}
+                      {c.synthesis.tensions[0]?.label} {fr1(c.synthesis.tensions[0]?.score)}
                     </td>
                   </tr>
                 ))}
@@ -319,14 +320,14 @@ export default async function RegionSynthesePage({ params }: Props) {
                         </td>
                         <td className="px-3 py-2 text-right">
                           <span className="font-bold tabular-nums text-red-600">
-                            {c.synthesis.global.toFixed(1)}
+                            {fr1(c.synthesis.global)}
                           </span>
                           <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                             /10
                           </span>
                         </td>
                         <td className="px-3 py-2 text-[var(--text-secondary)] hidden md:table-cell text-xs">
-                          {c.synthesis.tensions[0]?.label} {c.synthesis.tensions[0]?.score.toFixed(1)}
+                          {c.synthesis.tensions[0]?.label} {fr1(c.synthesis.tensions[0]?.score)}
                         </td>
                       </tr>
                     ))}

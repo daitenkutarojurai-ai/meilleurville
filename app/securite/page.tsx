@@ -11,6 +11,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -45,14 +46,14 @@ export default function SafetyHubPage() {
       q: "Quelles sont les villes les plus calmes en France ?",
       a: `Selon notre composite F58 (atteintes biens 35 % + personnes 30 % + nuit 20 % + VFFS 15 %), les villes ≥ 15 000 hab. les plus calmes sont : ${calmest
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.safety.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.safety.composite)}/10)`)
         .join(", ")}. Score élevé = composite estimé sous la moyenne du corpus.`,
     },
     {
       q: "Quelles villes sont les plus tendues sur la sécurité ?",
       a: `Les villes ≥ 15 000 hab. au composite le plus bas sont : ${stressed
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.safety.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.safety.composite)}/10)`)
         .join(", ")}. Elles cumulent généralement atteintes aux biens (vols, cambriolages) et atteintes aux personnes au-dessus de la moyenne du corpus.`,
     },
     {
@@ -133,16 +134,16 @@ export default function SafetyHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${SAFETY_LEVEL_COLOR[c.safety.level]}`}>
-                        {(10 - c.safety.composite).toFixed(1)}
+                        {fr1(10 - c.safety.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {SAFETY_LEVEL_LABEL[c.safety.level]}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.safety.property.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.safety.persons.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.safety.nocturnal.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.safety.vffs.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.safety.property.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.safety.persons.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.safety.nocturnal.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.safety.vffs.score)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -191,13 +192,13 @@ export default function SafetyHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {(10 - c.safety.composite).toFixed(1)}
+                        {fr1(10 - c.safety.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.safety.property.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.safety.persons.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.safety.nocturnal.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.safety.property.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.safety.persons.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.safety.nocturnal.score)}</td>
                   </tr>
                 ))}
               </tbody>

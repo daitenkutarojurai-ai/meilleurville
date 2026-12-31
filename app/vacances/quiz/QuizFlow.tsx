@@ -21,6 +21,7 @@ import {
   BUDGET_TIER_DESC,
   type VacationProfile,
 } from "@/lib/vacation-fit";
+import { num1 } from "@/lib/serp-lead";
 
 type Step = 1 | 2 | 3 | 4 | 5 | "results";
 type EmailState = "idle" | "loading" | "done" | "error";
@@ -347,7 +348,7 @@ export function QuizFlow({ cities }: { cities: CityLight[] }) {
                         #{i + 1}
                       </span>
                       <span className="text-xl font-bold font-mono-data text-[var(--accent)]">
-                        {fit.score.toFixed(1)}
+                        {num1(fit.score)}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">

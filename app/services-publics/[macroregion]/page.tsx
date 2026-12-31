@@ -15,6 +15,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -83,13 +84,13 @@ export default async function MacroRegionServicesPage({ params }: Props) {
         best.length > 0
           ? `Top 3 selon le composite (10 = maillage complet) : ${best
               .slice(0, 3)
-              .map((c) => `${c.name} (${(10 - c.services.composite).toFixed(1)}/10)`)
+              .map((c) => `${c.name} (${fr1(10 - c.services.composite)}/10)`)
               .join(", ")}.`
           : `Aucune ville de plus de 10 000 habitants n'est référencée pour cette macro-région.`,
     },
     {
       q: `Quel est le profil services publics moyen sur ${macro.label} ?`,
-      a: `Composite moyen ${(10 - avgComposite).toFixed(1)}/10. Détail par dimension (10 = maillage complet) : écoles ${(10 - avgSchools).toFixed(1)}/10, médiathèque ${(10 - avgLibrary).toFixed(1)}/10, La Poste ${(10 - avgPost).toFixed(1)}/10, mairie ${(10 - avgHall).toFixed(1)}/10.`,
+      a: `Composite moyen ${fr1(10 - avgComposite)}/10. Détail par dimension (10 = maillage complet) : écoles ${fr1(10 - avgSchools)}/10, médiathèque ${fr1(10 - avgLibrary)}/10, La Poste ${fr1(10 - avgPost)}/10, mairie ${fr1(10 - avgHall)}/10.`,
     },
     {
       q: `Comment ce classement est-il calculé ?`,
@@ -124,7 +125,7 @@ export default async function MacroRegionServicesPage({ params }: Props) {
           <Badge>Estimation structurelle</Badge>
           <Badge>Cadres de référence : DEPP · CAF · BNF · France Services · La Poste</Badge>
           <Badge>{cities.length} villes analysées</Badge>
-          <Badge>Composite moyen : {(10 - avgComposite).toFixed(1)}/10</Badge>
+          <Badge>Composite moyen : {fr1(10 - avgComposite)}/10</Badge>
         </div>
 
         {/* Macro-region aggregate */}
@@ -142,7 +143,7 @@ export default async function MacroRegionServicesPage({ params }: Props) {
               <div key={d.k} className="rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-3">
                 <div className="text-xs text-[var(--text-tertiary)]">{d.k}</div>
                 <div className="text-xl font-bold tabular-nums text-[var(--text-primary)] mt-1">
-                  {(10 - d.v).toFixed(1)}
+                  {fr1(10 - d.v)}
                   <span className="text-xs font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
                 </div>
                 <div className="text-[11px] text-[var(--text-tertiary)] mt-1 leading-tight">{d.hint}</div>
@@ -187,15 +188,15 @@ export default async function MacroRegionServicesPage({ params }: Props) {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.department}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${SERVICES_LEVEL_COLOR[c.services.level]}`}>
-                        {(10 - c.services.composite).toFixed(1)}
+                        {fr1(10 - c.services.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {SERVICES_LEVEL_LABEL[c.services.level]}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.services.schools.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.services.postOffice.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.services.cityHall.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.services.schools.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.services.postOffice.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.services.cityHall.score)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -236,13 +237,13 @@ export default async function MacroRegionServicesPage({ params }: Props) {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.department}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {(10 - c.services.composite).toFixed(1)}
+                        {fr1(10 - c.services.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.services.schools.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.services.postOffice.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.services.cityHall.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.services.schools.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.services.postOffice.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.services.cityHall.score)}</td>
                   </tr>
                 ))}
               </tbody>

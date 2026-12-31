@@ -13,6 +13,7 @@ import {
   metricValue,
   type ClimateMetric,
 } from "@/lib/climate-2040-timeline";
+import { num1 } from "@/lib/serp-lead";
 
 // French border + Corsica — reused from FranceHeatmap / CarteClient
 const BORDER: Array<[number, number]> = [
@@ -254,7 +255,7 @@ export function TimelapseClient({ locale = "fr", cities }: { locale?: "fr" | "en
             {interpolatedCities.map((c) => {
               const r = c.population > 200000 ? 7 : c.population > 80000 ? 5 : c.population > 30000 ? 4 : 3;
               return (
-                <a key={c.slug} href={cityHref(c.slug)} aria-label={`${c.name} — ${c.value.toFixed(1)} ${metricUnit(metric)}`} className="tl-dot">
+                <a key={c.slug} href={cityHref(c.slug)} aria-label={`${c.name} — ${num1(c.value, locale)} ${metricUnit(metric)}`} className="tl-dot">
                   <circle cx={c.x} cy={c.y} r={r * 2.6} fill={c.color} opacity="0.18" filter="url(#tlDotGlow)" />
                   <circle cx={c.x} cy={c.y} r={r * 1.5} fill={c.color} opacity="0.35" />
                   <circle cx={c.x} cy={c.y} r={r} fill={c.color} stroke="white" strokeWidth="1" />

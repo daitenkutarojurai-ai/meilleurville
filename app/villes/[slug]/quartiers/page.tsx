@@ -50,6 +50,7 @@ function districtsDescription(name: string, slug: string): string {
   return clampMeta(parts.join(" "));
 }
 import { cityPropertyPrices } from "@/lib/property-prices";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -244,7 +245,7 @@ export default async function QuartiersPage({ params }: Props) {
                   <div className="w-full sm:w-52 flex-shrink-0">
                     <div className="rounded-xl bg-[var(--band-indigo)] p-4 mb-3 text-center">
                       <div className={`text-3xl font-black font-mono-data ${scoreColor(n.scores.global)}`}>
-                        {n.scores.global.toFixed(1)}
+                        {fr1(n.scores.global)}
                       </div>
                       <div className="text-xs text-[var(--text-tertiary)] mt-0.5">Score global</div>
                     </div>
@@ -253,7 +254,7 @@ export default async function QuartiersPage({ params }: Props) {
                         <div key={key} className="flex items-center justify-between text-xs">
                           <span className="text-[var(--text-tertiary)]">{label}</span>
                           <span className={`font-bold font-mono-data ${scoreColor(n.scores[key])}`}>
-                            {n.scores[key].toFixed(1)}
+                            {fr1(n.scores[key])}
                           </span>
                         </div>
                       ))}
@@ -298,7 +299,7 @@ export default async function QuartiersPage({ params }: Props) {
                             <td className="px-5 py-3 text-xs text-[var(--text-secondary)]">{label}</td>
                             {vals.map((v, i) => (
                               <td key={i} className="px-4 py-3 text-center">
-                                <span className={`font-bold font-mono-data text-xs ${scoreColor(v)} ${v === best ? "rounded-full bg-[var(--band-indigo)] px-2 py-0.5 ring-1 ring-[#4F46E5]/40" : ""}`}>{v.toFixed(1)}</span>
+                                <span className={`font-bold font-mono-data text-xs ${scoreColor(v)} ${v === best ? "rounded-full bg-[var(--band-indigo)] px-2 py-0.5 ring-1 ring-[#4F46E5]/40" : ""}`}>{fr1(v)}</span>
                               </td>
                             ))}
                           </tr>
