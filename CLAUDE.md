@@ -406,6 +406,9 @@ npm run lint          # ~230 erreurs historiques, aucune runtime
   integrity bloquants, build FR → `cf:deploy` (www.mavilleideale.fr), build EN → `cf:deploy:en`
   (bestcitiesinfrance.com), contrôle 200 en prod. Ne part pas si `main` n'a pas bougé. Manuel :
   `gh workflow run deploy.yml` ; état : `gh run list --workflow deploy.yml`.
+- **`.github/workflows/build-check.yml`** : pousser une branche `build-check/<nom>` lance un vrai build français (tsc, integrity,
+  `npm run build`, 20 minutes environ) **sans rien publier**. Il finit par `scripts/check-static-html.mjs` (aussi `--dir <dossier>`) : le `<h1>` de 11 pages
+  témoins doit être dans le HTML visible, pas dans un bloc `hidden`. **Pas de `loading.tsx`** (HQ-148) : sans JavaScript il ne restait que « Chargement... ».
 - **`.github/workflows/data-runner.yml`** (02h20 / 14h20 UTC) exécute `scripts/local-data-runner.sh`
   (biodiversité, actualité locale, zones protégées, sport…) et pousse `data(pipelines)`.
 - **Les routines ne déploient pas** : elles poussent sur `main`, Actions publie. Une routine qui casse

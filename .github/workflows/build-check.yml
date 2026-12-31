@@ -1,0 +1,69 @@
+# Build réel du site français, sans publication.
+#
+# Pourquoi (2026-12-31, HQ-148) : `npm run build` est interdit en session cloud et
+# sur le serveur (disque plein, 4 h et plus). Certains changements ne se vérifient
+# pourtant que sur l'export : une frontière Suspense qui manque, le HTML livré
+# sans JavaScript. Pousser une branche `build-check/<nom>` lance ce build ici.
+#
+# Aucun secret, aucun déploiement : rien ne part en ligne. Le dépôt est public,
+# les minutes sont gratuites. Un nouveau push sur la même branche annule le
+# build en cours. Compter environ 20 minutes (19 min le 31/12/2026, dont 16 de build).
+name: build-check
+
+on:
+  push:
+    branches: ["build-check/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Même plafond que deploy.yml : il vaut par processus, et le build lance
+      # plusieurs workers.
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v4
+
+      # Un build complet culmine vers 35 Go (.next ~25 + out ~9) ; l'image Ubuntu
+      # n'en laisse qu'une vingtaine avant ménage.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift /opt/az \
+            /usr/local/share/powershell /usr/local/share/chromium /usr/local/lib/heroku
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Checks (tsc + integrity)
+        run: |
+          npx tsc --noEmit
+          npm run integrity
+
+      - name: Build FR
+        run: npm run build
+
+      # Le <h1> de chaque page témoin doit être dans le HTML visible, pas dans un
+      # bloc caché que JavaScript déplace ensuite.
+      - name: Static HTML check
+        run: node scripts/check-static-html.mjs
+
+      - name: Disk after build
+        if: always()
+        run: df -h /
