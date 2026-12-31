@@ -78,6 +78,8 @@ const MENU_GROUPS_FR: MenuGroup[] = [
   {
     title: "Contenu",
     items: [
+      { label: "Actualités",        href: "/actualites" },
+      { label: "Vidéos",            href: "/videos" },
       { label: "Guides pratiques",  href: "/guides" },
       { label: "Cadre de vie",      href: "/cadre-de-vie" },
       { label: "Glossaire",         href: "/glossaire" },

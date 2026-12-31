@@ -360,6 +360,16 @@ Pattern to follow: `app/villes/[slug]/climat/page.tsx`.
 - Generate JSON-LD where it makes sense (Article, ItemList).
 - Add `alternates: { canonical: "/villes/${slug}/your-sub-page" }` to `generateMetadata`.
 
+## Articles datés de /actualites (2026-12-31)
+
+`/actualites/<slug>` porte les études et débats du site (`NewsArticle`, date et heure visibles, signature, commentaires `actu:<slug>`). C'est la seule famille déclarée dans `/sitemap-news.xml` (articles de moins de 2 jours) et dans `/actualites/feed.xml`.
+
+- Un article = un fichier `lib/articles/<nom>.ts` qui exporte une fonction renvoyant un `Article`, plus une ligne dans `BUILDERS` (`lib/articles/index.ts`). **Aucun chiffre tapé à la main** : tout se calcule dans le fichier depuis les modules de données, et chaque phrase doit rester vraie si un chiffre bouge (conditions, pluriels).
+- `publishedAt` (ISO avec fuseau) programme la sortie : un article futur n'a ni page, ni ligne de sitemap, ni entrée de flux. Il sort au premier déploiement qui démarre après son heure. Le cron de 5 h 30 / 17 h 30 UTC démarre en pratique entre 12 h et 15 h, puis entre 21 h et 1 h UTC (relevé du 24 au 31/12/2026) : dater un article à 12 h 30, heure de Paris, pour une sortie l'après-midi même. Le tout premier article est daté du 31/12/2026 : `generateStaticParams` n'est donc jamais vide. `ARTICLES_PREVIEW=1 npx next dev --webpack` les montre tous en local.
+- `articleProblems` fait échouer le build : metaTitle ≤ 60, description ≤ 160, pas de tiret long, pas de `undefined`/`NaN`, méthode et sources obligatoires.
+- Ton : une thèse nette et vérifiable, un titre qui dit le chiffre, jamais de titre piège. « Sur les villes du site », pas « de France ». Garde-fous F71 inchangés (pas de reprise de presse, pas de commentaire sur une personne, mention IA sous l'article).
+- Une vidéo publiée à la main s'ajoute à `social/site-shorts.json` (lu par `lib/videos.ts`, jamais par un workflow de publication), avec son affiche (`scripts/video-posters.ts --local`).
+
 ## Commands
 
 ```bash

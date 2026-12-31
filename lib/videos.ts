@@ -6,7 +6,10 @@
  *   - scripts/shorts-youtube.json   Shorts automatiques (duel, ville, classement, top région), 18h Paris ;
  *                                   `hidden: true` = retiré de YouTube, gardé au calendrier, absent du site ;
  *   - social/reels-schedule.json    Reels faits à la main (champ `youtube`), 18h Paris ;
- *   - social/youtube-videos.json    vidéos longues, date et heure propres.
+ *   - social/youtube-videos.json    vidéos longues, date et heure propres ;
+ *   - social/site-shorts.json       Shorts faits et programmés à la main (cartes 3D, débats, présidentielle) :
+ *                                   ils ne passent pas par reels-schedule.json, qui les publierait une
+ *                                   seconde fois sur Facebook et Instagram.
  * Une vidéo programmée n'existe pas encore pour le public : `live` porte sa mise en ligne, et
  * `VideoShelf` ne la montre qu'une fois l'heure passée (au build, puis dans le navigateur).
  *
@@ -20,6 +23,7 @@ import { inRegion } from "@/lib/place-prep";
 import SHORTS from "@/scripts/shorts-youtube.json";
 import REELS from "@/social/reels-schedule.json";
 import LONGS from "@/social/youtube-videos.json";
+import MANUAL from "@/social/site-shorts.json";
 import POSTERS from "@/data/video-posters.json";
 
 export type Video = {
@@ -31,7 +35,7 @@ export type Video = {
   poster: string | null;
 };
 
-export type VideoTopic = "duel" | "ville" | "classement" | "region" | "autre";
+export type VideoTopic = "duel" | "ville" | "classement" | "region" | "debat" | "politique" | "autre";
 type Entry = Video & { cities: string[]; pages: string[]; topic: VideoTopic };
 
 export { SOCIAL_FR } from "@/lib/social";
@@ -95,7 +99,17 @@ function fromReel(r: { date: string; file: string; title: string; link: string; 
   const [a, b] = stem.split("-vs-");
   if (b && cityName.has(a) && cityName.has(b)) return { ...base(r.youtube, title, "short", live), cities: [a, b], pages: pairPages(a, b), topic: "duel" };
   const path = new URL(r.link).pathname.replace(/\/$/, "");
-  return { ...base(r.youtube, title, "short", live), cities: [], pages: path ? [path] : [], topic: "autre" };
+  return { ...base(r.youtube, title, "short", live), cities: [], pages: path ? [path] : [], topic: path.startsWith("/presidentielle") ? "politique" : "autre" };
+}
+
+type ManualShort = { youtube: string; date: string; time: string; topic: string; title: string; pages: string[]; cities?: string[] };
+
+function fromManual(m: ManualShort): Entry | null {
+  const [a, b] = m.cities ?? [];
+  if ((a && !cityName.has(a)) || (b && !cityName.has(b))) return null;
+  const pages = [...m.pages, ...(a && b ? pairPages(a, b) : a ? [`/villes/${a}`] : [])];
+  const topic: VideoTopic = m.topic === "politique" ? "politique" : "debat";
+  return { ...base(m.youtube, m.title, "short", parisToIso(m.date, m.time)), cities: m.cities ?? [], pages, topic };
 }
 
 const ENTRIES: Entry[] = [
@@ -103,6 +117,7 @@ const ENTRIES: Entry[] = [
     .filter(([, s]) => !s.hidden)
     .map(([date, s]) => fromAutoShort(date, s.file, s.id)),
   ...REELS.reels.map(fromReel),
+  ...(MANUAL.shorts as ManualShort[]).map(fromManual),
   ...LONGS.videos.map((v) => ({
     ...base(v.id, v.title, "long", parisToIso(v.date, v.time)),
     cities: v.cities,
@@ -126,6 +141,11 @@ export function allVideos(topics?: VideoTopic[]): Video[] {
 }
 
 /** Pour scripts/video-posters.ts. */
+/** Date ISO de la dernière vidéo déjà en ligne à `now` (l'heure du build), pour le sitemap. */
+export function latestVideoDate(now: string = new Date().toISOString()): string | null {
+  return ENTRIES.find((e) => e.live <= now)?.live ?? null;
+}
+
 export function videoIds(): { id: string; kind: Video["kind"]; live: string }[] {
   return ENTRIES.map(({ id, kind, live }) => ({ id, kind, live }));
 }

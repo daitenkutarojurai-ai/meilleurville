@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { VideoSection } from "@/components/VideoSection";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -196,6 +197,8 @@ export default function VillesMoinsCheresPage() {
           </p>
         </Card>
       </div>
+
+      <VideoSection path="/classements/villes-moins-cheres" heading="Le sujet en vidéo" intro="Un T2 avec un seul SMIC : la carte en moins d'une minute." band="band-sky" max={2} moreHref="/videos" />
 
       <Footer />
     </main>

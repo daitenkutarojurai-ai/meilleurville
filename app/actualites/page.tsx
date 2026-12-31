@@ -9,6 +9,8 @@ import { PoliticalNewsFeed } from "@/components/PoliticalNewsFeed";
 import { ReportCTA } from "@/components/ReportCTA";
 import { ExternalAnchor } from "@/components/ExternalAnchor";
 import { AgendaFeed, AgendaSourceLine } from "@/components/AgendaFeed";
+import { ArticleCard } from "@/components/ArticleCard";
+import { publishedArticles } from "@/lib/articles";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { citiesWithAgenda, nationalAgenda } from "@/lib/city-agenda-feed";
 import { todayParis } from "@/lib/city-events";
@@ -18,19 +20,21 @@ export const dynamic = "force-static";
 
 // F71 : « actualités lyon » recevait 463 impressions sans page en face. Ce hub
 // réunit ce que le site sait dater et sourcer, ville par ville. Aucun JSON-LD
-// `NewsArticle` : nous ne sommes pas l'éditeur de ces faits, nous renvoyons à
-// celui qui les publie. Ne pas écrire ici que « rien ne vient de la presse » :
+// `NewsArticle` ici : pour l'agenda, le fil politique et les arrêtés, nous ne
+// sommes pas l'éditeur de ces faits, nous renvoyons à celui qui les publie. Nos
+// propres articles (études et débats, `lib/articles/`) ont chacun leur page
+// `/actualites/<slug>`, et c'est elle qui porte le `NewsArticle`. Ne pas écrire ici que « rien ne vient de la presse » :
 // c'est vrai des sorties et des arrêtés, pas du fil politique, dont plusieurs
 // entrées résument un média cité (`data/political-news.ts`).
 export const metadata: Metadata = {
-  title: "Actualités des villes : agenda, politique, arrêtés",
+  title: "Actualités des villes : études, débats, agenda",
   description:
-    "Les sorties de la semaine, l'actualité politique et les derniers arrêtés de catastrophe naturelle, ville par ville. Chaque ligne est datée et sourcée.",
-  alternates: { canonical: "/actualites" },
+    "Nos études et nos débats chiffrés sur les villes, les sorties de la semaine, l'actualité politique et les arrêtés de catastrophe naturelle. Tout est daté et sourcé.",
+  alternates: { canonical: "/actualites", types: { "application/rss+xml": "/actualites/feed.xml" } },
   openGraph: {
     images: ["/opengraph-image"],
-    title: "Actualités des villes : agenda, politique, arrêtés",
-    description: "Sorties de la semaine, faits politiques et arrêtés de catastrophe naturelle, datés et sourcés.",
+    title: "Actualités des villes : études, débats, agenda",
+    description: "Études et débats chiffrés, sorties de la semaine, faits politiques et arrêtés, datés et sourcés.",
   },
 };
 
@@ -85,6 +89,7 @@ export default function ActualitesPage() {
   const next = nationalAgenda({ from: plusDays(today, 7), to: later, limit: 16, skip: week });
   const orders = latestCatnatOrders(6);
   const cities = citiesWithAgenda(now);
+  const articles = publishedArticles(now.getTime());
 
   return (
     <main id="main-content" className="min-h-screen">
@@ -101,11 +106,12 @@ export default function ActualitesPage() {
             <h1 className="text-3xl font-bold tracking-tight gradient-text sm:text-4xl">Actualités des villes</h1>
           </div>
           <p className="mt-4 max-w-2xl text-[var(--text-secondary)] sm:text-lg">
-            Les sorties à venir, les faits politiques et les arrêtés de catastrophe naturelle, ville par ville.
-            Chaque ligne est datée et renvoie à sa source.
+            Nos études et nos débats chiffrés, les sorties à venir, les faits politiques et les arrêtés de
+            catastrophe naturelle, ville par ville. Chaque ligne est datée et renvoie à sa source.
           </p>
           <nav aria-label="Sur cette page" className="mt-5 flex flex-wrap gap-2 text-sm">
             {[
+              ...(articles.length > 0 ? [["#a-la-une", "Études et débats"]] : []),
               ["#semaine", "Cette semaine"],
               ["#a-suivre", "Les semaines suivantes"],
               ["#actu-politique", "Politique"],
@@ -123,6 +129,29 @@ export default function ActualitesPage() {
           </nav>
         </div>
       </section>
+
+      {articles.length > 0 && (
+        <section className="band band-pink py-10">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <h2 id="a-la-une" className={`${H2} scroll-mt-24`}>À la une : études et débats</h2>
+            <p className="mb-5 mt-1 text-sm text-[var(--text-secondary)]">
+              Un chiffre, une méthode publique, et une question pour vous. Les commentaires sont ouverts sous chaque article.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {articles.slice(0, 9).map((a, i) => (
+                <div key={a.slug} className={i === 0 ? "sm:col-span-2 lg:col-span-2" : ""}>
+                  <ArticleCard article={a} lead={i === 0} />
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-[var(--text-secondary)]">
+              <a href="/actualites/feed.xml" className={LINK}>
+                Suivre par RSS
+              </a>
+            </p>
+          </div>
+        </section>
+      )}
 
       {week.length > 0 && (
         <section className="band band-sky py-10">

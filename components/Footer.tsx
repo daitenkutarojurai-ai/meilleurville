@@ -9,7 +9,8 @@ const LINKS_FR = {
   Explorer: [
     { label: "Toutes les villes", href: "/villes" },
     { label: "Avis & notes des villes", href: "/avis" },
-    { label: "Actualités & agenda", href: "/actualites" },
+    { label: "Actualités, études et débats", href: "/actualites" },
+    { label: "Vidéos", href: "/videos" },
     { label: "Par région", href: "/regions" },
     { label: "Par département", href: "/departements" },
     { label: "Carte interactive", href: "/carte" },
@@ -42,6 +43,7 @@ const LINKS_FR = {
   ],
   "À propos & Légal": [
     { label: "Notre mission", href: "/about" },
+    { label: "Espace presse", href: "/presse" },
     { label: "FAQ", href: "/faq" },
     { label: "Glossaire", href: "/glossaire" },
     { label: "Contact", href: "/contact" },

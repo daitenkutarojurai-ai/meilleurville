@@ -4,6 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Badge } from "@/components/ui/Badge";
 import { CITIES_SEED } from "@/data/cities-seed";
+import { RANKING_META } from "@/lib/rankings-meta";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 
@@ -21,21 +22,21 @@ const aboutBreadcrumb = breadcrumbJsonLd([
 
 const TEAM = [
   {
-    name: "Équipe Data",
+    name: "Les données",
     role: "Collecte & modélisation des scores",
-    description: "Nous agrégerons les données ouvertes (INSEE, data.gouv.fr, OpenStreetMap) avec les avis de notre communauté pour calculer des scores objectifs et transparents.",
+    description: "Nous agrégeons des données ouvertes (Insee, data.gouv.fr, OpenStreetMap) pour calculer des notes que chacun peut vérifier. La formule et les sources sont publiques.",
     emoji: "📊",
   },
   {
-    name: "Équipe Produit",
+    name: "Le produit",
     role: "Expérience utilisateur",
     description: "Chaque fonctionnalité est conçue pour répondre à une vraie question de quelqu'un qui doit décider où vivre. Rien de superflu, tout de fonctionnel.",
     emoji: "🎯",
   },
   {
-    name: "Équipe Communauté",
+    name: "Les lecteurs",
     role: "Avis & contributions",
-    description: "La qualité de MaVilleIdéale dépend de la communauté. Nous avons construit des systèmes anti-manipulation et de vérification pour que chaque avis compte.",
+    description: "Les fiches et les articles sont ouverts aux commentaires, et un formulaire permet de signaler une erreur. Quand un chiffre est faux, nous le corrigeons et nous le disons.",
     emoji: "🤝",
   },
 ];
@@ -54,11 +55,11 @@ const VALUES = [
   {
     emoji: "🌍",
     title: "Données réelles, pas de marketing",
-    body: "Nous n'acceptons pas de contenu sponsorisé déguisé. Les scores viennent de données publiques et d'avis vérifiés, pas de dossiers de presse des offices de tourisme.",
+    body: "Nous n'acceptons pas de contenu sponsorisé déguisé. Les scores viennent de données publiques, pas de dossiers de presse des offices de tourisme.",
   },
   {
     emoji: "👥",
-    title: "Community-first",
+    title: "Les habitants d'abord",
     body: "Les habitants connaissent leur ville mieux que n'importe quelle base de données. Leur expérience vécue est au cœur du produit — nous la structurons, nous ne la remplaçons pas.",
   },
 ];
@@ -91,7 +92,7 @@ export default function AboutPage() {
           {[
             { value: `${CITIES_SEED.length}`, label: "Villes profilées" },
             { value: "8", label: "Axes de notation" },
-            { value: "12", label: "Classements thématiques" },
+            { value: `${Object.keys(RANKING_META).length}`, label: "Classements thématiques" },
             { value: "100%", label: "Données ouvertes" },
           ].map(({ value, label }) => (
             <div key={label} className="rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-5 text-center">
@@ -148,6 +149,46 @@ export default function AboutPage() {
                 <div className="text-sm text-[var(--text-secondary)] leading-relaxed">{t.description}</div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Rédaction : qui écrit, avec quelle aide. La page d'article y renvoie (#redaction). */}
+        <div id="redaction" className="scroll-mt-24">
+          <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-6">Qui écrit, et comment</h2>
+          <div className="space-y-4 text-[var(--text-secondary)] leading-relaxed">
+            <p>
+              MaVilleIdéale est un site indépendant. Son éditeur et son directeur de la publication sont nommés dans
+              les{" "}
+              <Link href="/mentions-legales" className="font-semibold text-[var(--accent)] hover:underline">
+                mentions légales
+              </Link>
+              . Aucune ville, aucune agence et aucun annonceur ne relit nos textes avant publication.
+            </p>
+            <p>
+              Les articles de la rubrique{" "}
+              <Link href="/actualites" className="font-semibold text-[var(--accent)] hover:underline">
+                Actualités
+              </Link>{" "}
+              partent des données du site. Leurs chiffres ne sont pas écrits à la main : ils sont calculés depuis nos
+              fichiers de données, eux-mêmes tirés de sources publiques citées sous chaque article, avec la méthode de
+              calcul.
+            </p>
+            <p>
+              Une IA (Claude, d&apos;Anthropic) aide à rédiger les textes et à faire les calculs. C&apos;est signalé sous
+              chaque article concerné. Elle ne décide ni des notes ni des classements, qui suivent une{" "}
+              <Link href="/methode" className="font-semibold text-[var(--accent)] hover:underline">
+                méthode publique
+              </Link>
+              .
+            </p>
+            <p>
+              Nous ne reprenons pas les articles de la presse, nous ne commentons pas les personnes, et nous ne faisons
+              pas de pronostic électoral. Une erreur ?{" "}
+              <Link href="/contact?topic=erreur" className="font-semibold text-[var(--accent)] hover:underline">
+                Écrivez-nous
+              </Link>{" "}
+              : nous vérifions, nous corrigeons, et la date de mise à jour est indiquée sur l&apos;article.
+            </p>
           </div>
         </div>
 

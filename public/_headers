@@ -20,6 +20,13 @@
   Content-Type: image/png
   Cache-Control: public, max-age=86400
 
+# Les routes de flux s'exportent en fichiers .xml : sans cette règle elles partent en
+# application/xml et un lecteur RSS qui se fie au type ne les reconnaît pas (audit 2026-12-31).
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/*/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
 # HTML + everything else: baseline security headers.
 #
 # No Cache-Control here on purpose. Cloudflare MERGES every matching rule, so a

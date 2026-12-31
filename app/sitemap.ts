@@ -1,3 +1,5 @@
+import { articleModified, articlePath, publishedArticles } from "@/lib/articles";
+import { latestVideoDate } from "@/lib/videos";
 import { MetadataRoute } from "next";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { CITIES_LIGHT } from "@/lib/cities-light";
@@ -62,6 +64,8 @@ const STATIC_UPDATED = new Date("2026-05-24");
 // F71 : les agendas ouverts à l'index et /actualites changent à chaque relevé OpenAgenda.
 const AGENDA_UPDATED = new Date(AGENDA_REFRESHED_AT);
 const LEGAL_UPDATED = new Date("2026-05-19"); // cgu/confidentialite/mentions-legales
+// /videos change à chaque vidéo mise en ligne : la date de la dernière sortie déjà passée.
+const VIDEOS_UPDATED = new Date(latestVideoDate() ?? "2026-12-31");
 
 // Order MUST stay stable per locale — the sitemap chunk URL is /sitemap/<index>.xml,
 // and that URL is what's listed in robots.txt + (eventually) Search Console.
@@ -190,7 +194,14 @@ function staticSection(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/orientation-politique`, lastModified: CITY_DATA_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/presidentielle-2027`, lastModified: CITY_DATA_UPDATED, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE_URL}/actualites`, lastModified: AGENDA_UPDATED, changeFrequency: "daily", priority: 0.8 },
-    { url: `${BASE_URL}/videos`, lastModified: STATIC_UPDATED, changeFrequency: "weekly", priority: 0.6 },
+    // Articles datés de /actualites : seuls ceux déjà en ligne à l'heure du build ont une URL.
+    ...publishedArticles().map((a) => ({
+      url: `${BASE_URL}${articlePath(a)}`,
+      lastModified: new Date(articleModified(a)),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    { url: `${BASE_URL}/videos`, lastModified: VIDEOS_UPDATED, changeFrequency: "weekly", priority: 0.6 },
     { url: `${BASE_URL}/projection-5ans`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/copilot`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/quitter`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },

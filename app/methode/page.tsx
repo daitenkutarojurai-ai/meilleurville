@@ -45,7 +45,7 @@ const PRINCIPLES = [
   {
     icon: Bot,
     title: "IA limitée et signalée",
-    desc: "Claude (Anthropic) est utilisé uniquement pour générer le résumé éditorial des fiches villes. Il n'influence aucun score. Tous les contenus IA sont étiquetés.",
+    desc: "Claude (Anthropic) aide à rédiger le résumé éditorial des fiches villes et les articles de la rubrique Actualités. Il n'influence aucun score, et chaque article écrit avec son aide le signale en bas de page.",
   },
   {
     icon: AlertTriangle,

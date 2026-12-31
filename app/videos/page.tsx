@@ -12,14 +12,14 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Vidéos : duels de villes, classements, chiffres clés",
+  title: "Vidéos : débats sur la carte, duels de villes, classements",
   description:
-    "Toutes les vidéos MaVilleIdéale : duels de villes, tops régionaux, classements et documentaires. À suivre aussi sur YouTube, Instagram et Facebook.",
+    "Toutes les vidéos MaVilleIdéale : les grands débats sur la carte de France, la présidentielle vue des villes, duels, tops régionaux et documentaires.",
   alternates: { canonical: "/videos" },
   openGraph: {
     images: ["/opengraph-image"],
     title: "Les vidéos MaVilleIdéale",
-    description: "Duels de villes, classements et tops régionaux, en vidéo.",
+    description: "Les grands débats sur la carte de France, duels de villes, classements et tops régionaux, en vidéo.",
   },
 };
 
@@ -39,17 +39,20 @@ export default function VideosPage() {
             <span className="gradient-text">Nos vidéos</span>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-[var(--text-secondary)] sm:text-lg">
-            Deux villes face à face, le top 5 d&apos;une région, une ville en cinq chiffres : les données du site en
-            vidéo courte, plusieurs fois par semaine.
+            Où commence le Sud, combien de bises, chocolatine ou pain au chocolat : les débats qui divisent la
+            France, sur la carte. Et aussi des duels de villes, des tops régionaux et une ville en cinq chiffres,
+            plusieurs fois par semaine.
           </p>
           <FollowLinks socials={SOCIAL_FR} className="mt-6 justify-center" />
         </div>
       </section>
 
+      <VideoSection videos={allVideos(["debat"])} heading="Les grands débats, sur la carte" intro="Chacun a sa frontière, sa recette et son camp. Et vous ?" band="band-pink" follow={false} />
+      <VideoSection videos={allVideos(["politique"])} heading="La présidentielle 2027 en chiffres" intro="Sondages et résultats par ville, sans pronostic." band="band-aqua" follow={false} />
       <VideoSection videos={allVideos(["duel"])} heading="Duels de villes" intro="Deux villes, six critères, un verdict." band="band-indigo" follow={false} />
-      <VideoSection videos={allVideos(["classement", "region"])} heading="Classements et tops régionaux" intro="Le top 5, révélé du dernier au premier." band="band-pink" follow={false} />
+      <VideoSection videos={allVideos(["classement", "region"])} heading="Classements et tops régionaux" intro="Le top 5, révélé du dernier au premier." band="band-lilac" follow={false} />
       <VideoSection videos={allVideos(["ville"])} heading="Une ville en 5 chiffres" intro="Loyer, sécurité, soleil, transports : l'essentiel d'une ville." band="band-sky" follow={false} />
-      <VideoSection videos={allVideos(["autre"])} heading="Et aussi" band="band-lilac" follow={false} />
+      <VideoSection videos={allVideos(["autre"])} heading="Et aussi" band="band-indigo" follow={false} />
 
       <section className="band band-white py-10">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">

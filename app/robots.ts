@@ -28,6 +28,8 @@ export default function robots(): MetadataRoute.Robots {
     // (Google supports multiple Sitemap: lines and a parent index file).
     sitemap: [
       `${BASE_URL}/sitemap-index.xml`,
+      // Sitemap Google News : les articles de /actualites des deux derniers jours (FR seulement).
+      ...(DEFAULT_LOCALE === "fr" ? [`${BASE_URL}/sitemap-news.xml`] : []),
       ...SITEMAP_INDEXES.map((i) => `${BASE_URL}/sitemap/${i}.xml`),
     ],
   };

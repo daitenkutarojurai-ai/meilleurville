@@ -1,0 +1,18 @@
+{
+  "_doc": "Shorts faits à la main et programmés à la main sur YouTube, Facebook et Instagram (label IA posé sur chaque plateforme). Ce fichier ne publie rien : il sert seulement à les montrer sur le site (lib/videos.ts). Ne PAS les ajouter à reels-schedule.json, que reels-publish.yml lit pour publier sur Facebook et Instagram : ils sortiraient deux fois. date + time (Paris) = mise en ligne YouTube, la carte n'apparaît sur le site qu'à partir de là ; si la vidéo est déplacée ou retirée dans ~/Documents/video-library.md, corriger ou retirer la ligne ici. topic : debat ou politique (sections de /videos). pages = pages du site où la montrer ; cities = duel de deux villes (pages de la paire et des deux villes ajoutées d'office).",
+  "shorts": [
+    { "youtube": "CGWXTSUNXbw", "date": "2026-12-26", "time": "18:00", "topic": "debat", "title": "Le Sud, ça commence où ?", "pages": ["/actualites/le-sud-commence-ou"] },
+    { "youtube": "vg28MDPjLBY", "date": "2026-12-27", "time": "12:00", "topic": "politique", "title": "Dis-moi ton âge, je te dis qui est en tête pour 2027", "pages": ["/presidentielle-2027"] },
+    { "youtube": "61K47JRu_u0", "date": "2026-12-29", "time": "18:00", "topic": "debat", "title": "Au SMIC, un T2 est trop cher dans 9 villes sur 10", "pages": ["/classements/villes-moins-cheres", "/actualites/smic-loyer-t2-villes"] },
+    { "youtube": "sq3T_qr5Bjg", "date": "2026-12-30", "time": "18:00", "topic": "politique", "title": "Un seul candidat fait jeu égal avec Marine Le Pen dans les sondages", "pages": ["/presidentielle-2027"] },
+    { "youtube": "qoI5XL0PIbI", "date": "2026-12-31", "time": "18:00", "topic": "debat", "title": "C'est combien de bises chez toi ?", "pages": [] },
+    { "youtube": "9P3IdkurzjA", "date": "2027-01-02", "time": "18:00", "topic": "debat", "title": "Le coin de France le plus loin de la mer", "pages": ["/actualites/ville-la-plus-loin-de-la-mer"] },
+    { "youtube": "5X0ymupTCr8", "date": "2027-01-05", "time": "18:00", "topic": "debat", "title": "La Bretagne, ça commence où ?", "pages": ["/regions/bretagne"] },
+    { "youtube": "vUNpAkAkgHI", "date": "2027-01-07", "time": "12:00", "topic": "debat", "title": "Galette ou brioche des rois ?", "pages": [] },
+    { "youtube": "U0dEmaiyhiU", "date": "2027-01-09", "time": "18:00", "topic": "politique", "title": "L'abstention a battu Macron, Le Pen et Mélenchon dans plus de 400 villes", "pages": ["/presidentielle-2027"] },
+    { "youtube": "FWZ2D130G60", "date": "2027-01-12", "time": "18:00", "topic": "debat", "title": "La province, ça commence où ?", "pages": [] },
+    { "youtube": "sQUOO7ddH48", "date": "2027-01-16", "time": "18:00", "topic": "debat", "title": "Chocolatine ou pain au chocolat ?", "pages": [] },
+    { "youtube": "pnExmufyEWU", "date": "2027-01-19", "time": "18:00", "topic": "debat", "title": "Le Nord, ça commence où ?", "pages": ["/regions/hauts-de-france"] },
+    { "youtube": "tFr2lhzhG1k", "date": "2027-01-23", "time": "12:00", "topic": "debat", "title": "Marseille à Paris : « T'as pas la mer ! » Le match retour", "pages": [], "cities": ["paris", "marseille"] }
+  ]
+}

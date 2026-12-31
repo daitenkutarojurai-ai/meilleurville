@@ -14,6 +14,7 @@ import { Footer } from "@/components/Footer";
 import { FranceHeatmap } from "@/components/FranceHeatmap";
 import { TopFiveCities } from "@/components/TopFiveCities";
 import { VideoSection } from "@/components/VideoSection";
+import { ArticlesTeaser } from "@/components/ArticlesTeaser";
 import { allVideos } from "@/lib/videos";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { CityMarquee } from "@/components/CityMarquee";
@@ -139,11 +140,14 @@ export default function HomePage() {
         );
       })()}
 
+      {/* Derniers articles de /actualites (études et débats), absents tant qu'aucun n'est en ligne. */}
+      <ArticlesTeaser />
+
       {/* Dernières vidéos : les 4 plus récentes déjà en ligne (les programmées apparaissent à leur heure). */}
       <VideoSection
         videos={HOME_VIDEOS}
         heading="Nos dernières vidéos"
-        intro="Duels de villes, classements, tops régionaux : nos données en moins d'une minute."
+        intro="Débats sur la carte, duels de villes, classements : nos données en moins d'une minute."
         band="band-pink"
         max={4}
         moreHref="/videos"
