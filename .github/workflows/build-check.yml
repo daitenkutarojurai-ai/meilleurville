@@ -7,7 +7,7 @@
 #
 # Aucun secret, aucun déploiement : rien ne part en ligne. Le dépôt est public,
 # les minutes sont gratuites. Un nouveau push sur la même branche annule le
-# build en cours. Compter environ 40 minutes.
+# build en cours. Compter environ 20 minutes (19 min le 31/12/2026, dont 16 de build).
 name: build-check
 
 on:
