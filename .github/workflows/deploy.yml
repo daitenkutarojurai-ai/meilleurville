@@ -181,9 +181,10 @@ jobs:
           sleep 240
           ok=1
           for u in https://www.mavilleideale.fr/ https://bestcitiesinfrance.com/; do
-            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$u")"
+            code="$(curl -s -o /dev/null -w '%{http_code} %header{cf-mitigated}' --max-time 30 "$u")"
             echo "$code $u"
-            [ "$code" = "200" ] || ok=0
+            # 403 challenge = filtre anti-robots de Cloudflare (HQ-5), pas une panne
+            case "$code" in "200 "*|"403 challenge") ;; *) ok=0;; esac
           done
           [ "$ok" = 1 ] || { echo "::error::un domaine ne répond pas 200"; exit 1; }
           echo "Déployé : $(git rev-parse --short HEAD)"

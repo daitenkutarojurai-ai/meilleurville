@@ -333,9 +333,10 @@ say "-> vérification (attente ${PROPAGATION_WAIT_S}s de propagation)"
 sleep "$PROPAGATION_WAIT_S"
 checks_ok=1
 for u in "https://www.mavilleideale.fr/" "https://bestcitiesinfrance.com/"; do
-  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$u")"
+  code="$(curl -s -o /dev/null -w '%{http_code} %header{cf-mitigated}' --max-time 30 "$u")"
   say "   ${code} ${u}"
-  [[ "$code" == "200" ]] || checks_ok=0
+  # 403 challenge = filtre anti-robots de Cloudflare (HQ-5), pas une panne
+  [[ "$code" == "200 "* || "$code" == "403 challenge" ]] || checks_ok=0
 done
 if (( ! checks_ok )); then
   stop 1 "=== deployed but a domain does not answer 200 — sha not recorded ==="

@@ -70,10 +70,12 @@ jobs:
           fi
 
           # 4. Production en ligne.
+          # Bot Fight Mode (HQ-5) peut répondre 403 « cf-mitigated: challenge » à une machine de GitHub :
+          # Cloudflare filtre un robot, le site n'est pas en panne.
           for url in https://www.mavilleideale.fr/ https://bestcitiesinfrance.com/ https://www.mavilleideale.fr/guides https://bestcitiesinfrance.com/guides; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$url" || echo 000)
+            code=$(curl -s -o /dev/null -w '%{http_code} %header{cf-mitigated}' -L --max-time 30 "$url" || echo 000)
             echo "$url -> $code"
-            [ "$code" = 200 ] || problems+=("$url répond $code")
+            case "$code" in "200 "*|"403 challenge") ;; *) problems+=("$url répond $code");; esac
           done
 
           {

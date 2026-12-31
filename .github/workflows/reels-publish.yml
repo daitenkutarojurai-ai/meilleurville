@@ -74,7 +74,10 @@ jobs:
         if: steps.pick.outputs.file != ''
         run: |
           gh release download reels-assets --pattern "${{ steps.pick.outputs.file }}" --dir reels-out
-          test "$(curl -s -o /dev/null -w '%{http_code}' '${{ steps.pick.outputs.link }}')" = 200
+          code="$(curl -s -o /dev/null -w '%{http_code} %header{cf-mitigated}' '${{ steps.pick.outputs.link }}')"
+          echo "$code"
+          # 403 challenge = filtre anti-robots de Cloudflare (HQ-5) devant la machine de GitHub, pas une page absente
+          case "$code" in "200 "*|"403 challenge") ;; *) exit 1;; esac
 
       - name: Publication Facebook + Instagram
         if: steps.pick.outputs.file != ''
