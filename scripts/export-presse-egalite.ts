@@ -1,7 +1,7 @@
 // Classement égalité femmes-hommes : le CSV du kit presse et le communiqué, calculés depuis lib/gender-equality.ts.
 //   npx tsx --tsconfig tsconfig.json scripts/export-presse-egalite.ts
 // Sort : public/presse/egalite-femmes-hommes-2027-mavilleideale.csv
-//        docs/seo/kits-presse/2027-03-04-egalite-femmes-hommes.md
+//        docs/seo/kits-presse/2027-01-14-egalite-femmes-hommes.md
 // À relancer après toute retouche de data/gender-equality.json ou des poids, et avant l'envoi à la presse.
 import { writeFileSync } from "node:fs";
 import { EQUALITY_PATH, EQUALITY_RELEASE_AT } from "../lib/fr-index-policy";
@@ -35,7 +35,7 @@ const md = `# Kit presse : égalité femmes-hommes, le classement des villes (so
 
 Fichier généré par \`scripts/export-presse-egalite.ts\` : ne pas le corriger à la main, relancer le script.
 À envoyer par le propriétaire, après son accord sur chaque mail (\`contacts\`, règles dans ProjectsHQ/outreach). Aucune adresse personnelle ici.
-Accroche de calendrier : 8 mars, journée internationale des droits des femmes. La page s'ouvre seule le ${day} ; avant, elle est en ligne mais hors index.
+La page s'ouvre seule le ${day} ; avant, elle est en ligne mais hors index. Envois à la presse à partir de cette date (décision du propriétaire, 31/12/2026). Le 8 mars, journée internationale des droits des femmes, est une seconde occasion : ne réécrire qu'aux rédactions qui ont répondu.
 
 ## Communiqué (version courte)
 
@@ -61,10 +61,10 @@ Chaque ligne du CSV donne un titre local : « ${p.localExample} ». Ne jamais é
 ## Cibles (types de médias)
 
 1. Presse quotidienne régionale des villes en tête et en queue de classement, et des grandes villes : l'angle local se suffit.
-2. Rubriques société et égalité des quotidiens nationaux, pour les sujets du 8 mars.
+2. Rubriques société et égalité des quotidiens nationaux.
 3. Radios locales : format « chiffre du jour ».
 4. Journalistes data : CSV réutilisable.
 5. Associations et délégations locales aux droits des femmes : usage d'information, avec les réserves de méthode.
 `;
-writeFileSync("docs/seo/kits-presse/2027-03-04-egalite-femmes-hommes.md", md);
+writeFileSync("docs/seo/kits-presse/2027-01-14-egalite-femmes-hommes.md", md);
 console.log(`${EQUALITY_RANKED.length} villes · ${p.headline}`);

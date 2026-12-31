@@ -99,7 +99,7 @@ export function isAgendaIndexable(slug: string, now: Date = new Date()): boolean
  * pour être relue (promesse faite à une lectrice le 2026-12-31, ticket HQ-155). À cette date elle
  * devient indexable, entre dans le sitemap, le hub des classements la lie et son article sort.
  */
-export const EQUALITY_RELEASE_AT = "2027-03-04T12:30:00+01:00";
+export const EQUALITY_RELEASE_AT = "2027-01-14T12:30:00+01:00";
 export const EQUALITY_PATH = "/classements/egalite-femmes-hommes";
 export function isEqualityReleased(now: Date = new Date()): boolean {
   return now.getTime() >= Date.parse(EQUALITY_RELEASE_AT);

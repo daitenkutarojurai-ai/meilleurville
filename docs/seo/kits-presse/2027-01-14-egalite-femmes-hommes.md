@@ -1,8 +1,8 @@
-# Kit presse : égalité femmes-hommes, le classement des villes (sortie le 4 mars 2027)
+# Kit presse : égalité femmes-hommes, le classement des villes (sortie le 14 janvier 2027)
 
 Fichier généré par `scripts/export-presse-egalite.ts` : ne pas le corriger à la main, relancer le script.
 À envoyer par le propriétaire, après son accord sur chaque mail (`contacts`, règles dans ProjectsHQ/outreach). Aucune adresse personnelle ici.
-Accroche de calendrier : 8 mars, journée internationale des droits des femmes. La page s'ouvre seule le 4 mars 2027 ; avant, elle est en ligne mais hors index.
+La page s'ouvre seule le 14 janvier 2027 ; avant, elle est en ligne mais hors index. Envois à la presse à partir de cette date (décision du propriétaire, 31/12/2026). Le 8 mars, journée internationale des droits des femmes, est une seconde occasion : ne réécrire qu'aux rédactions qui ont répondu.
 
 ## Communiqué (version courte)
 
@@ -31,7 +31,7 @@ Chaque ligne du CSV donne un titre local : « Nantes, 87e sur 517 pour l'égalit
 ## Cibles (types de médias)
 
 1. Presse quotidienne régionale des villes en tête et en queue de classement, et des grandes villes : l'angle local se suffit.
-2. Rubriques société et égalité des quotidiens nationaux, pour les sujets du 8 mars.
+2. Rubriques société et égalité des quotidiens nationaux.
 3. Radios locales : format « chiffre du jour ».
 4. Journalistes data : CSV réutilisable.
 5. Associations et délégations locales aux droits des femmes : usage d'information, avec les réserves de méthode.
