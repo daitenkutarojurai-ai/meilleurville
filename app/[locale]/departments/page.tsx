@@ -69,14 +69,14 @@ export default function EnDepartmentsHub() {
           <div className="flex items-center justify-center gap-3 mb-3">
             <EmojiBadge emoji="🏙️" tone="pink" />
             <span className="inline-flex items-center rounded-full grad-head-0 px-3 py-1 text-xs font-semibold uppercase tracking-widest">
-              {sortedDepts.length} departments
+              {sortedDepts.length - 1} departments and the Lyon Metropolis
             </span>
           </div>
           <h1 className="text-4xl sm:text-6xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-[1.05]">
             Cities by <span className="font-display gradient-text-anim italic">department</span>
           </h1>
           <p className="text-[var(--text-secondary)] text-lg max-w-2xl mx-auto">
-            {sortedDepts.length} French departments, {CITIES_SEED.length} cities ranked by overall score. Click the map, or type a number, a name or your city.
+            {sortedDepts.length - 1} French departments and the Lyon Metropolis, {CITIES_SEED.length} cities ranked by overall score. Click the map, or type a number, a name or your city.
           </p>
         </div>
       </section>

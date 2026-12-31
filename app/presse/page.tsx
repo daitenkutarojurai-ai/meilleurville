@@ -184,12 +184,13 @@ export default function PressePage() {
         </h2>
         <Card className="p-5 mb-6 text-sm text-[var(--text-secondary)] leading-relaxed space-y-3">
           <p className="font-bold text-[var(--text-primary)]">
-            Les petites villes devant : une ville de plus de 100 000 habitants n&apos;arrive en tête que dans {DEPTS_BIG_CITY} départements sur {PALMARES.length}
+            Les petites villes devant : une ville de plus de 100 000 habitants n&apos;arrive en tête que {DEPTS_BIG_CITY} fois sur {PALMARES.length}
           </p>
           <ul className="list-disc pl-5 space-y-1">
             <li>Sur {LEADERS.length} villes en tête de leur département, {LEADERS_SMALL} ont moins de 20 000 habitants. La première place est partagée dans {DEPTS_SHARED} départements.</li>
             <li>Les mieux notées : {joinFr(BEST_LEADERS.map((c) => `${c.name} (${c.dept}, ${fr1(c.score)}/10)`))}.</li>
             <li>Le revers : pour {LEADERS_WEAK_TRANSPORT} de ces {LEADERS.length} villes, la note la plus basse est celle des transports.</li>
+            <li>Le palmarès compte {PALMARES.length} lignes : les {PALMARES.length - 1} départements, et la métropole de Lyon, comptée à part du Rhône.</li>
           </ul>
           <p>
             Méthode : note globale sur 10 à partir de huit critères, établie à partir de données publiques et d&apos;une calibration éditoriale. Le palmarès compare les{" "}

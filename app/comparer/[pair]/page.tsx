@@ -20,7 +20,7 @@ import { EmailOffer } from "@/components/EmailOffer";
 import { fitTitle } from "@/lib/brand";
 import { cityShareImage } from "@/lib/city-images";
 import { cardImage, socialMeta } from "@/lib/social-meta";
-import { fr1 } from "@/lib/serp-lead";
+import { fr1, numRaw } from "@/lib/serp-lead";
 import { VideoSection } from "@/components/VideoSection";
 
 type Props = { params: Promise<{ pair: string }> };
@@ -28,7 +28,6 @@ type Props = { params: Promise<{ pair: string }> };
 // SEO_PAIRS is shared with app/sitemap.ts to avoid drift
 import { SEO_PAIRS } from "@/lib/comparer-pairs";
 import { SEO_TRIPLETS } from "@/lib/comparer-triplets";
-import { fr1, numRaw } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.

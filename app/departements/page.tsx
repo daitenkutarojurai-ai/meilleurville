@@ -90,7 +90,7 @@ export default function DepartementsPage() {
           <div className="flex items-center justify-center gap-3 mb-3">
             <EmojiBadge emoji="🏙️" tone="pink" />
             <span className="inline-flex items-center rounded-full grad-head-0 px-3 py-1 text-xs font-semibold uppercase tracking-widest">
-              {sortedDepts.length} départements
+              {sortedDepts.length - 1} départements et la métropole de Lyon
             </span>
           </div>
           <h1 className="text-4xl sm:text-6xl font-bold text-[var(--text-primary)] mb-4 tracking-tight leading-[1.05]">
