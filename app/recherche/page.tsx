@@ -38,14 +38,13 @@ const GLOSSARY_INDEX = [
 ];
 
 export default function RecherchePage() {
-  // Trim each guide to the fields actually consulted client-side, to keep the
-  // serialized payload reasonable. (Intro stays — needed for the snippet.)
+  // Seuls les champs lus côté client partent dans la page. La recherche ne lit et n'affiche
+  // que les 110 premiers caractères de l'intro : l'envoyer entière, avec la catégorie et les
+  // tags que personne ne lisait, pesait environ 1,8 Mo de données de page (HQ-153).
   const guides = GUIDES.map((g) => ({
     slug: g.slug,
     title: g.title,
-    intro: g.intro,
-    category: g.category,
-    tags: g.tags ?? [],
+    excerpt: g.intro.slice(0, 110) + (g.intro.length > 110 ? "…" : ""),
   }));
 
   const cities = CITIES_SEED.map((c) => ({

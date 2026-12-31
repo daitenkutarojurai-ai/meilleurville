@@ -38,11 +38,12 @@ const GLOSSARY_INDEX = [
 ];
 
 export default function SearchPage() {
+  // Only the fields the client reads: the search matches and shows the first 110 characters
+  // of the intro, so the full text and the unused category stay on the server (HQ-153).
   const guides = EN_GUIDES.map((g) => ({
     slug: g.slug,
     title: g.title,
-    intro: g.intro,
-    category: g.category,
+    excerpt: g.intro.slice(0, 110) + (g.intro.length > 110 ? "…" : ""),
   }));
 
   const cities = CITIES_SEED.map((c) => ({

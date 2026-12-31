@@ -70,9 +70,10 @@ export const metadata: Metadata = {
       "en-US": EN_URL,
       "x-default": FR_URL,
     },
-    types: {
-      "application/rss+xml": `${SITE_URL}/feed.xml`,
-    },
+    // Site français : le lien de découverte RSS est posé dans le <head> ci-dessous, parce
+    // qu'un `alternates` de page remplace celui-ci en entier et que presque toutes les pages
+    // en ont un (canonical). Le site anglais garde l'ancien comportement.
+    ...(IS_EN ? { types: { "application/rss+xml": `${SITE_URL}/feed.xml` } } : {}),
   },
   title: {
     default: SITE_TITLE,
@@ -184,6 +185,15 @@ export default function RootLayout({
             value: "f7bf2ba0-104b-4a75-a147-95a72a993c0f",
           } as unknown as React.MetaHTMLAttributes<HTMLMetaElement>)}
         />
+        {/* Découverte du flux RSS sur toutes les pages françaises (HQ-153). */}
+        {!IS_EN && (
+          <link
+            rel="alternate"
+            type="application/rss+xml"
+            title="MaVilleIdéale : les guides"
+            href={`${SITE_URL}/feed.xml`}
+          />
+        )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         {/* Consent Mode v2 default — denied until the user accepts. Plain inline
             script (not next/script) so it ships in the static HTML and runs

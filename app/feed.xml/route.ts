@@ -16,12 +16,36 @@ const escapeXml = (s: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 
+/**
+ * Le flux porte les 100 derniers guides parus, pas les 1 786 du corpus (1,76 Mo, audit du
+ * 2026-12-31). Le tri suit la date que `<pubDate>` affiche : `publishedAt`, puis `updatedAt`
+ * pour deux guides parus le même jour, puis le slug pour un ordre stable d'un build à l'autre.
+ */
+const FEED_SIZE = 100;
+type FeedGuide = { slug: string; publishedAt: string; updatedAt: string };
+const time = (d: string) => new Date(d).getTime();
+
+function latestGuides<T extends FeedGuide>(guides: readonly T[]): T[] {
+  return [...guides]
+    .sort(
+      (a, b) =>
+        time(b.publishedAt) - time(a.publishedAt) ||
+        time(b.updatedAt) - time(a.updatedAt) ||
+        a.slug.localeCompare(b.slug),
+    )
+    .slice(0, FEED_SIZE);
+}
+
+/** Dernier changement parmi les guides listés : jamais plus ancien que le `<pubDate>` le plus récent. */
+function lastBuildDate(listed: readonly FeedGuide[]): string {
+  const latest = Math.max(...listed.flatMap((g) => [time(g.publishedAt), time(g.updatedAt)]));
+  return new Date(latest).toUTCString();
+}
+
 export const dynamic = "force-static";
 export async function GET() {
   if (IS_EN) {
-    const sorted = [...EN_GUIDES].sort(
-      (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-    );
+    const sorted = latestGuides(EN_GUIDES);
 
     const items = sorted
       .map((g) => {
@@ -45,7 +69,7 @@ export async function GET() {
     <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Honest, data-backed guides on where to live in France for expats and movers.</description>
     <language>en</language>
-    <lastBuildDate>${new Date(sorted[0].updatedAt).toUTCString()}</lastBuildDate>
+    <lastBuildDate>${lastBuildDate(sorted)}</lastBuildDate>
 ${items}
   </channel>
 </rss>
@@ -59,9 +83,7 @@ ${items}
     });
   }
 
-  const sorted = [...GUIDES].sort(
-    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-  );
+  const sorted = latestGuides(GUIDES);
 
   const items = sorted
     .map((g) => {
@@ -85,7 +107,7 @@ ${items}
     <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guides MaVilleIdéale — où vivre en France, sans bullshit, données à l'appui.</description>
     <language>fr-FR</language>
-    <lastBuildDate>${new Date(sorted[0].updatedAt).toUTCString()}</lastBuildDate>
+    <lastBuildDate>${lastBuildDate(sorted)}</lastBuildDate>
 ${items}
   </channel>
 </rss>
