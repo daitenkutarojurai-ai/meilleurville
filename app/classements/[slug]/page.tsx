@@ -31,6 +31,19 @@ const SERP_TITLE: Record<string, string> = {
   budget: "Villes les moins chères où bien vivre : top 2027 et loyers",
   gastronomie: "Villes de France où l'on mange le mieux : classement 2027",
   "bord-de-mer": "Meilleures villes en bord de mer où vivre : classement 2027",
+  // 2026-12-31 : l'année dans le titre des classements qui ne l'avaient pas (audit du site, édition 2027).
+  teletravail: "Meilleures villes pour télétravailler : classement 2027",
+  famille: "Meilleures villes pour une famille : classement 2027",
+  nature: "Meilleures villes pour les amoureux de la nature : top 2027",
+  etudiant: "Meilleures villes étudiantes de France : classement 2027",
+  retraite: "Meilleures villes pour la retraite : classement 2027",
+  soleil: "Villes les plus ensoleillées de France : classement 2027",
+  securite: "Villes les plus sûres de France : classement 2027",
+  culture: "Villes à la meilleure vie culturelle : classement 2027",
+  mobilite: "Meilleures villes pour vivre sans voiture : classement 2027",
+  investissement: "Meilleures villes où investir en immobilier : top 2027",
+  sante: "Meilleures villes pour la santé et les soins : top 2027",
+  climat: "Villes au climat le plus agréable : classement 2027",
 };
 /** Classement « moins chères » : les premières villes (ex æquo jamais coupés) avec leur loyer T2. */
 function budgetLead(): { name: string; slug: string; rent: number }[] {

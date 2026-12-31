@@ -103,7 +103,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: IS_EN ? "en_US" : "fr_FR",
     siteName: SITE_NAME,
-    url: SITE_URL,
+    // Pas de `url` ici : une cinquantaine de pages sans openGraph propre héritaient de l'adresse
+    // de l'accueil (og:url faux). Sans lui, un partage reprend l'adresse de la page, la bonne.
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
