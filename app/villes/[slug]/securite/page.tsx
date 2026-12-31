@@ -247,7 +247,7 @@ export default async function SecuritePage({ params }: Props) {
           </div>
           <div>
             <Link href="/classements/securite-femme-seule" className="text-[var(--accent)] hover:underline">
-              → Le même socle, vu du retour tardif d&apos;une femme seule
+              → Sécurité pour une femme seule : notre estimation
             </Link>
             <span className="text-[var(--text-tertiary)]">
               {" "}— la sécurité y reste dominante, la desserte du soir fait le reste de l&apos;écart.

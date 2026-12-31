@@ -37,7 +37,7 @@ export const OWNER_EN_PRO: Record<string, string> = {
   score_sans_voiture: "Fully liveable without a car",
   score_teletravail: "Great connectivity for remote work",
   score_qualite_air: "Excellent air quality",
-  score_securite_femme_seule: "Safe for women living alone",
+  score_securite_femme_seule: "Fairly safe and well served by transport (estimate)",
   score_jeune_actif: "Active 25-35 community",
   score_famille: "Great for raising children",
 };
@@ -50,7 +50,7 @@ export const OWNER_EN_CON: Record<string, string> = {
   score_sans_voiture: "Very difficult without a car",
   score_teletravail: "Limited fibre coverage and coworking",
   score_qualite_air: "Degraded air quality",
-  score_securite_femme_seule: "Below-average safety for women alone",
+  score_securite_femme_seule: "Safety or transport below average (estimate)",
   score_jeune_actif: "Young demographic under-represented",
   score_famille: "Not the best choice for families",
 };
@@ -127,7 +127,7 @@ function frToEn(): { axis: Map<string, string>; owner: Map<string, string> } {
     score_sans_voiture: { label: "Vie sans voiture", pro: "Vivable sans voiture", con: "Sans voiture, la vie est compliquée" },
     score_teletravail: { label: "Télétravail", pro: "Très bon cadre pour télétravailler", con: "Couverture fibre et coworking limités" },
     score_qualite_air: { label: "Qualité air", pro: "Qualité de l'air remarquable", con: "Qualité de l'air dégradée" },
-    score_securite_femme_seule: { label: "Sécurité femme seule", pro: "Sentiment de sécurité solo-femme", con: "Sentiment de sécurité solo-femme en retrait" },
+    score_securite_femme_seule: { label: "Sécurité femme seule", pro: "Ville plutôt sûre et bien desservie (estimation)", con: "Sécurité ou transports en retrait (estimation)" },
     score_jeune_actif: { label: "Jeune actif", pro: "Communauté 25-35 ans dynamique", con: "Démographie jeune peu représentée" },
     score_famille: { label: "Famille", pro: "Très bien pour élever des enfants", con: "Pas le meilleur choix pour une famille" },
   };

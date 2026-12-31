@@ -12,6 +12,8 @@ import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
 import { byScore, palmaresDepartements, rankIn } from "@/lib/palmares-departements";
 import { fr1, joinFr } from "@/lib/serp-lead";
+import { EQUALITY_PATH, isEqualityReleased } from "@/lib/fr-index-policy";
+import { equalityPress } from "@/lib/gender-equality-press";
 
 export const metadata: Metadata = {
   title: "Espace presse · Données et classements des villes françaises",
@@ -35,6 +37,9 @@ const DEPTS_BIG_CITY = PALMARES.filter((d) => d.leaders.some((c) => c.population
 const DEPTS_SHARED = PALMARES.filter((d) => d.leaders.length > 1).length;
 const LEADERS_WEAK_TRANSPORT = LEADERS.filter((c) => c.worst.labels.includes("transports")).length;
 const BEST_LEADERS = [...LEADERS].sort((a, b) => b.score - a.score).filter((c) => c.score >= 7.8);
+
+// Communiqué du classement égalité : affiché à partir de la sortie du classement, pas avant.
+const EQUALITY_PRESS = isEqualityReleased() ? equalityPress() : null;
 
 const ANGLES = [
   {
@@ -147,6 +152,32 @@ export default function PressePage() {
           <Download className="h-4 w-4" />
           Télécharger le classement complet ({CITIES_COUNT} villes, CSV)
         </a>
+
+        {EQUALITY_PRESS && (
+          <>
+            <h2 id="egalite-femmes-hommes" className="scroll-mt-24 text-xl font-bold text-[var(--text-primary)] mb-4">
+              Communiqué : égalité femmes-hommes, le classement des villes
+            </h2>
+            <Card className="p-5 mb-6 text-sm text-[var(--text-secondary)] leading-relaxed space-y-3">
+              <p className="font-bold text-[var(--text-primary)]">{EQUALITY_PRESS.headline}</p>
+              <ul className="list-disc pl-5 space-y-1">
+                {EQUALITY_PRESS.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+              <p>Méthode : {EQUALITY_PRESS.method}</p>
+              <p>Ce que le classement ne mesure pas : {EQUALITY_PRESS.limits}</p>
+              <p className="flex flex-wrap gap-3">
+                <a href="/presse/egalite-femmes-hommes-2027-mavilleideale.csv" download className="text-[var(--accent)] underline underline-offset-2">
+                  Les huit chiffres par ville (CSV)
+                </a>
+                <Link href={EQUALITY_PATH} className="text-[var(--accent)] underline underline-offset-2">
+                  Le classement et sa méthode
+                </Link>
+              </p>
+            </Card>
+          </>
+        )}
 
         <h2 id="palmares-2027" className="scroll-mt-24 text-xl font-bold text-[var(--text-primary)] mb-4">
           Communiqué : palmarès 2027, la ville en tête de chaque département

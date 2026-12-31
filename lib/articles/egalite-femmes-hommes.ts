@@ -16,6 +16,9 @@ export function egaliteFemmesHommes(): Article {
   const big = rows.filter((r) => pop(r) >= BIG);
   const bestBig = big[0];
   const worstBig = big[big.length - 1];
+  // Ex æquo : toutes les grandes villes au même rang sont citées.
+  const bestBigs = bestBig ? big.filter((r) => r.rank === bestBig.rank) : [];
+  const bestBigNames = andList(bestBigs.map((r) => r.city.name));
   const paris = rows.find((r) => r.city.slug === "paris");
   const bigInTop = (k: number) => big.filter((r) => r.rank <= k).length;
 
@@ -53,9 +56,9 @@ export function egaliteFemmesHommes(): Article {
     publishedAt: EQUALITY_RELEASE_AT,
     title: headline,
     metaTitle: `Égalité femmes-hommes : le classement de ${n} villes`,
-    description: `Emploi, salaire, élues, crèches, maternité : ${n} villes notées. ${first.city.name} est première${bestBig ? `, ${bestBig.city.name} première grande ville au ${ordinal(bestBig.rank)} rang` : ""}.`,
+    description: `Emploi, salaire, élues, crèches, maternité : ${n} villes notées. ${first.city.name} est première${bestBig ? `, ${bestBigNames} ${bestBigs.length > 1 ? "premières grandes villes" : "première grande ville"} au ${ordinal(bestBig.rank)} rang` : ""}.`,
     figure: { value: `${dec(first.total)}/10`, label: `la note de ${first.city.name}, première sur ${n} villes` },
-    lead: `Où les femmes travaillent-elles autant que les hommes, pour un salaire proche, avec des élues aux commandes, des places d'accueil pour les enfants et une maternité à côté ? Nous avons noté ${n} villes sur huit chiffres publics. ${first.city.name} arrive en tête avec ${dec(first.total)}/10, ${last.city.name} ferme la marche avec ${dec(last.total)}/10.${bestBig ? ` Et la première ville de plus de ${int(BIG)} habitants, ${bestBig.city.name}, n'est que ${ordinal(bestBig.rank)}.` : ""}`,
+    lead: `Où les femmes travaillent-elles autant que les hommes, pour un salaire proche, avec des élues aux commandes, des places d'accueil pour les enfants et une maternité à côté ? Nous avons noté ${n} villes sur huit chiffres publics. ${first.city.name} arrive en tête avec ${dec(first.total)}/10, ${last.city.name} ferme la marche avec ${dec(last.total)}/10.${bestBig ? (bestBigs.length > 1 ? ` Et les premières villes de plus de ${int(BIG)} habitants, ${bestBigNames}, ne sont que ${ordinal(bestBig.rank)}es ex æquo.` : ` Et la première ville de plus de ${int(BIG)} habitants, ${bestBig.city.name}, n'est que ${ordinal(bestBig.rank)}.`) : ""}`,
     blocks: [
       {
         type: "stats",

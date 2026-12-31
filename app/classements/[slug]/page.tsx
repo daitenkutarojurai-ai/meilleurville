@@ -505,11 +505,11 @@ export default async function RankingPage({ params }: Props) {
                 <ArrowUpRight className="mt-0.5 h-4 w-4 flex-shrink-0 text-[var(--accent)]" aria-hidden />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors leading-snug">
-                    Sécurité d&apos;une femme seule, transport du soir compris
+                    Sécurité pour une femme seule : une estimation
                   </p>
                   <p className="text-xs text-[var(--text-tertiary)] mt-0.5">
-                    Même socle SSMSI, autre question : non pas où l&apos;on relève le moins de
-                    faits, mais d&apos;où l&apos;on rentre le soir sans dépendre d&apos;une voiture.
+                    Même note de sécurité, plus la desserte en transports : où l&apos;on se déplace
+                    sans dépendre d&apos;une voiture.
                   </p>
                 </div>
               </Link>

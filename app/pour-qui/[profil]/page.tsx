@@ -218,7 +218,7 @@ export default async function ProfilePage({ params }: Props) {
         {["solo-femme", "celibataires"].includes(profile.slug) && (
           <section>
             <h3 className="text-lg font-bold text-[var(--text-primary)] mb-3">
-              Le classement complémentaire — le retour du soir
+              Le classement complémentaire : sécurité et transports
             </h3>
             <Link href="/classements/securite-femme-seule" className="block">
               <Card className="hover:border-[var(--accent)]/40 cursor-pointer transition-colors">
@@ -226,14 +226,14 @@ export default async function ProfilePage({ params }: Props) {
                   <span className="text-2xl" aria-hidden>👤</span>
                   <div>
                     <p className="font-semibold text-[var(--text-primary)]">
-                      Les villes où une femme seule rentre le soir le plus sereinement
+                      Sécurité pour une femme seule : notre estimation ville par ville
                     </p>
                     <p className="text-xs text-[var(--text-secondary)] mt-1">
                       Le top ci-dessus pondère plusieurs axes à la fois ; celui-ci n&apos;en
-                      retient que deux — la sécurité SSMSI, dominante, et la densité du réseau
-                      de transport en proxy du trajet de fin de soirée. C&apos;est un composite
-                      d&apos;indicateurs existants, pas un relevé de violences faites aux
-                      femmes : la page le dit avant de citer le moindre rang.
+                      retient que deux : la note de sécurité de la ville, qui domine, et sa desserte
+                      en transports. C&apos;est une estimation à partir de notes existantes, pas une
+                      mesure des violences faites aux femmes : la page le dit avant de citer le
+                      moindre rang.
                     </p>
                   </div>
                 </div>

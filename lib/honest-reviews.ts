@@ -71,7 +71,7 @@ const OWNER_LABELS_PRO: Record<string, string> = {
   score_sans_voiture: "Vivable sans voiture",
   score_teletravail: "Très bon cadre pour télétravailler",
   score_qualite_air: "Qualité de l'air remarquable",
-  score_securite_femme_seule: "Sentiment de sécurité solo-femme",
+  score_securite_femme_seule: "Ville plutôt sûre et bien desservie (estimation)",
   score_jeune_actif: "Communauté 25-35 ans dynamique",
   score_famille: "Très bien pour élever des enfants",
 };
@@ -84,7 +84,7 @@ const OWNER_LABELS_CON: Record<string, string> = {
   score_sans_voiture: "Sans voiture, la vie est compliquée",
   score_teletravail: "Couverture fibre et coworking limités",
   score_qualite_air: "Qualité de l'air dégradée",
-  score_securite_femme_seule: "Sentiment de sécurité solo-femme en retrait",
+  score_securite_femme_seule: "Sécurité ou transports en retrait (estimation)",
   score_jeune_actif: "Démographie jeune peu représentée",
   score_famille: "Pas le meilleur choix pour une famille",
 };

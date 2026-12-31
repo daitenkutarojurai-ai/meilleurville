@@ -276,7 +276,7 @@ export default async function MacroRegionSafetyPage({ params }: Props) {
           </div>
           <div>
             <Link href="/classements/securite-femme-seule" className="text-[var(--accent)] hover:underline">
-              → Les villes où une femme seule rentre le soir le plus sereinement
+              → Sécurité pour une femme seule : notre estimation
             </Link>
             <span className="text-[var(--text-tertiary)]">
               {" "}— même matière SSMSI, pondérée par la densité du réseau de transport.

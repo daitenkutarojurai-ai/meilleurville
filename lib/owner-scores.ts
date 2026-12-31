@@ -312,7 +312,7 @@ function securiteFemmeSeule(city: SeedCity): OwnerScore {
     key: "score_securite_femme_seule",
     label: "Sécurité femme seule",
     value: round1(value),
-    source: "Proxy v0 — sécurité (SSMSI) pondérée 70% + densité transport (proxy retour soir) 30%. À remplacer par SSMSI VFFS spécifique femmes + indice tramway-tard-le-soir.",
+    source: "Estimation : note de sécurité de la ville (70 %) et note de transports (30 %). Ce n'est pas une mesure de la sécurité des femmes, qu'aucune statistique publique ne donne par ville.",
     kind: "proxy-v0",
   };
 }

@@ -669,10 +669,10 @@ export const PROFILE_PAGES: ProfileDef[] = [
     slug: "solo-femme",
     emoji: "👤",
     label: "Femme seule",
-    metaTitle: "Meilleures villes femme seule 2027 — Top 20 France",
-    metaDescription: "Top 20 villes françaises adaptées aux femmes seules : sécurité nocturne, densité transport tardif, qualité de vie urbaine.",
+    metaTitle: "Meilleures villes pour une femme seule en 2027 : top 20",
+    metaDescription: "Les 20 villes du site les mieux notées pour une femme seule : sécurité, transports, culture et qualité de vie. Une estimation, avec sa méthode.",
     intro:
-      "Femme seule : sécurité globale ne suffit pas — il faut sécurité nocturne ET transport tardif. Ces 20 villes maximisent le retour soir serein, sans renoncer à la qualité de vie urbaine et culturelle.",
+      "Pour une femme seule, la note de sécurité ne suffit pas : il faut aussi des transports pour se déplacer sans voiture. Ces 20 villes sont les mieux notées sur la sécurité, les transports, la culture et la qualité de vie. C'est une estimation : aucune statistique publique ne mesure la sécurité des femmes ville par ville.",
     weights: { securiteFemmeSeule: 3.0, securiteNocturne: 2.0, transport: 1.5, culture: 1.0, life: 1.0 },
     reasonHint: (c) =>
       `Sécurité ${c.scores.safety.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,

@@ -286,7 +286,7 @@ export default function SafetyHubPage() {
             <Card className="hover:shadow-md transition-shadow h-full">
               <div className="text-2xl mb-1">👤</div>
               <div className="text-sm font-semibold text-[var(--text-primary)]">Sécurité femme seule</div>
-              <div className="text-xs text-[var(--text-tertiary)] mt-1">Sécurité pondérée par le transport du soir</div>
+              <div className="text-xs text-[var(--text-tertiary)] mt-1">Estimation : sécurité et transports</div>
             </Card>
           </Link>
           <Link href="/red-flags" className="block">
