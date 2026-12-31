@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "@/components/AppLink";
 import { Thermometer, Sun, Moon, Play, Pause, ChevronRight } from "lucide-react";
 import type { CityLight } from "@/lib/cities-light";
@@ -13,6 +13,8 @@ import {
   metricValue,
   type ClimateMetric,
 } from "@/lib/climate-2040-timeline";
+import { LazyFrance3D } from "@/components/france3d/LazyFrance3D";
+import type { Item3D } from "@/components/france3d/France3D";
 
 // French border + Corsica — reused from FranceHeatmap / CarteClient
 const BORDER: Array<[number, number]> = [
@@ -71,6 +73,9 @@ const METRIC_ICON: Record<ClimateMetric, typeof Thermometer> = {
   tropicalNights: Moon,
 };
 
+// Departments named on the 3D map, from the coolest coast to the hottest valley.
+const LABELS_3D = ["84", "75", "69", "31", "33", "59", "29", "67", "2A", "63"];
+
 const METRIC_LABEL_EN: Record<ClimateMetric, { label: string; unit: string }> = {
   julyC: { label: "July temperature", unit: "°C" },
   days30C: { label: "Days above 30 °C / yr", unit: "d" },
@@ -89,6 +94,9 @@ export function TimelapseClient({ locale = "fr", cities }: { locale?: "fr" | "en
   const [year, setYear] = useState(CLIMATE_TIMELINE_MIN_YEAR);
   const [metric, setMetric] = useState<ClimateMetric>("days30C");
   const [playing, setPlaying] = useState(false);
+  const [want3D, setWant3D] = useState(false);
+  const [has3D, setHas3D] = useState(true);
+  const no3D = useCallback(() => setHas3D(false), []);
 
   useEffect(() => {
     if (!playing) return;
@@ -121,6 +129,32 @@ export function TimelapseClient({ locale = "fr", cities }: { locale?: "fr" | "en
       };
     });
   }, [year, metric]);
+
+  // 3D view: one volume per department, at the average of its cities. The height
+  // scale is the same for every year, so the relief really rises from 2026 to 2040.
+  const depts = useMemo(() => {
+    const groups = new Map<string, CityLight[]>();
+    for (const c of cities) {
+      const code = c.inseeCode.slice(0, 2);
+      groups.set(code, [...(groups.get(code) ?? []), c]);
+    }
+    return [...groups];
+  }, [cities]);
+  const items3D = useMemo<Item3D[]>(() => {
+    const mean = (list: CityLight[], y: number) =>
+      list.reduce((s, c) => s + metricValue(interpolateClimate(c, y), metric), 0) / list.length;
+    const lo = Math.min(...depts.map(([, l]) => mean(l, CLIMATE_TIMELINE_MIN_YEAR)));
+    const hi = Math.max(...depts.map(([, l]) => mean(l, CLIMATE_TIMELINE_MAX_YEAR)));
+    const unit = metric === "julyC" ? " °C" : metric === "days30C" ? (locale === "en" ? " days" : " j") : locale === "en" ? " nights" : " nuits";
+    return depts.map(([code, list]) => {
+      const v = mean(list, year), name = code === "69" ? "Rhône" : list[0].department;
+      const shown = metric === "julyC" ? v.toFixed(1).replace(".", locale === "en" ? "." : ",") : String(Math.round(v));
+      return {
+        id: code, codes: [code], name: `${name} (${code})`, short: name, h: (v - lo) / (hi - lo), value: `${shown}${unit}`, color: metricColor(metric, v),
+        sub: locale === "en" ? `in ${year}, average of ${list.length} cit${list.length > 1 ? "ies" : "y"}` : `en ${year}, moyenne de ${list.length} ville${list.length > 1 ? "s" : ""}`,
+      };
+    });
+  }, [depts, year, metric, locale]);
 
   const top5 = useMemo(
     () => [...interpolatedCities].sort((a, b) => b.value - a.value).slice(0, 5),
@@ -217,19 +251,45 @@ export function TimelapseClient({ locale = "fr", cities }: { locale?: "fr" | "en
 
       <div className="grid lg:grid-cols-[1fr_280px] gap-6">
         {/* Map */}
-        <div className="rounded-3xl border border-[#0F2419]/40 shadow-2xl shadow-[var(--accent)]/20 p-4 sm:p-6 overflow-hidden"
+        <div className="rounded-3xl border border-[#312E81]/50 shadow-2xl shadow-[var(--accent)]/20 p-4 sm:p-6 overflow-hidden"
           style={{
-            background: "radial-gradient(ellipse 80% 100% at 50% 0%, #1F3A2A 0%, #15301F 55%, #0B1E14 100%)",
+            background: "radial-gradient(ellipse 80% 100% at 50% 0%, #3B34A8 0%, #251D72 50%, #170F3D 100%)",
           }}>
-          <div className="mb-2 flex items-center justify-between text-[11px] uppercase tracking-widest font-semibold text-[#84CC16]/80">
-            <span>{metricLabel(metric)}</span>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-widest font-semibold text-[#C7D2FE]">
+            <span>{metricLabel(metric)} · {year}</span>
+            {has3D && (
+              <span className="inline-flex rounded-full border border-[#A5B4FC]/20 bg-white/5 p-0.5 text-[10px] font-bold">
+                {([false, true] as const).map((on) => (
+                  <button
+                    key={String(on)}
+                    type="button"
+                    onClick={() => setWant3D(on)}
+                    aria-pressed={want3D === on}
+                    aria-label={on ? t("Vue 3D", "3D view") : t("Vue 2D", "2D view")}
+                    className={"min-h-8 rounded-full px-3.5 transition-colors " + (want3D === on ? "bg-gradient-to-r from-[#6366F1] to-[#DB2777] text-white" : "text-[#C7D2FE] hover:text-white")}
+                  >
+                    {on ? "3D" : "2D"}
+                  </button>
+                ))}
+              </span>
+            )}
             <span>{t("moyenne France", "France average")} · <span className="text-white font-mono-data">{avg} {metricUnit(metric)}</span></span>
           </div>
+          {want3D && has3D ? (
+            <LazyFrance3D
+              items={items3D}
+              labelIds={LABELS_3D}
+              locale={locale}
+              stagger={false}
+              onUnavailable={no3D}
+              ariaLabel={t(`Carte 3D des départements en ${year} : ${metricLabel(metric)}`, `3D map of departments in ${year}: ${metricLabel(metric)}`)}
+            />
+          ) : (
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={`${t("Carte timelapse climat", "Climate timelapse map")} ${year} — ${metricLabel(metric)}`}>
             <defs>
               <radialGradient id="tlFill" cx="50%" cy="40%" r="60%">
-                <stop offset="0%" stopColor="#34D399" stopOpacity="0.16" />
-                <stop offset="100%" stopColor="#0F2419" stopOpacity="0.05" />
+                <stop offset="0%" stopColor="#C7D2FE" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#1E1B4B" stopOpacity="0.08" />
               </radialGradient>
               <filter id="tlDotGlow" x="-150%" y="-150%" width="400%" height="400%">
                 <feGaussianBlur stdDeviation="2.5" result="b" />
@@ -238,18 +298,13 @@ export function TimelapseClient({ locale = "fr", cities }: { locale?: "fr" | "en
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
-              <pattern id="tlGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(132,204,22,0.07)" strokeWidth="1" />
-              </pattern>
               <style>{`
                 .tl-dot circle { transition: fill 0.45s ease, r 0.45s ease; }
               `}</style>
             </defs>
 
-            <rect width={W} height={H} fill="url(#tlGrid)" />
-
-            <path d={BORDER_PATH} fill="url(#tlFill)" stroke="#84CC16" strokeOpacity="0.35" strokeWidth="1.5" />
-            <path d={CORSICA_PATH} fill="url(#tlFill)" stroke="#84CC16" strokeOpacity="0.35" strokeWidth="1.5" />
+            <path d={BORDER_PATH} fill="url(#tlFill)" stroke="#A5B4FC" strokeOpacity="0.6" strokeWidth="1.5" />
+            <path d={CORSICA_PATH} fill="url(#tlFill)" stroke="#A5B4FC" strokeOpacity="0.6" strokeWidth="1.5" />
 
             {interpolatedCities.map((c) => {
               const r = c.population > 200000 ? 7 : c.population > 80000 ? 5 : c.population > 30000 ? 4 : 3;
@@ -262,9 +317,10 @@ export function TimelapseClient({ locale = "fr", cities }: { locale?: "fr" | "en
               );
             })}
           </svg>
+          )}
 
           {/* Legend */}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[10px] font-mono-data text-[#C4D5C0]">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] font-mono-data text-[#E0E7FF]">
             {[
               { c: "#3B82F6", l: t("très bas", "very low") },
               { c: "#22D3EE", l: t("bas", "low") },
@@ -279,6 +335,14 @@ export function TimelapseClient({ locale = "fr", cities }: { locale?: "fr" | "en
               </span>
             ))}
           </div>
+          {want3D && has3D && (
+            <p className="mt-2 text-center text-xs leading-relaxed text-[#C7D2FE]">
+              {t(
+                "Hauteur : moyenne des villes suivies du département, sur la même échelle de 2026 à 2040. Contours : IGN.",
+                "Height: average of the cities tracked in the department, on the same scale from 2026 to 2040. Outlines: IGN.",
+              )}
+            </p>
+          )}
         </div>
 
         {/* Sidebar — top affected */}

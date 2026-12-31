@@ -1878,3 +1878,10 @@ Captures `next dev` + playwright `/villes/lyon/bruit` 1440 et 390 px, `scrollWid
 **Changé** : composant serveur `components/DuelCard.tsx` (zéro JS) : note globale rendue de chaque ville en couleur de palier, pastille « devant » (lecteurs d'écran inclus), « Voir le duel → », phrase de légende (10 = meilleur). Branché sur FR (50 duels) et EN (≤ 120). Notes via `CITIES_SEED` (rendues).
 **Contrôles** : `tsc` propre, `integrity` vert, rendu `renderToStaticMarkup` FR/EN vérifié. Pas de build ni capture (cloud).
 **Suite** : triplets `TripletView`, quartiers, `/avis`.
+
+## 2026-12-29 ~19:00 UTC — cartes 3D : `/carte` refaite, relief des départements, frise climat
+
+**Surface** : vue 3D de `/carte` (demande du propriétaire). Avant : carte inclinée à l'envers (le nord vers le lecteur), rectangles plats couchés, hauteurs toutes pareilles, contour d'une cinquantaine de points.
+**Changé** : moteur WebGL2 maison `components/france3d/` (aucune dépendance, 14 Ko de contours compressés, chargé à la demande, dessine seulement quand quelque chose bouge). `/carte` : colonnes par ville, volumes par département et par région. Nouveau bloc « La France en relief » (`components/ReliefFrance.tsx`) sur `/departements`, EN `/departments` et EN `/map`. `/climat-2040-timelapse` : bascule 2D/3D, et fond vert foncé remplacé par l'indigo des autres cartes.
+**Règles** : les hauteurs vont de la plus petite à la plus grande valeur, pas de zéro, et la page le dit ; les départements sans donnée DVF restent gris ; listes et valeurs lisibles sans la 3D ; message de repli sans WebGL ; `prefers-reduced-motion` respecté.
+**Suite** : la même vue pour une seule région si elle est utilisée.

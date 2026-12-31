@@ -8,6 +8,8 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { DepartementFinder, type DeptEntry } from "@/components/DepartementFinder";
 import { DepartementMap, type DeptMapEntry } from "@/components/DepartementMap";
+import { ReliefFrance } from "@/components/ReliefFrance";
+import { RELIEF_DEPTS } from "@/lib/relief-data";
 import { deptNumber } from "@/lib/dept-slug";
 import { hubTitle } from "@/lib/brand";
 import { pathAlternates } from "@/lib/i18n";
@@ -105,6 +107,12 @@ export default function DepartementsPage() {
       <section className="band band-indigo py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <DepartementMap entries={mapEntries} />
+        </div>
+      </section>
+
+      <section id="relief" className="band band-lilac scroll-mt-20 py-10 sm:py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <ReliefFrance depts={RELIEF_DEPTS} />
         </div>
       </section>
 
