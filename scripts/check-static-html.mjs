@@ -51,6 +51,9 @@ const DEFAULT_PAGES = [
   "/classements/egalite-femmes-hommes",
   "/guides/meilleure-ville-famille-france",
   "/villes/lyon/logement",
+  "/videos/CGWXTSUNXbw",
+  "/presse",
+  "/contact",
 ];
 
 const VOID = new Set([
