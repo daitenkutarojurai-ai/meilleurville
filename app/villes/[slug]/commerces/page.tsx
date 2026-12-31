@@ -18,6 +18,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { cityAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = computeCommerce(city);
   return {
     title: fitTitle(`Commerces à ${city.name} · couverture, marchés, centre-ville`),
-    description: clampMeta(`Couverture commerciale de ${city.name} (${city.department}) : offre ${COMMERCE_LEVEL_LABEL[c.coverage.level].toLowerCase()}, marchés & proximité, grandes surfaces, vitalité du centre-ville. Score ${c.composite.toFixed(1)}/10 (10 = excellent).`),
+    description: clampMeta(`Couverture commerciale de ${city.name} (${city.department}) : offre ${COMMERCE_LEVEL_LABEL[c.coverage.level].toLowerCase()}, marchés & proximité, grandes surfaces, vitalité du centre-ville. Score ${fr1(c.composite)}/10 (10 = excellent).`),
     alternates: cityAlternates("commerces", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -58,7 +59,7 @@ function CommerceBlock({ dim, label }: { dim: CommerceDimension; label: string }
       </div>
       <div className="flex items-baseline gap-2 mb-2">
         <div className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-          {dim.score.toFixed(1)}
+          {fr1(dim.score)}
           <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
         </div>
       </div>
@@ -83,7 +84,7 @@ export default async function CommercesPage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `La couverture commerciale de ${city.name} est-elle bonne ?`,
-      a: `${city.name} (${city.department}) affiche un score de couverture commerciale de ${c.composite.toFixed(1)}/10 (10 = excellent). Détail : couverture globale ${c.coverage.score.toFixed(1)}/10, proximité & marchés ${c.proximity.score.toFixed(1)}/10, grandes surfaces ${c.bigBox.score.toFixed(1)}/10, vitalité du centre-ville ${c.centreVille.score.toFixed(1)}/10. ${c.signature}`,
+      a: `${city.name} (${city.department}) affiche un score de couverture commerciale de ${fr1(c.composite)}/10 (10 = excellent). Détail : couverture globale ${fr1(c.coverage.score)}/10, proximité & marchés ${fr1(c.proximity.score)}/10, grandes surfaces ${fr1(c.bigBox.score)}/10, vitalité du centre-ville ${fr1(c.centreVille.score)}/10. ${c.signature}`,
     },
     {
       q: `Y a-t-il des marchés à ${city.name} ?`,
@@ -144,7 +145,7 @@ export default async function CommercesPage({ params }: Props) {
             </span>
           </div>
           <div className="text-4xl font-bold tabular-nums text-[var(--text-primary)] mb-3">
-            {c.composite.toFixed(1)}
+            {fr1(c.composite)}
             <span className="text-lg font-normal text-[var(--text-tertiary)] ml-1">/10</span>
           </div>
           <p className="text-xs text-[var(--text-tertiary)] mb-2">10 = couverture dense et diversifiée · 0 = désert commercial.</p>

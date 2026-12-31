@@ -18,6 +18,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -94,7 +95,7 @@ export default async function MacroRegionRisksPage({ params }: Props) {
         most.length > 0
           ? `Top 3 des villes au composite de risque le plus élevé en ${macro.label} (10 = exposition maximale) : ${most
               .slice(0, 3)
-              .map((c) => `${c.name} (${c.composite.toFixed(1)}/10)`)
+              .map((c) => `${c.name} (${fr1(c.composite)}/10)`)
               .join(", ")}.`
           : `Aucune ville de plus de 10 000 habitants n'est référencée pour cette macro-région.`,
     },
@@ -211,7 +212,7 @@ export default async function MacroRegionRisksPage({ params }: Props) {
                       </td>
                       <td className="px-3 py-2 text-right">
                         <span className="font-bold tabular-nums text-red-600">
-                          {c.composite.toFixed(1)}
+                          {fr1(c.composite)}
                         </span>
                         <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                           /10
@@ -280,7 +281,7 @@ export default async function MacroRegionRisksPage({ params }: Props) {
                     </td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-emerald-600">
-                        {c.composite.toFixed(1)}
+                        {fr1(c.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         /10

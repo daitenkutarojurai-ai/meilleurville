@@ -10,6 +10,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: "Portraits-types · Qui déménage en France et pourquoi — 2027",
@@ -211,7 +212,7 @@ export default function PortraitsTypesPage() {
                     <div>
                       <div className="text-xs text-[var(--text-tertiary)] mb-0.5">{p.archetypeLabel}</div>
                       <div className="text-2xl font-black font-mono-data" style={{ color }}>
-                        {nicheScore.toFixed(1)}
+                        {fr1(nicheScore)}
                         <span className="text-sm font-normal text-[var(--text-tertiary)]">/10</span>
                       </div>
                     </div>

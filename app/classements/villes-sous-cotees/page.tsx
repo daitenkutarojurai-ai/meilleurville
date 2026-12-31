@@ -9,6 +9,7 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { HOUSING } from "@/data/housing";
 import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: "Villes sous-cotées 2027 · Petites villes à découvrir",
@@ -144,7 +145,7 @@ export default function VillesSousCoteesPage() {
                 </span>
                 <span className="text-right flex-shrink-0">
                   <span className={`font-mono-data font-bold ${scoreColor(row.city.scores.global)} block`}>
-                    {row.city.scores.global.toFixed(1)}
+                    {fr1(row.city.scores.global)}
                   </span>
                   <span className="text-[10px] text-[var(--text-tertiary)]">qualité de vie</span>
                 </span>

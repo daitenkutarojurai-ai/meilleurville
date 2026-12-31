@@ -10,6 +10,7 @@ import { useMemo, useState } from "react";
 import Link from "@/components/AppLink";
 import { Card } from "@/components/ui/Card";
 import { scoreColor } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 interface CityRow {
   slug: string;
@@ -262,7 +263,7 @@ export function PurchaseSimulator({ cities }: Props) {
                     </span>
                     <span className="text-right flex-shrink-0">
                       <span className={`font-mono-data font-bold ${scoreColor(c.score)}`}>
-                        {c.score.toFixed(1)}
+                        {num1(c.score)}
                       </span>
                       <span className="text-[10px] text-emerald-600 block">
                         +{fmtEuro(headroom)} marge

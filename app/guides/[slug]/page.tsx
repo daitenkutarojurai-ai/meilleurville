@@ -30,6 +30,7 @@ import { AWIN_BUSINESS_GUIDES } from "@/lib/awin";
 import { decodeParam } from "@/lib/route-params";
 import { articleModifiedDate, cityPhotoJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { VersusScoreboard, versusCities } from "@/components/VersusScoreboard";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -374,7 +375,7 @@ export default async function GuidePage({ params }: Props) {
                         {city.name}
                       </span>
                       <span className="rounded-full bg-[var(--band-indigo)] px-2 py-0.5 text-xs font-bold font-mono-data text-[var(--accent)]">
-                        {city.scores.global.toFixed(1)}
+                        {fr1(city.scores.global)}
                       </span>
                     </Link>
                   ))}

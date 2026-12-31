@@ -36,6 +36,7 @@ import {
   Users,
 } from "lucide-react";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // Canonical FR origin is the www host (worker/index.ts 301s the apex to it).
 // JSON-LD must name the canonical URL, not one that redirects.
@@ -243,7 +244,7 @@ export default async function MoisPage({ params }: Props) {
                       #{i + 1}
                     </span>
                     <span className="text-xl font-bold font-mono-data text-[var(--accent)]">
-                      {fit.score.toFixed(1)}
+                      {fr1(fit.score)}
                     </span>
                   </div>
                   <div className="flex-1 min-w-0">
@@ -326,7 +327,7 @@ export default async function MoisPage({ params }: Props) {
                             {city.name}
                           </span>
                           <span className="text-xs font-mono-data font-bold text-[var(--accent)] shrink-0">
-                            {fit.score.toFixed(1)}
+                            {fr1(fit.score)}
                           </span>
                         </Link>
                       </li>
@@ -360,7 +361,7 @@ export default async function MoisPage({ params }: Props) {
                     {city.name}
                   </div>
                   <div className="text-xs text-[var(--text-tertiary)]">
-                    {city.department} · score {fit.score.toFixed(1)}
+                    {city.department} · score {fr1(fit.score)}
                   </div>
                 </div>
                 <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
@@ -443,7 +444,7 @@ export default async function MoisPage({ params }: Props) {
             affluence touristique estimée depuis les caractéristiques de la ville
             (taille, littoral, station, etc.) modulée par le mois.
             <br /><br />
-            <strong>Limites connues :</strong> climat interpolé à ±1.5 °C, pas de
+            <strong>Limites connues :</strong> climat interpolé à ±1,5 °C, pas de
             données de prix en temps réel, affluence non chiffrée (1-5 qualitatif).
             <Link href="/methode" className="underline ml-1">Méthodologie complète</Link>.
           </p>

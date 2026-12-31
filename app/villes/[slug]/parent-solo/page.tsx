@@ -24,6 +24,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const label = fitLabel(fit.score).label.toLowerCase();
   return {
     title: fitTitle(`Parent solo à ${city.name} — score, budget T3, écoles, transports`),
-    description: `${city.name} en configuration parent solo : score fit ${fit.score.toFixed(1)}/10 (${label}), loyer T3, écoles publiques, transports sans voiture, budget minimum estimé.`,
+    description: `${city.name} en configuration parent solo : score fit ${fr1(fit.score)}/10 (${label}), loyer T3, écoles publiques, transports sans voiture, budget minimum estimé.`,
     alternates: cityAlternates("parent-solo", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -75,38 +76,38 @@ export default async function ParentSoloPage({ params }: Props) {
 
   const carVerdict =
     s.transport >= 8
-      ? `Transports publics très denses (${s.transport.toFixed(1)}/10) — vivre sans voiture est réaliste, même avec école-boulot-nourrice à jongler.`
+      ? `Transports publics très denses (${fr1(s.transport)}/10) — vivre sans voiture est réaliste, même avec école-boulot-nourrice à jongler.`
       : s.transport >= 6.5
-      ? `Réseau correct (${s.transport.toFixed(1)}/10) — sans voiture c'est jouable si domicile-école-crèche sont bien placés, mais une voiture partagée ou un vélo cargo aide les jours chargés.`
+      ? `Réseau correct (${fr1(s.transport)}/10) — sans voiture c'est jouable si domicile-école-crèche sont bien placés, mais une voiture partagée ou un vélo cargo aide les jours chargés.`
       : s.transport >= 4.5
-      ? `Réseau moyen (${s.transport.toFixed(1)}/10) — parent solo sans voiture peu pratique : les crèneaux périscolaires deviennent trop serrés.`
-      : `Réseau faible (${s.transport.toFixed(1)}/10) — voiture quasi indispensable en configuration parent solo.`;
+      ? `Réseau moyen (${fr1(s.transport)}/10) — parent solo sans voiture peu pratique : les crèneaux périscolaires deviennent trop serrés.`
+      : `Réseau faible (${fr1(s.transport)}/10) — voiture quasi indispensable en configuration parent solo.`;
 
   const schoolVerdict =
     s.schools >= 7.5
-      ? `Maillage scolaire dense (${s.schools.toFixed(1)}/10) — école publique et périscolaire à proximité, cantine à quotient familial CAF, centres de loisirs le mercredi et vacances.`
+      ? `Maillage scolaire dense (${fr1(s.schools)}/10) — école publique et périscolaire à proximité, cantine à quotient familial CAF, centres de loisirs le mercredi et vacances.`
       : s.schools >= 6
-      ? `Écoles publiques correctes (${s.schools.toFixed(1)}/10) — vérifier la commune de rattachement pour le périscolaire du soir et les vacances scolaires.`
-      : `Offre scolaire modeste (${s.schools.toFixed(1)}/10) — un parent solo doit vérifier tôt les horaires de la garderie municipale et l'offre du mercredi.`;
+      ? `Écoles publiques correctes (${fr1(s.schools)}/10) — vérifier la commune de rattachement pour le périscolaire du soir et les vacances scolaires.`
+      : `Offre scolaire modeste (${fr1(s.schools)}/10) — un parent solo doit vérifier tôt les horaires de la garderie municipale et l'offre du mercredi.`;
 
   const safetyVerdict =
     s.safety >= 7.5
-      ? `Sécurité globale solide (${s.safety.toFixed(1)}/10) — sortie école et retour de nuit sereins dans la plupart des quartiers.`
+      ? `Sécurité globale solide (${fr1(s.safety)}/10) — sortie école et retour de nuit sereins dans la plupart des quartiers.`
       : s.safety >= 5.5
-      ? `Sécurité moyenne (${s.safety.toFixed(1)}/10) — filtrer quartier par quartier compte plus qu'en ville plus tranquille : préférer un logement proche d'un axe éclairé et fréquenté.`
-      : `Sécurité en dessous de la moyenne (${s.safety.toFixed(1)}/10) — vérifier le micro-quartier avant de signer, notamment pour les rentrées de nuit après les activités.`;
+      ? `Sécurité moyenne (${fr1(s.safety)}/10) — filtrer quartier par quartier compte plus qu'en ville plus tranquille : préférer un logement proche d'un axe éclairé et fréquenté.`
+      : `Sécurité en dessous de la moyenne (${fr1(s.safety)}/10) — vérifier le micro-quartier avant de signer, notamment pour les rentrées de nuit après les activités.`;
 
   const costVerdict =
     s.cost >= 7
-      ? `Coût de la vie favorable (${s.cost.toFixed(1)}/10) — un revenu unique tient sans compresser tout le budget loisirs enfants.`
+      ? `Coût de la vie favorable (${fr1(s.cost)}/10) — un revenu unique tient sans compresser tout le budget loisirs enfants.`
       : s.cost >= 5
-      ? `Coût de la vie moyen (${s.cost.toFixed(1)}/10) — la maquette T3 tient sur un revenu confortable, plus tendu sur un salaire médian.`
-      : `Coût de la vie élevé (${s.cost.toFixed(1)}/10) — un seul revenu ne suffit rarement sur le marché libre : logement social, intermédiaire ou colocation deviennent des leviers à activer.`;
+      ? `Coût de la vie moyen (${fr1(s.cost)}/10) — la maquette T3 tient sur un revenu confortable, plus tendu sur un salaire médian.`
+      : `Coût de la vie élevé (${fr1(s.cost)}/10) — un seul revenu ne suffit rarement sur le marché libre : logement social, intermédiaire ou colocation deviennent des leviers à activer.`;
 
   const faq = faqJsonLd([
     {
       q: `Est-ce viable d'être parent solo à ${city.name} en 2027 ?`,
-      a: `Score composite parent solo : ${fit.score.toFixed(1)}/10 (${meta.label.toLowerCase()}). ${meta.hint}. Détail : coût ${s.cost.toFixed(1)}, transports ${s.transport.toFixed(1)}, écoles ${s.schools.toFixed(1)}, sécurité ${s.safety.toFixed(1)} — tout sur 10.`,
+      a: `Score composite parent solo : ${fr1(fit.score)}/10 (${meta.label.toLowerCase()}). ${meta.hint}. Détail : coût ${fr1(s.cost)}, transports ${fr1(s.transport)}, écoles ${fr1(s.schools)}, sécurité ${fr1(s.safety)} — tout sur 10.`,
     },
     {
       q: `Quel budget mensuel minimum pour tenir un T3 à ${city.name} en parent solo ?`,
@@ -179,7 +180,7 @@ export default async function ParentSoloPage({ params }: Props) {
                 </div>
                 <div className="text-right">
                   <div className={`text-3xl font-bold ${scoreColor(fit.score)}`}>
-                    {fit.score.toFixed(1)}
+                    {fr1(fit.score)}
                     <span className="text-base text-[var(--text-tertiary)] font-normal">/10</span>
                   </div>
                   <div className={`text-xs font-semibold uppercase tracking-wide ${scoreColor(fit.score)}`}>
@@ -199,7 +200,7 @@ export default async function ParentSoloPage({ params }: Props) {
                       {row.label}
                     </div>
                     <div className={`text-lg font-bold mt-1 ${scoreColor(row.value)}`}>
-                      {row.value.toFixed(1)}
+                      {fr1(row.value)}
                     </div>
                     <div className="text-[10px] text-[var(--text-tertiary)] mt-0.5">{row.weight}</div>
                   </div>
@@ -282,7 +283,7 @@ export default async function ParentSoloPage({ params }: Props) {
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--text-secondary)]">Score transports</span>
                 <span className={`text-sm font-bold ${scoreColor(s.transport)}`}>
-                  {s.transport.toFixed(1)}/10
+                  {fr1(s.transport)}/10
                 </span>
               </div>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{carVerdict}</p>
@@ -308,7 +309,7 @@ export default async function ParentSoloPage({ params }: Props) {
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--text-secondary)]">Score écoles</span>
                 <span className={`text-sm font-bold ${scoreColor(s.schools)}`}>
-                  {s.schools.toFixed(1)}/10
+                  {fr1(s.schools)}/10
                 </span>
               </div>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{schoolVerdict}</p>
@@ -359,7 +360,7 @@ export default async function ParentSoloPage({ params }: Props) {
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--text-secondary)]">Score sécurité</span>
                 <span className={`text-sm font-bold ${scoreColor(s.safety)}`}>
-                  {s.safety.toFixed(1)}/10
+                  {fr1(s.safety)}/10
                 </span>
               </div>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{safetyVerdict}</p>
@@ -380,7 +381,7 @@ export default async function ParentSoloPage({ params }: Props) {
               </div>
               <p className="text-sm text-[var(--text-primary)] leading-relaxed">
                 {fit.score >= 6.8
-                  ? `${city.name} est une des villes françaises où la configuration parent solo tient sans arbitrage douloureux : les quatre axes clés (${fit.breakdown.cost.toFixed(1)} / ${fit.breakdown.transport.toFixed(1)} / ${fit.breakdown.schools.toFixed(1)} / ${fit.breakdown.safety.toFixed(1)}) sont au-dessus de la médiane nationale. Un revenu médian de la région suffit à porter un T3.`
+                  ? `${city.name} est une des villes françaises où la configuration parent solo tient sans arbitrage douloureux : les quatre axes clés (${fr1(fit.breakdown.cost)} / ${fr1(fit.breakdown.transport)} / ${fr1(fit.breakdown.schools)} / ${fr1(fit.breakdown.safety)}) sont au-dessus de la médiane nationale. Un revenu médian de la région suffit à porter un T3.`
                   : fit.score >= 5.5
                   ? `${city.name} est faisable en parent solo à condition d'arbitrer : ${
                       fit.breakdown.cost < 5

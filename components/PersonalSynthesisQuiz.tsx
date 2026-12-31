@@ -20,6 +20,7 @@ import {
   type SynthesisWeights,
 } from "@/lib/city-synthesis";
 import type { CityLight } from "@/lib/cities-light";
+import { num1 } from "@/lib/serp-lead";
 
 const MIN_POP = 15_000;
 const SCALE_LABELS = [
@@ -198,7 +199,7 @@ export function PersonalSynthesisQuiz({ cities }: { cities: CityLight[] }) {
                       <span
                         className={`font-bold tabular-nums ${SYNTHESIS_LEVEL_COLOR[c.level]}`}
                       >
-                        {c.personalGlobal.toFixed(1)}
+                        {num1(c.personalGlobal)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {SYNTHESIS_LEVEL_LABEL[c.level]}

@@ -12,6 +12,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { Clock, Users, TrendingUp, Home } from "lucide-react";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -128,7 +129,7 @@ export default async function TensionLocativePage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `Combien de temps pour trouver un logement à ${city.name} ?`,
-      a: `Avec un score de tension locative de ${tension.toFixed(1)}/10, le délai moyen estimé à ${city.name} est de ${delaiSemaines} semaine${delaiSemaines > 1 ? "s" : ""}. Le marché est qualifié de "${tInfo.label.toLowerCase()}".`,
+      a: `Avec un score de tension locative de ${fr1(tension)}/10, le délai moyen estimé à ${city.name} est de ${delaiSemaines} semaine${delaiSemaines > 1 ? "s" : ""}. Le marché est qualifié de "${tInfo.label.toLowerCase()}".`,
     },
     {
       q: `Combien de dossiers par annonce à ${city.name} ?`,
@@ -180,7 +181,7 @@ export default async function TensionLocativePage({ params }: Props) {
             <span className={`inline-flex items-center px-3 py-1 rounded-full border text-sm font-semibold ${levelBadgeClass}`}>
               {tInfo.label}
             </span>
-            <span className="text-[var(--text-tertiary)] text-sm">Score {tension.toFixed(1)}/10 (10 = marché le plus tendu) · #{rank} le plus tendu sur {CITIES_SEED.length} villes</span>
+            <span className="text-[var(--text-tertiary)] text-sm">Score {fr1(tension)}/10 (10 = marché le plus tendu) · #{rank} le plus tendu sur {CITIES_SEED.length} villes</span>
           </div>
           <p className="text-[var(--text-secondary)] text-lg max-w-2xl leading-relaxed">
             {TENSION_NARRATIVE[level](city.name, delaiSemaines, candidatsDossiers)}
@@ -198,7 +199,7 @@ export default async function TensionLocativePage({ params }: Props) {
                 Score de tension
               </div>
               <div className="text-3xl font-black font-mono-data text-[var(--text-primary)]">
-                {tension.toFixed(1)}<span className="text-base font-normal text-[var(--text-tertiary)]"> /10</span>
+                {fr1(tension)}<span className="text-base font-normal text-[var(--text-tertiary)]"> /10</span>
               </div>
               <div className={`text-[11px] mt-1 font-semibold ${levelTextClass}`}>{tInfo.shortLabel}</div>
             </div>
@@ -309,7 +310,7 @@ export default async function TensionLocativePage({ params }: Props) {
                     {c.name}
                   </div>
                   <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5">
-                    Score {ct.toFixed(1)} · <span className={levelText(tensionLevel(ct))}>{ci.shortLabel}</span>
+                    Score {fr1(ct)} · <span className={levelText(tensionLevel(ct))}>{ci.shortLabel}</span>
                   </div>
                 </Link>
               );

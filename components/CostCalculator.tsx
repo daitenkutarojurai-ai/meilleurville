@@ -5,6 +5,7 @@ import type { HomeCity } from "@/lib/home-data";
 import { unpackCities, type PackedCities } from "@/lib/home-cities-codec";
 import { cn } from "@/lib/utils";
 import Link from "@/components/AppLink";
+import { fr1 } from "@/lib/serp-lead";
 
 const PARIS_CHARGES = 180;
 const PARIS_TRANSPORT = 86;
@@ -22,12 +23,12 @@ interface Priority {
 }
 
 const PRIORITIES_FR: Priority[] = [
-  { id: "budget",   label: "Budget",     emoji: "💰", axis: "cost",       reasonTemplate: (s) => `Coût ${s.toFixed(1)}/10 — pouvoir d'achat préservé` },
-  { id: "remote",   label: "Télétravail", emoji: "💻", axis: "remoteWork", reasonTemplate: (s) => `Télétravail ${s.toFixed(1)}/10 — fibre, coworkings, cadre` },
-  { id: "nature",   label: "Nature",     emoji: "🌿", axis: "nature",     reasonTemplate: (s) => `Nature ${s.toFixed(1)}/10 — accès parcs, forêts, mer/montagne` },
-  { id: "culture",  label: "Culture",    emoji: "🏛️", axis: "culture",    reasonTemplate: (s) => `Culture ${s.toFixed(1)}/10 — scène, restos, musées` },
-  { id: "soleil",   label: "Qualité de vie", emoji: "☀️", axis: "life",   reasonTemplate: (s) => `Qualité de vie ${s.toFixed(1)}/10 — climat, ambiance` },
-  { id: "securite", label: "Sécurité",   emoji: "🛡️", axis: "safety",     reasonTemplate: (s) => `Sécurité ${s.toFixed(1)}/10 — SSMSI dans la norme` },
+  { id: "budget",   label: "Budget",     emoji: "💰", axis: "cost",       reasonTemplate: (s) => `Coût ${fr1(s)}/10 — pouvoir d'achat préservé` },
+  { id: "remote",   label: "Télétravail", emoji: "💻", axis: "remoteWork", reasonTemplate: (s) => `Télétravail ${fr1(s)}/10 — fibre, coworkings, cadre` },
+  { id: "nature",   label: "Nature",     emoji: "🌿", axis: "nature",     reasonTemplate: (s) => `Nature ${fr1(s)}/10 — accès parcs, forêts, mer/montagne` },
+  { id: "culture",  label: "Culture",    emoji: "🏛️", axis: "culture",    reasonTemplate: (s) => `Culture ${fr1(s)}/10 — scène, restos, musées` },
+  { id: "soleil",   label: "Qualité de vie", emoji: "☀️", axis: "life",   reasonTemplate: (s) => `Qualité de vie ${fr1(s)}/10 — climat, ambiance` },
+  { id: "securite", label: "Sécurité",   emoji: "🛡️", axis: "safety",     reasonTemplate: (s) => `Sécurité ${fr1(s)}/10 — SSMSI dans la norme` },
 ];
 
 const PRIORITIES_EN: Priority[] = [

@@ -22,6 +22,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { MapPin, ChevronRight, Calendar, Sparkles } from "lucide-react";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -122,7 +123,7 @@ export default function VacancesHub() {
                   {city.name}
                 </h3>
                 <span className="text-sm font-bold font-mono-data text-[var(--accent)] shrink-0">
-                  {fit.score.toFixed(1)}
+                  {fr1(fit.score)}
                 </span>
               </div>
               <p className="text-xs text-[var(--text-secondary)] leading-snug">

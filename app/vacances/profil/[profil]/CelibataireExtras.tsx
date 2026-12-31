@@ -15,6 +15,7 @@ import {
   INSEE_POP_YEAR,
 } from "@/lib/city-population";
 import { NEIGHBORHOODS } from "@/data/neighborhoods";
+import { num1 } from "@/lib/serp-lead";
 
 // Sections propres au voyage en célibataire — la distinction avec « solo »
 // (voyager seul·e, où sécurité et calme priment) tient ici :
@@ -472,16 +473,16 @@ export function CelibataireExtras() {
                     </span>
                   </td>
                   <td className="py-2 pr-3 text-right font-mono-data text-[var(--text-secondary)]">
-                    {lifeScore.toFixed(1)}
+                    {num1(lifeScore)}
                   </td>
                   <td className="py-2 pr-3 text-right font-mono-data text-[var(--text-secondary)]">
-                    {youngShare.toFixed(1)} %
+                    {num1(youngShare)} %
                   </td>
                   <td className="py-2 pr-3 text-right font-mono-data text-[var(--text-tertiary)]">
-                    {seniors === null ? "n/a" : `${seniors.toFixed(1)} %`}
+                    {seniors === null ? "n/a" : `${num1(seniors)} %`}
                   </td>
                   <td className="py-2 text-right font-mono-data font-bold text-[var(--accent)]">
-                    {score.toFixed(1)}
+                    {num1(score)}
                   </td>
                 </tr>
               ))}
@@ -524,7 +525,7 @@ export function CelibataireExtras() {
                   </div>
                 </div>
                 <span className="font-mono-data font-bold text-[var(--accent)] text-lg shrink-0">
-                  {score.toFixed(1)}
+                  {num1(score)}
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -570,11 +571,11 @@ export function CelibataireExtras() {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="text-[11px] text-[var(--text-tertiary)] font-mono-data">
-                  coût {cost.toFixed(1)} · télétravail {remoteWork.toFixed(1)}
+                  coût {num1(cost)} · télétravail {num1(remoteWork)}
                 </span>
                 <Badge>{BUDGET_TIER_LABEL[budgetTier]}</Badge>
                 <span className="font-mono-data font-bold text-[var(--accent)] text-sm">
-                  {score.toFixed(1)}
+                  {num1(score)}
                 </span>
               </div>
             </div>
@@ -636,13 +637,13 @@ export function CelibataireExtras() {
                       </span>
                     </td>
                     <td className="py-2 pr-3 text-right font-mono-data text-[var(--text-secondary)]">
-                      {best.toFixed(1)}
+                      {num1(best)}
                     </td>
                     <td className="py-2 pr-3 text-right font-mono-data text-[var(--text-tertiary)]">
-                      {seniors.toFixed(1)} %
+                      {num1(seniors)} %
                     </td>
                     <td className="py-2 text-right font-mono-data font-bold text-[var(--accent)]">
-                      {score.toFixed(1)}
+                      {num1(score)}
                     </td>
                   </tr>
                 ),

@@ -48,7 +48,7 @@ export function GeographicNeighborsCard({ cityName, neighbors, locale = "fr" }: 
                 </span>
               </span>
               <span className={`text-sm font-mono-data font-bold tabular-nums ${scoreColor(n.scoreGlobal)} flex-shrink-0`}>
-                {formatScore(n.scoreGlobal)}
+                {formatScore(n.scoreGlobal, locale)}
               </span>
             </Link>
           </li>

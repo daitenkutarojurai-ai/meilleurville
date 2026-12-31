@@ -10,6 +10,7 @@ import { rankInMacroRegion } from "@/lib/macro-regions-rankings";
 import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -116,7 +117,7 @@ export default async function MacroRegionPage({ params }: Props) {
                     </span>
                   </span>
                   <span className={`font-mono-data font-bold ${scoreColor(city.scores.global)} flex-shrink-0`}>
-                    {city.scores.global.toFixed(1)}
+                    {fr1(city.scores.global)}
                     <span className="text-xs text-[var(--text-tertiary)]"> /10</span>
                   </span>
                 </Link>

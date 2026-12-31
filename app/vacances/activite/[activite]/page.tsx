@@ -24,6 +24,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { MapPin, Calendar } from "lucide-react";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // Canonical FR origin is the www host (worker/index.ts 301s the apex to it).
 // JSON-LD must name the canonical URL, not one that redirects.
@@ -139,7 +140,7 @@ export default async function ActivitePage({ params }: Props) {
                     #{i + 1}
                   </span>
                   <span className="text-xl font-bold font-mono-data text-[var(--accent)]">
-                    {fit.score.toFixed(1)}
+                    {fr1(fit.score)}
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
@@ -160,7 +161,7 @@ export default async function ActivitePage({ params }: Props) {
                   </p>
                   <div className="flex flex-wrap gap-2 text-[11px]">
                     <span className="inline-flex items-center gap-1 rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[var(--text-secondary)] font-mono-data">
-                      Note activité : {fit.activityScore.toFixed(1)}
+                      Note activité : {fr1(fit.activityScore)}
                     </span>
                     <span className="inline-flex items-center rounded-full bg-[var(--bg-elevated)] px-2 py-0.5 text-[var(--text-secondary)] font-mono-data">
                       {BUDGET_TIER_LABEL[fit.budgetTier]}
@@ -191,7 +192,7 @@ export default async function ActivitePage({ params }: Props) {
               >
                 <span className="font-mono-data text-[var(--text-tertiary)]">#{16 + i}</span>
                 <span>{city.name}</span>
-                <span className="font-mono-data font-bold text-[var(--accent)]">{fit.score.toFixed(1)}</span>
+                <span className="font-mono-data font-bold text-[var(--accent)]">{fr1(fit.score)}</span>
               </Link>
             ))}
           </div>

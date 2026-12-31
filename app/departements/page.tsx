@@ -191,7 +191,7 @@ export default function DepartementsPage() {
                     </Link>
                   </h2>
                   <div className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                    {cities.length} ville{cities.length > 1 ? "s" : ""} · score moyen {avgScore.toFixed(1)}/10
+                    {cities.length} ville{cities.length > 1 ? "s" : ""} · score moyen {fr1(avgScore)}/10
                   </div>
                   <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5">
                     {cities.map((city) => (
@@ -202,7 +202,7 @@ export default function DepartementsPage() {
                       >
                         {city.name}{" "}
                         <span className="font-mono-data text-xs text-[var(--text-tertiary)]">
-                          {city.scores.global.toFixed(1)}
+                          {fr1(city.scores.global)}
                         </span>
                       </Link>
                     ))}

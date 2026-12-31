@@ -15,6 +15,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { Home, Wifi, FileText, MapPin, ChevronRight, AlertCircle } from "lucide-react";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -72,11 +73,11 @@ export default async function SInstallerPage({ params }: Props) {
     },
     {
       q: `Est-il facile de trouver un logement à ${city.name} ?`,
-      a: `Le marché locatif de ${city.name} est qualifié de "${tensionMeta.label.toLowerCase()}" (score ${tension.toFixed(1)}/10, où 10 = très tendu). ${tension >= 7 ? `La demande est forte : anticipez plusieurs semaines de recherche et préparez un dossier solide (3 dernières fiches de paie, avis d'imposition, garanties).` : tension >= 4 ? `Le marché est équilibré : un dossier complet devrait suffire à trouver en quelques semaines.` : `Le marché est détendu : les logements sont disponibles et les délais courts.`}`,
+      a: `Le marché locatif de ${city.name} est qualifié de "${tensionMeta.label.toLowerCase()}" (score ${fr1(tension)}/10, où 10 = très tendu). ${tension >= 7 ? `La demande est forte : anticipez plusieurs semaines de recherche et préparez un dossier solide (3 dernières fiches de paie, avis d'imposition, garanties).` : tension >= 4 ? `Le marché est équilibré : un dossier complet devrait suffire à trouver en quelques semaines.` : `Le marché est détendu : les logements sont disponibles et les délais courts.`}`,
     },
     {
       q: `La fibre est-elle disponible à ${city.name} ?`,
-      a: `La connectivité internet à ${city.name} est évaluée "${internetMeta.label}" (${internet.toFixed(1)}/10). ${internet >= 8 ? `La fibre FTTH est généralement bien déployée dans la commune et ses alentours.` : internet >= 6 ? `La fibre est disponible dans la majorité des quartiers centraux. Vérifiez la disponibilité à votre adresse exacte sur telecom.gouv.fr.` : `La couverture fibre peut être partielle selon les quartiers. Vérifiez impérativement à votre adresse avant de signer un bail.`}`,
+      a: `La connectivité internet à ${city.name} est évaluée "${internetMeta.label}" (${fr1(internet)}/10). ${internet >= 8 ? `La fibre FTTH est généralement bien déployée dans la commune et ses alentours.` : internet >= 6 ? `La fibre est disponible dans la majorité des quartiers centraux. Vérifiez la disponibilité à votre adresse exacte sur telecom.gouv.fr.` : `La couverture fibre peut être partielle selon les quartiers. Vérifiez impérativement à votre adresse avant de signer un bail.`}`,
     },
     {
       q: `Quelles démarches administratives faire en arrivant à ${city.name} ?`,
@@ -182,7 +183,7 @@ export default async function SInstallerPage({ params }: Props) {
                   <div className="text-xs text-[var(--text-tertiary)] mt-0.5">Difficulté à trouver un logement</div>
                 </div>
                 <span className={`text-sm font-bold ${tensionMeta.color}`}>
-                  {tensionMeta.label} ({tension.toFixed(1)}/10)
+                  {tensionMeta.label} ({fr1(tension)}/10)
                 </span>
               </div>
 
@@ -234,7 +235,7 @@ export default async function SInstallerPage({ params }: Props) {
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--text-secondary)]">Qualité estimée</span>
                 <span className={`text-sm font-bold ${internetMeta.color}`}>
-                  {internetMeta.label} ({internet.toFixed(1)}/10)
+                  {internetMeta.label} ({fr1(internet)}/10)
                 </span>
               </div>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">

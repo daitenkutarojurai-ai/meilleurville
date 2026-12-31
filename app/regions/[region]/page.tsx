@@ -13,6 +13,7 @@ import type { City } from "@/lib/types";
 import { hreflangLanguages } from "@/lib/i18n";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { inRegion, regionPrefix } from "@/lib/place-prep";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -215,7 +216,7 @@ export default async function RegionPage({ params }: Props) {
             "name": `Combien de villes sont analysées en ${regionName} ?`,
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": `MaVilleIdéale analyse ${cities.length} villes en ${regionName}, réparties sur ${departments.length} département${departments.length > 1 ? "s" : ""}. Le score moyen de la région est de ${avgScore.toFixed(1)}/10.`,
+              "text": `MaVilleIdéale analyse ${cities.length} villes en ${regionName}, réparties sur ${departments.length} département${departments.length > 1 ? "s" : ""}. Le score moyen de la région est de ${fr1(avgScore)}/10.`,
             },
           },
         ],
@@ -254,7 +255,7 @@ export default async function RegionPage({ params }: Props) {
           </h1>
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">{cities.length} villes analysées</span>
-            <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Score moyen {avgScore.toFixed(1)}/10</span>
+            <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Score moyen {fr1(avgScore)}/10</span>
             <span className="inline-flex items-center rounded-full bg-white/85 px-3 py-1 font-semibold text-[#4338CA] ring-1 ring-[#C7D2FE]">Édition 2027</span>
           </div>
           {regionDesc && (
@@ -272,7 +273,7 @@ export default async function RegionPage({ params }: Props) {
           <div className="mt-4 grid grid-cols-3 sm:grid-cols-5 gap-3">
             {Object.entries(avgCriteria).map(([key, val]) => (
               <div key={key} className="rounded-2xl bg-white px-4 py-3 text-center shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
-                <div className="text-xl font-bold font-mono-data text-[#4338CA]">{val.toFixed(1)}</div>
+                <div className="text-xl font-bold font-mono-data text-[#4338CA]">{fr1(val)}</div>
                 <div className="text-xs text-[var(--text-secondary)]">{AXIS_LABEL_FR[key as keyof typeof avgCriteria]}</div>
               </div>
             ))}

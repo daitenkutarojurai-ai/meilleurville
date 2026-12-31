@@ -166,7 +166,7 @@ export function CityFingerprint({ city, size = 320, showLabels = true, showFoote
           fontWeight={800}
           fill={geom.centerColor}
         >
-          {formatScore(geom.globalScore)}
+          {formatScore(geom.globalScore, locale)}
         </text>
         <text
           x={geom.cx}

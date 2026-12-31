@@ -12,6 +12,7 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { QOL_LEVEL_LABEL, QOL_LEVEL_COLOR, personalQolRanking, type QolWeights } from "@/lib/quality-of-life-index";
 import type { CityLight } from "@/lib/cities-light";
+import { num1 } from "@/lib/serp-lead";
 
 const MIN_POP = 10_000;
 const LABELS = [
@@ -163,20 +164,20 @@ export function PersonalQolQuiz({ cities }: { cities: CityLight[] }) {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.department}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${QOL_LEVEL_COLOR[c.level]}`}>
-                        {c.score.toFixed(1)}
+                        {num1(c.score)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {QOL_LEVEL_LABEL[c.level]}
                       </span>
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">
-                      {c.envScore.toFixed(1)}
+                      {num1(c.envScore)}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">
-                      {c.healthScore.toFixed(1)}
+                      {num1(c.healthScore)}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">
-                      {c.jobScore.toFixed(1)}
+                      {num1(c.jobScore)}
                     </td>
                   </tr>
                 ))}

@@ -48,6 +48,7 @@ import { computeHealthcareAccess } from "@/lib/healthcare-access";
 import { rentalTension } from "@/lib/rental-tension";
 import { computeCityDistances, haversineKm } from "@/lib/distances";
 import { TGV_STATIONS, parisCommute } from "@/lib/paris-commute";
+import { num1 } from "@/lib/serp-lead";
 
 type ScoreWeights = Partial<{
   // Axes seed (CityScore)
@@ -558,7 +559,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Familles avec enfants : la combinaison qui compte vraiment, c'est écoles + sécurité + espaces verts + coût accessible. Pas le top 5 du palmarès culture ou nightlife — les familles ne s'y intéressent pas. Ce classement reflète l'arbitrage réel.",
     weights: { schools: 2.5, safety: 2.0, famille: 2.0, nature: 1.5, cost: 1.0, life: 1.0 },
     reasonHint: (c) =>
-      `Écoles ${c.scores.schools.toFixed(1)} · sécurité ${c.scores.safety.toFixed(1)} · nature ${c.scores.nature.toFixed(1)}`,
+      `Écoles ${num1(c.scores.schools)} · sécurité ${num1(c.scores.safety)} · nature ${num1(c.scores.nature)}`,
   },
   {
     slug: "jeunes-actifs",
@@ -570,7 +571,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Jeunes actifs : il faut un cocktail spécifique — un marché de l'emploi qui bouge, une scène culturelle qui ne s'arrête pas à 22 h, des loyers où on peut commencer sans hériter, et un réseau pour se faire des amis. Ces 20 villes cochent tout ça.",
     weights: { jeuneActif: 2.5, culture: 2.0, remoteWork: 1.5, cost: 1.5, life: 1.0 },
     reasonHint: (c) =>
-      `Culture ${c.scores.culture.toFixed(1)} · télétravail ${c.scores.remoteWork.toFixed(1)} · coût ${c.scores.cost.toFixed(1)}`,
+      `Culture ${num1(c.scores.culture)} · télétravail ${num1(c.scores.remoteWork)} · coût ${num1(c.scores.cost)}`,
   },
   {
     slug: "jeunes-diplomes",
@@ -591,7 +592,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       sansVoiture: 0.5,
     },
     reasonHint: (c) =>
-      `Coût ${c.scores.cost.toFixed(1)} · culture ${c.scores.culture.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,
+      `Coût ${num1(c.scores.cost)} · culture ${num1(c.scores.culture)} · transport ${num1(c.scores.transport)}`,
   },
   {
     slug: "retraites",
@@ -603,7 +604,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Retraités : santé d'abord, sécurité ensuite, climat agréable, qualité de vie quotidienne. Le coût compte mais moins que pour des actifs (la pension est fixe — c'est la valeur de l'immobilier déjà acquis qui importe). Ces 20 villes maximisent ce mélange.",
     weights: { safety: 2.5, life: 2.5, nature: 1.5, securiteNocturne: 1.5, qualiteAir: 1.5, canicule: 1.0 },
     reasonHint: (c) =>
-      `Qualité de vie ${c.scores.life.toFixed(1)} · sécurité ${c.scores.safety.toFixed(1)} · nature ${c.scores.nature.toFixed(1)}`,
+      `Qualité de vie ${num1(c.scores.life)} · sécurité ${num1(c.scores.safety)} · nature ${num1(c.scores.nature)}`,
   },
   {
     slug: "freelances",
@@ -615,7 +616,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Freelances : fibre, coworking, communauté locale d'indépendants, qualité de vie pour ne pas crever sous le travail. Ces 20 villes ont le bon mélange — pas juste les grandes métros, plusieurs villes moyennes en montée s'y glissent.",
     weights: { remoteWork: 2.5, teletravail: 2.0, culture: 1.5, life: 1.5, cost: 1.0, jeuneActif: 1.0 },
     reasonHint: (c) =>
-      `Télétravail ${c.scores.remoteWork.toFixed(1)} · culture ${c.scores.culture.toFixed(1)} · coût ${c.scores.cost.toFixed(1)}`,
+      `Télétravail ${num1(c.scores.remoteWork)} · culture ${num1(c.scores.culture)} · coût ${num1(c.scores.cost)}`,
   },
   {
     slug: "teletravailleurs",
@@ -627,7 +628,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Salariés en télétravail : différents des freelances. Vous gardez votre employeur (souvent parisien), donc l'éloignement coûte zéro côté carrière mais beaucoup côté loyer. Ces 20 villes optimisent le rapport qualité de vie / connectivité / accessibilité Paris.",
     weights: { remoteWork: 2.5, teletravail: 2.0, life: 2.0, transport: 1.5, nature: 1.5, cost: 1.0 },
     reasonHint: (c) =>
-      `Télétravail ${c.scores.remoteWork.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,
+      `Télétravail ${num1(c.scores.remoteWork)} · qualité de vie ${num1(c.scores.life)} · transport ${num1(c.scores.transport)}`,
   },
   {
     slug: "etudiants",
@@ -639,7 +640,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Étudiants : universités, vie nocturne, transports, et surtout des loyers compatibles avec une bourse Crous. Ces 20 villes ont le mélange — Toulouse, Montpellier, Rennes en tête sans surprise, mais aussi des petites villes universitaires sous-cotées.",
     weights: { culture: 2.0, transport: 2.0, cost: 2.0, schools: 1.5, jeuneActif: 1.5 },
     reasonHint: (c) =>
-      `Culture ${c.scores.culture.toFixed(1)} · transport ${c.scores.transport.toFixed(1)} · coût ${c.scores.cost.toFixed(1)}`,
+      `Culture ${num1(c.scores.culture)} · transport ${num1(c.scores.transport)} · coût ${num1(c.scores.cost)}`,
   },
   {
     slug: "sans-voiture",
@@ -651,7 +652,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Si vous voulez vivre sans permis ou simplement laisser la voiture au garage, ces 20 villes ont le réseau pour. Le score combine la densité du tram/métro/bus avec la walkability et le réseau cyclable.",
     weights: { sansVoiture: 3.0, transport: 2.0, life: 1.5, culture: 1.0 },
     reasonHint: (c) =>
-      `Transport ${c.scores.transport.toFixed(1)} · culture ${c.scores.culture.toFixed(1)}`,
+      `Transport ${num1(c.scores.transport)} · culture ${num1(c.scores.culture)}`,
   },
   {
     slug: "premium",
@@ -663,7 +664,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Vie premium : pas une question de prestige, mais de combinaison rare. Sécurité élevée, cadre exceptionnel, écoles renommées, scène culturelle riche, et un coût qui reflète tout ça. Ces 20 villes sont pour les budgets ≥ 4 000 €/mois.",
     weights: { life: 2.5, safety: 2.0, schools: 1.5, culture: 1.5, nature: 1.5 },
     reasonHint: (c) =>
-      `Qualité de vie ${c.scores.life.toFixed(1)} · sécurité ${c.scores.safety.toFixed(1)} · culture ${c.scores.culture.toFixed(1)}`,
+      `Qualité de vie ${num1(c.scores.life)} · sécurité ${num1(c.scores.safety)} · culture ${num1(c.scores.culture)}`,
   },
   {
     slug: "solo-femme",
@@ -675,7 +676,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Pour une femme seule, la note de sécurité ne suffit pas : il faut aussi des transports pour se déplacer sans voiture. Ces 20 villes sont les mieux notées sur la sécurité, les transports, la culture et la qualité de vie. C'est une estimation : aucune statistique publique ne mesure la sécurité des femmes ville par ville.",
     weights: { securiteFemmeSeule: 3.0, securiteNocturne: 2.0, transport: 1.5, culture: 1.0, life: 1.0 },
     reasonHint: (c) =>
-      `Sécurité ${c.scores.safety.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,
+      `Sécurité ${num1(c.scores.safety)} · transport ${num1(c.scores.transport)}`,
   },
   {
     slug: "couple-sans-enfant",
@@ -688,7 +689,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Couple sans enfant : les écoles ne pèsent rien dans l'arbitrage, et avec deux salaires le coût du logement passe au second plan. Ce qui compte vraiment, c'est une scène culturelle vivante, des restaurants et des sorties qui ne ferment pas à 22 h, une nature accessible pour les week-ends à deux, et des transports qui suivent. Ces 20 villes maximisent exactement ce mélange.",
     weights: { culture: 2.5, life: 2.0, jeuneActif: 1.5, nature: 1.5, transport: 1.5, remoteWork: 1.0 },
     reasonHint: (c) =>
-      `Culture ${c.scores.culture.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)} · nature ${c.scores.nature.toFixed(1)}`,
+      `Culture ${num1(c.scores.culture)} · qualité de vie ${num1(c.scores.life)} · nature ${num1(c.scores.nature)}`,
   },
   {
     slug: "celibataires",
@@ -709,7 +710,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       sansVoiture: 0.5,
     },
     reasonHint: (c) =>
-      `Culture ${c.scores.culture.toFixed(1)} · vie ${c.scores.life.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,
+      `Culture ${num1(c.scores.culture)} · vie ${num1(c.scores.life)} · transport ${num1(c.scores.transport)}`,
   },
   {
     slug: "expat-retour",
@@ -721,7 +722,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Retour d'expat : transition entre un mode de vie international (souvent confort élevé) et une rentrée française. Ces 20 villes combinent qualité de vie, accessibilité internationale (aéroports, frontalières) et un cadre qui ne dépaysera pas trop.",
     weights: { life: 2.5, culture: 1.5, transport: 2.0, remoteWork: 1.5, safety: 1.5, jeuneActif: 1.0 },
     reasonHint: (c) =>
-      `Qualité de vie ${c.scores.life.toFixed(1)} · culture ${c.scores.culture.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,
+      `Qualité de vie ${num1(c.scores.life)} · culture ${num1(c.scores.culture)} · transport ${num1(c.scores.transport)}`,
   },
   {
     slug: "primo-accedants",
@@ -733,7 +734,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Primo-accédants : le premier achat se joue d'abord sur le prix au m². Pas la peine de viser une métropole où le ticket d'entrée pour un T3 correct dépasse 350 000 € — la mensualité étouffe tout le reste. Ces 20 villes mettent en avant un prix d'achat raisonnable sans sacrifier la qualité de vie quotidienne ni la valeur de revente à 10 ans.",
     weights: { cost: 3.0, life: 1.5, safety: 1.5, transport: 1.0, nature: 1.0, schools: 1.0, jeuneActif: 1.0 },
     reasonHint: (c) =>
-      `Coût ${c.scores.cost.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)} · sécurité ${c.scores.safety.toFixed(1)}`,
+      `Coût ${num1(c.scores.cost)} · qualité de vie ${num1(c.scores.life)} · sécurité ${num1(c.scores.safety)}`,
   },
   {
     slug: "familles-monoparentales",
@@ -753,7 +754,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       life: 1.0,
     },
     reasonHint: (c) =>
-      `Coût ${c.scores.cost.toFixed(1)} · sécurité ${c.scores.safety.toFixed(1)} · écoles ${c.scores.schools.toFixed(1)}`,
+      `Coût ${num1(c.scores.cost)} · sécurité ${num1(c.scores.safety)} · écoles ${num1(c.scores.schools)}`,
   },
   {
     slug: "familles-nombreuses",
@@ -773,7 +774,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       life: 1.0,
     },
     reasonHint: (c) =>
-      `Coût ${c.scores.cost.toFixed(1)} · écoles ${c.scores.schools.toFixed(1)} · nature ${c.scores.nature.toFixed(1)}`,
+      `Coût ${num1(c.scores.cost)} · écoles ${num1(c.scores.schools)} · nature ${num1(c.scores.nature)}`,
   },
   {
     slug: "amateurs-de-plein-air",
@@ -786,7 +787,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Amateurs de plein air : votre semaine se construit autour de ce qui se passe dehors — la rando du week-end, le vélo après le boulot, la baignade ou la montagne à portée. Le critère qui domine reste l'accès à la nature, mais il ne suffit pas seul. Un air respirable change tout quand on passe ses journées dehors, et un climat tempéré évite les étés où la moindre sortie devient un supplice. Ce classement combine nature, qualité de l'air et confort climatique plutôt que la seule animation urbaine. Résultat : des villes moyennes proches du relief ou du littoral se hissent souvent devant les grandes métropoles.",
     weights: { nature: 3.0, qualiteAir: 1.5, canicule: 1.5, life: 1.5, transport: 1.0 },
     reasonHint: (c) =>
-      `Nature ${c.scores.nature.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,
+      `Nature ${num1(c.scores.nature)} · qualité de vie ${num1(c.scores.life)} · transport ${num1(c.scores.transport)}`,
   },
   {
     slug: "neo-ruraux",
@@ -799,7 +800,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Néo-ruraux : vous voulez quitter la métropole sans pour autant disparaître au fond d'un hameau sans connexion. La bonne cible, c'est la petite ou moyenne ville bien placée — celle où le loyer redevient soutenable, où la nature commence au bout de la rue, et où le calme tient sans couper la fibre ni l'épicerie. Ce classement pondère d'abord le coût et la nature, complète avec le calme sonore, garde un œil sur la qualité de vie et la connectivité télétravail, et laisse une marge pour le lien social — parce qu'une installation rurale qui se solde par l'isolement total tient rarement plus de deux ans. Résultat : peu de grandes métropoles, beaucoup de préfectures et de villes moyennes accessibles en train.",
     weights: { cost: 3.0, nature: 2.5, bruit: 2.0, life: 1.5, teletravail: 1.5, solitude: 1.0 },
     reasonHint: (c) =>
-      `Coût ${c.scores.cost.toFixed(1)} · nature ${c.scores.nature.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)}`,
+      `Coût ${num1(c.scores.cost)} · nature ${num1(c.scores.nature)} · qualité de vie ${num1(c.scores.life)}`,
   },
   {
     slug: "anti-canicule",
@@ -812,7 +813,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Anti-canicule : la décennie à venir verra les étés français devenir plus longs, plus secs et plus suffocants. Choisir aujourd'hui une ville fraîche n'est plus une lubie de retraité, c'est une stratégie de santé pour les asthmatiques, les seniors, les jeunes enfants et toute personne qui supporte mal les pics au-delà de 32 °C. Le critère qui domine, c'est la résistance climatique — dérivée des températures moyennes de juillet et du potentiel de canicule projeté à 2040. On ajoute une qualité de l'air correcte (les pics d'ozone s'aggravent dans le sud), de la nature accessible pour respirer hors des îlots de chaleur urbains, et une qualité de vie générale qui ne s'effondre pas l'été. Résultat : un classement dominé par les façades atlantique et nord, le piémont alpin et les villes d'altitude — les zones qui resteront vivables même après dix années de réchauffement supplémentaires.",
     weights: { canicule: 3.0, qualiteAir: 2.0, nature: 1.5, life: 1.5, safety: 1.0 },
     reasonHint: (c) =>
-      `Juillet ${(c.avgTempJuly ?? 23).toFixed(1)} °C · nature ${c.scores.nature.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)}`,
+      `Juillet ${num1(c.avgTempJuly ?? 23)} °C · nature ${num1(c.scores.nature)} · qualité de vie ${num1(c.scores.life)}`,
   },
   {
     slug: "sensibles-au-bruit",
@@ -825,7 +826,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Sensibles au bruit : la circulation continue, les terrasses ouvertes tard, les sirènes nocturnes, l'école juste sous les fenêtres — autant de petits stimuli qui usent sur la durée. Pour qui supporte mal l'exposition sonore quotidienne — hypersensibles, hyperacousie, jeunes parents en gestion de nourrisson, télétravailleurs enchaînant les visios — le critère cardinal n'est ni le dynamisme culturel ni la sécurité, c'est le bruit ambiant moyen. Ce classement pondère d'abord l'exposition sonore (dérivée des cartes de bruit stratégiques d'agglomération et de la densité du trafic), complète par une nature proche pour décompresser hors des îlots sonores urbains, garde un œil sur la qualité de l'air (bruit routier et particules fines vont souvent ensemble) et sur la qualité de vie générale — parce qu'une rue silencieuse au fond d'un désert de services tient rarement plus de six mois. Résultat : beaucoup de préfectures moyennes et de villes côtières atlantiques, peu de grandes métropoles, et zéro ville traversée par une autoroute ou un axe TGV non protégé.",
     weights: { bruit: 3.0, nature: 2.0, qualiteAir: 1.5, life: 1.5, safety: 1.0 },
     reasonHint: (c) =>
-      `Nature ${c.scores.nature.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)} · sécurité ${c.scores.safety.toFixed(1)}`,
+      `Nature ${num1(c.scores.nature)} · qualité de vie ${num1(c.scores.life)} · sécurité ${num1(c.scores.safety)}`,
   },
   {
     slug: "asthmatiques-allergiques",
@@ -838,7 +839,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       "Asthmatiques et allergiques : les déclencheurs s'enchaînent vite — particules fines et NO₂ près des grands axes, pics d'ozone l'été, pollens d'arbres dès mars (bouleau, cyprès), graminées en juin, ambroisie dès août dans le couloir rhodanien. Pour qui souffre d'un système respiratoire ou immunitaire fragile, choisir une ville devient un arbitrage de santé publique avant d'être un arbitrage de cadre de vie. Ce classement pondère d'abord la qualité de l'air ambiante (dérivée des stations ATMO et des données Lcsqa par agglomération), ajoute le potentiel anti-canicule (la chaleur concentre l'ozone et déclenche les crises), garde une nature accessible mais pas dominée par les sources polliniques sensibilisantes, et tient compte du bruit ambiant — facteur de stress chronique qui aggrave l'asthme. Résultat : un palmarès tiré par les façades atlantique et nord, le piémont alpin et les villes ventées de Bretagne ou du Cotentin, où le brassage d'air maintient l'indice ATMO en zone « bon » la majorité de l'année. Les grandes plaines céréalières, le couloir rhodanien (ambroisie) et les agglomérations enclavées sortent du top.",
     weights: { qualiteAir: 3.0, canicule: 2.0, nature: 1.5, bruit: 1.0, life: 1.0 },
     reasonHint: (c) =>
-      `Nature ${c.scores.nature.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,
+      `Nature ${num1(c.scores.nature)} · qualité de vie ${num1(c.scores.life)} · transport ${num1(c.scores.transport)}`,
   },
   {
     slug: "jeunes-parents",
@@ -860,7 +861,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       transport: 1.0,
     },
     reasonHint: (c) =>
-      `Sécurité ${c.scores.safety.toFixed(1)} · nature ${c.scores.nature.toFixed(1)} · coût ${c.scores.cost.toFixed(1)}`,
+      `Sécurité ${num1(c.scores.safety)} · nature ${num1(c.scores.nature)} · coût ${num1(c.scores.cost)}`,
   },
   {
     slug: "investisseurs-locatifs",
@@ -883,9 +884,9 @@ export const PROFILE_PAGES: ProfileDef[] = [
       const h = HOUSING[c.slug];
       if (h) {
         const y = (h.avgRentT2 * 12) / (45 * h.avgBuyPriceM2) * 100;
-        return `Rendement brut ~ ${y.toFixed(1)} % · T2 ${h.avgRentT2} € · m² ${h.avgBuyPriceM2} €`;
+        return `Rendement brut ~ ${num1(y)} % · T2 ${h.avgRentT2} € · m² ${h.avgBuyPriceM2} €`;
       }
-      return `Coût ${c.scores.cost.toFixed(1)} · tension ${rentalTension(c).toFixed(1)} · jeunes actifs ${c.scores.life.toFixed(1)}`;
+      return `Coût ${num1(c.scores.cost)} · tension ${num1(rentalTension(c))} · jeunes actifs ${num1(c.scores.life)}`;
     },
   },
   {
@@ -909,7 +910,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       nature: 0.5,
     },
     reasonHint: (c) =>
-      `Transport ${c.scores.transport.toFixed(1)} · écoles ${c.scores.schools.toFixed(1)} · culture ${c.scores.culture.toFixed(1)}`,
+      `Transport ${num1(c.scores.transport)} · écoles ${num1(c.scores.schools)} · culture ${num1(c.scores.culture)}`,
   },
   {
     slug: "sportifs",
@@ -928,7 +929,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       jeuneActif: 0.5,
     },
     reasonHint: (c) =>
-      `Sport ${computeSportLeisure(c as CitySeed).composite.toFixed(1)} · nature ${c.scores.nature.toFixed(1)} · qualité de vie ${c.scores.life.toFixed(1)}`,
+      `Sport ${num1(computeSportLeisure(c as CitySeed).composite)} · nature ${num1(c.scores.nature)} · qualité de vie ${num1(c.scores.life)}`,
   },
   {
     slug: "proches-aidants",
@@ -950,7 +951,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       solitude: 0.5,
     },
     reasonHint: (c) =>
-      `Sécurité ${c.scores.safety.toFixed(1)} · vie ${c.scores.life.toFixed(1)} · coût ${c.scores.cost.toFixed(1)}`,
+      `Sécurité ${num1(c.scores.safety)} · vie ${num1(c.scores.life)} · coût ${num1(c.scores.cost)}`,
   },
   {
     slug: "futurs-retraites",
@@ -972,7 +973,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       bruit: 1.0,
     },
     reasonHint: (c) =>
-      `Coût ${c.scores.cost.toFixed(1)} · vie ${c.scores.life.toFixed(1)} · sécurité ${c.scores.safety.toFixed(1)}`,
+      `Coût ${num1(c.scores.cost)} · vie ${num1(c.scores.life)} · sécurité ${num1(c.scores.safety)}`,
   },
   {
     slug: "cyclistes-urbains",
@@ -993,7 +994,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       life: 0.5,
     },
     reasonHint: (c) =>
-      `Cyclabilité ${computeCyclingMobility(c).composite.toFixed(1)} · transport ${c.scores.transport.toFixed(1)} · sans voiture ${ownerVal(c, "sansVoiture").toFixed(1)}`,
+      `Cyclabilité ${num1(computeCyclingMobility(c).composite)} · transport ${num1(c.scores.transport)} · sans voiture ${num1(ownerVal(c, "sansVoiture"))}`,
   },
   {
     slug: "mobilite-reduite",
@@ -1014,7 +1015,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       qualiteAir: 0.5,
     },
     reasonHint: (c) =>
-      `Transport ${c.scores.transport.toFixed(1)} · sans voiture ${ownerVal(c, "sansVoiture").toFixed(1)} · calme ${ownerVal(c, "bruit").toFixed(1)}`,
+      `Transport ${num1(c.scores.transport)} · sans voiture ${num1(ownerVal(c, "sansVoiture"))} · calme ${num1(ownerVal(c, "bruit"))}`,
   },
   {
     slug: "amateurs-de-littoral",
@@ -1041,7 +1042,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
         : km <= 3
           ? "front de mer"
           : `${Math.round(km)} km de la mer`;
-      return `${kmLabel} · nature ${c.scores.nature.toFixed(1)} · vie ${c.scores.life.toFixed(1)}`;
+      return `${kmLabel} · nature ${num1(c.scores.nature)} · vie ${num1(c.scores.life)}`;
     },
   },
   {
@@ -1069,7 +1070,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
         : km <= 3
           ? "au pied du massif"
           : `${Math.round(km)} km du massif`;
-      return `${kmLabel} · nature ${c.scores.nature.toFixed(1)} · vie ${c.scores.life.toFixed(1)}`;
+      return `${kmLabel} · nature ${num1(c.scores.nature)} · vie ${num1(c.scores.life)}`;
     },
   },
   {
@@ -1091,7 +1092,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       nature: 0.5,
     },
     reasonHint: (c) =>
-      `Culture ${c.scores.culture.toFixed(1)} · vie ${c.scores.life.toFixed(1)} · transport ${c.scores.transport.toFixed(1)}`,
+      `Culture ${num1(c.scores.culture)} · vie ${num1(c.scores.life)} · transport ${num1(c.scores.transport)}`,
   },
   {
     slug: "navetteurs-hybrides",
@@ -1119,7 +1120,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
           ? "sur place"
           : `${HUB_LABEL[commute.hub]} en ${formatCommute(commute.minutes)}`
         : "aucun pôle joignable";
-      return `${label} · coût ${c.scores.cost.toFixed(1)} · vie ${c.scores.life.toFixed(1)}`;
+      return `${label} · coût ${num1(c.scores.cost)} · vie ${num1(c.scores.life)}`;
     },
   },
   {
@@ -1202,7 +1203,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
       bruit: 0.5,
     },
     reasonHint: (c) =>
-      `Accès aux soins ${(10 - computeHealthcareAccess(c).composite).toFixed(1)} · transport ${c.scores.transport.toFixed(1)} · coût ${c.scores.cost.toFixed(1)}`,
+      `Accès aux soins ${num1(10 - computeHealthcareAccess(c).composite)} · transport ${num1(c.scores.transport)} · coût ${num1(c.scores.cost)}`,
   },
   {
     slug: "travailleurs-frontaliers",
@@ -1224,7 +1225,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     },
     reasonHint: (c) => {
       const b = borderCommute(c);
-      return `${b ? `${b.hub} à ${b.km} km` : "aucun pôle frontalier"} · coût ${c.scores.cost.toFixed(1)} · transports ${c.scores.transport.toFixed(1)}`;
+      return `${b ? `${b.hub} à ${b.km} km` : "aucun pôle frontalier"} · coût ${num1(c.scores.cost)} · transports ${num1(c.scores.transport)}`;
     },
   },
   {
@@ -1246,7 +1247,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     },
     reasonHint: (c) => {
       const a = airportAccessHub(c);
-      return `${a ? `${a.hub} à ${a.km} km` : "aucun aéroport à moins de 250 km"} · coût ${c.scores.cost.toFixed(1)} · vie ${c.scores.life.toFixed(1)}`;
+      return `${a ? `${a.hub} à ${a.km} km` : "aucun aéroport à moins de 250 km"} · coût ${num1(c.scores.cost)} · vie ${num1(c.scores.life)}`;
     },
   },
   {
@@ -1351,7 +1352,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     },
     reasonHint: (c) => {
       const h = computeHealthcareAccess(c).composite;
-      return `Manque de soignants estimé ${h.toFixed(1)}/10 · coût ${c.scores.cost.toFixed(1)} · vie ${c.scores.life.toFixed(1)}`;
+      return `Manque de soignants estimé ${num1(h)}/10 · coût ${num1(c.scores.cost)} · vie ${num1(c.scores.life)}`;
     },
   },
   {
@@ -1411,7 +1412,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
     reasonHint: (c) => {
       const h = HOUSING[c.slug];
       const rent = h ? ` · T3 ${h.avgRentT3} €` : "";
-      return `Culture ${c.scores.culture.toFixed(1)} · coût ${c.scores.cost.toFixed(1)}${rent}`;
+      return `Culture ${num1(c.scores.culture)} · coût ${num1(c.scores.cost)}${rent}`;
     },
   },
   {
@@ -1471,7 +1472,7 @@ export const PROFILE_PAGES: ProfileDef[] = [
           ? "pôle sur place"
           : `${HUB_LABEL[commute.hub]} en ${formatCommute(commute.minutes)}`
         : "aucun pôle joignable";
-      return `${label} · télétravail ${c.scores.remoteWork.toFixed(1)} · coût ${c.scores.cost.toFixed(1)}`;
+      return `${label} · télétravail ${num1(c.scores.remoteWork)} · coût ${num1(c.scores.cost)}`;
     },
   },
 ];

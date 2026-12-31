@@ -39,7 +39,7 @@ export function CityCard({ city, rank, className, locale = "fr" }: CityCardProps
     >
       <Link
         href={locale === "en" ? `/cities/${city.slug}` : `/villes/${city.slug}`}
-        aria-label={`${city.name} — score ${formatScore(score)} ${L("sur", "out of")} 10 (${tier})`}
+        aria-label={`${city.name} — score ${formatScore(score, locale)} ${L("sur", "out of")} 10 (${tier})`}
         className="absolute inset-0 z-[1]"
       />
         {/* Photo cover — falls back to a topo sheet so a city without a
@@ -101,7 +101,7 @@ export function CityCard({ city, rank, className, locale = "fr" }: CityCardProps
 
           <div className="mb-4 flex items-center gap-3">
             <div className={cn("text-3xl font-bold font-mono-data", scoreColor(score))} title={`Score ${tier}`}>
-              {formatScore(score)}
+              {formatScore(score, locale)}
               <span className="sr-only"> {L("sur", "out of")} 10 — {tier}</span>
             </div>
             {/* No "{n} avis" — that count was synthesized from the score. */}
@@ -123,7 +123,7 @@ export function CityCard({ city, rank, className, locale = "fr" }: CityCardProps
                 className="rounded-lg border border-[var(--border)] bg-[var(--bg-canvas)] p-2 text-center group-hover:border-[var(--accent)]/25 transition-colors"
               >
                 <div className="text-xs font-mono-data font-semibold text-[var(--text-primary)]">
-                  {formatScore(val)}
+                  {formatScore(val, locale)}
                 </div>
                 <div className="mt-1 h-1 rounded-full bg-[var(--border)] overflow-hidden">
                   <div

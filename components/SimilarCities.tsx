@@ -1,5 +1,6 @@
 import Link from "@/components/AppLink";
 import type { SimilarCityItem } from "@/lib/city-profile-data";
+import { num1 } from "@/lib/serp-lead";
 
 // Presentational only — the cosine-similarity ranking is computed server-side
 // (lib/city-profile-data buildCityProfileData) so this client component
@@ -36,7 +37,7 @@ export function SimilarCities({ items, locale = "fr" }: SimilarCitiesProps) {
             </div>
             <div className="text-right flex-shrink-0 ml-3">
               <div className="text-sm font-bold font-mono-data text-[var(--accent)]">
-                {c.scoreGlobal.toFixed(1)}
+                {num1(c.scoreGlobal, locale)}
               </div>
               <div className="text-xs text-[var(--text-tertiary)]">
                 {Math.round(c.sim * 100)}{L("% similaire", "% similar")}

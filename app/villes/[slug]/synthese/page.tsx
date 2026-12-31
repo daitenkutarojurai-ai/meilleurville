@@ -17,6 +17,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -131,7 +132,7 @@ export default async function SynthesePage({ params }: Props) {
           </div>
           <div className="flex items-baseline gap-3 mb-3">
             <span className="text-4xl font-bold tabular-nums text-[var(--text-primary)]">
-              {s.global.toFixed(1)}
+              {fr1(s.global)}
               <span className="text-lg font-normal text-[var(--text-tertiary)] ml-1">/10</span>
             </span>
             <span className="text-xs text-[var(--text-tertiary)]">
@@ -163,7 +164,7 @@ export default async function SynthesePage({ params }: Props) {
                 </div>
                 <div className="shrink-0 text-right">
                   <div className="text-lg font-bold tabular-nums text-[var(--text-primary)]">
-                    {a.score.toFixed(1)}
+                    {fr1(a.score)}
                     <span className="text-xs font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
                   </div>
                   <div className={`text-[10px] font-bold uppercase ${SYNTHESIS_LEVEL_COLOR[a.level]}`}>
@@ -189,7 +190,7 @@ export default async function SynthesePage({ params }: Props) {
                     {a.label}
                   </Link>
                   <span className={`font-bold tabular-nums text-sm ${SYNTHESIS_LEVEL_COLOR[a.level]}`}>
-                    {a.score.toFixed(1)}/10
+                    {fr1(a.score)}/10
                   </span>
                 </li>
               ))}
@@ -206,7 +207,7 @@ export default async function SynthesePage({ params }: Props) {
                     {a.label}
                   </Link>
                   <span className={`font-bold tabular-nums text-sm ${SYNTHESIS_LEVEL_COLOR[a.level]}`}>
-                    {a.score.toFixed(1)}/10
+                    {fr1(a.score)}/10
                   </span>
                 </li>
               ))}

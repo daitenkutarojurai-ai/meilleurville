@@ -14,6 +14,7 @@ import { scoreColor } from "@/lib/utils";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -170,11 +171,11 @@ export default async function VilleTeletravailPage({ params }: Props) {
           <p className="text-[var(--text-secondary)]">
             Score remote-work site :{" "}
             <strong className={scoreColor(city.scores.remoteWork)}>
-              {city.scores.remoteWork.toFixed(1)}/10
+              {fr1(city.scores.remoteWork)}/10
             </strong>{" "}
             · score propriétaire FTTH inclus :{" "}
             <strong className={scoreColor(ownerTeletravail.value)}>
-              {ownerTeletravail.value.toFixed(1)}/10
+              {fr1(ownerTeletravail.value)}/10
             </strong>
           </p>
         </div>
@@ -204,7 +205,7 @@ export default async function VilleTeletravailPage({ params }: Props) {
               <div key={row.label} className="rounded-2xl bg-white p-4 shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
                 <div className="flex items-baseline justify-between mb-1">
                   <p className="text-sm font-medium text-[var(--text-primary)]">{row.label}</p>
-                  <p className={`font-mono-data font-bold ${scoreColor(row.value)}`}>{row.value.toFixed(1)}<span className="text-xs text-[var(--text-tertiary)]">/10</span></p>
+                  <p className={`font-mono-data font-bold ${scoreColor(row.value)}`}>{fr1(row.value)}<span className="text-xs text-[var(--text-tertiary)]">/10</span></p>
                 </div>
                 <div className="h-1.5 bg-[var(--band-indigo)] rounded-full overflow-hidden mb-2">
                   <div className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] to-[#DB2777]" style={{ width: `${row.value * 10}%` }} />

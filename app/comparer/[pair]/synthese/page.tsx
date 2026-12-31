@@ -16,6 +16,7 @@ import {
 } from "@/lib/city-synthesis";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 // Aligné sur le parent /comparer/[pair] qui accepte les paires ad-hoc.
@@ -102,8 +103,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function deltaLabel(d: number): string {
   if (Math.abs(d) < 0.3) return "≈ équivalent";
-  if (d > 0) return `+${d.toFixed(1)} pt`;
-  return `${d.toFixed(1)} pt`;
+  if (d > 0) return `+${fr1(d)} pt`;
+  return `${fr1(d)} pt`;
 }
 
 export default async function PairSynthesePage({ params }: Props) {
@@ -164,7 +165,7 @@ export default async function PairSynthesePage({ params }: Props) {
           ? `${cityA.name} ne dépasse ${cityB.name} sur aucun axe avec un écart significatif (≥ 0,3 pt).`
           : `Axes favorables à ${cityA.name} : ${rows
               .filter((r) => r.delta >= 0.3)
-              .map((r) => `${r.label} (+${r.delta.toFixed(1)})`)
+              .map((r) => `${r.label} (+${fr1(r.delta)})`)
               .join(", ")}.`,
     },
     {
@@ -174,7 +175,7 @@ export default async function PairSynthesePage({ params }: Props) {
           ? `${cityB.name} ne dépasse ${cityA.name} sur aucun axe avec un écart significatif (≥ 0,3 pt).`
           : `Axes favorables à ${cityB.name} : ${rows
               .filter((r) => r.delta <= -0.3)
-              .map((r) => `${r.label} (${Math.abs(r.delta).toFixed(1)})`)
+              .map((r) => `${r.label} (${fr1(Math.abs(r.delta))})`)
               .join(", ")}.`,
     },
     {
@@ -253,11 +254,11 @@ export default async function PairSynthesePage({ params }: Props) {
                 </div>
                 <div className="p-4">
                   <div className="text-3xl font-bold tabular-nums text-[var(--text-primary)]">
-                    {s.syn.global.toFixed(1)}
+                    {fr1(s.syn.global)}
                     <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
                   </div>
                   <div className={`text-xs font-bold uppercase mt-1 ${SYNTHESIS_LEVEL_COLOR[s.syn.level]}`}>
-                    {SYNTHESIS_LEVEL_LABEL[s.syn.level]} · cohérence ±{s.syn.spread.toFixed(1)}
+                    {SYNTHESIS_LEVEL_LABEL[s.syn.level]} · cohérence ±{fr1(s.syn.spread)}
                   </div>
                 </div>
               </div>
@@ -328,12 +329,12 @@ export default async function PairSynthesePage({ params }: Props) {
                         </td>
                         <td className="px-3 py-2.5 text-right">
                           <span className={`font-bold tabular-nums ${SYNTHESIS_LEVEL_COLOR[r.a.level]}`}>
-                            {r.a.score.toFixed(1)}
+                            {fr1(r.a.score)}
                           </span>
                         </td>
                         <td className="px-3 py-2.5 text-right">
                           <span className={`font-bold tabular-nums ${SYNTHESIS_LEVEL_COLOR[r.b.level]}`}>
-                            {r.b.score.toFixed(1)}
+                            {fr1(r.b.score)}
                           </span>
                         </td>
                         <td className="px-3 py-2.5 text-right tabular-nums text-xs text-[var(--text-secondary)]">
@@ -549,11 +550,11 @@ function renderTriplet(seeds: SeedCity[], pair: string) {
                 </div>
                 <div className="p-4">
                   <div className="text-3xl font-bold tabular-nums text-[var(--text-primary)]">
-                    {syns[i].global.toFixed(1)}
+                    {fr1(syns[i].global)}
                     <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
                   </div>
                   <div className={`text-[11px] font-bold uppercase mt-1 ${SYNTHESIS_LEVEL_COLOR[syns[i].level]}`}>
-                    {SYNTHESIS_LEVEL_LABEL[syns[i].level]} · ±{syns[i].spread.toFixed(1)}
+                    {SYNTHESIS_LEVEL_LABEL[syns[i].level]} · ±{fr1(syns[i].spread)}
                   </div>
                 </div>
               </div>
@@ -631,7 +632,7 @@ function renderTriplet(seeds: SeedCity[], pair: string) {
                                 isWinner ? `font-bold ${TEXT[i]}` : "font-medium text-[var(--text-primary)]"
                               }`}
                             >
-                              {score.toFixed(1)}
+                              {fr1(score)}
                             </span>
                           </td>
                         );

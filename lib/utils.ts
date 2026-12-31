@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { num1 } from "@/lib/serp-lead";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -9,9 +10,10 @@ export function formatNumber(n: number): string {
   return new Intl.NumberFormat("fr-FR").format(n);
 }
 
-export function formatScore(score: number | null | undefined): string {
+/** Note à une décimale pour l'affichage : « 7,1 » sur le site français, « 7.1 » sur le site anglais. */
+export function formatScore(score: number | null | undefined, locale?: "fr" | "en"): string {
   if (score == null) return "—";
-  return score.toFixed(1);
+  return num1(score, locale);
 }
 
 /**

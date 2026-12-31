@@ -21,6 +21,7 @@
 
 import type { CityLight } from "@/lib/cities-light";
 import { coastDistanceKm, COASTAL_KM } from "@/lib/city-coast";
+import { num1 } from "@/lib/serp-lead";
 
 export type CityMatchAnswer =
   | { id: "budget"; value: "low" | "mid" | "high" }
@@ -281,14 +282,14 @@ export function computeMatches(answers: CityMatchAnswer[], cities: CityLight[]):
     // Qualité intrinsèque — l'ancre, pas la base.
     add(W.quality, axisFit(s.global));
 
-    const costLabel = `coût de la vie ${s.cost.toFixed(1)}/10`;
-    const lifeLabel = `qualité de vie ${s.life.toFixed(1)}/10`;
+    const costLabel = `coût de la vie ${num1(s.cost)}/10`;
+    const lifeLabel = `qualité de vie ${num1(s.life)}/10`;
     if (budget === "low") add(W.budget, axisFit(s.cost), costLabel, costLabel);
     else if (budget === "high") add(W.budget, axisFit(s.life), lifeLabel, lifeLabel);
     else if (budget === "mid") add(W.budget * 0.6, mixFit([[1, s.cost], [1, s.life]]));
 
-    const natureLabel = `nature ${s.nature.toFixed(1)}/10`;
-    const cultureLabel = `culture ${s.culture.toFixed(1)}/10`;
+    const natureLabel = `nature ${num1(s.nature)}/10`;
+    const cultureLabel = `culture ${num1(s.culture)}/10`;
     if (vibe === "nature") add(W.vibe, axisFit(s.nature), natureLabel, natureLabel);
     else if (vibe === "culture") add(W.vibe, axisFit(s.culture), cultureLabel, cultureLabel);
     else if (vibe === "balanced") {
@@ -297,7 +298,7 @@ export function computeMatches(answers: CityMatchAnswer[], cities: CityLight[]):
       const level = mixFit([[1, s.nature], [1, s.culture]]);
       const even = clamp(1 - Math.abs(s.nature - s.culture) / 2.5);
       add(W.vibe * 0.9, 0.5 * level + 0.5 * even, "nature et culture à parité",
-        `nature ${s.nature.toFixed(1)} contre culture ${s.culture.toFixed(1)}`);
+        `nature ${num1(s.nature)} contre culture ${num1(s.culture)}`);
     }
 
     if (size) add(W.size, sizeFit(size, pop), SIZE_REASON[size], `${pop.toLocaleString("fr-FR")} habitants`);
@@ -320,35 +321,35 @@ export function computeMatches(answers: CityMatchAnswer[], cities: CityLight[]):
 
     if (stage === "family") {
       add(W.stage, mixFit([[0.5, s.schools], [0.35, s.safety], [0.15, s.cost]]),
-        `familles : écoles ${s.schools.toFixed(1)} + sécurité ${s.safety.toFixed(1)}`);
+        `familles : écoles ${num1(s.schools)} + sécurité ${num1(s.safety)}`);
     } else if (stage === "single-parent") {
       // Un seul revenu et un seul conducteur : le coût et les transports
       // pèsent autant que les écoles, contrairement au profil famille.
       add(W.stage, mixFit([[0.3, s.schools], [0.2, s.safety], [0.3, s.cost], [0.2, s.transport]]),
-        `parent solo : coût ${s.cost.toFixed(1)} + écoles ${s.schools.toFixed(1)}`);
-      if (s.transport >= 7.5) reasons.push({ fit: axisFit(s.transport), label: `transports ${s.transport.toFixed(1)}/10 — gérable sans voiture` });
+        `parent solo : coût ${num1(s.cost)} + écoles ${num1(s.schools)}`);
+      if (s.transport >= 7.5) reasons.push({ fit: axisFit(s.transport), label: `transports ${num1(s.transport)}/10 — gérable sans voiture` });
     } else if (stage === "retire") {
       const fit = mixFit([[0.35, s.life], [0.3, s.safety], [0.2, s.nature], [0.15, s.cost]]);
       add(W.stage, clamp(fit - (pop > 300_000 ? 0.3 : 0)), "retraite tranquille");
     } else if (stage === "solo") {
       add(W.stage, mixFit([[0.45, s.culture], [0.3, s.cost], [0.25, s.transport]]),
-        `jeune actif : culture ${s.culture.toFixed(1)} + coût ${s.cost.toFixed(1)}`);
+        `jeune actif : culture ${num1(s.culture)} + coût ${num1(s.cost)}`);
     } else if (stage === "couple") {
       add(W.stage, mixFit([[0.5, s.life], [0.3, s.culture], [0.2, s.nature]]),
-        `couple : qualité de vie ${s.life.toFixed(1)}`);
+        `couple : qualité de vie ${num1(s.life)}`);
     }
 
-    const remoteLabel = `télétravail ${s.remoteWork.toFixed(1)}/10`;
-    const transportLabel = `transport ${s.transport.toFixed(1)}/10`;
+    const remoteLabel = `télétravail ${num1(s.remoteWork)}/10`;
+    const transportLabel = `transport ${num1(s.transport)}/10`;
     if (work === "remote") add(W.work, axisFit(s.remoteWork), remoteLabel, remoteLabel);
     else if (work === "office") add(W.work, axisFit(s.transport), transportLabel, transportLabel);
     else if (work === "mixed") {
       add(W.work * 0.9, mixFit([[1, s.remoteWork], [1, s.transport]]),
-        `hybride : télétravail ${s.remoteWork.toFixed(1)} + transport ${s.transport.toFixed(1)}`);
+        `hybride : télétravail ${num1(s.remoteWork)} + transport ${num1(s.transport)}`);
     }
 
-    const safetyMiss = `sécurité ${s.safety.toFixed(1)}/10`;
-    if (safety === "essential") add(W.safetyEssential, axisFit(s.safety), `très sûr (${s.safety.toFixed(1)}/10)`, safetyMiss);
+    const safetyMiss = `sécurité ${num1(s.safety)}/10`;
+    if (safety === "essential") add(W.safetyEssential, axisFit(s.safety), `très sûr (${num1(s.safety)}/10)`, safetyMiss);
     else if (safety === "important") add(W.safetyImportant, axisFit(s.safety), undefined, safetyMiss);
 
     if (terrain === "sea") {

@@ -18,6 +18,7 @@ import {
   type SourceKind,
 } from "@/lib/owner-scores";
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 type Locale = "fr" | "en";
 
@@ -126,7 +127,7 @@ function ScoreRow({ score, locale }: { score: OwnerScore; locale: Locale }) {
             className={`font-mono-data font-bold text-lg ${colorClass}`}
             aria-label={t(`Score ${score.value} sur 10`, `Score ${score.value} out of 10`)}
           >
-            {score.value.toFixed(1)}
+            {num1(score.value, locale)}
           </span>
           <span className="text-[var(--text-tertiary)] text-xs" aria-hidden>
             /10

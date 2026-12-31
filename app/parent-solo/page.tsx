@@ -13,6 +13,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { Users, ChevronRight } from "lucide-react";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -170,7 +171,7 @@ export default function ParentSoloHubPage() {
       "@type": "ListItem",
       name: r.name,
       url: `https://www.mavilleideale.fr/villes/${r.slug}/parent-solo`,
-      description: `Score fit ${r.fit.toFixed(1)}/10 (${r.label.toLowerCase()}) · coût ${r.breakdown.cost.toFixed(1)}, transports ${r.breakdown.transport.toFixed(1)}, écoles ${r.breakdown.schools.toFixed(1)}, sécurité ${r.breakdown.safety.toFixed(1)}`,
+      description: `Score fit ${fr1(r.fit)}/10 (${r.label.toLowerCase()}) · coût ${fr1(r.breakdown.cost)}, transports ${fr1(r.breakdown.transport)}, écoles ${fr1(r.breakdown.schools)}, sécurité ${fr1(r.breakdown.safety)}`,
     })),
   };
 
@@ -178,7 +179,7 @@ export default function ParentSoloHubPage() {
     {
       q: "Quelles villes françaises sont les plus adaptées à une vie de parent solo ?",
       a: `Selon notre composite parent solo (coût 30 % + transports 20 % + écoles 25 % + sécurité 25 %, mêmes poids que le profil City Match), les 5 villes ≥ ${MIN_POP.toLocaleString("fr-FR")} habitants au meilleur score sont : ${faqTop
-        .map((c) => `${c.name} (${c.fit.toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(c.fit)}/10)`)
         .join(", ")}. Ces villes cumulent un coût de la vie tenable sur un seul revenu, un réseau de transport qui absorbe l'imprévu quand personne d'autre ne peut prendre le relais, un maillage scolaire et périscolaire dense, et un niveau de sécurité qui rend la sortie d'école ou le retour de nuit sereins.`,
     },
     {
@@ -302,7 +303,7 @@ export default function ParentSoloHubPage() {
               <>
                 {topCut.followers} commune{topCut.followers > 1 ? "s" : ""} suiv
                 {topCut.followers > 1 ? "ent" : "t"}, la première à{" "}
-                {topCut.followerFit.toFixed(1)}/10.{" "}
+                {fr1(topCut.followerFit)}/10.{" "}
               </>
             )}
             Les communes d&apos;un même palier partagent leur rang ; l&apos;ordre alphabétique qui les
@@ -335,7 +336,7 @@ export default function ParentSoloHubPage() {
                       {t.size > 1 && (
                         <span
                           className="ml-1 text-[10px] text-[var(--text-tertiary)]"
-                          title={`${t.size} communes à ${r.fit.toFixed(1)}/10 — rang partagé, l'ordre entre elles est alphabétique`}
+                          title={`${t.size} communes à ${fr1(r.fit)}/10 — rang partagé, l'ordre entre elles est alphabétique`}
                         >
                           ex æquo
                         </span>
@@ -355,23 +356,23 @@ export default function ParentSoloHubPage() {
                     </td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${scoreColor(r.fit)}`}>
-                        {r.fit.toFixed(1)}
+                        {fr1(r.fit)}
                       </span>
                       <div className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)]">
                         {r.label}
                       </div>
                     </td>
                     <td className={`px-3 py-2 text-right tabular-nums hidden md:table-cell ${scoreColor(r.breakdown.cost)}`}>
-                      {r.breakdown.cost.toFixed(1)}
+                      {fr1(r.breakdown.cost)}
                     </td>
                     <td className={`px-3 py-2 text-right tabular-nums hidden md:table-cell ${scoreColor(r.breakdown.transport)}`}>
-                      {r.breakdown.transport.toFixed(1)}
+                      {fr1(r.breakdown.transport)}
                     </td>
                     <td className={`px-3 py-2 text-right tabular-nums hidden md:table-cell ${scoreColor(r.breakdown.schools)}`}>
-                      {r.breakdown.schools.toFixed(1)}
+                      {fr1(r.breakdown.schools)}
                     </td>
                     <td className={`px-3 py-2 text-right tabular-nums hidden md:table-cell ${scoreColor(r.breakdown.safety)}`}>
-                      {r.breakdown.safety.toFixed(1)}
+                      {fr1(r.breakdown.safety)}
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">
                       {r.rentT3 ? `${r.rentT3} €` : "—"}
@@ -416,7 +417,7 @@ export default function ParentSoloHubPage() {
               <>
                 {bottomCut.followers} commune{bottomCut.followers > 1 ? "s" : ""} suiv
                 {bottomCut.followers > 1 ? "ent" : "t"}, la première à{" "}
-                {bottomCut.followerFit.toFixed(1)}/10.
+                {fr1(bottomCut.followerFit)}/10.
               </>
             )}
           </p>
@@ -445,7 +446,7 @@ export default function ParentSoloHubPage() {
                       {t.size > 1 && (
                         <span
                           className="ml-1 text-[10px] text-[var(--text-tertiary)]"
-                          title={`${t.size} communes à ${r.fit.toFixed(1)}/10 — rang partagé, l'ordre entre elles est alphabétique`}
+                          title={`${t.size} communes à ${fr1(r.fit)}/10 — rang partagé, l'ordre entre elles est alphabétique`}
                         >
                           ex æquo
                         </span>
@@ -465,23 +466,23 @@ export default function ParentSoloHubPage() {
                     </td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${scoreColor(r.fit)}`}>
-                        {r.fit.toFixed(1)}
+                        {fr1(r.fit)}
                       </span>
                       <div className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)]">
                         {r.label}
                       </div>
                     </td>
                     <td className={`px-3 py-2 text-right tabular-nums hidden md:table-cell ${scoreColor(r.breakdown.cost)}`}>
-                      {r.breakdown.cost.toFixed(1)}
+                      {fr1(r.breakdown.cost)}
                     </td>
                     <td className={`px-3 py-2 text-right tabular-nums hidden md:table-cell ${scoreColor(r.breakdown.transport)}`}>
-                      {r.breakdown.transport.toFixed(1)}
+                      {fr1(r.breakdown.transport)}
                     </td>
                     <td className={`px-3 py-2 text-right tabular-nums hidden md:table-cell ${scoreColor(r.breakdown.schools)}`}>
-                      {r.breakdown.schools.toFixed(1)}
+                      {fr1(r.breakdown.schools)}
                     </td>
                     <td className={`px-3 py-2 text-right tabular-nums hidden md:table-cell ${scoreColor(r.breakdown.safety)}`}>
-                      {r.breakdown.safety.toFixed(1)}
+                      {fr1(r.breakdown.safety)}
                     </td>
                   </tr>
                   );

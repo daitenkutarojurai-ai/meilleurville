@@ -3,6 +3,7 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { deptNumber, deptToSlug } from "@/lib/dept-slug";
 import { neighborDepartments } from "@/lib/dept-neighbors";
 import { scoreHex } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 // Départements limitrophes d'un département : maillage croisé entre pages
 // département. Rendu serveur, sans JS. Les scores viennent de CITIES_SEED
@@ -70,7 +71,7 @@ export function DepartementVoisins({
                   className="font-mono-data text-sm font-bold"
                   style={{ color: scoreHex(r.avg) }}
                 >
-                  {r.avg.toFixed(1)}
+                  {num1(r.avg, locale)}
                 </span>
               </div>
               <p className="mt-1 text-xs text-[var(--text-secondary)]">

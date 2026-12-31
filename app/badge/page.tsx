@@ -16,6 +16,7 @@ import {
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { ChevronRight } from "lucide-react";
 import { clampMeta } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -208,7 +209,7 @@ export default function BadgePage() {
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <span className="text-sm font-bold text-[var(--text-primary)] tabular-nums">
-                      {city.scores.global.toFixed(1)}
+                      {fr1(city.scores.global)}
                     </span>
                     <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors" />
                   </div>

@@ -28,6 +28,7 @@ import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { cityAlternates } from "@/lib/i18n";
 import { cityPopulation } from "@/lib/city-population";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const h = computeHealthcareAccess(city);
   return {
     title: fitTitle(`Désert médical à ${city.name} ? · accès aux soins 2027`),
-    description: clampMeta(`Synthèse de l'accès aux soins à ${city.name} (${city.department}) : médecins ${HEALTH_LEVEL_LABEL[h.generalistes.level].toLowerCase()}, spécialistes ${HEALTH_LEVEL_LABEL[h.specialistes.level].toLowerCase()}, urgences ${HEALTH_LEVEL_LABEL[h.urgences.level].toLowerCase()}, pharmacies ${HEALTH_LEVEL_LABEL[h.pharmacies.level].toLowerCase()}. Score composite ${(10 - h.composite).toFixed(1)}/10 (10 = excellent accès).`),
+    description: clampMeta(`Synthèse de l'accès aux soins à ${city.name} (${city.department}) : médecins ${HEALTH_LEVEL_LABEL[h.generalistes.level].toLowerCase()}, spécialistes ${HEALTH_LEVEL_LABEL[h.specialistes.level].toLowerCase()}, urgences ${HEALTH_LEVEL_LABEL[h.urgences.level].toLowerCase()}, pharmacies ${HEALTH_LEVEL_LABEL[h.pharmacies.level].toLowerCase()}. Score composite ${fr1(10 - h.composite)}/10 (10 = excellent accès).`),
     alternates: cityAlternates("sante", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -73,7 +74,7 @@ function HealthBlock({ dim, label }: { dim: HealthDimension; label: string }) {
       </div>
       <div className="flex items-baseline gap-2 mb-2">
         <div className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-          {(10 - dim.score).toFixed(1)}
+          {fr1(10 - dim.score)}
           <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
         </div>
       </div>
@@ -109,7 +110,7 @@ export default async function SantePage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `Est-ce que ${city.name} est un désert médical ?`,
-      a: `${city.name} (${city.department}) présente un score d'accès aux soins composite ${HEALTH_LEVEL_LABEL[h.level].toLowerCase()} (${(10 - h.composite).toFixed(1)}/10, 10 = excellent accès). Détail : médecins généralistes ${(10 - h.generalistes.score).toFixed(1)}/10, spécialistes ${(10 - h.specialistes.score).toFixed(1)}/10, urgences ${(10 - h.urgences.score).toFixed(1)}/10, pharmacies ${(10 - h.pharmacies.score).toFixed(1)}/10.`,
+      a: `${city.name} (${city.department}) présente un score d'accès aux soins composite ${HEALTH_LEVEL_LABEL[h.level].toLowerCase()} (${fr1(10 - h.composite)}/10, 10 = excellent accès). Détail : médecins généralistes ${fr1(10 - h.generalistes.score)}/10, spécialistes ${fr1(10 - h.specialistes.score)}/10, urgences ${fr1(10 - h.urgences.score)}/10, pharmacies ${fr1(10 - h.pharmacies.score)}/10.`,
     },
     {
       q: `Comment trouver un médecin traitant à ${city.name} ?`,
@@ -216,7 +217,7 @@ export default async function SantePage({ params }: Props) {
             </span>
           </div>
           <div className="text-4xl font-bold tabular-nums text-[var(--text-primary)] mb-3">
-            {(10 - h.composite).toFixed(1)}
+            {fr1(10 - h.composite)}
             <span className="text-lg font-normal text-[var(--text-tertiary)] ml-1">/10</span>
           </div>
           <p className="text-xs text-[var(--text-tertiary)] mb-2">

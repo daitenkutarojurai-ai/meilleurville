@@ -3,6 +3,7 @@ import { Thermometer, ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { projectClimate2040 } from "@/lib/climate-2040";
 import type { CitySeed } from "@/data/cities-seed";
+import { numRaw } from "@/lib/serp-lead";
 
 interface Props {
   city: CitySeed;
@@ -33,11 +34,11 @@ export function Climate2040Card({ city, locale = "fr" }: Props) {
           <div className="rounded-xl bg-[var(--bg-surface)] p-2">
             <div className="text-[10px] uppercase text-[var(--text-tertiary)]">{L("Juillet", "July")}</div>
             <div className="text-lg font-bold tabular-nums">
-              {p.projectedJulyC ?? "—"}
+              {p.projectedJulyC != null ? numRaw(p.projectedJulyC, locale) : "—"}
               <span className="text-xs font-normal text-[var(--text-tertiary)] ml-0.5">°C</span>
             </div>
             <div className="text-[10px] text-amber-700 font-semibold">
-              +{p.macroRegion.deltaJulyC} °C
+              +{numRaw(p.macroRegion.deltaJulyC, locale)} °C
             </div>
           </div>
           <div className="rounded-xl bg-[var(--bg-surface)] p-2">

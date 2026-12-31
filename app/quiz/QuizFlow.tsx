@@ -8,6 +8,7 @@ import { CityCard } from "@/components/CityCard";
 import { QuizShareButton } from "./QuizShareButton";
 import type { CityLight } from "@/lib/cities-light";
 import Link from "@/components/AppLink";
+import { num1 } from "@/lib/serp-lead";
 
 // ─── Steps ───────────────────────────────────────────────────────────────────
 
@@ -327,7 +328,7 @@ export function QuizFlow({ cities, citiesCount, pairSlugs }: { cities: CityLight
                         {vals.map((v, i) => (
                           <td key={i} className="px-4 py-3 text-center">
                             <span className={`font-bold font-mono-data ${v === maxVal ? "text-emerald-600" : "text-[var(--text-primary)]"}`}>
-                              {v.toFixed(1)}
+                              {num1(v)}
                             </span>
                           </td>
                         ))}

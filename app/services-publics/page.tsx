@@ -10,6 +10,7 @@ import { MACRO_REGIONS } from "@/lib/macro-regions";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -44,14 +45,14 @@ export default function PublicServicesHubPage() {
       q: "Quelles villes françaises offrent le meilleur accès aux services publics ?",
       a: `Selon notre composite F60 (écoles 35 % + mairie 25 % + La Poste 25 % + médiathèque 15 %), les villes ≥ 15 000 hab. au meilleur maillage sont : ${best
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.services.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.services.composite)}/10)`)
         .join(", ")}. Score élevé = bon accès.`,
     },
     {
       q: "Quelles villes sont en désert de services publics ?",
       a: `Les villes ≥ 15 000 hab. au composite le plus bas sont : ${desert
         .slice(0, 5)
-        .map((c) => `${c.name} (${(10 - c.services.composite).toFixed(1)}/10)`)
+        .map((c) => `${c.name} (${fr1(10 - c.services.composite)}/10)`)
         .join(", ")}. Un score bas traduit un cumul de tensions sur écoles, La Poste, mairie ou médiathèque, souvent lié à la ruralité de l'arrière-pays départemental ou aux DROM les plus tendus.`,
     },
     {
@@ -132,16 +133,16 @@ export default function PublicServicesHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${SERVICES_LEVEL_COLOR[c.services.level]}`}>
-                        {(10 - c.services.composite).toFixed(1)}
+                        {fr1(10 - c.services.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {SERVICES_LEVEL_LABEL[c.services.level]}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.services.schools.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.services.library.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.services.postOffice.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.services.cityHall.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.services.schools.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.services.library.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.services.postOffice.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.services.cityHall.score)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -190,13 +191,13 @@ export default function PublicServicesHubPage() {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.region}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {(10 - c.services.composite).toFixed(1)}
+                        {fr1(10 - c.services.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.services.schools.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.services.postOffice.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.services.cityHall.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.services.schools.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.services.postOffice.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.services.cityHall.score)}</td>
                   </tr>
                 ))}
               </tbody>

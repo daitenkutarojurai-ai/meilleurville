@@ -26,6 +26,7 @@ import {
   PARKS_CITY_COUNT,
   type Park,
 } from "@/lib/city-parks";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -68,7 +69,7 @@ function walkMinutes(distanceKm: number | null): string | null {
   const mins = Math.round((distanceKm / 5) * 60);
   if (mins < 5) return "≈ 5 min à pied";
   if (mins <= 60) return `≈ ${mins} min à pied`;
-  return `≈ ${(distanceKm).toFixed(1)} km du centre`;
+  return `≈ ${fr1(distanceKm)} km du centre`;
 }
 
 function amenitiesLine(p: Park): string {
@@ -191,7 +192,7 @@ export default async function ParcsPage({ params }: Props) {
                 <div className="rounded-2xl bg-white p-4 shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
                   <div className="text-xs font-semibold text-[#4338CA] mb-1">📐 Surface totale</div>
                   <div className="text-2xl font-black font-mono-data text-[var(--text-primary)]">
-                    {totalHa >= 100 ? Math.round(totalHa) : totalHa.toFixed(1)}
+                    {totalHa >= 100 ? Math.round(totalHa) : fr1(totalHa)}
                     <span className="text-sm font-normal text-[var(--text-tertiary)] ml-1">ha</span>
                   </div>
                 </div>

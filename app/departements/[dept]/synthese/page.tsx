@@ -15,6 +15,7 @@ import {
 } from "@/lib/city-synthesis";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -199,7 +200,7 @@ export default async function DeptSynthesePage({ params }: Props) {
               >
                 <div className="text-xs font-semibold uppercase tracking-wide text-[#4338CA]">{axisLabels[k].label}</div>
                 <div className="text-2xl font-bold tabular-nums text-[#312E81] mt-1">
-                  {avgByAxis[k].toFixed(1)}
+                  {fr1(avgByAxis[k])}
                   <span className="text-xs font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
                 </div>
                 <div className="text-[11px] text-[var(--text-secondary)] mt-1 leading-tight">
@@ -257,20 +258,20 @@ export default async function DeptSynthesePage({ params }: Props) {
                       </td>
                       <td className="px-3 py-2.5 text-right whitespace-nowrap">
                         <span className={`font-bold tabular-nums ${SYNTHESIS_LEVEL_COLOR[c.synthesis.level]}`}>
-                          {c.synthesis.global.toFixed(1)}
+                          {fr1(c.synthesis.global)}
                         </span>
                         <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                           {SYNTHESIS_LEVEL_LABEL[c.synthesis.level]}
                         </span>
                       </td>
                       <td className="px-3 py-2.5 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">
-                        ±{c.synthesis.spread.toFixed(1)}
+                        ±{fr1(c.synthesis.spread)}
                       </td>
                       <td className="px-3 py-2.5 text-[var(--text-secondary)] hidden md:table-cell text-xs">
-                        {c.synthesis.strengths[0]?.label} {c.synthesis.strengths[0]?.score.toFixed(1)}
+                        {c.synthesis.strengths[0]?.label} {fr1(c.synthesis.strengths[0]?.score)}
                       </td>
                       <td className="px-3 py-2.5 text-[var(--text-secondary)] hidden md:table-cell text-xs">
-                        {c.synthesis.tensions[0]?.label} {c.synthesis.tensions[0]?.score.toFixed(1)}
+                        {c.synthesis.tensions[0]?.label} {fr1(c.synthesis.tensions[0]?.score)}
                       </td>
                     </tr>
                   ))}
@@ -317,12 +318,12 @@ export default async function DeptSynthesePage({ params }: Props) {
                         </td>
                         <td className="px-3 py-2.5 text-right whitespace-nowrap">
                           <span className="font-bold tabular-nums text-red-600">
-                            {c.synthesis.global.toFixed(1)}
+                            {fr1(c.synthesis.global)}
                           </span>
                           <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                         </td>
                         <td className="px-3 py-2.5 text-[var(--text-secondary)] hidden md:table-cell text-xs">
-                          {c.synthesis.tensions[0]?.label} {c.synthesis.tensions[0]?.score.toFixed(1)}
+                          {c.synthesis.tensions[0]?.label} {fr1(c.synthesis.tensions[0]?.score)}
                         </td>
                       </tr>
                     ))}

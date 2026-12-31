@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { computeAirQuality, AIR_LEVEL_LABEL, AIR_LEVEL_COLOR } from "@/lib/air-quality";
 import type { AirLevel } from "@/lib/air-quality";
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 interface Props {
   city: CitySeed;
@@ -45,7 +46,7 @@ export function AirQualityCard({ city, locale = "fr" }: Props) {
             comme la page /air et sa version EN. */}
         <div className="flex items-baseline gap-2 mb-3">
           <span className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-            {(10 - a.composite).toFixed(1)}
+            {num1(10 - a.composite, locale)}
             <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
           </span>
           <span className={`text-xs font-bold uppercase ${AIR_LEVEL_COLOR[a.level]}`}>
@@ -58,7 +59,7 @@ export function AirQualityCard({ city, locale = "fr" }: Props) {
             <div key={label} className="flex items-center justify-between rounded-lg bg-[var(--bg-surface)] px-2 py-1">
               <span className="text-[var(--text-secondary)]">{label}</span>
               <span className={`font-bold tabular-nums ${AIR_LEVEL_COLOR[dim.level]}`}>
-                {(10 - dim.score).toFixed(1)}
+                {num1(10 - dim.score, locale)}
               </span>
             </div>
           ))}

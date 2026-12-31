@@ -9,6 +9,7 @@ import {
 } from "@/lib/political-lean-meta";
 import { project2027, BLOC_FIGURES } from "@/lib/presidential-2027";
 import { POLLS_2027, POLLS_2027_PERIOD } from "@/data/presidential-2027-polls";
+import { numRaw } from "@/lib/serp-lead";
 
 // Indicative political-lean metric for a city, from the 2022 presidential
 // 1st-round commune result. Pure display: the lean is computed by the caller
@@ -30,6 +31,8 @@ export function PoliticalLean({
   if (!p) return null;
 
   const L = BLOC_LABEL[locale];
+  // Parts de voix affichées : virgule en français. Les largeurs CSS gardent le nombre brut.
+  const n = (x: number) => numRaw(x, locale);
   const t =
     locale === "en"
       ? {
@@ -58,16 +61,16 @@ export function PoliticalLean({
       ? {
           heading: "2027 presidential election: projection",
           lead: `If ${cityName} moved like the national polls since 2022, the first round would put ahead`,
-          close: `Close race: ${proj.margin} pts ahead of ${THE[proj.second]}.`,
-          clear: `${proj.margin} pts ahead of ${THE[proj.second]}.`,
+          close: `Close race: ${n(proj.margin)} pts ahead of ${THE[proj.second]}.`,
+          clear: `${n(proj.margin)} pts ahead of ${THE[proj.second]}.`,
           caption: `Mechanical projection, not a local poll: 2022 commune result × national swing of the average of ${POLLS_2027.length} polls (${POLLS_2027_PERIOD.en}).`,
           past: "In 2022",
         }
       : {
           heading: "Présidentielle 2027 : la projection",
           lead: `Si ${cityName} évoluait comme les sondages nationaux depuis 2022, le 1ᵉʳ tour placerait en tête`,
-          close: `Match serré : ${proj.margin} pts d'avance sur ${THE[proj.second]}.`,
-          clear: `${proj.margin} pts d'avance sur ${THE[proj.second]}.`,
+          close: `Match serré : ${n(proj.margin)} pts d'avance sur ${THE[proj.second]}.`,
+          clear: `${n(proj.margin)} pts d'avance sur ${THE[proj.second]}.`,
           caption: `Projection mécanique, pas un sondage local : résultat communal 2022 × évolution nationale de la moyenne de ${POLLS_2027.length} sondages (${POLLS_2027_PERIOD.fr}).`,
           past: "En 2022",
         };
@@ -85,17 +88,17 @@ export function PoliticalLean({
         <strong className="font-semibold" style={{ color: BLOC_COLORS[proj.lead] }}>
           {THE[proj.lead]}
         </strong>{" "}
-        <span className="tabular-nums font-semibold text-[var(--text-primary)]">({proj.blocs[proj.lead]}%)</span>
+        <span className="tabular-nums font-semibold text-[var(--text-primary)]">({n(proj.blocs[proj.lead])}%)</span>
         <span className="text-[var(--text-tertiary)]"> · {BLOC_FIGURES[proj.lead]}</span>
       </p>
       <p className="text-xs text-[var(--text-tertiary)] mb-2.5">{proj.close ? p27.close : p27.clear}</p>
       <div
         className="flex h-4 w-full overflow-hidden rounded-full"
         role="img"
-        aria-label={projSegments.map((b) => `${L[b]} ${proj.blocs[b]}%`).join(", ")}
+        aria-label={projSegments.map((b) => `${L[b]} ${n(proj.blocs[b])}%`).join(", ")}
       >
         {projSegments.map((b) => (
-          <span key={b} style={{ width: `${proj.blocs[b]}%`, backgroundColor: BLOC_COLORS[b] }} title={`${L[b]} · ${proj.blocs[b]}%`} />
+          <span key={b} style={{ width: `${proj.blocs[b]}%`, backgroundColor: BLOC_COLORS[b] }} title={`${L[b]} · ${n(proj.blocs[b])}%`} />
         ))}
       </div>
       <ul className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
@@ -105,7 +108,7 @@ export function PoliticalLean({
               <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: BLOC_COLORS[b] }} />
               {L[b]}
             </span>
-            <span className="tabular-nums font-semibold text-[var(--text-primary)]">{proj.blocs[b]}%</span>
+            <span className="tabular-nums font-semibold text-[var(--text-primary)]">{n(proj.blocs[b])}%</span>
           </li>
         ))}
       </ul>
@@ -117,7 +120,7 @@ export function PoliticalLean({
         <strong className="font-semibold" style={{ color: BLOC_COLORS[p.lean] }}>
           {L[p.lean].toLowerCase()}
         </strong>{" "}
-        <span className="tabular-nums text-[var(--text-tertiary)]">({p.topPct}%)</span>
+        <span className="tabular-nums text-[var(--text-tertiary)]">({n(p.topPct)}%)</span>
       </p>
 
       {/* Left → right stacked bar of the five blocs. */}
@@ -125,14 +128,14 @@ export function PoliticalLean({
         className="flex h-3 w-full overflow-hidden rounded-full"
         role="img"
         aria-label={segments
-          .map((b) => `${L[b]} ${p.blocs[b]}%`)
+          .map((b) => `${L[b]} ${n(p.blocs[b])}%`)
           .join(", ")}
       >
         {segments.map((b) => (
           <span
             key={b}
             style={{ width: `${p.blocs[b]}%`, backgroundColor: BLOC_COLORS[b] }}
-            title={`${L[b]} · ${p.blocs[b]}%`}
+            title={`${L[b]} · ${n(p.blocs[b])}%`}
           />
         ))}
       </div>
@@ -147,7 +150,7 @@ export function PoliticalLean({
               />
               {L[b]}
             </span>
-            <span className="tabular-nums text-[var(--text-tertiary)]">{p.blocs[b]}%</span>
+            <span className="tabular-nums text-[var(--text-tertiary)]">{n(p.blocs[b])}%</span>
           </li>
         ))}
       </ul>

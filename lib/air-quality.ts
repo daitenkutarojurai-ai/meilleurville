@@ -36,6 +36,7 @@
 
 import type { CityLight } from "@/lib/cities-light";
 import airLight from "@/data/city-air-light.json";
+import { num1 } from "@/lib/serp-lead";
 
 export type AirLevel = "faible" | "modere" | "eleve" | "fort";
 
@@ -250,7 +251,7 @@ function ozoneModel(city: CityLight): ModelDim {
     return {
       score: 5.5,
       level: "eleve",
-      reason: `Été chaud (${tj.toFixed(1)} °C) et ensoleillé (${Math.round(sun / 9.5)} j/an) — pics d'ozone ponctuels lors des canicules.`,
+      reason: `Été chaud (${num1(tj)} °C) et ensoleillé (${Math.round(sun / 9.5)} j/an) — pics d'ozone ponctuels lors des canicules.`,
     };
   }
   if (sun >= 1900) {

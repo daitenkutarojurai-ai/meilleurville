@@ -10,6 +10,7 @@ import { MACRO_REGIONS } from "@/lib/macro-regions";
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 
@@ -44,7 +45,7 @@ export default function InternetHubPage() {
       q: "Quelles sont les villes les mieux connectées en fibre en France ?",
       a: `Les villes ≥ 15 000 hab. au score de connexion internet le plus élevé sont : ${best
         .slice(0, 5)
-        .map((e) => `${e.city.name} (${e.score.toFixed(1)}/10)`)
+        .map((e) => `${e.city.name} (${fr1(e.score)}/10)`)
         .join(
           ", ",
         )}. Score 0-10 dérivé de la couverture fibre régionale ARCEP T4 2024 + densité urbaine + score télétravail. 10 = fibre FTTH généralisée.`,
@@ -53,7 +54,7 @@ export default function InternetHubPage() {
       q: "Où la fibre manque encore en France ?",
       a: `Les villes ≥ 15 000 hab. les moins bien connectées sont : ${worst
         .slice(0, 5)
-        .map((e) => `${e.city.name} (${e.score.toFixed(1)}/10)`)
+        .map((e) => `${e.city.name} (${fr1(e.score)}/10)`)
         .join(
           ", ",
         )}. La couverture y reste mosaïque (FTTH partiel, FTTLA câble, VDSL2 voire ADSL selon l'adresse) — la qualité réelle dépend du déploiement immeuble par immeuble.`,
@@ -150,7 +151,7 @@ export default function InternetHubPage() {
                     </td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-emerald-600">
-                        {e.score.toFixed(1)}
+                        {fr1(e.score)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         /10
@@ -215,7 +216,7 @@ export default function InternetHubPage() {
                     </td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {e.score.toFixed(1)}
+                        {fr1(e.score)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         /10

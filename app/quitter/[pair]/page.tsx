@@ -19,6 +19,7 @@ import { comparePairSlug } from "@/lib/comparer-pairs";
 import { scoreColor } from "@/lib/utils";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -225,7 +226,7 @@ export default async function QuitterPairPage({ params }: Props) {
                 <li key={s.key} className="flex items-center justify-between text-sm">
                   <span className="text-[var(--text-primary)]">{s.label}</span>
                   <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${scoreColor(s.value).split(" ").slice(0, 2).join(" ")}`}>
-                    {s.value.toFixed(1)}/10
+                    {fr1(s.value)}/10
                   </span>
                 </li>
               ))}
@@ -240,7 +241,7 @@ export default async function QuitterPairPage({ params }: Props) {
                 <li key={s.key} className="flex items-center justify-between text-sm">
                   <span className="text-[var(--text-primary)]">{s.label}</span>
                   <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${scoreColor(s.value).split(" ").slice(0, 2).join(" ")}`}>
-                    {s.value.toFixed(1)}/10
+                    {fr1(s.value)}/10
                   </span>
                 </li>
               ))}

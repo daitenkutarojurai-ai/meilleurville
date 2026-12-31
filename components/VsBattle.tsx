@@ -5,6 +5,7 @@
 
 import { scoreColor, scoreHex } from "@/lib/utils";
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 type ScoreShape = CitySeed["scores"];
 
@@ -109,7 +110,7 @@ export function VsBattle({ a, b, locale = "fr" }: Props) {
             <div className="text-[10px] sm:text-xs text-[var(--text-tertiary)] mt-0.5 truncate">{a.region}</div>
           )}
           <div className={`mt-2 text-2xl sm:text-4xl font-bold font-mono-data ${scoreColor(a.scores.global)}`}>
-            {a.scores.global.toFixed(1)}
+            {num1(a.scores.global, locale)}
             <span className="text-sm sm:text-base text-[var(--text-tertiary)]">/10</span>
           </div>
           <div className="mt-1 text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-tertiary)] font-semibold">
@@ -133,7 +134,7 @@ export function VsBattle({ a, b, locale = "fr" }: Props) {
             <div className="text-[10px] sm:text-xs text-[var(--text-tertiary)] mt-0.5 truncate">{b.region}</div>
           )}
           <div className={`mt-2 text-2xl sm:text-4xl font-bold font-mono-data ${scoreColor(b.scores.global)}`}>
-            {b.scores.global.toFixed(1)}
+            {num1(b.scores.global, locale)}
             <span className="text-sm sm:text-base text-[var(--text-tertiary)]">/10</span>
           </div>
           <div className="mt-1 text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--text-tertiary)] font-semibold">
@@ -171,7 +172,7 @@ export function VsBattle({ a, b, locale = "fr" }: Props) {
                   <span
                     className={`w-8 sm:w-10 text-right text-xs sm:text-sm font-bold font-mono-data tabular-nums ${aWins ? scoreColor(va) : "text-[var(--text-tertiary)]"}`}
                   >
-                    {va.toFixed(1)}
+                    {num1(va, locale)}
                   </span>
                   <div className="h-2.5 sm:h-3 rounded-l-full bg-[#EEF2FF] overflow-hidden flex justify-end">
                     <div
@@ -204,7 +205,7 @@ export function VsBattle({ a, b, locale = "fr" }: Props) {
                   <span
                     className={`w-8 sm:w-10 text-xs sm:text-sm font-bold font-mono-data tabular-nums ${bWins ? scoreColor(vb) : "text-[var(--text-tertiary)]"}`}
                   >
-                    {vb.toFixed(1)}
+                    {num1(vb, locale)}
                   </span>
                 </div>
                 <div
@@ -220,7 +221,7 @@ export function VsBattle({ a, b, locale = "fr" }: Props) {
                       className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${aWins ? "bg-[#E0E7FF] text-[#4338CA]" : "bg-[#FCE7F3] text-[#BE185D]"}`}
                     >
                       ✓ {(aWins ? a : b).name}
-                      <span className="opacity-70">+{Math.abs(va - vb).toFixed(1)}</span>
+                      <span className="opacity-70">+{num1(Math.abs(va - vb), locale)}</span>
                     </span>
                   )}
                 </div>
@@ -248,8 +249,8 @@ export function VsBattle({ a, b, locale = "fr" }: Props) {
               </p>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
                 {locale === "en"
-                  ? `${winner === a ? wins.a : wins.b} axes won out of ${total} · ${Math.abs(a.scores.global - b.scores.global).toFixed(1)} pt gap overall`
-                  : `${winner === a ? wins.a : wins.b} axes gagnés sur ${total} · écart ${Math.abs(a.scores.global - b.scores.global).toFixed(1)} pt au global`}
+                  ? `${winner === a ? wins.a : wins.b} axes won out of ${total} · ${num1(Math.abs(a.scores.global - b.scores.global), locale)} pt gap overall`
+                  : `${winner === a ? wins.a : wins.b} axes gagnés sur ${total} · écart ${num1(Math.abs(a.scores.global - b.scores.global), locale)} pt au global`}
               </p>
             </>
           ) : (

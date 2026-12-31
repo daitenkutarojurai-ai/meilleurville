@@ -27,6 +27,7 @@ import {
 import type { CityLight } from "@/lib/cities-light";
 import { HOUSEHOLD_PROFILES, type HouseholdProfile } from "@/lib/household-cost";
 import { formatNumber, scoreColor, scoreHex } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 const PRIORITY_KEYS: Priority[] = [
   "budget",
@@ -424,7 +425,7 @@ export function FutureYouClient({ locale = "fr", cities }: { locale?: "fr" | "en
                     className="font-mono-data font-bold"
                     style={{ color: scoreHex(r.climateMatch) }}
                   >
-                    {r.climateMatch.toFixed(1)}/10
+                    {num1(r.climateMatch, locale)}/10
                   </dd>
                 </div>
                 <div className="pl-6 -mt-1 text-[10px] text-[var(--text-tertiary)]">
@@ -444,7 +445,7 @@ export function FutureYouClient({ locale = "fr", cities }: { locale?: "fr" | "en
                         <span aria-hidden>{PRIORITY_META[p.priority].emoji}</span>
                         <span className="flex-1 text-[var(--text-secondary)]">{t(PRIORITY_META[p.priority].label, PRIORITY_LABEL_EN[p.priority])}</span>
                         <span className={`font-mono-data font-bold ${scoreColor(p.axisScore)}`}>
-                          {p.axisScore.toFixed(1)}
+                          {num1(p.axisScore, locale)}
                         </span>
                       </li>
                     ))}

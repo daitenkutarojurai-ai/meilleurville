@@ -12,6 +12,7 @@ import { housingTensionFor } from "@/lib/housing-tension";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -156,7 +157,7 @@ export default async function LouerOuAcheterPage({ params }: Props) {
                       className="text-2xl font-bold font-mono-data"
                       style={{ color: tension.color }}
                     >
-                      {tension.value.toFixed(1)}<span className="text-sm text-[var(--text-tertiary)]">/10</span>
+                      {fr1(tension.value)}<span className="text-sm text-[var(--text-tertiary)]">/10</span>
                     </div>
                     <p className="text-[10px] text-[var(--text-tertiary)]">10 = très tendu</p>
                   </div>

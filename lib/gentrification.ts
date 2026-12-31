@@ -29,6 +29,7 @@ import type { CitySeed } from "@/data/cities-seed";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { HOUSING } from "@/data/housing";
 import { computeOwnerScores } from "@/lib/owner-scores";
+import { num1 } from "@/lib/serp-lead";
 
 export interface GentrificationSignal {
   key: "prix" | "jeunes" | "ouvertures" | "remote";
@@ -73,7 +74,7 @@ function priceSignal(city: CitySeed): GentrificationSignal {
     key: "prix",
     label: "Évolution prix probable",
     value: clamp(value),
-    source: `Proxy v0 — niveau prix actuel (${price} €/m²) × qualité de vie ${city.scores.global.toFixed(1)}/10. À remplacer par évolution DVF 10 ans (slope régression).`,
+    source: `Proxy v0 — niveau prix actuel (${price} €/m²) × qualité de vie ${num1(city.scores.global)}/10. À remplacer par évolution DVF 10 ans (slope régression).`,
   };
 }
 

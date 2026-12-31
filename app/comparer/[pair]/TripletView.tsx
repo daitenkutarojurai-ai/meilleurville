@@ -18,6 +18,7 @@ import { SEO_TRIPLETS } from "@/lib/comparer-triplets";
 import { scoreColor } from "@/lib/utils";
 import type { City } from "@/lib/types";
 import { TripletRadar } from "./TripletRadar";
+import { num1, numRaw } from "@/lib/serp-lead";
 
 type SeedCity = (typeof CITIES_SEED)[number];
 
@@ -303,7 +304,7 @@ export function TripletView({ cities, slug }: { cities: SeedCity[]; slug: string
                                 isWinner ? scoreColor(value) : "text-[var(--text-secondary)]"
                               }`}
                             >
-                              {value.toFixed(1)}
+                              {num1(value)}
                               {isWinner && (
                                 <span className="ml-1 rounded-full bg-[#E0E7FF] px-1.5 py-0.5 align-middle text-[9px] font-sans uppercase tracking-wider text-[#4338CA]">top</span>
                               )}
@@ -351,7 +352,7 @@ export function TripletView({ cities, slug }: { cities: SeedCity[]; slug: string
                     <p className="flex flex-wrap items-center gap-1.5 text-sm">
                       <strong className={`rounded-full px-2.5 py-0.5 ${PILL[profileWinner.i]}`}>{profileWinner.name}</strong>
                       <span className="text-xs text-[var(--text-secondary)]">
-                        Score profil : {profileWinner.score.toFixed(1)}/10
+                        Score profil : {num1(profileWinner.score)}/10
                       </span>
                     </p>
                   ) : (
@@ -393,11 +394,11 @@ export function TripletView({ cities, slug }: { cities: SeedCity[]; slug: string
                     },
                     {
                       label: "Juillet",
-                      values: cities.map((city) => (city.avgTempJuly != null ? `${city.avgTempJuly}°C` : "—")),
+                      values: cities.map((city) => (city.avgTempJuly != null ? `${numRaw(city.avgTempJuly)}°C` : "—")),
                     },
                     {
                       label: "Janvier",
-                      values: cities.map((city) => (city.avgTempJanuary != null ? `${city.avgTempJanuary}°C` : "—")),
+                      values: cities.map((city) => (city.avgTempJanuary != null ? `${numRaw(city.avgTempJanuary)}°C` : "—")),
                     },
                   ].map(({ label, values }, ri) => (
                     <tr key={label} className={`border-t border-[#E0E7FF] ${ri % 2 ? "bg-[#F8FAFF]" : ""}`}>

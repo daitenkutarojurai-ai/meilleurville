@@ -57,6 +57,7 @@ import { cityPopulation } from "@/lib/city-population";
 import { cityPropertyPrices } from "@/lib/property-prices";
 import { coastDistanceKm } from "@/lib/city-coast";
 import { cityEmploymentMeasure, UNEMPLOYMENT_NATIONAL, JOB_GROWTH_NATIONAL, JOBS_FROM, RP_YEAR } from "@/lib/city-employment";
+import { num1 } from "@/lib/serp-lead";
 
 // Tag patterns that signal a strong seasonal/touristic vocation. Matched on
 // the joined character-tags string (lowercased) of each city seed entry.
@@ -122,7 +123,7 @@ function rankRegrets(): RedFlagRow[] {
       priceFactor * 0.4 + qolFactor * 0.4 + climaFactor * 0.2,
     );
 
-    const reason = `${Math.round(price).toLocaleString("fr-FR")} €/m² · score global ${city.scores.global.toFixed(1)}/10${canicule < 5 ? ` · canicule ${canicule.toFixed(1)}/10` : ""}`;
+    const reason = `${Math.round(price).toLocaleString("fr-FR")} €/m² · score global ${num1(city.scores.global)}/10${canicule < 5 ? ` · canicule ${num1(canicule)}/10` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
 
@@ -147,7 +148,7 @@ function rankSansVoiture(): RedFlagRow[] {
       10,
       (6 - sansVoiture) * 2 + (pop > 100000 && sansVoiture < 5 ? 1 : 0),
     );
-    const reason = `Score sans voiture ${sansVoiture.toFixed(1)}/10 · ${pop.toLocaleString("fr-FR")} hab. — pas de tram, offre TER limitée`;
+    const reason = `Score sans voiture ${num1(sansVoiture)}/10 · ${pop.toLocaleString("fr-FR")} hab. — pas de tram, offre TER limitée`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -172,7 +173,7 @@ function rankInvivablesEte(): RedFlagRow[] {
     );
     const julyTemp = city.avgTempJuly != null ? `${city.avgTempJuly} °C en juillet` : "été chaud";
     const tourist = isTouristy ? " · forte affluence touristique" : "";
-    const reason = `${julyTemp} · canicule ${canicule.toFixed(1)}/10${tourist}`;
+    const reason = `${julyTemp} · canicule ${num1(canicule)}/10${tourist}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -220,7 +221,7 @@ function rankPollutionAirChronique(): RedFlagRow[] {
     const severity = Math.min(10, (5 - air) * 1.9 + bonus);
     if (severity < 1.5) continue; // filtre les cas marginaux
 
-    const reason = `Qualité air ${air.toFixed(1)}/10 (PM2.5 dépt > seuil OMS)${context}`;
+    const reason = `Qualité air ${num1(air)}/10 (PM2.5 dépt > seuil OMS)${context}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -252,10 +253,10 @@ function rankRisquesNaturels(): RedFlagRow[] {
       .filter((x) => x.s >= 5)
       .sort((a, b) => b.s - a.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Composite ${risks.composite.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Composite ${num1(risks.composite)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -286,10 +287,10 @@ function rankBruitCauchemar(): RedFlagRow[] {
       .filter((x) => x.s >= 5)
       .sort((a, b) => b.s - a.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Composite bruit ${n.composite.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Composite bruit ${num1(n.composite)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -318,10 +319,10 @@ function rankSecheresseEau(): RedFlagRow[] {
       .filter((x) => x.s >= 6)
       .sort((a, b) => b.s - a.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Stress hydrique ${w.composite.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Stress hydrique ${num1(w.composite)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -403,10 +404,10 @@ function rankChomageEleve(): RedFlagRow[] {
       .filter((x) => x.s >= 6)
       .sort((a, b) => b.s - a.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Marché du travail ${e.composite.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Marché du travail ${num1(e.composite)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -439,10 +440,10 @@ function rankCadreDeVieTendu(): RedFlagRow[] {
     ]
       .sort((a, b) => a.s - b.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Cadre de vie ${q.score.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Cadre de vie ${num1(q.score)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -504,10 +505,10 @@ function rankDesertServicesPublics(): RedFlagRow[] {
       .filter((x) => x.s >= 5.5)
       .sort((a, b) => b.s - a.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Services publics ${s.composite.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Services publics ${num1(s.composite)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -539,10 +540,10 @@ function rankAntiVelo(): RedFlagRow[] {
     ]
       .sort((a, b) => a.s - b.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Cyclabilité ${c.composite.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Cyclabilité ${num1(c.composite)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -573,10 +574,10 @@ function rankVieillissementCritique(): RedFlagRow[] {
       .filter((x) => x.s >= 6)
       .sort((a, b) => b.s - a.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Démographie ${d.composite.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Démographie ${num1(d.composite)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -610,10 +611,10 @@ function rankNuitTendue(): RedFlagRow[] {
       .filter((x) => x.s >= 5.5)
       .sort((a, b) => b.s - a.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
-    const reason = `Sécurité nocturne ${s.nocturnal.score.toFixed(1)}/10${tops ? ` — ${tops}` : ""}${isFestif ? " · centre festif" : ""}`;
+    const reason = `Sécurité nocturne ${num1(s.nocturnal.score)}/10${tops ? ` — ${tops}` : ""}${isFestif ? " · centre festif" : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -677,7 +678,7 @@ function rankLogementIntrouvable(): RedFlagRow[] {
       : pct < 0
         ? `loyer T2 ${pct} % vs médiane nationale`
         : `loyer T2 dans la médiane nationale`;
-    const reason = `Marché ${tension.level} (${tension.value.toFixed(1)}/10) · ${rentNote}`;
+    const reason = `Marché ${tension.level} (${num1(tension.value)}/10) · ${rentNote}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -727,7 +728,7 @@ function rankFuiteJeunesActifs(): RedFlagRow[] {
       : d.trajectory.score >= 6
         ? "trajectoire en érosion"
         : "trajectoire stable";
-    const reason = `Déficit jeunes actifs ${d.youngActives.score.toFixed(1)}/10 · ${trajLabel} · chômage ${e.unemployment.score.toFixed(1)}/10`;
+    const reason = `Déficit jeunes actifs ${num1(d.youngActives.score)}/10 · ${trajLabel} · chômage ${num1(e.unemployment.score)}/10`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -788,7 +789,7 @@ function rankMonoTouristique(): RedFlagRow[] {
             ? "économie balnéaire"
             : "tissu mono-touristique";
     const sectorLabel = sectorFlag
-      ? `mix sectoriel ${e.sectorMix.score.toFixed(1)}/10`
+      ? `mix sectoriel ${num1(e.sectorMix.score)}/10`
       : "tag station explicite";
     const reason = `${flavour.charAt(0).toUpperCase() + flavour.slice(1)} · ${sectorLabel} · ${popLabel}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
@@ -822,7 +823,7 @@ function rankInternetPrecaire(): RedFlagRow[] {
 
     const tier = internetLabel(score);
     const popLabel = pop > 0 ? `${pop.toLocaleString("fr-FR")} hab.` : "petite commune";
-    const reason = `Connectivité ${tier.label.toLowerCase()} (${score.toFixed(1)}/10) · ${popLabel} · score télétravail seed ${city.scores.remoteWork.toFixed(1)}/10`;
+    const reason = `Connectivité ${tier.label.toLowerCase()} (${num1(score)}/10) · ${popLabel} · score télétravail seed ${num1(city.scores.remoteWork)}/10`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -890,10 +891,10 @@ function rankPauvreEnSport(): RedFlagRow[] {
     ]
       .sort((a, b) => a.v - b.v)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.v.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.v)}/10`)
       .join(" · ");
 
-    const reason = `Composite sport ${s.composite.toFixed(1)}/10${tops ? ` — ${tops}` : ""}`;
+    const reason = `Composite sport ${num1(s.composite)}/10${tops ? ` — ${tops}` : ""}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -1010,7 +1011,7 @@ function rankDesertCulturel(): RedFlagRow[] {
         ? "médiathèque limite"
         : "médiathèque correcte";
     const tagNote = hasCulturalTag ? "" : " · pas de vocation culturelle affichée";
-    const reason = `Culture ${cultureScore.toFixed(1)}/10 · ${libNote}${tagNote}`;
+    const reason = `Culture ${num1(cultureScore)}/10 · ${libNote}${tagNote}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -1179,7 +1180,7 @@ function rankVolsCambriolages(): RedFlagRow[] {
       .filter((x) => x.s >= 5.5)
       .sort((a, b) => b.s - a.s)
       .slice(0, 2)
-      .map((x) => `${x.k} ${x.s.toFixed(1)}/10`)
+      .map((x) => `${x.k} ${num1(x.s)}/10`)
       .join(" · ");
 
     const contextParts: string[] = [];
@@ -1187,7 +1188,7 @@ function rankVolsCambriolages(): RedFlagRow[] {
     else if (isTouristic) contextParts.push("pression touristique");
     const context = contextParts.length > 0 ? ` · ${contextParts.join(" · ")}` : "";
 
-    const reason = `Atteintes aux biens ${s.property.score.toFixed(1)}/10${tops ? ` — ${tops}` : ""}${context}`;
+    const reason = `Atteintes aux biens ${num1(s.property.score)}/10${tops ? ` — ${tops}` : ""}${context}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -1354,7 +1355,7 @@ function rankErosionCotiere(): RedFlagRow[] {
     if (severity < 5) continue;
 
     const elevLabel = `${elev} m d'altitude`;
-    const floodLabel = risks.flood.score >= 6 ? ` · PPRL probable (inondation ${risks.flood.score.toFixed(1)}/10)` : "";
+    const floodLabel = risks.flood.score >= 6 ? ` · PPRL probable (inondation ${num1(risks.flood.score)}/10)` : "";
     const reason = `${elevLabel} · ${facadeLabel}${floodLabel}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
@@ -1492,7 +1493,7 @@ function rankClimat2040Deteriore(): RedFlagRow[] {
     );
     if (severity < 6) continue;
 
-    const reason = `${proj.macroRegion.label} · +${deltaJuly.toFixed(1)} °C en juillet · ~${projDays30} j/an > 30 °C · ~${projNights} nuits tropicales en 2040`;
+    const reason = `${proj.macroRegion.label} · +${num1(deltaJuly)} °C en juillet · ~${projDays30} j/an > 30 °C · ~${projNights} nuits tropicales en 2040`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -1629,7 +1630,7 @@ function rankEmbouteillagesQuotidiens(): RedFlagRow[] {
     );
     if (severity < 5.5) continue;
 
-    const reason = `Transport ${transport.toFixed(1)}/10 · ${pop.toLocaleString("fr-FR")} hab.${context}`;
+    const reason = `Transport ${num1(transport)}/10 · ${pop.toLocaleString("fr-FR")} hab.${context}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -1720,7 +1721,7 @@ function rankManqueDeVerdure(): RedFlagRow[] {
         ? " · environnement moyen"
         : "";
     const tagNote = hasGreenTag ? "" : " · pas de vocation verte affichée";
-    const reason = `Nature ${natureScore.toFixed(1)}/10 · ${pop.toLocaleString("fr-FR")} hab.${envNote}${tagNote}`;
+    const reason = `Nature ${num1(natureScore)}/10 · ${pop.toLocaleString("fr-FR")} hab.${envNote}${tagNote}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -1849,11 +1850,11 @@ function rankParkingCauchemar(): RedFlagRow[] {
     if (isHistoric) contextParts.push("centre historique");
     if (isCoastal) contextParts.push("littoral");
     if (isTouristic && !isHistoric && !isCoastal) contextParts.push("pôle touristique");
-    if (isVeryExpensive) contextParts.push(`${(priceM2 / 1000).toFixed(1)} k€/m²`);
+    if (isVeryExpensive) contextParts.push(`${num1(priceM2 / 1000)} k€/m²`);
     else if (isExpensive) contextParts.push(`${priceM2.toLocaleString("fr-FR")} €/m²`);
     const context = contextParts.length > 0 ? ` — ${contextParts.join(", ")}` : "";
 
-    const reason = `Transport ${transport.toFixed(1)}/10 · ${pop.toLocaleString("fr-FR")} hab.${context}`;
+    const reason = `Transport ${num1(transport)}/10 · ${pop.toLocaleString("fr-FR")} hab.${context}`;
     rows.push({ city, severity: Math.round(severity * 10) / 10, reason });
   }
   return rows.sort((a, b) => b.severity - a.severity).slice(0, 12);
@@ -1995,7 +1996,7 @@ function rankManqueDeCreches(): RedFlagRow[] {
 
     const priceLabel =
       priceM2 >= 5_500
-        ? ` · ${(priceM2 / 1000).toFixed(1)} k€/m²`
+        ? ` · ${num1(priceM2 / 1000)} k€/m²`
         : priceM2 >= 3_500
           ? ` · ${priceM2.toLocaleString("fr-FR")} €/m²`
           : "";

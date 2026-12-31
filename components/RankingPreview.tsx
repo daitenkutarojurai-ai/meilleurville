@@ -3,6 +3,7 @@ import Link from "@/components/AppLink";
 import { ArrowRight, Laptop, Home, TreePine, GraduationCap, Palmtree } from "lucide-react";
 import { getRankedCities, RANKING_META, type RankingSlug } from "@/lib/rankings";
 import { scoreColor, scoreHex } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 // Five lifestyle rankings previewed on the home. Card headers rotate through the
 // decorative grad-head-N gradients (indigo / pink / cyan families only — green,
@@ -128,7 +129,7 @@ export function RankingPreview({ locale = "fr" }: { locale?: "fr" | "en" } = {})
                       </div>
                     </div>
                     <div className={`text-2xl font-bold font-mono-data ${scoreColor(top.score)}`}>
-                      {top.score.toFixed(1)}
+                      {num1(top.score, locale)}
                       <span className="sr-only"> {L("sur", "out of")} 10</span>
                     </div>
                   </div>

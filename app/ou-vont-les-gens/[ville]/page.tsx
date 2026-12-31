@@ -14,6 +14,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { scoreColor } from "@/lib/utils";
 import { MapPin, ArrowRight, Info, Sparkles, TrendingUp } from "lucide-react";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -129,7 +130,7 @@ export default async function OuVontLesGensPage({ params }: Props) {
                 <span aria-hidden className="text-xl">{profile.emoji}</span>
                 <h2 className="text-xl font-bold text-[var(--text-primary)]">{profile.label}</h2>
                 <span className="text-[11px] text-[var(--text-tertiary)] ml-auto">
-                  {origin.name} : {result.origin.score.toFixed(1)}/100
+                  {origin.name} : {fr1(result.origin.score)}/100
                 </span>
               </div>
               {noUpgrade ? (
@@ -155,7 +156,7 @@ export default async function OuVontLesGensPage({ params }: Props) {
                           </span>
                           {!noUpgrade && (
                             <span className="text-[11px] font-bold font-mono-data text-emerald-600 shrink-0 inline-flex items-center gap-0.5">
-                              <TrendingUp className="h-3 w-3" />+{m.delta.toFixed(1)}
+                              <TrendingUp className="h-3 w-3" />+{fr1(m.delta)}
                             </span>
                           )}
                         </div>

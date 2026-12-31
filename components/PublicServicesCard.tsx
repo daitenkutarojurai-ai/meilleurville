@@ -7,6 +7,7 @@ import {
   SERVICES_LEVEL_COLOR,
 } from "@/lib/public-services";
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 interface Props {
   city: CitySeed;
@@ -41,7 +42,7 @@ export function PublicServicesCard({ city, locale = "fr" }: Props) {
             note 10 = déficit ; on inverse pour l'affichage). */}
         <div className="flex items-baseline gap-2 mb-3">
           <span className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-            {(10 - s.composite).toFixed(1)}
+            {num1(10 - s.composite, locale)}
             <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
           </span>
           <span className={`text-xs font-bold uppercase ${SERVICES_LEVEL_COLOR[s.level]}`}>
@@ -56,7 +57,7 @@ export function PublicServicesCard({ city, locale = "fr" }: Props) {
             <div key={label} className="flex items-center justify-between rounded-lg bg-[var(--bg-surface)] px-2 py-1">
               <span className="text-[var(--text-secondary)]">{label}</span>
               <span className={`font-bold tabular-nums ${SERVICES_LEVEL_COLOR[dim.level]}`}>
-                {(10 - dim.score).toFixed(1)}
+                {num1(10 - dim.score, locale)}
               </span>
             </div>
           ))}

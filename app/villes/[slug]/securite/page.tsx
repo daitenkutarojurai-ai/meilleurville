@@ -17,6 +17,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { cityAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = computeSafetyDeep(city);
   return {
     title: fitTitle(`Sécurité à ${city.name} — profil estimé`),
-    description: clampMeta(`Profil estimé de la sécurité à ${city.name} (${city.department}) : atteintes biens ${SAFETY_LEVEL_LABEL[s.property.level].toLowerCase()}, personnes ${SAFETY_LEVEL_LABEL[s.persons.level].toLowerCase()}, nuit ${SAFETY_LEVEL_LABEL[s.nocturnal.level].toLowerCase()}, VFFS ${SAFETY_LEVEL_LABEL[s.vffs.level].toLowerCase()}. Score ${(10 - s.composite).toFixed(1)}/10 (10 = ville la plus sûre).`),
+    description: clampMeta(`Profil estimé de la sécurité à ${city.name} (${city.department}) : atteintes biens ${SAFETY_LEVEL_LABEL[s.property.level].toLowerCase()}, personnes ${SAFETY_LEVEL_LABEL[s.persons.level].toLowerCase()}, nuit ${SAFETY_LEVEL_LABEL[s.nocturnal.level].toLowerCase()}, VFFS ${SAFETY_LEVEL_LABEL[s.vffs.level].toLowerCase()}. Score ${fr1(10 - s.composite)}/10 (10 = ville la plus sûre).`),
     alternates: cityAlternates("securite", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -57,7 +58,7 @@ function SafetyBlock({ dim, label }: { dim: SafetyDimension; label: string }) {
       </div>
       <div className="flex items-baseline gap-2 mb-2">
         <div className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-          {(10 - dim.score).toFixed(1)}
+          {fr1(10 - dim.score)}
           <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
         </div>
       </div>
@@ -82,7 +83,7 @@ export default async function SecuritePage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `${city.name} est-elle une ville sûre ?`,
-      a: `${city.name} (${city.department}) affiche un composite sécurité estimé de ${(10 - s.composite).toFixed(1)}/10 (10 = ville la plus sûre). Détail : atteintes biens ${(10 - s.property.score).toFixed(1)}/10, personnes ${(10 - s.persons.score).toFixed(1)}/10, nuit ${(10 - s.nocturnal.score).toFixed(1)}/10, VFFS ${(10 - s.vffs.score).toFixed(1)}/10. ${s.signature}`,
+      a: `${city.name} (${city.department}) affiche un composite sécurité estimé de ${fr1(10 - s.composite)}/10 (10 = ville la plus sûre). Détail : atteintes biens ${fr1(10 - s.property.score)}/10, personnes ${fr1(10 - s.persons.score)}/10, nuit ${fr1(10 - s.nocturnal.score)}/10, VFFS ${fr1(10 - s.vffs.score)}/10. ${s.signature}`,
     },
     {
       q: `Où voir les vrais chiffres SSMSI pour ${city.name} ?`,
@@ -147,7 +148,7 @@ export default async function SecuritePage({ params }: Props) {
           {/* Le moteur note 10 = insécurité maximale ; l'affichage est inversé
               pour suivre la convention du site (10 = excellent partout). */}
           <div className="text-4xl font-bold tabular-nums text-[var(--text-primary)] mb-3">
-            {(10 - s.composite).toFixed(1)}
+            {fr1(10 - s.composite)}
             <span className="text-lg font-normal text-[var(--text-tertiary)] ml-1">/10</span>
           </div>
           <p className="text-xs text-[var(--text-tertiary)] mb-2">10 = ville la plus sûre · estimation communale suivant le découpage SSMSI, pas les faits enregistrés.</p>

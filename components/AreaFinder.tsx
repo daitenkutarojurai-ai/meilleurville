@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import Link from "@/components/AppLink";
 import { Search, X } from "lucide-react";
 import { scoreHex } from "@/lib/utils";
+import { num1 } from "@/lib/serp-lead";
 
 // Shared finder for administrative areas (départements, régions…). A visitor
 // arrives knowing their city, sometimes a number, rarely the exact name of the
@@ -197,7 +198,7 @@ export function AreaFinder({
                 className="flex-shrink-0 font-mono-data text-xs font-bold"
                 style={{ color: scoreHex(a.avg) }}
               >
-                {a.avg.toFixed(1)}
+                {num1(a.avg, locale)}
               </span>
             </Link>
           ))}

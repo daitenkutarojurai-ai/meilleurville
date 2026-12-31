@@ -16,6 +16,7 @@ import { cityAlternates } from "@/lib/i18n";
 import { PropertyPriceTable } from "@/components/PropertyPriceTable";
 import { cityPropertyPrices } from "@/lib/property-prices";
 import { clampMeta, fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -104,7 +105,7 @@ export default async function LogementPage({ params }: Props) {
     },
     {
       q: `Est-il facile de trouver un logement à ${city.name} ?`,
-      a: `La tension locative à ${city.name} est de ${tension.toFixed(1)}/10 (10 = marché très tendu). Le niveau est "${tInfo.label}". ${tension >= 7 ? `Trouver un logement peut prendre plusieurs semaines. Préparez un dossier complet en avance (fiches de paie, avis d'imposition, justificatifs de garantie).` : tension >= 4 ? `Le marché est équilibré. Un dossier sérieux suffit pour trouver dans des délais raisonnables.` : `Le marché est détendu, les délais sont courts et les offres nombreuses.`}`,
+      a: `La tension locative à ${city.name} est de ${fr1(tension)}/10 (10 = marché très tendu). Le niveau est "${tInfo.label}". ${tension >= 7 ? `Trouver un logement peut prendre plusieurs semaines. Préparez un dossier complet en avance (fiches de paie, avis d'imposition, justificatifs de garantie).` : tension >= 4 ? `Le marché est équilibré. Un dossier sérieux suffit pour trouver dans des délais raisonnables.` : `Le marché est détendu, les délais sont courts et les offres nombreuses.`}`,
     },
     {
       q: `Vaut-il mieux acheter ou louer à ${city.name} ?`,
@@ -150,7 +151,7 @@ export default async function LogementPage({ params }: Props) {
               Loyers, prix d&apos;achat et tension du marché locatif à {city.name} ({city.department}).
               Score coût de vie :{" "}
               <span className={`font-semibold ${costColor}`}>
-                {city.scores.cost.toFixed(1)}/10 — {costLabel}
+                {fr1(city.scores.cost)}/10 — {costLabel}
               </span>
             </p>
           </div>
@@ -180,7 +181,7 @@ export default async function LogementPage({ params }: Props) {
                     ))}
                   </div>
                   <span className={`text-sm font-bold ${tInfo.color}`}>
-                    {tension.toFixed(1)}/10 — {tInfo.shortLabel}
+                    {fr1(tension)}/10 — {tInfo.shortLabel}
                   </span>
                 </div>
               </div>

@@ -13,6 +13,7 @@ import { Coins, AlertTriangle, Home as HomeIcon, FileText, MapPin } from "lucide
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -62,7 +63,7 @@ export default async function DeptFiscalitePage({ params }: Props) {
   const f = fiscalityForCity({ department: dept, region });
   const tone = TIER_TONE[f.tier];
 
-  const dmtoTotal = (f.dmtoDroitsPercent + 1.5).toFixed(1);
+  const dmtoTotal = fr1(f.dmtoDroitsPercent + 1.5);
   const dmtoExample280k = Math.round(280_000 * (f.dmtoDroitsPercent + 1.5) / 100);
 
   const breadcrumb = breadcrumbJsonLd([
@@ -224,7 +225,7 @@ export default async function DeptFiscalitePage({ params }: Props) {
                       {c.name}
                     </div>
                     <div className="text-[11px] font-medium text-[#0E7490] mt-0.5">
-                      Score global {c.scores.global.toFixed(1)}/10
+                      Score global {fr1(c.scores.global)}/10
                     </div>
                   </div>
                   <MapPin className="h-4 w-4 text-[#0891B2] group-hover:text-[var(--accent)] shrink-0 transition-colors" />

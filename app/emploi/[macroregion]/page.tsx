@@ -15,6 +15,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -84,13 +85,13 @@ export default async function MacroRegionEmploymentPage({ params }: Props) {
         best.length > 0
           ? `Top 3 selon le composite (10 = marché du travail dynamique) : ${best
               .slice(0, 3)
-              .map((c) => `${c.name} (${(10 - c.market.composite).toFixed(1)}/10)`)
+              .map((c) => `${c.name} (${fr1(10 - c.market.composite)}/10)`)
               .join(", ")}. Score élevé = marché favorable.`
           : `Aucune ville de plus de 10 000 habitants n'est référencée pour cette macro-région.`,
     },
     {
       q: `Quel est le profil emploi moyen sur ${macro.label} ?`,
-      a: `Composite moyen ${(10 - avgComposite).toFixed(1)}/10 (10 = marché du travail dynamique). Détail par dimension (10 = situation la plus favorable) : chômage ${(10 - avgUnemp).toFixed(1)}/10, salaire ${(10 - avgSalary).toFixed(1)}/10, dynamisme ${(10 - avgDyn).toFixed(1)}/10, mix sectoriel ${(10 - avgMix).toFixed(1)}/10.`,
+      a: `Composite moyen ${fr1(10 - avgComposite)}/10 (10 = marché du travail dynamique). Détail par dimension (10 = situation la plus favorable) : chômage ${fr1(10 - avgUnemp)}/10, salaire ${fr1(10 - avgSalary)}/10, dynamisme ${fr1(10 - avgDyn)}/10, mix sectoriel ${fr1(10 - avgMix)}/10.`,
     },
     {
       q: `Comment ce classement est-il calculé ?`,
@@ -125,7 +126,7 @@ export default async function MacroRegionEmploymentPage({ params }: Props) {
           <Badge>Mesuré : Insee, recensement 2023 · salaires 2024</Badge>
           <Badge>Mix sectoriel : estimation</Badge>
           <Badge>{cities.length} villes analysées</Badge>
-          <Badge>Composite moyen : {(10 - avgComposite).toFixed(1)}/10</Badge>
+          <Badge>Composite moyen : {fr1(10 - avgComposite)}/10</Badge>
         </div>
 
         {/* Macro-region aggregate */}
@@ -143,7 +144,7 @@ export default async function MacroRegionEmploymentPage({ params }: Props) {
               <div key={d.k} className="rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-3">
                 <div className="text-xs text-[var(--text-tertiary)]">{d.k}</div>
                 <div className="text-xl font-bold tabular-nums text-[var(--text-primary)] mt-1">
-                  {(10 - d.v).toFixed(1)}
+                  {fr1(10 - d.v)}
                   <span className="text-xs font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
                 </div>
                 <div className="text-[11px] text-[var(--text-tertiary)] mt-1 leading-tight">{d.hint}</div>
@@ -188,15 +189,15 @@ export default async function MacroRegionEmploymentPage({ params }: Props) {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.department}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${JOB_LEVEL_COLOR[c.market.level]}`}>
-                        {(10 - c.market.composite).toFixed(1)}
+                        {fr1(10 - c.market.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {JOB_LEVEL_LABEL[c.market.level]}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.market.unemployment.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.market.salary.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.market.dynamism.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.market.unemployment.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.market.salary.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.market.dynamism.score)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -237,13 +238,13 @@ export default async function MacroRegionEmploymentPage({ params }: Props) {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.department}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {(10 - c.market.composite).toFixed(1)}
+                        {fr1(10 - c.market.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.market.unemployment.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.market.salary.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.market.dynamism.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.market.unemployment.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.market.salary.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.market.dynamism.score)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -18,6 +18,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { cityAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = computePublicServices(city);
   return {
     title: fitTitle(`Services publics à ${city.name} · écoles, Poste, mairie, médiathèque`),
-    description: clampMeta(`Accès estimé aux services publics à ${city.name} (${city.department}) : écoles ${SERVICES_LEVEL_LABEL[s.schools.level].toLowerCase()}, La Poste ${SERVICES_LEVEL_LABEL[s.postOffice.level].toLowerCase()}, mairie ${SERVICES_LEVEL_LABEL[s.cityHall.level].toLowerCase()}, médiathèque ${SERVICES_LEVEL_LABEL[s.library.level].toLowerCase()}. Score ${(10 - s.composite).toFixed(1)}/10 (10 = maillage complet).`),
+    description: clampMeta(`Accès estimé aux services publics à ${city.name} (${city.department}) : écoles ${SERVICES_LEVEL_LABEL[s.schools.level].toLowerCase()}, La Poste ${SERVICES_LEVEL_LABEL[s.postOffice.level].toLowerCase()}, mairie ${SERVICES_LEVEL_LABEL[s.cityHall.level].toLowerCase()}, médiathèque ${SERVICES_LEVEL_LABEL[s.library.level].toLowerCase()}. Score ${fr1(10 - s.composite)}/10 (10 = maillage complet).`),
     alternates: cityAlternates("services-publics", slug),
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -58,7 +59,7 @@ function ServicesBlock({ dim, label }: { dim: ServicesDimension; label: string }
       </div>
       <div className="flex items-baseline gap-2 mb-2">
         <div className="text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-          {(10 - dim.score).toFixed(1)}
+          {fr1(10 - dim.score)}
           <span className="text-sm font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
         </div>
       </div>
@@ -83,7 +84,7 @@ export default async function ServicesPubliquesPage({ params }: Props) {
   const faq = faqJsonLd([
     {
       q: `Quels services publics sont disponibles à ${city.name} ?`,
-      a: `${city.name} (${city.department}) totalise un composite services publics estimé de ${(10 - s.composite).toFixed(1)}/10 (10 = maillage complet). Détail : écoles & petite enfance ${(10 - s.schools.score).toFixed(1)}/10, médiathèque ${(10 - s.library.score).toFixed(1)}/10, La Poste & France Services ${(10 - s.postOffice.score).toFixed(1)}/10, mairie & démarches ${(10 - s.cityHall.score).toFixed(1)}/10. ${s.signature}`,
+      a: `${city.name} (${city.department}) totalise un composite services publics estimé de ${fr1(10 - s.composite)}/10 (10 = maillage complet). Détail : écoles & petite enfance ${fr1(10 - s.schools.score)}/10, médiathèque ${fr1(10 - s.library.score)}/10, La Poste & France Services ${fr1(10 - s.postOffice.score)}/10, mairie & démarches ${fr1(10 - s.cityHall.score)}/10. ${s.signature}`,
     },
     {
       q: `Y a-t-il une Maison France Services à ${city.name} ?`,
@@ -148,7 +149,7 @@ export default async function ServicesPubliquesPage({ params }: Props) {
             </span>
           </div>
           <div className="text-4xl font-bold tabular-nums text-[var(--text-primary)] mb-3">
-            {(10 - s.composite).toFixed(1)}
+            {fr1(10 - s.composite)}
             <span className="text-lg font-normal text-[var(--text-tertiary)] ml-1">/10</span>
           </div>
           <p className="text-xs text-[var(--text-tertiary)] mb-2">10 = maillage de services complet · 0 = désert de services.</p>

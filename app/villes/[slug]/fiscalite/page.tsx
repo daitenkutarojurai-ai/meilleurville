@@ -13,6 +13,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Coins, AlertTriangle, Home as HomeIcon, FileText, Info } from "lucide-react";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -53,7 +54,7 @@ export default async function FiscalitePage({ params }: Props) {
   const f = fiscalityForCity({ department: city.department, region: city.region });
   const tone = TIER_TONE[f.tier];
 
-  const dmtoTotal = (f.dmtoDroitsPercent + 1.5).toFixed(1); // droits + notaire + frais
+  const dmtoTotal = fr1(f.dmtoDroitsPercent + 1.5); // droits + notaire + frais
   const dmtoExample280k = Math.round(280_000 * (f.dmtoDroitsPercent + 1.5) / 100);
 
   const articleJsonLd = {
@@ -267,7 +268,7 @@ export default async function FiscalitePage({ params }: Props) {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)] shrink-0" />
-                  <span><strong>Frais d&apos;assiette + notaire</strong> : ~0.8-1.3 %</span>
+                  <span><strong>Frais d&apos;assiette + notaire</strong> : ~0,8-1,3 %</span>
                 </li>
               </ul>
               <p className="text-xs text-[var(--text-tertiary)] mt-4">

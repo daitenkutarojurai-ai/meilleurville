@@ -21,6 +21,7 @@ import {
   renderEmbedHtml,
 } from "@/lib/city-badge";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const rankTxt = rank ? `${ordinal(rank)} sur ${citiesCount()}` : `sur ${citiesCount()}`;
   return {
     title: `Badge ${city.name} : ${rankTxt} — à embarquer`.slice(0, 60),
-    description: `Badge « ${city.name} — ${rankTxt} villes de France » libre et gratuit, à intégrer sur votre site. Format compact, large ou carré. Score global ${city.scores.global.toFixed(1)}/10.`.slice(0, 160),
+    description: `Badge « ${city.name} — ${rankTxt} villes de France » libre et gratuit, à intégrer sur votre site. Format compact, large ou carré. Score global ${fr1(city.scores.global)}/10.`.slice(0, 160),
     alternates: { canonical: `/badge/${slug}` },
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
@@ -91,7 +92,7 @@ export default async function BadgePerCityPage({ params }: Props) {
           Selon le classement MaVilleIdéale 2027, <strong>{city.name}</strong>{" "}
           ({city.department}) occupe la <strong>{ordinal(rank)} place</strong>{" "}
           sur {total} villes analysées, avec un score global de{" "}
-          <strong className="tabular-nums">{city.scores.global.toFixed(1)}/10</strong>.
+          <strong className="tabular-nums">{fr1(city.scores.global)}/10</strong>.
           Le badge ci-dessous reprend ces données ; copiez-collez-le sur votre
           site (mairie, office de tourisme, agence, blog local) — l&apos;image
           est un SVG autonome, sans requête externe.
@@ -131,7 +132,7 @@ export default async function BadgePerCityPage({ params }: Props) {
             </li>
             <li>
               <strong className="text-[var(--text-primary)]">Score global</strong> —{" "}
-              {city.scores.global.toFixed(1)}/10, moyenne pondérée sur 8 axes
+              {fr1(city.scores.global)}/10, moyenne pondérée sur 8 axes
               (qualité de vie, transport, nature, coût, sécurité, culture,
               télétravail, écoles) avec pénalité sur le pire axe.
             </li>

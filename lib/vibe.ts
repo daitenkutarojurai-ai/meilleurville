@@ -4,6 +4,7 @@
 // 10 = bon convention (all city scores use 10=bon; safety same).
 
 import type { CitySeed } from "@/data/cities-seed";
+import { num1 } from "@/lib/serp-lead";
 
 export type VibeTone = "calme" | "animé" | "festif" | "chargé" | "ressourcant";
 
@@ -66,19 +67,19 @@ function deriveBreakdown(city: CitySeed, tone: VibeTone): string[] {
 
   switch (tone) {
     case "ressourcant":
-      if (nature >= 7) reasons.push(`Score nature élevé (${nature.toFixed(1)}/10)`);
+      if (nature >= 7) reasons.push(`Score nature élevé (${num1(nature)}/10)`);
       if (cost <= 6) reasons.push("Coût de la vie modéré");
       break;
     case "festif":
-      if (culture >= 7) reasons.push(`Score culture élevé (${culture.toFixed(1)}/10)`);
+      if (culture >= 7) reasons.push(`Score culture élevé (${num1(culture)}/10)`);
       if (life >= 7) reasons.push("Qualité de vie supérieure");
       break;
     case "animé":
-      if (global >= 7) reasons.push(`Score global fort (${global.toFixed(1)}/10)`);
+      if (global >= 7) reasons.push(`Score global fort (${num1(global)}/10)`);
       if (life >= 6) reasons.push("Bonne qualité de vie");
       break;
     case "chargé":
-      if (safety <= 4.5) reasons.push(`Sécurité perfectible (${safety.toFixed(1)}/10)`);
+      if (safety <= 4.5) reasons.push(`Sécurité perfectible (${num1(safety)}/10)`);
       if (transport <= 4) reasons.push("Réseau de transport limité");
       if (cost <= 4.5) reasons.push("Coût de la vie élevé");
       break;
@@ -90,7 +91,7 @@ function deriveBreakdown(city: CitySeed, tone: VibeTone): string[] {
 
   if (reasons.length < 2) {
     if (transport >= 6) reasons.push("Transports corrects");
-    if (life >= 5) reasons.push(`Qualité de vie (${life.toFixed(1)}/10)`);
+    if (life >= 5) reasons.push(`Qualité de vie (${num1(life)}/10)`);
   }
 
   return reasons.slice(0, 3);

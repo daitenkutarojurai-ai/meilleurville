@@ -16,6 +16,7 @@ import { scoreColor, scoreHex } from "@/lib/utils";
 // importe le seed et data/housing.ts pour ses fonctions de tri.
 import { SEARCH_CITIES, SEARCH_GUIDES, SEARCH_TAGS } from "@/lib/search-index";
 import POSTAL_BY_SLUG from "@/data/city-postal-codes.json";
+import { num1 } from "@/lib/serp-lead";
 
 const POSTAL: Record<string, string[]> = POSTAL_BY_SLUG;
 
@@ -179,7 +180,7 @@ function EntryIcon({ entry }: { entry: Entry }) {
         style={{ background: scoreHex(entry.score) }}
         aria-hidden
       >
-        {entry.score.toFixed(1)}
+        {num1(entry.score)}
       </span>
     );
   }
@@ -381,7 +382,7 @@ export function SearchPalette({
                       {entryLabel(entry)}
                       {entry.kind === "city" && (
                         <span className={`text-xs font-bold font-mono-data ${scoreColor(entry.score)}`}>
-                          {entry.score.toFixed(1)}
+                          {num1(entry.score)}
                         </span>
                       )}
                     </div>

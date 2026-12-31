@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { rankGentrification, TRAJECTORY_META } from "@/lib/gentrification";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
+import { fr1 } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
   title: "Carte gentrification France 2027 · Heatmap par région",
@@ -111,7 +112,7 @@ export default function GentrificationCartePage() {
                   <p className="font-semibold text-[var(--text-primary)] mb-1">{region}</p>
                   <div className="flex items-baseline justify-between mb-2">
                     <span className="font-mono-data font-bold text-2xl text-[var(--text-primary)]">
-                      {group.avg.toFixed(1)}
+                      {fr1(group.avg)}
                     </span>
                     <span className="text-[11px] text-[var(--text-secondary)]">
                       moy. {group.rows.length} villes

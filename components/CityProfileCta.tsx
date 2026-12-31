@@ -64,7 +64,7 @@ export function CityProfileCta({ city, eyebrow, blurb, locale = "fr" }: CityProf
               )}
               title={t(`Score global ${frLabel}`, `Overall score ${label}`)}
             >
-              {formatScore(score)}/10
+              {formatScore(score, locale)}/10
               <span className="font-medium opacity-80">{label}</span>
             </span>
           </div>

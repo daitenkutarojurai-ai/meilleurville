@@ -12,6 +12,7 @@ import {
 import { ownerScoreColor } from "@/lib/owner-scores";
 import { CITIES_COUNT } from "@/lib/site-stats";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
+import { num1 } from "@/lib/serp-lead";
 
 export function OwnerRankingPage({ ranking }: { ranking: OwnerRankingDef }) {
   const result = rankByOwnerScore(ranking.scoreKey, 50);
@@ -98,7 +99,7 @@ export function OwnerRankingPage({ ranking }: { ranking: OwnerRankingDef }) {
           {result.firstTierOverflows ? (
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
               <strong>Ce score ne départage pas.</strong> {result.tiers[0]?.cities.length} villes
-              partagent la meilleure note ({result.tiers[0]?.score.toFixed(1)}/10) : elles sont
+              partagent la meilleure note ({num1(result.tiers[0]?.score)}/10) : elles sont
               listées par ordre alphabétique, sans rang. Leur donner un numéro d&apos;ordre
               reviendrait à publier l&apos;ordre de notre fichier de données comme s&apos;il
               mesurait quelque chose.
@@ -141,7 +142,7 @@ export function OwnerRankingPage({ ranking }: { ranking: OwnerRankingDef }) {
                     <span
                       className={`font-mono-data font-bold ${ownerScoreColor(tier.score)} flex-shrink-0`}
                     >
-                      {tier.score.toFixed(1)}
+                      {num1(tier.score)}
                       <span className="text-xs text-[var(--text-tertiary)]"> /10</span>
                     </span>
                   </Link>
@@ -163,7 +164,7 @@ export function OwnerRankingPage({ ranking }: { ranking: OwnerRankingDef }) {
                     <span
                       className={`font-mono-data font-bold ${ownerScoreColor(tier.score)} flex-shrink-0`}
                     >
-                      {tier.score.toFixed(1)}
+                      {num1(tier.score)}
                       <span className="text-xs text-[var(--text-tertiary)]"> /10</span>
                     </span>
                   </p>
@@ -188,7 +189,7 @@ export function OwnerRankingPage({ ranking }: { ranking: OwnerRankingDef }) {
           {result.nextTier && (
             <p className="text-xs text-[var(--text-tertiary)] leading-relaxed mt-4">
               Le classement s&apos;arrête ici : les {result.nextTier.count} villes suivantes sont
-              toutes à {result.nextTier.score.toFixed(1)}/10, et rien dans nos données ne permet de
+              toutes à {num1(result.nextTier.score)}/10, et rien dans nos données ne permet de
               les départager. En publier une partie serait choisir au hasard.
             </p>
           )}

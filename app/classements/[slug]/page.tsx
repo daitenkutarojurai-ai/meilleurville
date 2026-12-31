@@ -16,7 +16,7 @@ import { GUIDES } from "@/data/guides";
 import { scoreColor } from "@/lib/utils";
 import { clampMeta } from "@/lib/brand";
 import { RankingVerdict } from "@/components/RankingVerdict";
-import { joinFr, tieSafeHead } from "@/lib/serp-lead";
+import { joinFr, tieSafeHead, fr1, numRaw } from "@/lib/serp-lead";
 
 // Titres de résultat Google quand le H1 (`headline`) dépasse ~60 caractères.
 // Description de résultat propre à un classement dont le texte éditorial ouvre mal un extrait
@@ -202,7 +202,7 @@ export default async function RankingPage({ params }: Props) {
           position: i + 1,
           name: entry.city.name,
           url: `${BASE_URL}/villes/${entry.city.slug}`,
-          description: `Score ${entry.score.toFixed(1)}/10 — ${entry.city.region ?? ""}`,
+          description: `Score ${fr1(entry.score)}/10 — ${entry.city.region ?? ""}`,
         })),
       },
       {
@@ -213,7 +213,7 @@ export default async function RankingPage({ params }: Props) {
             name: `Quelle est la meilleure ville pour le classement ${meta.headline.toLowerCase()} en 2027 ?`,
             acceptedAnswer: {
               "@type": "Answer",
-              text: `D'après notre algorithme, ${topName} arrive en tête du classement « ${meta.headline} » avec un score de ${topScore.toFixed(1)}/10, devant ${secondName}.`,
+              text: `D'après notre algorithme, ${topName} arrive en tête du classement « ${meta.headline} » avec un score de ${fr1(topScore)}/10, devant ${secondName}.`,
             },
           },
           {
@@ -372,12 +372,12 @@ export default async function RankingPage({ params }: Props) {
                         <span
                           className={`font-bold font-mono-data ${scoreColor(entry.score)}`}
                         >
-                          {entry.score.toFixed(1)}
+                          {fr1(entry.score)}
                         </span>
                       </td>
                       <td className="hidden sm:table-cell px-4 py-3 text-right">
                         <span className={`text-xs font-mono-data ${scoreColor(entry.city.scores.global)}`}>
-                          {entry.city.scores.global.toFixed(1)}
+                          {fr1(entry.city.scores.global)}
                         </span>
                       </td>
                       <td className="hidden lg:table-cell px-4 py-3 text-right">
@@ -448,7 +448,7 @@ export default async function RankingPage({ params }: Props) {
                           {labels[key] ?? key}
                         </span>
                         <span className="text-[var(--text-secondary)]">
-                          ×{w}
+                          ×{numRaw(w)}
                         </span>
                       </div>
                       <div className="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">

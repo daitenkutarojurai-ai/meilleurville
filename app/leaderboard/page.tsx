@@ -72,7 +72,7 @@ export default function LeaderboardPage() {
       ...(TOP_TIED ? {} : { position: i + 1 }),
       name: city.name,
       url: `${BASE_URL}/villes/${city.slug}`,
-      description: `Score ${city.scores.global.toFixed(1)}/10 — ${city.region}`,
+      description: `Score ${fr1(city.scores.global)}/10 — ${city.region}`,
     })),
       },
     ],
@@ -136,7 +136,7 @@ export default function LeaderboardPage() {
                 </div>
                 <div className="p-6 pt-5">
                   <div className={`text-3xl font-black font-mono-data mb-1 ${scoreClass(city.scores.global)}`}>
-                    {city.scores.global.toFixed(1)}
+                    {fr1(city.scores.global)}
                   </div>
                   <div className="text-base font-bold text-[var(--text-primary)] group-hover:text-[#4338CA] transition-colors">
                     {city.name}
@@ -183,7 +183,7 @@ export default function LeaderboardPage() {
               {sorted.map((city, i) => (
                 <li key={city.slug}>
                   <span className="font-mono-data text-xs">{RANKS[i]}.</span>{" "}
-                  <Link href={`/villes/${city.slug}`}>{city.name}</Link> {city.scores.global.toFixed(1)}
+                  <Link href={`/villes/${city.slug}`}>{city.name}</Link> {fr1(city.scores.global)}
                 </li>
               ))}
             </ol>
@@ -197,8 +197,8 @@ export default function LeaderboardPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               { label: "Villes classées", value: sorted.length.toString() },
-              { label: "Score moyen", value: avg.toFixed(1) },
-              { label: "Score max", value: max.toFixed(1) },
+              { label: "Score moyen", value: fr1(avg) },
+              { label: "Score max", value: fr1(max) },
               { label: "Critères évalués", value: "8" },
             ].map(({ label, value }) => (
               <div key={label} className="rounded-2xl bg-white p-4 text-center shadow-[0_10px_28px_-20px_rgba(109,63,216,0.55)] ring-1 ring-[#DDD6FE]">

@@ -19,6 +19,7 @@ import {
 import { scoreColor, scoreHex, sunshineDays } from "@/lib/utils";
 import { clampMeta, fitTitle } from "@/lib/brand";
 import { pathAlternates } from "@/lib/i18n";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -196,7 +197,7 @@ export default async function ComparerRegionsPage({ params }: Props) {
                     name: `${a} ou ${b} : quelle région a le meilleur coût de la vie ?`,
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: `Score coût moyen — ${a} : ${statsA.scores.cost.toFixed(1)}/10, ${b} : ${statsB.scores.cost.toFixed(1)}/10. ${statsA.scores.cost > statsB.scores.cost ? a : b} est plus abordable en moyenne.`,
+                      text: `Score coût moyen — ${a} : ${fr1(statsA.scores.cost)}/10, ${b} : ${fr1(statsB.scores.cost)}/10. ${statsA.scores.cost > statsB.scores.cost ? a : b} est plus abordable en moyenne.`,
                     },
                   },
                   {
@@ -212,7 +213,7 @@ export default async function ComparerRegionsPage({ params }: Props) {
                     name: `Quelle est la meilleure ville de ${a} ?`,
                     acceptedAnswer: {
                       "@type": "Answer",
-                      text: `${statsA.topCities[0].name} avec un score global de ${statsA.topCities[0].scores.global.toFixed(1)}/10.`,
+                      text: `${statsA.topCities[0].name} avec un score global de ${fr1(statsA.topCities[0].scores.global)}/10.`,
                     },
                   },
                 ],
@@ -238,9 +239,9 @@ export default async function ComparerRegionsPage({ params }: Props) {
             {b}
           </h1>
           <p className="text-[var(--text-secondary)]">
-            {statsA.n} villes en {a} · score moyen {statsA.scores.global.toFixed(1)}/10
+            {statsA.n} villes en {a} · score moyen {fr1(statsA.scores.global)}/10
             &nbsp;·&nbsp;
-            {statsB.n} villes en {b} · score moyen {statsB.scores.global.toFixed(1)}/10
+            {statsB.n} villes en {b} · score moyen {fr1(statsB.scores.global)}/10
           </p>
         </div>
       </section>
@@ -301,7 +302,7 @@ export default async function ComparerRegionsPage({ params }: Props) {
                   </div>
                   <div className="flex items-center gap-3">
                     <span className={`w-8 text-right text-sm font-bold font-mono-data ${diff > 0 ? scoreColor(va) : "text-[var(--text-secondary)]"}`}>
-                      {va.toFixed(1)}
+                      {fr1(va)}
                     </span>
                     <div className="flex-1 flex gap-1">
                       <div className="flex-1 flex justify-end">
@@ -319,7 +320,7 @@ export default async function ComparerRegionsPage({ params }: Props) {
                       </div>
                     </div>
                     <span className={`w-8 text-sm font-bold font-mono-data ${diff < 0 ? scoreColor(vb) : "text-[var(--text-secondary)]"}`}>
-                      {vb.toFixed(1)}
+                      {fr1(vb)}
                     </span>
                   </div>
                 </div>
@@ -416,7 +417,7 @@ export default async function ComparerRegionsPage({ params }: Props) {
                         <span className="font-medium text-[var(--text-primary)]">{city.name}</span>
                       </span>
                       <span className={`font-mono-data font-bold ${scoreColor(city.scores.global)}`}>
-                        {city.scores.global.toFixed(1)}
+                        {fr1(city.scores.global)}
                       </span>
                     </Link>
                   </li>

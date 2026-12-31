@@ -15,6 +15,7 @@ import {
 import { breadcrumbJsonLd, faqJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { pathAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -84,13 +85,13 @@ export default async function MacroRegionHealthcarePage({ params }: Props) {
         best.length > 0
           ? `Top 3 selon le composite (10 = excellent accès aux soins) : ${best
               .slice(0, 3)
-              .map((c) => `${c.name} (${(10 - c.access.composite).toFixed(1)}/10)`)
+              .map((c) => `${c.name} (${fr1(10 - c.access.composite)}/10)`)
               .join(", ")}. Score élevé = bon accès.`
           : `Aucune ville de plus de 10 000 habitants n'est référencée pour cette macro-région.`,
     },
     {
       q: `Quel est le niveau moyen d'accès aux soins en ${macro.label} ?`,
-      a: `Composite moyen ${(10 - avgComposite).toFixed(1)}/10 (10 = excellent accès aux soins). Détail moyenne par dimension : médecins généralistes ${(10 - avgMg).toFixed(1)}/10, spécialistes ${(10 - avgSpe).toFixed(1)}/10, urgences ${(10 - avgUrg).toFixed(1)}/10, pharmacies ${(10 - avgPharma).toFixed(1)}/10.`,
+      a: `Composite moyen ${fr1(10 - avgComposite)}/10 (10 = excellent accès aux soins). Détail moyenne par dimension : médecins généralistes ${fr1(10 - avgMg)}/10, spécialistes ${fr1(10 - avgSpe)}/10, urgences ${fr1(10 - avgUrg)}/10, pharmacies ${fr1(10 - avgPharma)}/10.`,
     },
     {
       q: `Comment ce classement est-il calculé ?`,
@@ -126,7 +127,7 @@ export default async function MacroRegionHealthcarePage({ params }: Props) {
           <Badge>Mesuré : DREES APL 2024 · Insee BPE 2025</Badge>
           <Badge>Spécialistes : estimation</Badge>
           <Badge>{cities.length} villes analysées</Badge>
-          <Badge>Composite moyen : {(10 - avgComposite).toFixed(1)}/10</Badge>
+          <Badge>Composite moyen : {fr1(10 - avgComposite)}/10</Badge>
         </div>
 
         {/* Macro-region aggregate */}
@@ -144,7 +145,7 @@ export default async function MacroRegionHealthcarePage({ params }: Props) {
               <div key={d.k} className="rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] p-3">
                 <div className="text-xs text-[var(--text-tertiary)]">{d.k}</div>
                 <div className="text-xl font-bold tabular-nums text-[var(--text-primary)] mt-1">
-                  {(10 - d.v).toFixed(1)}
+                  {fr1(10 - d.v)}
                   <span className="text-xs font-normal text-[var(--text-tertiary)] ml-0.5">/10</span>
                 </div>
                 <div className="text-[11px] text-[var(--text-tertiary)] mt-1 leading-tight">{d.hint}</div>
@@ -189,15 +190,15 @@ export default async function MacroRegionHealthcarePage({ params }: Props) {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.department}</td>
                     <td className="px-3 py-2 text-right">
                       <span className={`font-bold tabular-nums ${HEALTH_LEVEL_COLOR[c.access.level]}`}>
-                        {(10 - c.access.composite).toFixed(1)}
+                        {fr1(10 - c.access.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">
                         {HEALTH_LEVEL_LABEL[c.access.level]}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.access.generalistes.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.access.specialistes.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.access.urgences.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.access.generalistes.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.access.specialistes.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.access.urgences.score)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -238,13 +239,13 @@ export default async function MacroRegionHealthcarePage({ params }: Props) {
                     <td className="px-3 py-2 text-[var(--text-tertiary)]">{c.department}</td>
                     <td className="px-3 py-2 text-right">
                       <span className="font-bold tabular-nums text-red-600">
-                        {(10 - c.access.composite).toFixed(1)}
+                        {fr1(10 - c.access.composite)}
                       </span>
                       <span className="text-[10px] uppercase tracking-wide text-[var(--text-tertiary)] ml-1">/10</span>
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.access.generalistes.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{(10 - c.access.specialistes.score).toFixed(1)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{(10 - c.access.urgences.score).toFixed(1)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.access.generalistes.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden sm:table-cell">{fr1(10 - c.access.specialistes.score)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-[var(--text-secondary)] hidden md:table-cell">{fr1(10 - c.access.urgences.score)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -11,6 +11,7 @@ import { getEducation, educationTags, type Education } from "@/lib/education";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { cityAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // ISR Reads optimization: pure SSG (no Vercel Data Cache layer).
 // revalidate=false → page built once at deploy, served from static edge cache.
@@ -61,8 +62,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = getEducation(slug);
   const tags = educationTags(e);
   const desc = tags.length
-    ? `Enseignement supérieur à ${city.name} : ${tags.join(" · ")}. Score écoles ${city.scores.schools.toFixed(1)}/10.`
-    : `Score écoles ${city.scores.schools.toFixed(1)}/10. Tissu de lycées et offre post-bac à ${city.name}.`;
+    ? `Enseignement supérieur à ${city.name} : ${tags.join(" · ")}. Score écoles ${fr1(city.scores.schools)}/10.`
+    : `Score écoles ${fr1(city.scores.schools)}/10. Tissu de lycées et offre post-bac à ${city.name}.`;
   return {
     title: fitTitle(`Écoles & études à ${city.name} · Université, CPGE, écoles`),
     description: desc,
@@ -136,7 +137,7 @@ export default async function EcolesPage({ params }: Props) {
             <div className="rounded-2xl bg-white p-4 shadow-[0_10px_28px_-18px_rgba(79,70,229,0.55)]">
               <div className="text-xs text-[var(--text-tertiary)] mb-1">Score écoles</div>
               <div className="text-3xl font-black font-mono-data text-[var(--text-primary)]">
-                {score.toFixed(1)}<span className="text-base font-normal text-[var(--text-tertiary)]"> / 10</span>
+                {fr1(score)}<span className="text-base font-normal text-[var(--text-tertiary)]"> / 10</span>
               </div>
               <div className="text-[11px] mt-1">
                 {Math.abs(vsAvg) < 0.3 ? (
@@ -242,7 +243,7 @@ export default async function EcolesPage({ params }: Props) {
                   {c.name}
                 </div>
                 <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5">
-                  Score {c.scores.schools.toFixed(1)} · {educationTags(getEducation(c.slug)).slice(0, 2).join(" · ") || "Lycées"}
+                  Score {fr1(c.scores.schools)} · {educationTags(getEducation(c.slug)).slice(0, 2).join(" · ") || "Lycées"}
                 </div>
               </Link>
             ))}

@@ -31,6 +31,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { MapPin, ChevronRight } from "lucide-react";
 import { pathAlternates } from "@/lib/i18n";
 import { fitTitle } from "@/lib/brand";
+import { fr1 } from "@/lib/serp-lead";
 
 // Canonical FR origin is the www host (worker/index.ts 301s the apex to it).
 // JSON-LD must name the canonical URL, not one that redirects.
@@ -170,7 +171,7 @@ export default async function RegionVacancesPage({ params }: Props) {
                       #{i + 1}
                     </span>
                     <span className="text-xl font-bold font-mono-data text-[var(--accent)]">
-                      {fit.score.toFixed(1)}
+                      {fr1(fit.score)}
                     </span>
                   </div>
                   <div className="flex-1 min-w-0">
@@ -217,7 +218,7 @@ export default async function RegionVacancesPage({ params }: Props) {
               >
                 <span className="font-mono-data text-[var(--text-tertiary)]">#{11 + i}</span>
                 <span>{city.name}</span>
-                <span className="font-mono-data font-bold text-[var(--accent)]">{fit.score.toFixed(1)}</span>
+                <span className="font-mono-data font-bold text-[var(--accent)]">{fr1(fit.score)}</span>
               </Link>
             ))}
           </div>
@@ -245,7 +246,7 @@ export default async function RegionVacancesPage({ params }: Props) {
                       {def.label}
                     </div>
                     <div className="text-xs text-[var(--text-tertiary)] mt-0.5">
-                      {count} destinations notées · note moyenne {avg.toFixed(1)}/10
+                      {count} destinations notées · note moyenne {fr1(avg)}/10
                     </div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-[var(--text-tertiary)] group-hover:text-[var(--accent)] shrink-0" />
