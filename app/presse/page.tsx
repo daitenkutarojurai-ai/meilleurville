@@ -10,7 +10,7 @@ import { CITIES_SEED } from "@/data/cities-seed";
 import { CITIES_COUNT, GUIDES_COUNT, RANKINGS_COUNT, DEPARTMENTS_COUNT } from "@/lib/site-stats";
 import { pathAlternates } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
-import { palmaresDepartements } from "@/lib/palmares-departements";
+import { byScore, palmaresDepartements, rankIn } from "@/lib/palmares-departements";
 import { fr1, joinFr } from "@/lib/serp-lead";
 
 export const metadata: Metadata = {
@@ -25,16 +25,15 @@ const presseBreadcrumb = breadcrumbJsonLd([
   { name: "Presse", path: "/presse" },
 ]);
 
-const TOP_CITIES = [...CITIES_SEED]
-  .sort((a, b) => b.scores.global - a.scores.global)
-  .slice(0, 10);
+// Tout le palier de la 10e place sort : couper entre deux villes à égalité en écarterait une au hasard.
+const TOP_CITIES = [...CITIES_SEED].sort(byScore).filter((c) => rankIn(c, CITIES_SEED) <= 10);
 
 const PALMARES = palmaresDepartements();
 const LEADERS = PALMARES.flatMap((d) => d.leaders.map((c) => ({ ...c, dept: d.dept })));
 const LEADERS_SMALL = LEADERS.filter((c) => c.population < 20_000).length;
 const DEPTS_BIG_CITY = PALMARES.filter((d) => d.leaders.some((c) => c.population >= 100_000)).length;
 const DEPTS_SHARED = PALMARES.filter((d) => d.leaders.length > 1).length;
-const LEADERS_WEAK_TRANSPORT = LEADERS.filter((c) => c.worst.label === "transports").length;
+const LEADERS_WEAK_TRANSPORT = LEADERS.filter((c) => c.worst.labels.includes("transports")).length;
 const BEST_LEADERS = [...LEADERS].sort((a, b) => b.score - a.score).filter((c) => c.score >= 7.8);
 
 const ANGLES = [
@@ -111,7 +110,7 @@ export default function PressePage() {
         </div>
 
         <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
-          Le top 10 national 2027
+          Le haut du classement national 2027 : {TOP_CITIES.length} villes, ex æquo compris
         </h2>
         <Card className="p-5 mb-6 overflow-x-auto">
           <table className="w-full text-sm">
@@ -124,16 +123,16 @@ export default function PressePage() {
               </tr>
             </thead>
             <tbody>
-              {TOP_CITIES.map((c, i) => (
+              {TOP_CITIES.map((c) => (
                 <tr key={c.slug} className="border-t border-[var(--border)]">
-                  <td className="py-2 pr-3 font-bold text-[var(--text-tertiary)]">{i + 1}</td>
+                  <td className="py-2 pr-3 font-bold text-[var(--text-tertiary)]">{rankIn(c, CITIES_SEED)}</td>
                   <td className="py-2 pr-3 font-semibold">
                     <Link href={`/villes/${c.slug}`} className="text-[var(--accent)] hover:underline">
                       {c.name}
                     </Link>
                   </td>
                   <td className="py-2 pr-3 text-[var(--text-secondary)]">{c.department}</td>
-                  <td className="py-2 text-right font-bold">{c.scores.global.toFixed(2)}</td>
+                  <td className="py-2 text-right font-bold">{fr1(c.scores.global)}</td>
                 </tr>
               ))}
             </tbody>

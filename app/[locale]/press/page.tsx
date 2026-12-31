@@ -9,6 +9,7 @@ import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { EN_GUIDES } from "@/data/guides-en";
 import { CITIES_COUNT, RANKINGS_COUNT, DEPARTMENTS_COUNT } from "@/lib/site-stats";
+import { byScore, rankIn } from "@/lib/palmares-departements";
 import { pathAlternatesEn } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -34,9 +35,8 @@ const pressBreadcrumb = breadcrumbJsonLd([
   { name: "Press", path: "/press" },
 ]);
 
-const TOP_CITIES = [...CITIES_SEED]
-  .sort((a, b) => b.scores.global - a.scores.global)
-  .slice(0, 10);
+// The whole tier of 10th place is listed: cutting between tied cities would drop one at random.
+const TOP_CITIES = [...CITIES_SEED].sort(byScore).filter((c) => rankIn(c, CITIES_SEED) <= 10);
 
 // Angles written for the English-language desk, not translated from the FR
 // page. A French local paper wants "where does my town rank in its
@@ -121,7 +121,7 @@ export default function PressPage() {
         </div>
 
         <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">
-          The national top 10, 2027
+          The top of the national ranking, 2027: {TOP_CITIES.length} cities, ties included
         </h2>
         <Card className="p-5 mb-6 overflow-x-auto">
           <table className="w-full text-sm">
@@ -134,16 +134,16 @@ export default function PressPage() {
               </tr>
             </thead>
             <tbody>
-              {TOP_CITIES.map((c, i) => (
+              {TOP_CITIES.map((c) => (
                 <tr key={c.slug} className="border-t border-[var(--border)]">
-                  <td className="py-2 pr-3 font-bold text-[var(--text-tertiary)]">{i + 1}</td>
+                  <td className="py-2 pr-3 font-bold text-[var(--text-tertiary)]">{rankIn(c, CITIES_SEED)}</td>
                   <td className="py-2 pr-3 font-semibold">
                     <Link href={`/cities/${c.slug}`} className="text-[var(--accent)] hover:underline">
                       {c.name}
                     </Link>
                   </td>
                   <td className="py-2 pr-3 text-[var(--text-secondary)]">{c.department}</td>
-                  <td className="py-2 text-right font-bold">{c.scores.global.toFixed(2)}</td>
+                  <td className="py-2 text-right font-bold">{c.scores.global.toFixed(1)}</td>
                 </tr>
               ))}
             </tbody>

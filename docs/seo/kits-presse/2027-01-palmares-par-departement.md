@@ -12,9 +12,9 @@ Aucune adresse personnelle ici : chercher le contact « rédaction web », « se
 
 **Les petites villes devant : une ville de plus de 100 000 habitants n'arrive en tête que dans 7 départements sur 102**
 
-- Sur 112 villes en tête de leur département, 71 ont moins de 20 000 habitants. La première place est partagée dans 9 départements.
+- Sur 112 villes en tête de leur département, 72 ont moins de 20 000 habitants. La première place est partagée dans 9 départements.
 - Les mieux notées : Obernai (Bas-Rhin, 8,4/10), Amboise (Indre-et-Loire, 7,9), Fontainebleau (Seine-et-Marne, 7,9) et Autun (Saône-et-Loire, 7,8).
-- Le revers : pour 65 de ces 112 villes, la note la plus basse est celle des transports.
+- Le revers : pour 68 de ces 112 villes, la note la plus basse est celle des transports.
 
 Méthode : note globale sur 10 à partir de huit critères (qualité de vie, sécurité, coût de la vie, transports, nature, culture, écoles, télétravail), établie à partir de données publiques et d'une calibration éditoriale décrite sur `/methode`. Aucune ville ne paie pour son classement.
 

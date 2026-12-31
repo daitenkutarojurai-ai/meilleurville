@@ -6,9 +6,8 @@
 // À relancer après toute retouche de notes ou de loyers. Même calcul que /departements et /presse.
 import { writeFileSync } from "node:fs";
 import { CITIES_SEED } from "../data/cities-seed";
-import { palmaresDepartements, rankIn, type PalmaresCity } from "../lib/palmares-departements";
-import { inDepartement } from "../lib/place-prep";
-import { fr1, joinFr } from "../lib/serp-lead";
+import { palmaresDepartements, palmaresParagraph, rankIn, type PalmaresCity } from "../lib/palmares-departements";
+import { fr1 } from "../lib/serp-lead";
 
 const BOM = "\uFEFF";
 const q = (s: string) => `"${s}"`;
@@ -54,25 +53,9 @@ writeFileSync(
     ].join("\n") + "\n",
 );
 
-/** Dans une phrase locale, « Saint-Pierre (La Réunion) » se lit « Saint-Pierre ». */
-const short = (name: string) => name.replace(/ \([^)]*\)$/, "");
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const rent = (c: PalmaresCity) => (c.rentT2 ? `${c.rentT2.toLocaleString("fr-FR").replace(/\s/g, " ")} €` : "non estimé");
-const para = all.map((d) => {
-  const where = cap(inDepartement(d.dept));
-  const [a] = d.leaders;
-  const others = d.next.map((c) => `${short(c.name)} (${fr1(c.score)})`);
-  const suite = others.length ? ` ${others.length > 1 ? "Suivent" : "Vient ensuite"} ${joinFr(others)}.` : "";
-  let text: string;
-  if (d.count === 1) {
-    text = `${where}, une seule ville est suivie : ${short(a.name)}, notée ${fr1(a.score)}/10. Il n'y a donc pas de classement à annoncer.`;
-  } else if (d.leaders.length > 1) {
-    text = `${where}, la première place est partagée : ${joinFr(d.leaders.map((c) => short(c.name)))} obtiennent ${fr1(a.score)}/10, sur ${d.count} villes suivies.${suite} Loyer estimé d'un T2 : ${joinFr(d.leaders.map((c) => `${rent(c)} pour ${short(c.name)}`))}.`;
-  } else {
-    text = `${where}, ${short(a.name)} arrive en tête des ${d.count} villes suivies, avec ${fr1(a.score)}/10.${suite} Meilleure note de ${short(a.name)} : ${a.best.label} (${fr1(a.best.score)}). La plus basse : ${a.worst.label} (${fr1(a.worst.score)}). Loyer estimé d'un T2 : ${rent(a)}.`;
-  }
-  return `### ${d.num} · ${d.dept}\n\n${text}\n\nhttps://www.mavilleideale.fr/departements/${d.slug}\n`;
-});
+const para = all.map(
+  (d) => `### ${d.num} · ${d.dept}\n\n${palmaresParagraph(d)}\n\nhttps://www.mavilleideale.fr/departements/${d.slug}${d.count > 1 ? "#palmares-2027" : ""}\n`,
+);
 writeFileSync(
   "docs/seo/kits-presse/2027-palmares-paragraphes-par-departement.md",
   `# Palmarès 2027 : un paragraphe prêt à coller par département\n\nFichier généré par \`npx tsx scripts/export-presse-palmares.ts\`, ne pas corriger à la main.\nLe kit (communiqué, méthode, cibles, message d'envoi) est dans \`2027-01-palmares-par-departement.md\`.\n\n${para.join("\n")}`,

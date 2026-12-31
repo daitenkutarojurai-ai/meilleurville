@@ -15,6 +15,7 @@ import type { City } from "@/lib/types";
 import { deptToSlug, slugToDept, getAllDepartments } from "@/lib/dept-slug";
 import { hreflangLanguages } from "@/lib/i18n";
 import { clampMeta } from "@/lib/brand";
+import { byScore, palmaresDepartements, palmaresParagraph, rankIn } from "@/lib/palmares-departements";
 import { departementPrefix, inDepartement } from "@/lib/place-prep";
 import { firstFitting, fr1, joinFr, tieSafeHead } from "@/lib/serp-lead";
 
@@ -34,10 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const dept = slugToDept(deptSlug);
   if (!dept) return {};
   const cities = CITIES_SEED.filter((c) => c.department === dept);
-  const byScore = [...cities].sort((a, b) => b.scores.global - a.scores.global);
-  const topCity = byScore[0];
-  const head = tieSafeHead(byScore, (c) => c.scores.global, 3);
-  const named = (head.length > 0 ? head : byScore.slice(0, 1)).map((c) => `${c.name} (${fr1(c.scores.global)}/10)`);
+  const ranked = [...cities].sort(byScore);
+  const topCity = ranked[0];
+  const leaders = ranked.filter((c) => rankIn(c, ranked) === 1);
+  const head = tieSafeHead(ranked, (c) => c.scores.global, 3);
+  const named = (head.length > 0 ? head : ranked.slice(0, 1)).map((c) => `${c.name} (${fr1(c.scores.global)}/10)`);
   const where = inDepartement(dept);
   return {
     // Requêtes « où vivre en loire-atlantique » / « où fait-il bon vivre en … » (cibles.md § 6, pos. 33-37
@@ -69,8 +71,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
       images: ["/opengraph-image"],
-      title: `Villes de ${dept} · MaVilleIdéale`,
-      description: `${cities.length} villes analysées · Top : ${topCity?.name} ${topCity?.scores.global}/10`,
+      title: `Où vivre ${where} ? · MaVilleIdéale`,
+      description:
+        cities.length > 1
+          ? `${cities.length} villes notées. En tête : ${joinFr(leaders.map((c) => c.name))}, ${fr1(topCity.scores.global)}/10.`
+          : `${topCity.name}, ${fr1(topCity.scores.global)}/10.`,
     },
   };
 }
@@ -109,7 +114,7 @@ export default async function DeptPage({ params }: Props) {
   if (!deptName) notFound();
 
   const cities = CITIES_SEED.filter((c) => c.department === deptName)
-    .sort((a, b) => b.scores.global - a.scores.global);
+    .sort(byScore);
 
   if (cities.length === 0) notFound();
 
@@ -142,6 +147,8 @@ export default async function DeptPage({ params }: Props) {
   };
 
   const topCity = cities[0];
+  const leaders = cities.filter((c) => rankIn(c, cities) === 1);
+  const palmares = palmaresDepartements().find((d) => d.dept === deptName);
   const head = tieSafeHead(cities, (c) => c.scores.global, 3);
   const bestCriteria = Object.entries(avgCriteria).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
   const criteriaLabels: Record<string, string> = {
@@ -206,7 +213,10 @@ export default async function DeptPage({ params }: Props) {
             "name": `Quelle est la meilleure ville du département ${deptName} ?`,
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": `D'après notre algorithme, la ville la mieux notée ${inDepartement(deptName)} est ${topCity.name} avec un score de ${fr1(topCity.scores.global)}/10. Elle est reconnue pour ${topCity.characterTags.slice(0, 2).join(" et ")}.`,
+              "text":
+                leaders.length > 1
+                  ? `La première place est partagée ${inDepartement(deptName)} : ${joinFr(leaders.map((c) => c.name))} obtiennent ${fr1(topCity.scores.global)}/10, sur ${cities.length} villes suivies.`
+                  : `D'après notre algorithme, la ville la mieux notée ${inDepartement(deptName)} est ${topCity.name} avec un score de ${fr1(topCity.scores.global)}/10. Elle est reconnue pour ${topCity.characterTags.slice(0, 2).join(" et ")}.`,
             },
           },
         ],
@@ -307,7 +317,7 @@ export default async function DeptPage({ params }: Props) {
                 <EmojiBadge emoji="✨" tone="lilac" size="sm" className="shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
-                    Synthèse 8 axes — villes du {deptName}
+                    Synthèse sur 8 axes {inDepartement(deptName)}
                   </p>
                   <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                     Palmarès local sur env / santé / emploi / cadre / vélo / sécurité / démo / services
@@ -327,13 +337,33 @@ export default async function DeptPage({ params }: Props) {
       <section className="band band-pink py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <h2 className="text-2xl font-bold gradient-text mb-4">
-            Top {Math.min(3, cities.length)} en {deptName}
+            {cities.length > 1 ? "Les villes les mieux notées" : "La ville notée"} {inDepartement(deptName)}
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            {top3.map((city, i) => (
-              <CityCard key={city.slug} city={seedToCity(city)} rank={i + 1} />
+            {top3.map((city) => (
+              <CityCard key={city.slug} city={seedToCity(city)} rank={rankIn(city, cities)} />
             ))}
           </div>
+          {palmares && cities.length > 1 && (
+            <div id="palmares-2027" className="mt-6 scroll-mt-24 rounded-2xl bg-white p-5 shadow-[0_10px_28px_-18px_rgba(190,24,93,0.45)]">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">Palmarès 2027 : le résultat à reprendre</h3>
+              <blockquote className="mt-2 text-sm leading-relaxed text-[var(--text-primary)]">{palmaresParagraph(palmares)}</blockquote>
+              <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Reprise libre avec la mention « Source : mavilleideale.fr ». Le palmarès compare les villes que nous suivons, pas
+                toutes les communes du département. À note égale, la place est partagée.
+              </p>
+              <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <a href="/presse/classement-mavilleideale-2027.csv" download className="text-[var(--accent)] underline underline-offset-2">
+                  Toutes les notes (CSV)
+                </a>
+                <Link href="/departements#palmares-2027" className="text-[var(--accent)] underline underline-offset-2">
+                  Les autres départements
+                </Link>
+                <Link href="/presse" className="text-[var(--accent)] underline underline-offset-2">Espace presse</Link>
+                <Link href="/methode" className="text-[var(--accent)] underline underline-offset-2">Méthode</Link>
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -344,8 +374,8 @@ export default async function DeptPage({ params }: Props) {
               {rest.length === 1 ? "L'autre ville analysée" : `Les ${rest.length} autres villes`}
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((city, i) => (
-                <CityCard key={city.slug} city={seedToCity(city)} rank={i + 4} />
+              {rest.map((city) => (
+                <CityCard key={city.slug} city={seedToCity(city)} rank={rankIn(city, cities)} />
               ))}
             </div>
           </div>

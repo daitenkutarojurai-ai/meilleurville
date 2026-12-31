@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
+import { byScore, rankIn } from "@/lib/palmares-departements";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { EmojiBadge, toneFor } from "@/components/EmojiBadge";
@@ -44,9 +45,10 @@ export default async function EnDepartmentDetail({ params }: Props) {
 
   const cities = CITIES_SEED
     .filter((c) => c.department === name)
-    .sort((a, b) => b.scores.global - a.scores.global);
+    .sort(byScore);
 
   const topCity = cities[0];
+  const leaders = cities.filter((c) => rankIn(c, cities) === 1);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -84,7 +86,9 @@ export default async function EnDepartmentDetail({ params }: Props) {
                 name: `What is the best city in ${name}?`,
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: `Based on our scoring, the best city in ${name} is ${topCity.name} with an overall score of ${topCity.scores.global.toFixed(1)}/10, out of ${cities.length} ranked cit${cities.length > 1 ? "ies" : "y"} in the department.`,
+                  text: leaders.length > 1
+                    ? `First place is shared in ${name}: ${leaders.map((c) => c.name).join(", ")} all score ${topCity.scores.global.toFixed(1)}/10, out of ${cities.length} ranked cities in the department.`
+                    : `Based on our scoring, the best city in ${name} is ${topCity.name} with an overall score of ${topCity.scores.global.toFixed(1)}/10, out of ${cities.length} ranked cit${cities.length > 1 ? "ies" : "y"} in the department.`,
                 },
               },
             ],
@@ -166,13 +170,13 @@ export default async function EnDepartmentDetail({ params }: Props) {
       <section className="band band-sky py-10 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <ol className="space-y-2">
-            {cities.map((c, i) => (
+            {cities.map((c) => (
               <li key={c.slug}>
                 <Link
                   href={`/cities/${c.slug}`}
                   className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-transparent hover:ring-[#A5F3FC] shadow-[0_10px_28px_-18px_rgba(8,145,178,0.5)] transition-all hover:-translate-y-0.5"
                 >
-                  <span className="font-mono-data text-xl font-bold w-10 text-[#4338CA]">#{i + 1}</span>
+                  <span className="font-mono-data text-xl font-bold w-10 text-[#4338CA]">#{rankIn(c, cities)}</span>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-[var(--text-primary)] truncate">{c.name}</h3>
                     <p className="text-xs text-[var(--text-secondary)] truncate">{c.region ?? ""}</p>

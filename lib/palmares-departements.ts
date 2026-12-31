@@ -9,6 +9,8 @@
 import { CITIES_SEED } from "@/data/cities-seed";
 import { getHousing } from "@/data/housing";
 import { deptNumber, deptToSlug } from "@/lib/dept-slug";
+import { inDepartement, ofCity } from "@/lib/place-prep";
+import { fr1, joinFr } from "@/lib/serp-lead";
 
 type SeedCity = (typeof CITIES_SEED)[number];
 type Axis = "life" | "safety" | "cost" | "transport" | "nature" | "culture" | "schools" | "remoteWork";
@@ -26,7 +28,8 @@ export const AXIS_LABEL: Record<Axis, string> = {
 const AXES = Object.keys(AXIS_LABEL) as Axis[];
 
 const tenth = (n: number) => Math.round(n * 10);
-const byScore = (a: SeedCity, b: SeedCity) =>
+/** Ordre du palmarès : note affichée (une décimale), puis alphabet pour les ex æquo. */
+export const byScore = (a: SeedCity, b: SeedCity) =>
   tenth(b.scores.global) - tenth(a.scores.global) || a.name.localeCompare(b.name, "fr");
 
 /** Place d'une ville dans une liste, ex æquo compris : 1 + nombre de villes strictement mieux notées. */
@@ -42,8 +45,8 @@ export interface PalmaresCity {
   population: number;
   nationalRank: number;
   rentT2: number | null;
-  best: { label: string; score: number };
-  worst: { label: string; score: number };
+  best: { label: string; labels: string[]; score: number };
+  worst: { label: string; labels: string[]; score: number };
 }
 
 export interface PalmaresDept {
@@ -60,7 +63,12 @@ export interface PalmaresDept {
 }
 
 function toCity(c: SeedCity): PalmaresCity {
-  const axes = AXES.map((k) => ({ label: AXIS_LABEL[k], score: c.scores[k] })).sort((a, b) => b.score - a.score);
+  // Critères ex æquo : tous cités (« qualité de vie et écoles »), jamais un seul au hasard de l'ordre.
+  const tier = (score: number) => {
+    const labels = AXES.filter((k) => tenth(c.scores[k]) === tenth(score)).map((k) => AXIS_LABEL[k]);
+    return { label: joinFr(labels), labels, score };
+  };
+  const values = AXES.map((k) => c.scores[k]);
   return {
     slug: c.slug,
     name: c.name,
@@ -68,8 +76,8 @@ function toCity(c: SeedCity): PalmaresCity {
     population: c.population,
     nationalRank: rankIn(c, CITIES_SEED),
     rentT2: getHousing(c.slug)?.avgRentT2 ?? null,
-    best: axes[0],
-    worst: axes[axes.length - 1],
+    best: tier(Math.max(...values)),
+    worst: tier(Math.min(...values)),
   };
 }
 
@@ -90,4 +98,24 @@ export function palmaresDepartements(): PalmaresDept[] {
       };
     })
     .sort((a, b) => a.dept.localeCompare(b.dept, "fr"));
+}
+
+/** Dans une phrase locale, « Saint-Pierre (La Réunion) » se lit « Saint-Pierre ». */
+const short = (name: string) => name.replace(/ \([^)]*\)$/, "");
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const rent = (c: PalmaresCity) => (c.rentT2 ? `${c.rentT2.toLocaleString("fr-FR").replace(/\s/g, " ")} €` : "non estimé");
+
+/** Le paragraphe à reprendre : le même mot pour mot sur la page du département et dans le kit presse. */
+export function palmaresParagraph(d: PalmaresDept): string {
+  const where = cap(inDepartement(d.dept));
+  const [a] = d.leaders;
+  if (d.count === 1) {
+    return `${where}, une seule ville est suivie : ${short(a.name)}, notée ${fr1(a.score)}/10. Il n'y a donc pas de classement à annoncer.`;
+  }
+  const others = d.next.map((c) => `${short(c.name)} (${fr1(c.score)})`);
+  const suite = others.length ? ` ${others.length > 1 ? "Suivent" : "Vient ensuite"} ${joinFr(others)}.` : "";
+  if (d.leaders.length > 1) {
+    return `${where}, la première place est partagée : ${joinFr(d.leaders.map((c) => short(c.name)))} obtiennent ${fr1(a.score)}/10, sur ${d.count} villes suivies.${suite} Loyer estimé d'un T2 : ${joinFr(d.leaders.map((c) => `${rent(c)} pour ${short(c.name)}`))}.`;
+  }
+  return `${where}, ${short(a.name)} arrive en tête des ${d.count} villes suivies, avec ${fr1(a.score)}/10.${suite} Meilleure note ${ofCity(short(a.name))} : ${a.best.label} (${fr1(a.best.score)}). La plus basse : ${a.worst.label} (${fr1(a.worst.score)}). Loyer estimé d'un T2 : ${rent(a)}.`;
 }

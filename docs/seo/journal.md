@@ -185,3 +185,6 @@
 - 2026-12-02 · routine contenu · 2 comparaisons FR + 1 jumelle EN
   - Livré : guides dinan-vs-saint-malo, lyon-vs-saint-etienne (FR, -comparatif-2027) et dinard-vs-saint-malo-expat-comparison-2027 (EN, jumelle d'une page FR) ; notes rendues, loyers, Insee, FAQ ; +9 liens entrants. Villes à traction (cibles § 5) : dinan, dinard, saint-malo.
   - Mesuré : FR 1 780 guides, EN 1 654 (search-index). Suite : avignon vs nîmes, cannes vs nice, jumelle EN de dinan-vs-saint-malo si traction.
+- 2026-12-31 · tâche du jour, marketing · palmarès 2027 par département, prêt pour la presse (HQ-94)
+  - Livré : pages département (FR, EN) et haut du classement de `/presse` et `/press` avec ex æquo réels, comme le communiqué ; bloc « le résultat à reprendre » (`#palmares-2027`) sur les 99 départements à plusieurs villes, même texte que le kit (`palmaresParagraph`) ; CSV et kit régénérés.
+  - Mesuré : 112 villes en tête, 72 sous 20 000 habitants, 68 avec les transports au plus bas. Suite : mêmes rangs ex æquo sur `/regions/[region]` ; image de partage par département.
