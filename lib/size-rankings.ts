@@ -22,6 +22,7 @@ import { getHousing } from "@/data/housing";
 import { cityPopulation, INSEE_POP_YEAR } from "@/lib/city-population";
 import { AXIS_LABEL } from "@/lib/palmares-departements";
 import { clampMeta } from "@/lib/brand";
+import { socialMeta } from "@/lib/social-meta";
 import { fr1, joinFr, tieSafeHead } from "@/lib/serp-lead";
 import { competitionRanks } from "@/lib/tie-rank";
 
@@ -310,8 +311,8 @@ export function sizeRankingMetadata(slug: SizeSlug): Metadata {
     description: desc,
     // Pas de jumelle EN (création de pages EN en pause, HQ-52) : canonical nu, aucun hreflang.
     alternates: { canonical: `/classements/${slug}` },
-    openGraph: { title, description: desc, type: "website", images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image" },
+    // Chacune des trois pages a son `opengraph-image.tsx` : la tête du classement et sa note.
+    ...socialMeta({ title, description: desc, path: `/classements/${slug}`, imageFile: true }),
   };
 }
 

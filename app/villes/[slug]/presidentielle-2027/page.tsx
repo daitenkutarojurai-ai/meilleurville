@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cityPageShareImage } from "@/lib/city-images";
 import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
 import { Vote, ArrowRight } from "lucide-react";
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ),
     alternates: cityAlternates("presidentielle-2027", slug),
     openGraph: {
-      images: ["/opengraph-image"],
+      images: [cityPageShareImage(city.slug, city.name)],
       title: `Présidentielle 2027 à ${city.name}`,
       description: `Projection du 1er tour 2027 et résultats 2022 à ${city.name}.`,
     },

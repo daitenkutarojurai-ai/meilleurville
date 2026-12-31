@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         // Sans `images`, un openGraph de page remplace celui hérité de la racine
         // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-        images: ["/opengraph-image"],
+        images: ["/comparer/opengraph-image"],
         title: `${a.name} vs ${b.name} vs ${c.name} · synthèse 8 axes`,
         description: `Les 8 dimensions data du site comparées entre 3 villes.`,
       },
@@ -93,7 +93,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: pathAlternates(`/comparer/${pair}/synthese`, `/compare/${pair}/synthesis`),
     openGraph: {
       // Idem branche triplet : sans `images`, plus aucune carte sociale.
-      images: ["/opengraph-image"],
+      images: ["/comparer/opengraph-image"],
       title: `${cityA.name} vs ${cityB.name} · synthèse 8 axes`,
       description: `Les 8 dimensions data du site comparées côte à côte.`,
     },

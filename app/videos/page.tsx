@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMeta } from "@/lib/social-meta";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
@@ -16,11 +17,12 @@ export const metadata: Metadata = {
   description:
     "Toutes les vidéos MaVilleIdéale : les grands débats sur la carte de France, la présidentielle vue des villes, duels, tops régionaux et documentaires.",
   alternates: { canonical: "/videos" },
-  openGraph: {
-    images: ["/opengraph-image"],
+  ...socialMeta({
     title: "Les vidéos MaVilleIdéale",
     description: "Les grands débats sur la carte de France, duels de villes, classements et tops régionaux, en vidéo.",
-  },
+    path: "/videos",
+    imageFile: true,
+  }),
 };
 
 export default function VideosPage() {

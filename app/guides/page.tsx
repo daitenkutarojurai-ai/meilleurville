@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { socialMeta } from "@/lib/social-meta";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -22,10 +23,12 @@ export const metadata: Metadata = {
     ...pathAlternates("/guides", "/guides"),
     types: { "application/rss+xml": "/guides/feed.xml" },
   },
-  openGraph: {
+  ...socialMeta({
     title: "Guides · Bien choisir sa ville | MaVilleIdéale",
     description: "Tous nos guides pour vous aider à trouver la ville faite pour vous.",
-  },
+    path: "/guides",
+    imageFile: true,
+  }),
 };
 
 export default function GuidesPage() {

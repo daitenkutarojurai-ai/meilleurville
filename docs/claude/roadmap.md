@@ -44,6 +44,16 @@ node scripts/commune-images.mjs assets --limit=50   # batch control
   1024px (hero) + 480px (card), written to `public/photos/villes/` with a
   **content hash** in the filename → `_headers` caches them `immutable`, and an
   upstream photo change ships under a new URL. Stale files are pruned on rerun.
+- **1200 px for sharing (HQ-150, 2026-12-31).** `node scripts/commune-images.mjs wide`
+  adds `<slug>-1200.<hash>.jpg` (1200 × 675, JPEG quality 78) from the Commons 1280 px
+  thumbnail, and `assets` builds it with the two others. Google Discover asks for images
+  at least 1200 px wide; never upscaled, so a photo whose source is narrower gets none
+  (487 of 590 have one, 75 MB). It is the `og:image` of the city page, its sub-pages, the
+  guides about one city and the comparison pairs (`cityShareImage()` /
+  `cityPageShareImage()` in `lib/city-images.ts`); without it the page falls back to a
+  generated card. It stays out of the hero `srcset` on purpose (phones would download it).
+  Commons answers 429 for ten minutes when originals are fetched in a row: the backfill
+  asks for the standard 1280 px thumbnail and skips files narrower than that.
 - **Data**: `data/city-images.json` (rich record, server-side, via
   `lib/city-images.ts`) + `data/city-cards.json` (lean: hash/colour/author/
   licence, via `lib/city-cards.ts`) — the lean one exists because `CityCard`

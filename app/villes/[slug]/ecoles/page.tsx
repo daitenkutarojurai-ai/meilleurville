@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { cityPageShareImage } from "@/lib/city-images";
 import { MapsQuickSearch } from "@/components/MapsQuickSearch";
 import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: fitTitle(`Écoles & études à ${city.name} · Université, CPGE, écoles`),
     description: desc,
     alternates: cityAlternates("ecoles", slug),
-    openGraph: { title: `Écoles à ${city.name}`, description: desc, images: ["/opengraph-image"] },
+    openGraph: { title: `Écoles à ${city.name}`, description: desc, images: [cityPageShareImage(city.slug, city.name)] },
   };
 }
 

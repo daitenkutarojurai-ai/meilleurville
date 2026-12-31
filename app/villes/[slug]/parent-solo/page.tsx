@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { cityPageShareImage } from "@/lib/city-images";
 import { MapsQuickSearch } from "@/components/MapsQuickSearch";
 import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+      images: [cityPageShareImage(city.slug, city.name)],
       title: `Parent solo à ${city.name} — fit ${fit.score.toFixed(1)}/10`,
       description: `Le vrai calcul pour un parent seul à ${city.name} : coût, transports, écoles, sécurité. Sans misérabilisme, sans « courage ».`,
     },

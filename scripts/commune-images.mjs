@@ -7,7 +7,8 @@
  *   node scripts/commune-images.mjs commons    # 3. file → url, author, licence, Commons page
  *   node scripts/commune-images.mjs manifest   # 4. join → cache manifest + data/city-images.json
  *   node scripts/commune-images.mjs assets     # 5. download + sharp → public/photos/villes/
- *   node scripts/commune-images.mjs all        # the whole chain
+ *   node scripts/commune-images.mjs wide       # 6. add the missing 1200 px sharing variant to existing photos
+ *   node scripts/commune-images.mjs all        # the whole chain (1 to 5 ; 5 builds the 1200 px variant too)
  *
  * Flags
  *   --update   re-query Wikidata, re-fetch only communes that are new or whose P18 changed
@@ -37,6 +38,7 @@ const OUT_CARDS = path.join(ROOT, "data", "city-cards.json");
 // Wikimedia asks every automated client to identify itself with a contactable
 // UA. An anonymous crawler gets 403'd on the SPARQL endpoint.
 const UA =
+  process.env.PHOTOS_UA ??
   "MaVilleIdeale/1.0 (https://www.mavilleideale.fr; bonjour@mavilleideale.fr) node-fetch";
 
 const args = process.argv.slice(2);
@@ -351,6 +353,27 @@ const WIDTHS = [
   { key: "card", w: 480, q: 70 },
 ];
 
+// Sharing variant (HQ-150): Google Discover and Google News ask for an image at
+// least 1200 px wide, 16:9 preferred. Optional on a record: a photo whose source
+// is narrower than 1200 px gets none (never upscaled) and the page keeps its
+// generated card. Only ever referenced as og:image / twitter:image, so it is a
+// JPEG: every scraper reads it, and at this quality mozjpeg weighs what webp does.
+const WIDE = { key: "wide", w: 1200, h: 675, minH: 600, q: 78 };
+
+/** Build the 1200 px variant from a decoded source. Null when the source is too small. */
+async function buildWide(base, slug) {
+  const jpeg = await base
+    .clone()
+    .resize({ width: WIDE.w, height: WIDE.h, fit: "cover", position: "attention", withoutEnlargement: true })
+    .jpeg({ quality: WIDE.q, mozjpeg: true })
+    .toBuffer({ resolveWithObject: true });
+  if (jpeg.info.width < WIDE.w || jpeg.info.height < WIDE.minH) return null;
+  const hash = createHash("sha1").update(jpeg.data).digest("hex").slice(0, 8);
+  const name = `${slug}-${WIDE.w}.${hash}.jpg`;
+  await fs.writeFile(path.join(PHOTOS, name), jpeg.data);
+  return { name, bytes: jpeg.data.length, variant: { src: `/photos/villes/${name}`, width: jpeg.info.width, height: jpeg.info.height } };
+}
+
 async function stepAssets(manifest) {
   await fs.mkdir(PHOTOS, { recursive: true });
   const cities = await resolveMissingInsee(await seedCities());
@@ -373,11 +396,19 @@ async function stepAssets(manifest) {
       if (files.every(Boolean)) {
         out[slug] = before;
         WIDTHS.forEach((w) => keep.add(path.basename(before[w.key].src)));
+        if (before[WIDE.key]) keep.add(path.basename(before[WIDE.key].src));
         skipped++;
         continue;
       }
     }
-    if (built >= LIMIT) { out[slug] = before ?? undefined; continue; }
+    if (built >= LIMIT) {
+      out[slug] = before ?? undefined;
+      // Left for a later batch: its files must survive the prune below.
+      for (const k of [...WIDTHS.map((w) => w.key), WIDE.key]) {
+        if (before?.[k]) keep.add(path.basename(before[k].src));
+      }
+      continue;
+    }
 
     let buf;
     try {
@@ -410,15 +441,20 @@ async function stepAssets(manifest) {
       keep.add(name);
       rec[key] = { src: `/photos/villes/${name}`, width: webp.info.width, height: webp.info.height };
     }
+    const wide = await buildWide(base, slug);
+    if (wide) {
+      keep.add(wide.name);
+      rec[WIDE.key] = wide.variant;
+    }
     out[slug] = rec;
     built++;
     log(`  + ${slug} (${m.license}) ${built}`);
     await sleep(300); // upload.wikimedia.org — keep the download rate civil
   }
 
-  // Prune webp files no longer referenced (image changed upstream, city removed).
+  // Prune files no longer referenced (image changed upstream, city removed).
   for (const f of await fs.readdir(PHOTOS)) {
-    if (f.endsWith(".webp") && !keep.has(f)) await fs.rm(path.join(PHOTOS, f));
+    if (/\.(webp|jpg)$/.test(f) && !keep.has(f)) await fs.rm(path.join(PHOTOS, f));
   }
 
   const sorted = Object.fromEntries(Object.entries(out).filter(([, v]) => v).sort(([a], [b]) => a.localeCompare(b)));
@@ -443,7 +479,126 @@ async function stepAssets(manifest) {
   );
 }
 
+/* ── 6. wide ────────────────────────────────────────────────────────────── */
+
+// Backfill for photos built before the 1200 px variant existed. Nothing else is
+// touched: same Commons file, same credit, hero and card left as they are.
+// Special:FilePath resolves a file name to its 1280 px thumbnail (a standard
+// Commons size), or to the original when the original is smaller.
+
+/**
+ * URL of the 1280 px thumbnail of a Commons file, or null when the file is narrower:
+ * Commons then redirects to the original, which is not downloaded (an original under
+ * 1280 px is at best a few pixels over the 1200 needed, and Wikimedia asks automated
+ * clients to stay on the standard thumbnail sizes).
+ */
+async function standardThumbUrl(file) {
+  let url =
+    "https://commons.wikimedia.org/wiki/Special:FilePath/" +
+    encodeURIComponent(file.replace(/ /g, "_")) +
+    "?width=1280";
+  for (let hop = 0; hop < 5; hop++) {
+    const res = await fetch(url, { method: "HEAD", redirect: "manual", headers: { "User-Agent": UA } });
+    const next = res.headers.get("location");
+    if (res.status >= 300 && res.status < 400 && next) {
+      url = new URL(next, url).toString();
+      if (/\/\/(upload|thumb)\.wikimedia\.org\//.test(url)) return url.includes("/thumb/") ? url : null;
+      continue;
+    }
+    throw new Error(`${res.status} on ${url}`);
+  }
+  throw new Error(`too many redirects for ${file}`);
+}
+async function stepWide() {
+  await fs.mkdir(PHOTOS, { recursive: true });
+  const data = (await readJson(OUT_JSON, {})) ?? {};
+  let built = 0, kept = 0, small = 0, failed = 0, bytes = 0;
+  const tooSmall = [];
+  const save = () =>
+    writeJson(
+      OUT_JSON,
+      Object.fromEntries(Object.entries(data).sort(([a], [b]) => a.localeCompare(b))),
+    );
+
+  for (const [slug, rec] of Object.entries(data)) {
+    if (rec[WIDE.key]) {
+      const there = await fs.access(path.join(ROOT, "public", rec[WIDE.key].src)).then(() => true, () => false);
+      if (there && !FORCE) { kept++; continue; }
+    }
+    if (built + small + failed >= LIMIT) break;
+
+    let url;
+    try {
+      url = await standardThumbUrl(rec.file);
+    } catch (err) {
+      console.warn(`  ! ${slug}: lookup failed (${err.message})`);
+      failed++;
+      continue;
+    }
+    if (!url) {
+      // Commons answers with the original: it is narrower than the thumbnail asked for.
+      small++;
+      tooSmall.push(slug);
+      delete rec[WIDE.key];
+      await sleep(500);
+      continue;
+    }
+    let buf;
+    try {
+      buf = await get(url, { json: false });
+    } catch (err) {
+      console.warn(`  ! ${slug}: download failed (${err.message})`);
+      failed++;
+      await sleep(5000);
+      continue;
+    }
+    if (!buf) { console.warn(`  ! ${slug}: 404 on ${url}`); failed++; continue; }
+
+    let wide;
+    try {
+      wide = await buildWide(sharp(buf, { failOn: "none" }).rotate(), slug);
+    } catch (err) {
+      console.warn(`  ! ${slug}: not an image (${err.message})`);
+      failed++;
+      continue;
+    }
+    if (!wide) {
+      small++;
+      tooSmall.push(slug);
+      delete rec[WIDE.key];
+    } else {
+      // Keep the key order of a freshly built record: hero, card, wide.
+      const rest = { ...rec };
+      delete rest[WIDE.key];
+      data[slug] = { ...rest, [WIDE.key]: wide.variant };
+      built++;
+      bytes += wide.bytes;
+      log(`  + ${slug} ${wide.variant.width}x${wide.variant.height} ${Math.round(wide.bytes / 1024)} kB (${built})`);
+      if (built % 25 === 0) await save();
+    }
+    await sleep(1000); // thumbnails come from upload.wikimedia.org — keep the rate civil
+  }
+  await save();
+
+  // Drop 1200 px files no record points at any more (a rebuilt variant, a removed city).
+  const wanted = new Set(Object.values(data).filter((r) => r[WIDE.key]).map((r) => path.basename(r[WIDE.key].src)));
+  for (const f of await fs.readdir(PHOTOS)) {
+    if (new RegExp(`-${WIDE.w}\\.[0-9a-f]{8}\\.jpg$`).test(f) && !wanted.has(f)) await fs.rm(path.join(PHOTOS, f));
+  }
+
+  log(
+    `wide: ${wanted.size}/${Object.keys(data).length} photos have a ${WIDE.w} px variant ` +
+      `(built ${built}, ${(bytes / 1e6).toFixed(1)} MB; already there ${kept}; source under ${WIDE.w} px, skipped ${small}; failed ${failed})`,
+  );
+  if (tooSmall.length) log(`  too small: ${tooSmall.join(", ")}`);
+}
+
 /* ── run ────────────────────────────────────────────────────────────────── */
+
+if (cmd === "wide") {
+  await stepWide();
+  process.exit(0);
+}
 
 const communes = await stepCommunes();
 if (cmd === "communes") process.exit(0);

@@ -13,10 +13,11 @@ import { VideoSection } from "@/components/VideoSection";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { ORIGIN_BY_LOCALE, pathAlternates } from "@/lib/i18n";
 import { cityFaq } from "@/lib/city-faq";
-import { cityPhoto } from "@/lib/city-images";
+import { cityPhoto, cityShareImage } from "@/lib/city-images";
+import { socialMeta } from "@/lib/social-meta";
 import { formatScore } from "@/lib/utils";
 import { GUIDES } from "@/data/guides";
-import { clampMeta } from "@/lib/brand";
+import { clampMeta, fitTitle } from "@/lib/brand";
 
 /** « Vivre à X : avis, loyers et quartiers 2027 », raccourci par paliers sous 60 caractères.
  *  La requête que la fiche doit gagner est « vivre à X » / « X avis » (Search Console 2026-11 :
@@ -47,6 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
   const housing = getHousing(city.slug);
   const rentHint = housing ? ` Loyer T2 ≈ ${housing.avgRentT2} €/mois.` : "";
+  const note = formatScore(city.scores.global).replace(".", ",");
+  const sharePhoto = cityShareImage(city.slug, city.name);
   return {
     title: cityTitle(city.name),
     // No generic "Comparez avec d'autres villes." tail: it said nothing a
@@ -59,15 +62,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // que fr-FR / en-US, donc un anglophone hors des États-Unis retombait sur le
     // x-default, c'est-à-dire sur cette page française (audit 2026-08-19).
     alternates: pathAlternates(`/villes/${slug}`, `/cities/${slug}`),
-    openGraph: {
-      title: `${city.name} · MaVilleIdéale · ${city.scores.global}/10`,
-      description: `Score QdV ${city.scores.global}/10 · ${city.region} · ${city.characterTags.slice(0, 3).join(", ")}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${city.name} · ${city.scores.global}/10 | MaVilleIdéale`,
-      description: `Qualité de vie, avis d'habitants et données locales pour ${city.name}.`,
-    },
+    ...socialMeta({
+      title: fitTitle(`${city.name} · ${note}/10 · MaVilleIdéale`, 60),
+      description: clampMeta(`Score QdV ${note}/10 · ${city.region} · ${city.characterTags.slice(0, 3).join(", ")}`, 160),
+      path: `/villes/${slug}`,
+      // La photo de la ville en 1200 px (Google Discover demande cette largeur). Sans photo
+      // assez large, la carte générée par l'opengraph-image.tsx voisin reste en place.
+      ...(sharePhoto ? { image: sharePhoto } : { imageFile: true as const }),
+    }),
   };
 }
 

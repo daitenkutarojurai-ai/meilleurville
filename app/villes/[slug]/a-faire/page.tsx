@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
 import { CityPhotoBand } from "@/components/CityPhoto";
-import { cityPhoto, citySlugElisions } from "@/lib/city-images";
+import { cityPageShareImage, cityPhoto, citySlugElisions } from "@/lib/city-images";
+import { socialMeta } from "@/lib/social-meta";
 import { DiscussionCTA } from "@/components/DiscussionCTA";
 import { Footer } from "@/components/Footer";
 import { AmbientBackground } from "@/components/AmbientBackground";
@@ -13,7 +14,7 @@ import { GUIDES } from "@/data/guides";
 import { breadcrumbJsonLd, jsonLdScript } from "@/lib/jsonld";
 import { ChevronRight, MapPin, TreePine, Utensils, Music, Bike, Camera, Coffee, Sunset } from "lucide-react";
 import { cityAlternates } from "@/lib/i18n";
-import { fitTitle } from "@/lib/brand";
+import { clampMeta, fitTitle } from "@/lib/brand";
 
 export const revalidate = false;
 export const dynamicParams = false;
@@ -107,10 +108,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const city = CITIES_SEED.find((c) => c.slug === slug);
   if (!city) return {};
+  const description = `10 activités incontournables et bons plans locaux à ${city.name} : nature, gastronomie, culture, vie de quartier et sorties week-end 2027.`;
   return {
     title: fitTitle(`Que faire à ${city.name} 2027 — activités, sorties et bons plans`),
-    description: `10 activités incontournables et bons plans locaux à ${city.name} : nature, gastronomie, culture, vie de quartier et sorties week-end 2027.`,
+    description,
     alternates: cityAlternates("a-faire", slug),
+    // La photo de la ville en 1200 px, sinon sa carte générée (HQ-150).
+    ...socialMeta({
+      title: fitTitle(`Que faire à ${city.name} 2027 · activités et sorties`, 60),
+      description: clampMeta(description, 160),
+      path: `/villes/${slug}/a-faire`,
+      image: cityPageShareImage(city.slug, city.name),
+    }),
   };
 }
 

@@ -15,6 +15,7 @@ import { HOUSING } from "@/data/housing";
 import { GUIDES } from "@/data/guides";
 import { scoreColor } from "@/lib/utils";
 import { clampMeta } from "@/lib/brand";
+import { socialMeta } from "@/lib/social-meta";
 import { RankingVerdict } from "@/components/RankingVerdict";
 import { joinFr, tieSafeHead } from "@/lib/serp-lead";
 
@@ -82,8 +83,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: SERP_TITLE[slug] ?? meta.headline,
     description: metaDesc,
     alternates: { canonical: `/classements/${slug}`, languages: hreflangLanguages(`/classements/${slug}`) },
-    openGraph: { title: meta.headline, description: metaDesc, images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image" },
+    // Carte du classement (opengraph-image.tsx voisin) : son nom, sa ville de tête et sa note.
+    ...socialMeta({
+      title: meta.headline.length <= 60 ? meta.headline : (SERP_TITLE[slug] ?? meta.headline),
+      description: metaDesc,
+      path: `/classements/${slug}`,
+      imageFile: true,
+    }),
   };
 }
 

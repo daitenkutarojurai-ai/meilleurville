@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+      images: ["/departements/opengraph-image"],
       title: `Fiscalité · ${dept}`,
       description: `${f.tierLabel}. Taxe foncière estimée ${f.taxeFonciereT3}. ${cityCount} villes profilées.`,
     },

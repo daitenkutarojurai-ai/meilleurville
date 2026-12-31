@@ -28,6 +28,12 @@ export interface CityPhoto {
   color: string;
   hero: PhotoVariant;
   card: PhotoVariant;
+  /**
+   * 1200 px de large, JPEG, pour les cartes de partage (`og:image`) : Google Discover et
+   * Google News demandent au moins 1200 px. Absent quand la source Commons est plus petite
+   * (jamais agrandie) : la page garde alors sa carte générée.
+   */
+  wide?: PhotoVariant;
 }
 
 const PHOTOS = RAW as unknown as Record<string, CityPhoto>;
@@ -40,6 +46,54 @@ export const PHOTO_COUNT = Object.keys(PHOTOS).length;
 
 export function photoAlt(cityName: string, locale: "fr" | "en" = "fr"): string {
   return locale === "en" ? `View of ${cityName}, France` : `Vue de ${cityName}`;
+}
+
+/** Cities whose photo has the 1200 px sharing variant. */
+export const WIDE_PHOTO_COUNT = Object.values(PHOTOS).filter((p) => p.wide).length;
+
+/**
+ * `og:image` of a page about one city: its photo in 1200 px, or null when there is none
+ * that wide (the caller then falls back on a generated card).
+ *
+ * A sharing card shows the image without the page around it, so the credit the licence asks
+ * for travels in the only text tied to the image, its `alt`, and the card links to the page
+ * that prints the full credit (author, licence, Commons link) under the photo.
+ */
+export function cityShareImage(
+  slug: string,
+  cityName: string,
+  locale: "fr" | "en" = "fr",
+): { url: string; width: number; height: number; alt: string; type: string } | null {
+  const photo = cityPhoto(slug);
+  if (!photo?.wide) return null;
+  const author = (photo.author ?? (locale === "en" ? "unknown author" : "auteur inconnu")).slice(0, 80);
+  return {
+    url: photo.wide.src,
+    width: photo.wide.width,
+    height: photo.wide.height,
+    alt: `${photoAlt(cityName, locale)}. Photo : ${author}, ${photo.license}, Wikimedia Commons`,
+    type: "image/jpeg",
+  };
+}
+
+/**
+ * `og:image` of a city sub-page (climat, quartiers, logement…): the city photo in 1200 px,
+ * otherwise the city's generated card, which exists for every city
+ * (`app/villes/[slug]/opengraph-image.tsx`). Never one generated image per sub-page.
+ */
+export function cityPageShareImage(
+  slug: string,
+  cityName: string,
+): { url: string; width: number; height: number; alt: string; type: string } {
+  return (
+    cityShareImage(slug, cityName) ?? {
+      url: `/villes/${slug}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: `${cityName}, MaVilleIdéale`,
+      type: "image/png",
+    }
+  );
 }
 
 /** Absolute URL — required by image sitemaps and JSON-LD ImageObject. */

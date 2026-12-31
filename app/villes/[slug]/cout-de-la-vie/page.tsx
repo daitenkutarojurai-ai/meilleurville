@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { cityPageShareImage } from "@/lib/city-images";
 import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
 import { Navbar } from "@/components/Navbar";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+      images: [cityPageShareImage(city.slug, city.name)],
       title: `Coût de la vie à ${city.name} · Budget mensuel 2027`,
       description: `Loyers, prix d'achat et budget réaliste à ${city.name}. Sources : DVF + observatoires locaux des loyers.`,
     },

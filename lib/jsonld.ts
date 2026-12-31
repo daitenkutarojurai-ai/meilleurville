@@ -75,13 +75,16 @@ export function faqJsonLd(items: Array<{ q: string; a: string }>) {
  * creditText) la rendent éligible au badge « Sous licence » de Google Images.
  */
 export function cityPhotoJsonLd(photo: CityPhoto, caption: string, origin: string) {
-  const src = `${origin}${photo.hero.src}`;
+  // La variante 1200 px quand elle existe : Google demande cette largeur pour afficher une
+  // grande image (Discover, résultats d'articles). Sinon la photo de tête, en 1024 px.
+  const variant = photo.wide ?? photo.hero;
+  const src = `${origin}${variant.src}`;
   return {
     "@type": "ImageObject",
     contentUrl: src,
     url: src,
-    width: photo.hero.width,
-    height: photo.hero.height,
+    width: variant.width,
+    height: variant.height,
     caption,
     creditText: `${photo.author ?? "Wikimedia Commons"} / ${photo.license}`,
     copyrightNotice: photo.author ?? undefined,

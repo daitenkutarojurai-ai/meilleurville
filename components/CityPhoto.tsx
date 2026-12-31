@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import type { CityPhoto as Photo } from "@/lib/city-images";
 import { ExternalAnchor } from "@/components/ExternalAnchor";
 
@@ -6,6 +7,25 @@ import { ExternalAnchor } from "@/components/ExternalAnchor";
 // renders a photo. The alt text is trivial enough to keep local.
 const photoAlt = (city: string, locale: "fr" | "en") =>
   locale === "en" ? `View of ${city}, France` : `Vue de ${city}`;
+
+/**
+ * `srcset` of a photo: the 480 px and 1024 px files, when both are the same crop. A source
+ * narrower than 1024 px gives a « hero » of another shape than the card (486 × 640 next to
+ * 480 × 300), and a browser must not change the framing when it changes the size: those
+ * photos keep their single `src`. The 1200 px file is for sharing cards only and is left out
+ * on purpose: a phone at 3 dots per pixel would otherwise download it instead of the 1024 one.
+ */
+function photoSrcSet(photo: Photo): string | undefined {
+  const { hero, card } = photo;
+  const sameCrop = Math.abs(hero.width / hero.height - card.width / card.height) < 0.02;
+  if (!sameCrop || hero.width <= card.width) return undefined;
+  return `${card.src} ${card.width}w, ${hero.src} ${hero.width}w`;
+}
+
+// The hero spans the city page's `max-w-7xl` column, the band a sub-page's `max-w-5xl` one;
+// both have 16 px gutters on a phone.
+const HERO_SIZES = "(min-width: 1280px) 1232px, calc(100vw - 2rem)";
+const BAND_SIZES = "(min-width: 1024px) 976px, calc(100vw - 2rem)";
 
 // Attribution is a licence condition on every CC BY / BY-SA file, so the credit
 // is not optional chrome — it ships with the pixels. `linked` is false inside a
@@ -58,11 +78,19 @@ export function PhotoCredit({
   );
 }
 
+// Where the hero photo shows in the first screen. Measured on the live city page on 2026-12-31:
+// the photo starts about 1 190 px down on a desktop (1366 × 768 and 1920 × 1080, so under the
+// fold on both) and about 1 850 px down on a phone (390 × 844). It is the largest element of the
+// first screen only on a tall desktop window, so only those windows preload it.
+const HERO_FIRST_SCREEN = "(min-width: 1024px) and (min-height: 1300px)";
+
 /**
- * City hero band. `priority` marks the LCP image on the city page: eager +
- * fetchpriority=high, everything else stays lazy. Width/height are baked in so
- * the box is reserved before decode (no CLS), and `color` (the file's dominant
- * colour) fills it in the meantime.
+ * City hero band. The image itself is always lazy: on a phone it sits two screens down, and an
+ * eager image there took a high-priority download away from what the visitor sees first (React
+ * also writes a `<link rel="preload">` for every eager image). `priority` marks the main photo of
+ * the page: it is preloaded, with the same `srcset`, only where it shows in the first screen
+ * (`HERO_FIRST_SCREEN`). Width/height are baked in so the box is reserved before decode (no CLS),
+ * and `color` (the file's dominant colour) fills it in the meantime.
  */
 export function CityPhotoHero({
   photo,
@@ -77,16 +105,26 @@ export function CityPhotoHero({
   priority?: boolean;
   className?: string;
 }) {
+  const srcSet = photoSrcSet(photo);
+  if (priority) {
+    preload(photo.hero.src, {
+      as: "image",
+      fetchPriority: "high",
+      media: HERO_FIRST_SCREEN,
+      ...(srcSet ? { imageSrcSet: srcSet, imageSizes: HERO_SIZES } : {}),
+    });
+  }
   return (
     <figure className={`relative overflow-hidden rounded-2xl border border-[var(--border)] ${className}`}>
       <img
         src={photo.hero.src}
+        srcSet={srcSet}
+        sizes={srcSet ? HERO_SIZES : undefined}
         width={photo.hero.width}
         height={photo.hero.height}
         alt={photoAlt(cityName, locale)}
-        loading={priority ? "eager" : "lazy"}
-        decoding={priority ? "sync" : "async"}
-        fetchPriority={priority ? "high" : "auto"}
+        loading="lazy"
+        decoding="async"
         style={{ backgroundColor: photo.color }}
         className="w-full h-[220px] sm:h-[320px] lg:h-[380px] object-cover"
       />
@@ -114,6 +152,8 @@ export function CityPhotoBand({
     <figure className={`relative overflow-hidden rounded-2xl border border-[var(--border)] ${className}`}>
       <img
         src={photo.hero.src}
+        srcSet={photoSrcSet(photo)}
+        sizes={photoSrcSet(photo) ? BAND_SIZES : undefined}
         width={photo.hero.width}
         height={photo.hero.height}
         alt={photoAlt(cityName, locale)}

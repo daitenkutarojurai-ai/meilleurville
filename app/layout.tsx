@@ -5,6 +5,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { CookieConsent } from "@/components/CookieConsent";
 import "./globals.css";
 import { CITIES_COUNT } from "@/lib/site-stats";
+import { TWITTER_SITE } from "@/lib/social-meta";
 
 // Locale-specific GA4 property: bestcitiesinfrance.com used to send its hits
 // to the FR property (hardcoded, no locale branch), so EN traffic was invisible
@@ -105,14 +106,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     // Pas de `url` ici : une cinquantaine de pages sans openGraph propre héritaient de l'adresse
     // de l'accueil (og:url faux). Sans lui, un partage reprend l'adresse de la page, la bonne.
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    // Pas de `title` ni de `description` non plus (HQ-150) : Next les remplit alors avec ceux de
+    // la page. Écrits ici, ils donnaient le titre de l'accueil à l'og:title des pages sans
+    // openGraph propre, et au twitter:title de toutes les pages sans bloc `twitter`.
   },
   twitter: {
     card: "summary_large_image",
-    site: IS_EN ? "@bestcitiesinfr" : "@meilleurville",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    site: TWITTER_SITE,
   },
   robots: {
     index: true,

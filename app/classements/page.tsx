@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { socialMeta } from "@/lib/social-meta";
 import { EQUALITY_PATH, isEqualityReleased } from "@/lib/fr-index-policy";
 import { EQUALITY_RANKED } from "@/lib/gender-equality";
 import { FeedbackWidget } from "@/components/FeedbackWidget";
@@ -38,12 +39,12 @@ export const metadata: Metadata = {
     `${joinFr(LEAD.map((c) => `${c.name} (${fr1(c.scores.global)})`))} en tête ; ${joinFr(LEAD_BIG.map((c) => c.name))} pour les grandes villes. ${RANKINGS_COUNT} classements thématiques.`,
     165,
   ),
-  openGraph: {
+  ...socialMeta({
     title: "Classements des meilleures villes françaises 2027",
     description: `${RANKINGS_COUNT} classements thématiques : télétravail, famille, budget, soleil, sécurité, culture, gastronomie, investissement, logement, jeunes actifs et plus.`,
-    type: "website",
-  },
-  twitter: { card: "summary_large_image" },
+    path: "/classements",
+    imageFile: true,
+  }),
   alternates: pathAlternates("/classements", "/rankings"),
 };
 

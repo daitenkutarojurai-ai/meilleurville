@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cityPageShareImage } from "@/lib/city-images";
 import { MapsQuickSearch } from "@/components/MapsQuickSearch";
 import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       // Sans `images`, un openGraph de page remplace celui hérité de la racine
       // — la carte sociale disparaissait entièrement au lieu de retomber dessus.
-      images: ["/opengraph-image"],
+      images: [cityPageShareImage(city.slug, city.name)],
       title: `Commerces à ${city.name}`,
       description: `Couverture commerciale, marchés, grandes surfaces, centre-ville — synthèse dérivée du profil de la ville.`,
     },
