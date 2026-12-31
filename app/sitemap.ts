@@ -1,5 +1,6 @@
 import { articleModified, articlePath, publishedArticles } from "@/lib/articles";
-import { latestVideoDate } from "@/lib/videos";
+import { latestVideoDate, liveVideoDetails } from "@/lib/videos";
+import { embedUrl, thumbnailUrl, videoDescription, watchPath, xmlText } from "@/lib/video-pages";
 import { MetadataRoute } from "next";
 import { CITIES_SEED } from "@/data/cities-seed";
 import { CITIES_LIGHT } from "@/lib/cities-light";
@@ -202,6 +203,25 @@ function staticSection(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${BASE_URL}/videos`, lastModified: VIDEOS_UPDATED, changeFrequency: "weekly", priority: 0.6 },
+    // Une page par vidéo déjà en ligne (HQ-152), avec sa fiche de sitemap vidéo : mêmes vidéos que
+    // le `generateStaticParams` de /videos/[id]. `player_loc` et non `content_loc` : le fichier est
+    // chez YouTube, la page n'en montre que le lecteur. Next n'échappe pas ces champs, d'où `xmlText`.
+    ...liveVideoDetails().map((v) => ({
+      url: `${BASE_URL}${watchPath(v.id)}`,
+      lastModified: new Date(v.live),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      videos: [
+        {
+          title: xmlText(v.title),
+          thumbnail_loc: thumbnailUrl(v),
+          description: xmlText(videoDescription(v)),
+          player_loc: embedUrl(v.id),
+          ...(v.duration ? { duration: v.duration } : {}),
+          publication_date: v.live,
+        },
+      ],
+    })),
     { url: `${BASE_URL}/projection-5ans`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/copilot`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/quitter`, lastModified: STATIC_UPDATED, changeFrequency: "monthly", priority: 0.75 },
