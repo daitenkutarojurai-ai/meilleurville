@@ -11,6 +11,7 @@
  * fichier, depuis les modules de données, jamais à la main.
  */
 import type { Article } from "@/lib/articles/types";
+import { bretagneCommenceOu } from "@/lib/articles/bretagne-commence-ou";
 import { egaliteFemmesHommes } from "@/lib/articles/egalite-femmes-hommes";
 import { grandesVilles2027 } from "@/lib/articles/grandes-villes-2027";
 import { leSudCommenceOu } from "@/lib/articles/le-sud-commence-ou";
@@ -18,7 +19,7 @@ import { plusLoinDeLaMer } from "@/lib/articles/plus-loin-de-la-mer";
 import { smicLoyerT2 } from "@/lib/articles/smic-loyer-t2";
 import { villesSurcotees2027 } from "@/lib/articles/villes-surcotees-2027";
 
-const BUILDERS: (() => Article)[] = [leSudCommenceOu, smicLoyerT2, plusLoinDeLaMer, grandesVilles2027, villesSurcotees2027, egaliteFemmesHommes];
+const BUILDERS: (() => Article)[] = [leSudCommenceOu, smicLoyerT2, plusLoinDeLaMer, grandesVilles2027, villesSurcotees2027, bretagneCommenceOu, egaliteFemmesHommes];
 
 export const META_TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 160;
