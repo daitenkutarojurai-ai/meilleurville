@@ -52,13 +52,13 @@ export function photoAlt(cityName: string, locale: "fr" | "en" = "fr"): string {
 export const WIDE_PHOTO_COUNT = Object.values(PHOTOS).filter((p) => p.wide).length;
 
 /**
- * Whether a city photo may be used as `og:image`. OFF until the owner decides (HQ-150): the
- * photos are CC BY / BY-SA files from Wikimedia Commons, and a sharing card on a social network
- * shows the image without its credit. The site refused that use until now. While it is off,
- * every page about one city shares a generated card; the 1200 px photo is still used inside the
- * page, where the credit is printed (structured data `ImageObject`, with `creditText`).
+ * Whether a city photo may be used as `og:image`. ON since 2027-01-01 (owner's decision, HQ-150).
+ * The photos are CC BY / BY-SA files from Wikimedia Commons, and a sharing card on a social
+ * network shows the image without its credit: the credit travels in `og:image:alt`, and the card
+ * links to the page that prints it in full (author, licence, Commons link). If an author ever
+ * objects, set this to false: every page about one city then shares its generated card again.
  */
-export const SHARE_CITY_PHOTOS: boolean = false;
+export const SHARE_CITY_PHOTOS: boolean = true;
 
 /**
  * `og:image` of a page about one city: its photo in 1200 px, or null when there is none
