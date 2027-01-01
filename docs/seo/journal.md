@@ -1,4 +1,8 @@
 # Journal des 4 routines (le plus récent en haut, 5 lignes max par run)
+- 2027-01-01 · tâche quotidienne (HQ-154) · article « La province, ça commence où ? »
+  - Livré : `/actualites/la-province-commence-ou`, programmé le 12 janvier à 12 h 30, le jour de la vidéo du même nom. Chiffres calculés : Chantilly en province à 39 km, Provins en Île-de-France à 77 km ; T2 médian 930 € en grande couronne, 645 € hors Île-de-France.
+  - Cible : soutenir `/guides/paris-vs-province-qualite-de-vie-2025` (1 586 impr., pos. 7,8), lié depuis l'article.
+  - Suite : chocolatine (16 janvier), le Nord (19 janvier), recensement (21 janvier : nos populations datent de 2022, prendre d'abord celles que l'Insee a publiées en décembre 2026).
 - 2026-12-30 · session manuelle (HQ-52) · comparaisons A vs B, site anglais d'abord
   - Mesuré (Search Console EN, 29 sept.-28 déc.) : 888 impressions, 1 clic, position 42,5. 174 pages EN entre les positions 3 et 22, dont une cinquantaine de `/compare/<a>-vs-<b>` : c'est la famille la mieux placée du site anglais, pour 1 à 9 impressions chacune (lyon-vs-grenoble 9, pos. 9,8 ; le-mans-vs-tours 7, pos. 6,9). `/guides` : 48, pos. 7,3.
   - Livré : bloc « en chiffres » (`components/PairFacts.tsx`) sur toutes les paires FR et EN : habitants, évolution, chômage, salaire (Insee), accès au généraliste (DREES), distance, écart de loyer sur un an. Titres et descriptions EN des paires refaits, titre de `/guides` EN refait. Titres FR inchangés.
